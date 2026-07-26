@@ -1,0 +1,155 @@
+stages:
+  - compile
+  - test
+  - package
+  - image
+  - deploy
+
+variables:
+  MAVEN_OPTS: "-Dmaven.repo.local=.m2/repository"
+  MAVEN_CLI_OPTS: "-B -V"
+  DOCKER_TLS_CERTDIR: ""
+  IMAGE_TAG: "latest"
+
+cache:
+  paths:
+    - .m2/repository/
+    - "**/target/"
+    - frontend/node_modules/
+
+compile:
+  stage: compile
+  image: maven:3.9.6-eclipse-temurin-21
+  script:
+    - mvn $MAVEN_CLI_OPTS clean compile
+    - echo "Compile stage completed"
+
+frontend-build:
+  stage: compile
+  image: node:22
+  script:
+    - cd frontend
+    - npm ci
+    - npm run build
+  artifacts:
+    expire_in: 7 days
+    paths:
+      - frontend/dist/
+
+frontend-typecheck:
+  stage: test
+  image: node:22
+  script:
+    - cd frontend
+    - npm ci
+    - npm run typecheck
+  allow_failure: true
+
+.backend-test:
+  stage: test
+  image: maven:3.9.6-eclipse-temurin-21
+  services:
+    - name: docker:27-dind
+      command: ["--tls=false"]
+  variables:
+    DOCKER_HOST: tcp://docker:2375
+    DOCKER_TLS_CERTDIR: ""
+  script:
+    - mvn $MAVEN_CLI_OPTS test
+  artifacts:
+    name: "Surefire reports - $CI_PROJECT_NAME - $CI_COMMIT_REF_SLUG"
+    expire_in: 1 day
+    reports:
+      junit:
+        - "**/target/surefire-reports/TEST-*.xml"
+
+package:
+  stage: package
+  image: maven:3.9.6-eclipse-temurin-21
+  script:
+    - mvn $MAVEN_CLI_OPTS package -DskipTests
+    - echo "Packaging complete"
+  artifacts:
+    name: "JAR artifacts - $CI_PROJECT_NAME - $CI_COMMIT_REF_SLUG"
+    expire_in: 7 days
+    paths:
+      - root-service/target/*.jar
+      - security-service/target/*.jar
+      - notification-service/target/*.jar
+      - chats-service/target/*.jar
+
+.docker-build-template:
+  stage: image
+  only:
+    - main
+  image: docker:27
+  services:
+    - docker:27-dind
+  before_script:
+    - echo "$CI_REGISTRY_PASSWORD" | docker login "$CI_REGISTRY" -u "$CI_REGISTRY_USER" --password-stdin
+
+build-frontend-image:
+  extends: .docker-build-template
+  needs:
+    - frontend-build
+  script:
+    - docker build -t "$CI_REGISTRY_IMAGE/frontend:$IMAGE_TAG" -f frontend/Dockerfile ./frontend
+    - docker push "$CI_REGISTRY_IMAGE/frontend:$IMAGE_TAG"
+
+build-root-service-image:
+  extends: .docker-build-template
+  needs:
+    - package
+  script:
+    - docker build -t "$CI_REGISTRY_IMAGE/root-service:$IMAGE_TAG" -f root-service/Dockerfile .
+    - docker push "$CI_REGISTRY_IMAGE/root-service:$IMAGE_TAG"
+
+build-security-service-image:
+  extends: .docker-build-template
+  needs:
+    - package
+  script:
+    - docker build -t "$CI_REGISTRY_IMAGE/security-service:$IMAGE_TAG" -f security-service/Dockerfile .
+    - docker push "$CI_REGISTRY_IMAGE/security-service:$IMAGE_TAG"
+
+build-notification-service-image:
+  extends: .docker-build-template
+  needs:
+    - package
+  script:
+    - docker build -t "$CI_REGISTRY_IMAGE/notification-service:$IMAGE_TAG" -f notification-service/Dockerfile .
+    - docker push "$CI_REGISTRY_IMAGE/notification-service:$IMAGE_TAG"
+
+build-chats-service-image:
+  extends: .docker-build-template
+  needs:
+    - package
+  script:
+    - docker build -t "$CI_REGISTRY_IMAGE/chats-service:$IMAGE_TAG" -f chats-service/Dockerfile .
+    - docker push "$CI_REGISTRY_IMAGE/chats-service:$IMAGE_TAG"
+
+deploy:
+  stage: deploy
+  image: alpine:latest
+  only:
+    - main
+  needs:
+    - build-frontend-image
+    - build-root-service-image
+    - build-security-service-image
+    - build-notification-service-image
+    - build-chats-service-image
+  before_script:
+    - apk add --no-cache openssh-client
+    - mkdir -p ~/.ssh
+    - echo "$SSH_PRIVATE_KEY" | tr -d '\r' > ~/.ssh/id_ed25519
+    - chmod 600 ~/.ssh/id_ed25519
+    - ssh-keyscan -H "$SSH_HOST" >> ~/.ssh/known_hosts
+  script:
+    - >
+      ssh $SSH_USER@$SSH_HOST "
+      cd /opt/service-tool &&
+      docker login \"$CI_REGISTRY\" -u \"$CI_REGISTRY_USER\" -p \"$CI_REGISTRY_PASSWORD\" &&
+      docker compose --env-file .deploy.env pull &&
+      docker compose --env-file .deploy.env up -d
+      "

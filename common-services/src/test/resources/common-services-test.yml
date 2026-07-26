@@ -1,0 +1,12 @@
+spring:
+  jpa:
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: false
+
+feign:
+  root:
+    url: http://localhost:8080/root
+  security:
+    url: http://localhost:8090/security

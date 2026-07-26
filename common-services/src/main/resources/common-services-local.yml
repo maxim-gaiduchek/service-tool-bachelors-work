@@ -1,0 +1,22 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/service-tool
+    username: admin
+    password: admin123
+
+  flyway:
+    url: jdbc:postgresql://localhost:5432/service-tool
+    user: admin
+    password: admin123
+
+  jpa:
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+feign:
+  root:
+    url: http://localhost:8080/root
+  security:
+    url: http://localhost:8090/security

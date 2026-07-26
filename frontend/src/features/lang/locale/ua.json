@@ -1,0 +1,2351 @@
+{
+    "lang": "Українська",
+    "title": "Service Tool",
+
+    "role": {
+        "ROLE_ADMIN": "Адміністратор",
+        "ROLE_SERVICE_COORDINATOR": "Сервісний координатор",
+        "ROLE_SERVICE_MANAGER": "Сервісний менеджер",
+        "ROLE_COMPANY_CONTACT_PERSON": "Контактна особа компанії"
+    },
+
+    "sex": {
+        "MALE": "Чоловіча",
+        "FEMALE": "Жіноча",
+        "UNDEFINED": "Не вказано"
+    },
+
+    "deletedStatus": {
+        "active": "Активний",
+        "deleted": "Видалений"
+    },
+
+    "unitType": {
+        "FORKLIFT": "Техніка",
+        "FORKLIFT_COMPONENT": "Обладнання"
+    },
+
+    "unitOwnershipType": {
+        "RENTAL": "Оренда",
+        "SALE": "Продаж",
+        "RENTAL_WITH_BUYOUT": "Оренда з викупом"
+    },
+
+    "statusGroup": {
+        "PENDING": "Очікується",
+        "IN_PROGRESS": "В процесі",
+        "POSTPONED": "Відкладено",
+        "SUCCESSFUL": "Успішно завершено",
+        "CANCELED": "Скасовано",
+        "UNDEFINED": "Невизначено"
+    },
+
+    "historyOperationType": {
+        "CREATE": "Створено",
+        "UPDATE": "Оновлено",
+        "DELETE": "Видалено",
+        "CREATE_LINKED_ENTITY": "Створено пов’язаний об’єкт",
+        "UPDATE_LINKED_ENTITY": "Оновлено пов’язаний об’єкт",
+        "DELETE_LINKED_ENTITY": "Видалено пов’язаний об’єкт"
+    },
+
+    "historyAction": {
+        "CREATE_FORKLIFT": "Створено техніку",
+        "UPDATE_FORKLIFT": "Оновлено техніку",
+        "DELETE_FORKLIFT": "Видалено техніку",
+        "ATTACH_COMPONENTS_TO_FORKLIFT": "Додано обладнання до техніки",
+        "CREATE_FORKLIFT_COMPONENT": "Створено обладнання",
+        "UPDATE_FORKLIFT_COMPONENT": "Оновлено обладнання",
+        "DELETE_FORKLIFT_COMPONENT": "Видалено обладнання",
+        "ATTACH_COMPONENT_TO_FORKLIFT": "Додано обладнання до техніки",
+        "DETACH_COMPONENT_FROM_FORKLIFT": "Видалено обладнання з техніки",
+        "CREATE_CONTRACT": "Створено контракт",
+        "UPDATE_CONTRACT": "Оновлено контракт",
+        "DELETE_CONTRACT": "Видалено контракт",
+        "END_CONTRACT": "Завершено контракт",
+        "CREATE_CONTRACT_FOR_FORKLIFT": "Створено контракт для техніки",
+        "UPDATE_CONTRACT_FOR_FORKLIFT": "Оновлено контракт для техніки",
+        "DELETE_CONTRACT_FOR_FORKLIFT": "Видалено контракт для техніки",
+        "END_CONTRACT_FOR_FORKLIFT": "Завершено контракт для техніки",
+        "CREATE_CONTRACT_FOR_FORKLIFT_COMPONENT": "Створено контракт для обладнання",
+        "UPDATE_CONTRACT_FOR_FORKLIFT_COMPONENT": "Оновлено контракт для обладнання",
+        "DELETE_CONTRACT_FOR_FORKLIFT_COMPONENT": "Видалено контракт для обладнання",
+        "END_CONTRACT_FOR_FORKLIFT_COMPONENT": "Завершено контракт для обладнання",
+        "CREATE_SERVICE_REQUEST": "Створено сервісну заявку",
+        "CREATE_EMERGENCE_SERVICE_REQUEST": "Створено аварійну сервісну заявку",
+        "UPDATE_SERVICE_REQUEST": "Оновлено сервісну заявку",
+        "CLOSE_SERVICE_REQUEST": "Закрито сервісну заявку",
+        "CREATE_SERVICE_REQUEST_FOR_FORKLIFT": "Створено сервісну заявку на техніку",
+        "CREATE_EMERGENCE_SERVICE_REQUEST_FOR_FORKLIFT": "Створено аварійну сервісну заявку на техніку",
+        "UPDATE_SERVICE_REQUEST_FOR_FORKLIFT": "Оновлено сервісну заявку на техніку",
+        "CLOSE_SERVICE_REQUEST_FOR_FORKLIFT": "Закрито сервісну заявку на техніку",
+        "CREATE_SERVICE_REQUEST_FOR_FORKLIFT_COMPONENT": "Створено сервісну заявку на обладнання",
+        "CREATE_EMERGENCE_SERVICE_REQUEST_FOR_FORKLIFT_COMPONENT": "Створено аварійну сервісну заявку на обладнання",
+        "UPDATE_SERVICE_REQUEST_FOR_FORKLIFT_COMPONENT": "Оновлено сервісну заявку на обладнання",
+        "CLOSE_SERVICE_REQUEST_FOR_FORKLIFT_COMPONENT": "Закрито сервісну заявку на обладнання"
+    },
+
+    "router": {
+        "comingSoon": "Сторінка скоро з'явиться",
+        "pageNotFound": "Сторінку не знайдено"
+    },
+
+    "loginPage": {
+        "title": "Вхід",
+        "submit": "Увійти",
+        "fields": {
+            "login": {
+                "label": "Логін",
+                "placeholder": "Введіть логін"
+            },
+            "password": {
+                "label": "Пароль",
+                "placeholder": "Введіть пароль"
+            }
+        },
+        "validation": {
+            "login": {
+                "required": "Логін обов'язковий",
+                "min": "Логін повинен містити щонайменше 3 символи",
+                "max": "Логін не може перевищувати 255 символів",
+                "pattern": "Дозволені лише літери, цифри та . _ % + - @"
+            },
+            "password": {
+                "required": "Пароль обов'язковий",
+                "min": "Пароль повинен містити щонайменше 3 символи"
+            }
+        },
+        "errors": {
+            "loginFailedTitle": "Помилка входу",
+            "loginFailedDescription": "Невірні облікові дані або сталася неочікувана помилка. Спробуйте ще раз."
+        }
+    },
+
+    "mainLayout": {
+        "navigationSider": {
+            "userProfileCard": {
+                "tooltip": "Перейти до профілю",
+                "actions": {
+                    "changeRole": "Змінити роль",
+                    "logout": "Вийти"
+                }
+            },
+            "communications": {
+                "title": "Комунікації",
+                "chats": "Чати"
+            },
+            "service": {
+                "title": "Сервіс",
+                "requests": "Сервісні заявки",
+                "workers": "Сервісні працівники"
+            },
+            "forklifts": {
+                "title": "Техніка & Обладнання",
+                "forklifts": "Техніка",
+                "attachments": "Обладнання"
+            },
+            "companies": {
+                "title": "Компанії & Контакти",
+                "companies": "Компанії",
+                "contacts": "Контакти",
+                "contracts": "Контракти"
+            },
+            "regions": {
+                "title": "Регіони & Локації",
+                "regions": "Регіони",
+                "locations": "Локації"
+            },
+            "settings": {
+                "title": "Налаштування",
+                "forklifts": "Техніка & Обладнання",
+                "requests": "Сервісні заявки"
+            }
+        }
+    },
+
+    "user": {
+        "page": {
+            "detail": {
+                "notFound": "Користувача не знайдено",
+                "error": "Не вдалося завантажити користувача",
+                "contacts": {
+                    "title": "Контактна інформація",
+                    "email": "E-mail",
+                    "phone": "Телефон",
+                    "openSettings": "Відкрити налаштування"
+                }
+            }
+        },
+        "modal": {
+            "credentials": {
+                "title": "Облікові дані користувача",
+                "authEnabled": "Увімкнути автентифікацію",
+                "updateHint": "Облікові дані буде оновлено лише в разі зміни логіна, пароля або генерації пароля.",
+                "generatePassword": "Автоматично згенерувати надійний пароль",
+                "login": {
+                    "label": "Логін",
+                    "placeholder": "Логін користувача",
+                    "required": "Логін є обов’язковим",
+                    "min": "Логін має містити щонайменше {{min}} символи",
+                    "max": "Логін має містити не більше ніж {{max}} символів",
+                    "pattern": "Логін може містити лише літери, цифри та такі символи: . _ % + - @"
+                },
+                "password": {
+                    "label": "Пароль",
+                    "placeholder": "Пароль користувача",
+                    "required": "Пароль є обов’язковим",
+                    "min": "Пароль має містити щонайменше 3 символи"
+                }
+            }
+        }
+    },
+
+    "userSettingsPage": {
+        "title": "Налаштування користувача",
+        "submit": "Зберегти зміни",
+        "reset": "Скинути зміни",
+        "avatar": {
+            "updateButton": "Оновити аватар",
+            "deleteButton": "Видалити аватар",
+            "delete": {
+                "confirm": "Ви дійсно хочете видалити аватар?",
+                "success": "Аватар успішно видалено",
+                "error": "Не вдалося видалити аватар"
+            }
+        },
+        "general": {
+            "title": "Загальна інформація",
+            "firstName": "Ім'я",
+            "lastName": "Прізвище",
+            "middleName": "По батькові"
+        },
+        "contacts": {
+            "title": "Контактна інформація",
+            "phone": "Телефон",
+            "email": "E-mail"
+        },
+        "validation": {
+            "max": "Максимум {{max}} символів",
+            "firstName": {
+                "required": "Ім'я обов'язкове"
+            },
+            "lastName": {
+                "required": "Прізвище обов'язкове"
+            },
+            "phone": {
+                "required": "Телефон обов'язковий",
+                "pattern": "Невірний формат телефону"
+            },
+            "email": {
+                "required": "E-mail обов'язковий",
+                "invalid": "Невірний формат e-mail"
+            }
+        },
+        "update": {
+            "success": "Налаштування успішно оновлено",
+            "error": "Не вдалося оновити налаштування"
+        }
+    },
+
+    "chat": {
+        "page": {
+            "root": {
+                "title": "Чати",
+                "list": {
+                    "item": {
+                        "title": {
+                            "request": "Заявка",
+                            "requestShort": "Заявка #{{id}}",
+                            "chatType": "Чат {{type}}",
+                            "userWithId": "Користувач #{{id}}"
+                        },
+                        "lastMessage": {
+                            "noMessages": "Немає повідомлень"
+                        }
+                    },
+                    "noChats": "Немає чатів"
+                },
+                "message": {
+                    "container": {
+                        "chooseChat": "Оберіть чат, щоб почати спілкування",
+                        "chatCreated": "Створено чат",
+                        "newMessages": "Нові повідомлення",
+                        "today": "Сьогодні",
+                        "yesterday": "Вчора",
+                        "item": {
+                            "edited": "змінено"
+                        }
+                    },
+                    "input": {
+                        "placeholder": "Введіть повідомлення (Enter — надіслати, Shift + Enter — новий рядок)"
+                    }
+                },
+                "errors": {
+                    "connectionFailed": "Не вдалося підключитися до чатів"
+                }
+            }
+        }
+    },
+
+    "serviceRequest": {
+        "page": {
+            "root": {
+                "header": {
+                    "title": "Сервісні заявки",
+                    "addButton": "Додати сервісну заявку"
+                }
+            },
+            "detail": {
+                "header": {
+                    "title": "Сервісна заявка",
+                    "editButton": "Редагувати сервісну заявку",
+                    "deleteButton": "Видалити сервісну заявку",
+                    "closeRequestButton": "Закрити сервісну заявку"
+                },
+                "contact": {
+                    "title": "Контактна інформація",
+                    "contactPerson": "Контактна особа",
+                    "company": "Компанія"
+                },
+                "preferredExecutionDateTime": {
+                    "title": "Бажана дата та час",
+                    "preferredExecutionDate": "Бажана дата",
+                    "preferredExecutionTime": "Бажаний час"
+                },
+                "issue": {
+                    "title": "Інформація про проблему",
+                    "requestType": "Тип заявки",
+                    "issueDescription": "Опис проблеми"
+                },
+                "chat": {
+                    "title": "Чат",
+                    "redirect": "Відкрити чат",
+                    "create": {
+                        "title": "Створити чат",
+                        "error": "Не вдалося створити чат"
+                    },
+                    "load": {
+                        "error": "Не вдалося завантажити чат"
+                    }
+                },
+                "status": {
+                    "title": "Статус",
+                    "requestStatus": "Статус заявки",
+                    "resultComment": "Коментар до результату"
+                },
+                "forklift": {
+                    "table": {
+                        "header": {
+                            "title": "Техніка"
+                        }
+                    }
+                },
+                "component": {
+                    "table": {
+                        "header": {
+                            "title": "Обладнання"
+                        }
+                    }
+                },
+                "history": {
+                    "table": {
+                        "header": {
+                            "title": "Історія"
+                        },
+                        "field": {
+                            "requestType": {
+                                "title": "Тип заявки"
+                            },
+                            "requestStatus": {
+                                "title": "Статус заявки"
+                            },
+                            "createdByContactPerson": {
+                                "title": "Створено користувачем"
+                            },
+                            "units": {
+                                "title": "Техніка"
+                            },
+                            "issueDescription": {
+                                "title": "Опис проблеми"
+                            },
+                            "preferredExecutionDateTime": {
+                                "title": "Бажана дата та час"
+                            },
+                            "resultComment": {
+                                "title": "Коментар до результату"
+                            }
+                        }
+                    }
+                }
+            },
+            "general": {
+                "root": {
+                    "title": "Налаштування заявок",
+                    "generalTitle": "Налаштування",
+                    "serviceRequestStatus": {
+                        "title": "Статуси сервісних заявок",
+                        "addButton": "Додати статус сервісної заявки"
+                    },
+                    "serviceRequestType": {
+                        "title": "Типи сервісних заявок",
+                        "addButton": "Додати тип сервісної заявки"
+                    }
+                }
+            }
+        },
+        "table": {
+            "columns": {
+                "id": "ID",
+                "createdAt": "Дата та час створення",
+                "requestType": "Тип заявки",
+                "requestStatus": "Статус заявки",
+                "createdByContactPerson": "Створено користувачем",
+                "units": "Техніка",
+                "issueDescription": "Опис проблеми",
+                "preferredExecutionDateTime": "Бажана дата та час",
+                "resultComment": "Коментар до результату"
+            }
+        },
+        "filter": {
+            "title": "Фільтр",
+            "sections": {
+                "requestStatusAndType": "Статус та тип заявки",
+                "unit": "Техніка",
+                "preferredExecutionDateTime": "Бажана дата та час"
+            },
+            "fields": {
+                "requestTypes": {
+                    "label": "Типи заявок",
+                    "placeholder": "Оберіть типи заявок"
+                },
+                "requestStatuses": {
+                    "label": "Статуси заявок",
+                    "placeholder": "Оберіть статуси заявок"
+                },
+                "requestStatusGroups": {
+                    "label": "Групи статусів",
+                    "placeholder": "Оберіть групи статусів"
+                },
+                "forklifts": {
+                    "label": "Техніка",
+                    "placeholder": "Оберіть техніку"
+                },
+                "forkliftComponents": {
+                    "label": "Обладнання",
+                    "placeholder": "Оберіть обладнання"
+                },
+                "locations": {
+                    "label": "Локації",
+                    "placeholder": "Оберіть локації"
+                },
+                "regions": {
+                    "label": "Регіони",
+                    "placeholder": "Оберіть регіони"
+                },
+                "companies": {
+                    "label": "Компанії",
+                    "placeholder": "Оберіть компанії"
+                },
+                "preferredExecutionDate": {
+                    "label": "Бажана дата",
+                    "min": {
+                        "placeholder": "Від дати"
+                    },
+                    "max": {
+                        "placeholder": "До дати"
+                    }
+                },
+                "preferredExecutionTime": {
+                    "label": "Бажаний час",
+                    "min": {
+                        "placeholder": "Від часу"
+                    },
+                    "max": {
+                        "placeholder": "До часу"
+                    }
+                }
+            },
+            "actions": {
+                "search": "Пошук",
+                "reset": "Скинути"
+            }
+        },
+        "modal": {
+            "create": {
+                "title": "Створити сервісну заявку",
+                "success": "Сервісну заявку #{{id}} успішно створено",
+                "error": "Не вдалося створити сервісну заявку"
+            },
+            "update": {
+                "title": "Оновити сервісну заявку",
+                "success": "Сервісну заявку #{{id}} успішно оновлено",
+                "error": "Не вдалося оновити сервісну заявку"
+            },
+            "close": {
+                "title": "Закрити сервісну заявку",
+                "success": "Сервісну заявку #{{id}} успішно закрито",
+                "error": "Не вдалося закрити сервісну заявку #{{id}}",
+                "fields": {
+                    "requestStatus": {
+                        "label": "Статус заявки",
+                        "placeholder": "Оберіть статус заявки",
+                        "validation": {
+                            "required": "Статус заявки обов’язковий"
+                        }
+                    },
+                    "resultComment": {
+                        "label": "Коментар до результату",
+                        "placeholder": "Введіть коментар до результату",
+                        "validation": {
+                            "max": "Коментар має містити не більше {{max}} символів"
+                        }
+                    }
+                },
+                "ok": "Закрити заявку"
+            },
+            "emergency": {
+                "title": "Створити аварійну сервісну заявку",
+                "success": "Аварійну сервісну заявку #{{id}} успішно створено",
+                "error": "Не вдалося створити аварійну сервісну заявку",
+                "form": {
+                    "title": "Аварійна заявка",
+                    "fields": {
+                        "issueDescription": {
+                            "label": "Опис проблеми",
+                            "placeholder": "Опишіть проблему",
+                            "validation": {
+                                "max": "Опис має містити не більше {{max}} символів"
+                            }
+                        }
+                    }
+                }
+            },
+            "form": {
+                "sections": {
+                    "issue": "Інформація про проблему",
+                    "unit": "Техніка",
+                    "preferredExecutionDateTime": "Бажана дата та час"
+                },
+                "fields": {
+                    "requestType": {
+                        "label": "Тип заявки",
+                        "placeholder": "Оберіть тип заявки",
+                        "validation": {
+                            "required": "Тип заявки обов’язковий"
+                        }
+                    },
+                    "issueDescription": {
+                        "label": "Опис проблеми",
+                        "placeholder": "Опишіть проблему",
+                        "validation": {
+                            "max": "Опис має містити не більше {{max}} символів"
+                        }
+                    },
+                    "forklifts": {
+                        "label": "Техніка",
+                        "placeholder": "Оберіть техніку"
+                    },
+                    "forkliftComponents": {
+                        "label": "Обладнання",
+                        "placeholder": "Оберіть обладнання"
+                    },
+                    "units": {
+                        "validation": {
+                            "required": "Потрібно обрати хоча б одну одиницю техніки (техніку або обладнання)"
+                        }
+                    },
+                    "preferredExecutionDate": {
+                        "label": "Бажана дата",
+                        "placeholder": "Оберіть дату"
+                    },
+                    "preferredExecutionTime": {
+                        "label": "Бажаний час",
+                        "placeholder": "Оберіть час"
+                    }
+                }
+            }
+        }
+    },
+
+    "company": {
+        "page": {
+            "root": {
+                "title": "Компанії",
+                "header": {
+                    "title": "Компанії",
+                    "addButton": "Додати компанію"
+                }
+            },
+            "detail": {
+                "title": "Компанії",
+                "notFound": "Компанію не знайдено",
+                "error": "Не вдалося завантажити компанію",
+                "header": {
+                    "title": "Компанії",
+                    "editButton": "Редагувати компанію",
+                    "deleteButton": "Видалити компанію"
+                },
+                "general": {
+                    "title": "Загальна інформація",
+                    "name": "Назва",
+                    "address": "Адреса",
+                    "description": "Опис",
+                    "status": "Статус"
+                },
+                "contactPerson": {
+                    "table": {
+                        "header": {
+                            "title": "Контактні особи компанії",
+                            "addButton": "Додати контактну особу"
+                        }
+                    }
+                }
+            }
+        },
+        "table": {
+            "columns": {
+                "name": "Назва",
+                "address": "Адреса",
+                "description": "Опис"
+            }
+        },
+        "filter": {
+            "title": "Фільтр",
+            "fields": {
+                "name": {
+                    "label": "Назва",
+                    "placeholder": "Назва компанії містить"
+                },
+                "address": {
+                    "label": "Адреса",
+                    "placeholder": "Адреса компанії містить"
+                }
+            },
+            "actions": {
+                "search": "Пошук",
+                "reset": "Скинути"
+            }
+        },
+        "modal": {
+            "create": {
+                "title": "Створити компанію",
+                "success": "Компанію {{name}} успішно створено",
+                "error": "Не вдалося створити компанію"
+            },
+            "update": {
+                "title": "Редагувати компанію",
+                "success": "Компанію {{name}} успішно оновлено",
+                "error": "Не вдалося оновити компанію"
+            },
+            "form": {
+                "fields": {
+                    "name": {
+                        "label": "Назва",
+                        "placeholder": "Назва компанії",
+                        "validation": {
+                            "required": "Назва обов'язкова",
+                            "max": "Назва не може перевищувати {{max}} символів"
+                        }
+                    },
+                    "address": {
+                        "label": "Адреса",
+                        "placeholder": "Адреса компанії",
+                        "validation": {
+                            "required": "Адреса обов'язкова",
+                            "max": "Адреса не може перевищувати {{max}} символів"
+                        }
+                    },
+                    "description": {
+                        "label": "Опис",
+                        "placeholder": "Опис компанії",
+                        "validation": {
+                            "max": "Опис не може перевищувати {{max}} символів"
+                        }
+                    }
+                }
+            }
+        },
+        "action": {
+            "delete": {
+                "confirmTitle": "Ви дійсно хочете видалити компанію {{name}}?",
+                "confirmDescription": "Компанію буде позначено як видалену. Усі об’єкти, пов’язані з цією компанією, залишаться, але компанія відображатиметься як видалена.",
+                "success": "Компанію {{name}} успішно видалено",
+                "error": "Не вдалося видалити компанію {{name}}"
+            }
+        }
+    },
+
+    "contract": {
+        "page": {
+            "root": {
+                "header": {
+                    "title": "Контракти",
+                    "addButton": "Додати контракт"
+                }
+            },
+            "detail": {
+                "header": {
+                    "title": "Контракт",
+                    "editButton": "Редагувати контракт"
+                }
+            }
+        },
+        "table": {
+            "columns": {
+                "id": "ID",
+                "company": "Компанія",
+                "unit": "Техніка",
+                "location": "Локація",
+                "region": "Регіон",
+                "ownershipType": "Тип володіння",
+                "contractStartDate": "Дата початку",
+                "contractEndDate": "Дата завершення",
+                "description": "Опис"
+            }
+        },
+        "filter": {
+            "title": "Фільтр",
+            "sections": {
+                "contact": "Контактна інформація",
+                "contract": "Інформація про контракт"
+            },
+            "fields": {
+                "company": {
+                    "label": "Компанія",
+                    "placeholder": "Оберіть компанії"
+                },
+                "location": {
+                    "label": "Локація",
+                    "placeholder": "Оберіть локації"
+                },
+                "region": {
+                    "label": "Регіон",
+                    "placeholder": "Оберіть регіони"
+                },
+                "ownershipType": {
+                    "label": "Тип володіння",
+                    "placeholder": "Оберіть типи володіння"
+                },
+                "contractStartDate": {
+                    "label": "Дата початку",
+                    "min": {
+                        "placeholder": "Від дати"
+                    },
+                    "max": {
+                        "placeholder": "До дати"
+                    }
+                },
+                "contractEndDate": {
+                    "label": "Дата завершення",
+                    "min": {
+                        "placeholder": "Від дати"
+                    },
+                    "max": {
+                        "placeholder": "До дати"
+                    }
+                }
+            },
+            "actions": {
+                "search": "Пошук",
+                "reset": "Скинути"
+            }
+        },
+        "modal": {
+            "create": {
+                "title": "Створити контракт",
+                "success": "Контракт #{{id}} успішно створено",
+                "error": "Не вдалося створити контракт"
+            },
+            "update": {
+                "title": "Оновити контракт",
+                "success": "Контракт #{{id}} успішно оновлено",
+                "error": "Не вдалося оновити контракт"
+            },
+            "form": {
+                "fields": {
+                    "unit": {
+                        "label": "Техніка",
+                        "validation": {
+                            "required": "Техніка обов’язкова"
+                        }
+                    },
+                    "forklift": {
+                        "placeholder": "Оберіть техніку"
+                    },
+                    "forkliftComponent": {
+                        "placeholder": "Оберіть обладнання"
+                    },
+                    "company": {
+                        "label": "Компанія",
+                        "placeholder": "Оберіть компанію",
+                        "validation": {
+                            "required": "Компанія обов’язкова"
+                        }
+                    },
+                    "location": {
+                        "label": "Локація",
+                        "placeholder": "Оберіть локацію",
+                        "validation": {
+                            "required": "Локація обов’язкова"
+                        }
+                    },
+                    "ownershipType": {
+                        "label": "Тип володіння",
+                        "placeholder": "Оберіть тип володіння",
+                        "validation": {
+                            "required": "Тип володіння обов’язковий"
+                        }
+                    },
+                    "contractStartDate": {
+                        "label": "Дата початку",
+                        "placeholder": "Оберіть дату початку",
+                        "validation": {
+                            "required": "Дата початку обов’язкова"
+                        }
+                    },
+                    "contractEndDate": {
+                        "label": "Дата завершення",
+                        "placeholder": "Оберіть дату завершення"
+                    },
+                    "description": {
+                        "label": "Опис",
+                        "placeholder": "Введіть опис",
+                        "validation": {
+                            "max": "Опис має містити не більше {{max}} символів"
+                        }
+                    }
+                }
+            }
+        }
+    },
+
+    "worker": {
+        "page": {
+            "root": {
+                "title": "Працівники",
+                "header": {
+                    "title": "Працівники",
+                    "addButton": "Додати працівника"
+                }
+            },
+            "detail": {
+                "title": "Працівники",
+                "notFound": "Працівника не знайдено",
+                "error": "Не вдалося завантажити працівника",
+                "header": {
+                    "title": "Працівники",
+                    "editButton": "Редагувати працівника",
+                    "deleteButton": "Видалити працівника"
+                },
+                "general": {
+                    "title": "Загальна інформація",
+                    "fullName": "Ім'я",
+                    "sex": "Стать",
+                    "email": "E-mail",
+                    "phone": "Телефон"
+                },
+                "work": {
+                    "title": "Робоча інформація",
+                    "regions": "Регіони",
+                    "roles": "Ролі"
+                }
+            }
+        },
+        "table": {
+            "columns": {
+                "fullName": "Ім'я",
+                "email": "E-mail",
+                "phone": "Телефон",
+                "sex": "Стать",
+                "regions": "Регіон",
+                "roles": "Ролі"
+            }
+        },
+        "filter": {
+            "title": "Фільтр",
+            "sections": {
+                "general": "Загальна інформація",
+                "contact": "Контактна інформація",
+                "work": "Робоча інформація"
+            },
+            "fields": {
+                "fullName": {
+                    "label": "Ім'я",
+                    "placeholder": "Ім'я працівника містить"
+                },
+                "sex": {
+                    "label": "Стать",
+                    "placeholder": "Оберіть стать"
+                },
+                "email": {
+                    "label": "E-mail",
+                    "placeholder": "E-mail працівника містить"
+                },
+                "phone": {
+                    "label": "Телефон",
+                    "placeholder": "Телефон працівника містить"
+                },
+                "regions": {
+                    "label": "Регіони",
+                    "placeholder": "Оберіть регіони"
+                },
+                "roles": {
+                    "label": "Ролі",
+                    "placeholder": "Оберіть ролі"
+                }
+            },
+            "actions": {
+                "search": "Пошук",
+                "reset": "Скинути"
+            }
+        },
+        "modal": {
+            "create": {
+                "title": "Створити працівника",
+                "success": "Працівника {{fullName}} успішно створено",
+                "error": "Не вдалося створити працівника"
+            },
+            "update": {
+                "title": "Редагувати працівника",
+                "success": "Працівника {{fullName}} успішно оновлено",
+                "error": "Не вдалося оновити працівника"
+            },
+            "form": {
+                "sections": {
+                    "general": "Загальна інформація",
+                    "contact": "Контактна інформація",
+                    "work": "Робоча інформація"
+                },
+                "fields": {
+                    "firstName": {
+                        "label": "Ім'я",
+                        "placeholder": "Ім'я",
+                        "validation": {
+                            "required": "Ім'я обов'язкове",
+                            "max": "Ім'я не може перевищувати {{max}} символів"
+                        }
+                    },
+                    "lastName": {
+                        "label": "Прізвище",
+                        "placeholder": "Прізвище",
+                        "validation": {
+                            "required": "Прізвище обов'язкове",
+                            "max": "Прізвище не може перевищувати {{max}} символів"
+                        }
+                    },
+                    "middleName": {
+                        "label": "По батькові",
+                        "placeholder": "По батькові",
+                        "validation": {
+                            "max": "По батькові не може перевищувати {{max}} символів"
+                        }
+                    },
+                    "sex": {
+                        "label": "Стать",
+                        "placeholder": "Оберіть стать",
+                        "validation": {
+                            "required": "Стать обов'язкова"
+                        }
+                    },
+                    "email": {
+                        "label": "E-mail",
+                        "placeholder": "E-mail адреса",
+                        "validation": {
+                            "required": "E-mail обов'язковий",
+                            "max": "E-mail не може перевищувати {{max}} символів",
+                            "pattern": "Невірний формат e-mail"
+                        }
+                    },
+                    "phone": {
+                        "label": "Телефон",
+                        "placeholder": "Номер телефону",
+                        "validation": {
+                            "required": "Номер телефону обов'язковий",
+                            "max": "Номер телефону не може перевищувати {{max}} символів",
+                            "pattern": "Невірний формат номера телефону"
+                        }
+                    },
+                    "regions": {
+                        "label": "Регіони",
+                        "placeholder": "Оберіть регіон",
+                        "validation": {
+                            "required": "Регіон обов'язковий"
+                        }
+                    },
+                    "roles": {
+                        "label": "Ролі",
+                        "placeholder": "Оберіть ролі",
+                        "validation": {
+                            "required": "Роль обов'язкова"
+                        }
+                    }
+                }
+            }
+        }
+    },
+
+    "unit": {
+        "page": {
+            "general": {
+                "root": {
+                    "title": "Налаштування одиниць техніки",
+                    "manufacturer": {
+                        "title": "Виробники",
+                        "addButton": "Додати виробника"
+                    },
+                    "equipmentType": {
+                        "title": "Типи техніки",
+                        "addButton": "Додати тип техніки"
+                    }
+                }
+            },
+            "detail": {
+                "title": "Техніка",
+                "notFound": "Техніку не знайдено",
+                "error": "Не вдалося завантажити техніку",
+                "document": {
+                    "modal": {
+                        "create": {
+                            "title": "Додати документ",
+                            "success": "Документ успішно завантажено",
+                            "error": "Не вдалося завантажити документ"
+                        },
+                        "form": {
+                            "sections": {
+                                "general": "Загальна інформація",
+                                "document": "Документ"
+                            },
+                            "fields": {
+                                "name": {
+                                    "label": "Назва",
+                                    "placeholder": "Введіть назву документа",
+                                    "validation": {
+                                        "required": "Назва обов’язкова",
+                                        "max": "Назва має містити не більше {{max}} символів"
+                                    }
+                                },
+                                "description": {
+                                    "label": "Опис",
+                                    "placeholder": "Введіть опис",
+                                    "validation": {
+                                        "max": "Опис має містити не більше {{max}} символів"
+                                    }
+                                },
+                                "link": {
+                                    "label": "Посилання",
+                                    "placeholder": "Введіть посилання на документ"
+                                }
+                            },
+                            "validation": {
+                                "linkOrFileRequired": "Надайте посилання або завантажте файл"
+                            },
+                            "or": "Або"
+                        }
+                    },
+                    "table": {
+                        "header": {
+                            "title": "Документи",
+                            "addButton": "Додати документ"
+                        },
+                        "columns": {
+                            "name": "Назва",
+                            "description": "Опис",
+                            "type": "Тип",
+                            "size": "Розмір"
+                        }
+                    },
+                    "action": {
+                        "delete": {
+                            "confirmTitle": "Ви дійсно хочете видалити документ {{name}}?",
+                            "confirmDescription": "Документ буде видалено. Цю дію неможливо скасувати.",
+                            "success": "Документ {{name}} успішно видалено",
+                            "error": "Не вдалося видалити документ {{name}}"
+                        }
+                    }
+                }
+            }
+        }
+    },
+
+    "forklift": {
+        "page": {
+            "root": {
+                "title": "Техніка",
+                "header": {
+                    "title": "Техніка",
+                    "addButton": "Додати техніку"
+                }
+            },
+            "detail": {
+                "title": "Техніка",
+                "notFound": "Техніку не знайдено",
+                "error": "Не вдалося завантажити техніку",
+                "header": {
+                    "title": "Техніка",
+                    "editButton": "Редагувати техніку",
+                    "createServiceRequestButton": "Створити сервісну заявку",
+                    "createEmergenceServiceRequestButton": "Створити аварійну сервісну заявку",
+                    "deleteButton": "Видалити техніку"
+                },
+                "general": {
+                    "title": "Загальна інформація",
+                    "serialNumber": "Серійний номер (номер шасі)",
+                    "model": "Модель",
+                    "yearOfProduction": "Рік виробництва",
+                    "description": "Опис"
+                },
+                "location": {
+                    "title": "Інформація про розташування",
+                    "location": "Локація",
+                    "region": "Регіон",
+                    "company": "Компанія",
+                    "contract": "Контракт"
+                },
+                "forklift": {
+                    "title": "Деталі техніки",
+                    "operatingHours": "Мотогодини",
+                    "manufacturer": "Виробник",
+                    "equipmentType": "Тип обладнання"
+                },
+                "attachment": {
+                    "table": {
+                        "header": {
+                            "title": "Обладнання",
+                            "action": {
+                                "add": {
+                                    "button": "Додати обладнання",
+                                    "success": "Обладнання успішно додано до техніки {{serialNumber}}",
+                                    "error": "Не вдалося додати обладнання до техніки {{serialNumber}}"
+                                }
+                            }
+                        }
+                    }
+                },
+                "history": {
+                    "table": {
+                        "header": {
+                            "title": "Історія"
+                        },
+                        "field": {
+                            "serialNumber": {
+                                "title": "Серійний номер (номер шасі)"
+                            },
+                            "model": {
+                                "title": "Модель"
+                            },
+                            "yearOfProduction": {
+                                "title": "Рік виробництва"
+                            },
+                            "manufacturer": {
+                                "title": "Виробник"
+                            },
+                            "equipmentType": {
+                                "title": "Тип обладнання"
+                            },
+                            "operatingHours": {
+                                "title": "Мотогодини"
+                            },
+                            "description": {
+                                "title": "Опис"
+                            },
+                            "components": {
+                                "title": "Обладнання"
+                            },
+                            "contract": {
+                                "title": "Контракт",
+                                "description": "Контракт"
+                            },
+                            "serviceRequest": {
+                                "title": "Сервісна заявка",
+                                "description": "Сервісна заявка"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "filter": {
+            "title": "Фільтр",
+            "sections": {
+                "general": "Загальна інформація",
+                "location": "Розташування техніки",
+                "forklift": "Деталі техніки"
+            },
+            "fields": {
+                "serialNumber": {
+                    "label": "Серійний номер (номер шасі)",
+                    "placeholder": "Серійний номер містить"
+                },
+                "model": {
+                    "label": "Модель",
+                    "placeholder": "Модель містить"
+                },
+                "yearOfProduction": {
+                    "label": "Рік виробництва",
+                    "min": {
+                        "placeholder": "Від року"
+                    },
+                    "max": {
+                        "placeholder": "До року"
+                    }
+                },
+                "manufacturer": {
+                    "label": "Виробник",
+                    "placeholder": "Оберіть виробників"
+                },
+                "equipmentType": {
+                    "label": "Тип обладнання",
+                    "placeholder": "Оберіть типи обладнання"
+                },
+                "operatingHours": {
+                    "label": "Мотогодини",
+                    "min": {
+                        "placeholder": "Від мотогодин"
+                    },
+                    "max": {
+                        "placeholder": "До мотогодин"
+                    }
+                },
+                "location": {
+                    "label": "Локації",
+                    "placeholder": "Оберіть локації"
+                },
+                "companies": {
+                    "label": "Компанії",
+                    "placeholder": "Оберіть компанії"
+                },
+                "regions": {
+                    "label": "Регіони",
+                    "placeholder": "Оберіть регіони"
+                }
+            },
+            "actions": {
+                "search": "Пошук",
+                "reset": "Скинути"
+            }
+        },
+        "table": {
+            "columns": {
+                "serialNumber": "Серійний номер (номер шасі)",
+                "model": "Модель",
+                "yearOfProduction": "Рік виробництва",
+                "manufacturer": "Виробник",
+                "equipmentType": "Тип обладнання",
+                "operatingHours": "Мотогодини",
+                "description": "Опис",
+                "location": "Локація",
+                "company": "Компанія",
+                "region": "Регіон",
+                "contract": "Контракт"
+            }
+        },
+        "modal": {
+            "create": {
+                "title": "Створити техніку",
+                "success": "Техніку {{serialNumber}} успішно створено",
+                "error": "Не вдалося створити техніку"
+            },
+            "update": {
+                "title": "Оновити техніку",
+                "success": "Техніку {{serialNumber}} успішно оновлено",
+                "error": "Не вдалося оновити техніку"
+            },
+            "select": {
+                "title": "Обрати техніку",
+                "selectedTableTitle": "Обрана техніка",
+                "searchTableTitle": "Пошук техніки"
+            },
+            "form": {
+                "sections": {
+                    "general": "Загальна інформація",
+                    "location": "Розташування & Контракт",
+                    "forklift": "Деталі техніки"
+                },
+                "fields": {
+                    "serialNumber": {
+                        "label": "Серійний номер (номер шасі)",
+                        "placeholder": "Введіть серійний номер",
+                        "validation": {
+                            "required": "Серійний номер обов’язковий",
+                            "max": "Серійний номер має містити не більше {{max}} символів"
+                        }
+                    },
+                    "model": {
+                        "label": "Модель",
+                        "placeholder": "Введіть модель",
+                        "validation": {
+                            "required": "Модель обов’язкова",
+                            "max": "Модель має містити не більше {{max}} символів"
+                        }
+                    },
+                    "yearOfProduction": {
+                        "label": "Рік виробництва",
+                        "placeholder": "Введіть рік виробництва",
+                        "validation": {
+                            "required": "Рік виробництва обов’язковий"
+                        }
+                    },
+                    "manufacturer": {
+                        "label": "Виробник",
+                        "placeholder": "Оберіть виробника",
+                        "validation": {
+                            "required": "Виробник обов’язковий"
+                        }
+                    },
+                    "equipmentType": {
+                        "label": "Тип обладнання",
+                        "placeholder": "Оберіть тип обладнання",
+                        "validation": {
+                            "required": "Тип обладнання обов’язковий"
+                        }
+                    },
+                    "operatingHours": {
+                        "label": "Мотогодини",
+                        "placeholder": "Введіть мотогодини",
+                        "validation": {
+                            "required": "Мотогодини обов’язкові"
+                        }
+                    },
+                    "description": {
+                        "label": "Опис",
+                        "placeholder": "Введіть опис",
+                        "validation": {
+                            "max": "Опис має містити не більше {{max}} символів"
+                        }
+                    },
+                    "location": {
+                        "label": "Локація",
+                        "placeholder": "Оберіть локацію",
+                        "validation": {
+                            "required": "Локація обов’язкова"
+                        }
+                    },
+                    "contract": {
+                        "label": "Контракт",
+                        "placeholder": "Оберіть контракт"
+                    }
+                }
+            }
+        },
+        "action": {
+            "delete": {
+                "confirmTitle": "Ви дійсно хочете видалити техніку {{serialNumber}}?",
+                "confirmDescription": "Техніку буде позначено як видалену. Усі пов’язані об’єкти залишаться, але техніка буде відображатися як видалена.",
+                "success": "Техніку {{serialNumber}} успішно видалено",
+                "error": "Не вдалося видалити техніку {{serialNumber}}"
+            }
+        }
+    },
+
+    "forkliftComponent": {
+        "page": {
+            "root": {
+                "title": "Обладнання",
+                "header": {
+                    "title": "Обладнання",
+                    "addButton": "Додати обладнання"
+                }
+            },
+            "detail": {
+                "title": "Обладнання",
+                "notFound": "Обладнання не знайдено",
+                "error": "Не вдалося завантажити обладнання",
+                "header": {
+                    "title": "Обладнання",
+                    "editButton": "Редагувати обладнання",
+                    "createServiceRequestButton": "Створити сервісну заявку",
+                    "createEmergenceServiceRequestButton": "Створити аварійну сервісну заявку",
+                    "deleteButton": "Видалити обладнання"
+                },
+                "general": {
+                    "title": "Загальна інформація",
+                    "serialNumber": "Серійний номер",
+                    "model": "Модель",
+                    "yearOfProduction": "Рік виробництва",
+                    "description": "Опис"
+                },
+                "location": {
+                    "title": "Інформація про розташування",
+                    "location": "Локація",
+                    "region": "Регіон",
+                    "company": "Компанія",
+                    "contract": "Контракт"
+                },
+                "forkliftComponent": {
+                    "title": "Деталі обладнання",
+                    "manufacturer": "Виробник",
+                    "equipmentType": "Тип обладнання"
+                },
+                "history": {
+                    "table": {
+                        "header": {
+                            "title": "Історія"
+                        },
+                        "field": {
+                            "serialNumber": {
+                                "title": "Серійний номер"
+                            },
+                            "model": {
+                                "title": "Модель"
+                            },
+                            "yearOfProduction": {
+                                "title": "Рік виробництва"
+                            },
+                            "manufacturer": {
+                                "title": "Виробник"
+                            },
+                            "equipmentType": {
+                                "title": "Тип обладнання"
+                            },
+                            "description": {
+                                "title": "Опис"
+                            },
+                            "contract": {
+                                "title": "Контракт",
+                                "description": "Контракт"
+                            },
+                            "serviceRequest": {
+                                "title": "Сервісна заявка",
+                                "description": "Сервісна заявка"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "filter": {
+            "title": "Фільтр",
+            "sections": {
+                "general": "Загальна інформація",
+                "location": "Розташування обладнання",
+                "attachment": "Деталі обладнання"
+            },
+            "fields": {
+                "serialNumber": {
+                    "label": "Серійний номер",
+                    "placeholder": "Серійний номер містить"
+                },
+                "model": {
+                    "label": "Модель",
+                    "placeholder": "Модель містить"
+                },
+                "yearOfProduction": {
+                    "label": "Рік виробництва",
+                    "min": {
+                        "placeholder": "Від року"
+                    },
+                    "max": {
+                        "placeholder": "До року"
+                    }
+                },
+                "manufacturer": {
+                    "label": "Виробник",
+                    "placeholder": "Оберіть виробників"
+                },
+                "equipmentType": {
+                    "label": "Тип обладнання",
+                    "placeholder": "Оберіть типи обладнання"
+                },
+                "location": {
+                    "label": "Локації",
+                    "placeholder": "Оберіть локації"
+                },
+                "companies": {
+                    "label": "Компанії",
+                    "placeholder": "Оберіть компанії"
+                },
+                "regions": {
+                    "label": "Регіони",
+                    "placeholder": "Оберіть регіони"
+                }
+            },
+            "actions": {
+                "search": "Пошук",
+                "reset": "Скинути"
+            }
+        },
+        "table": {
+            "columns": {
+                "serialNumber": "Серійний номер",
+                "model": "Модель",
+                "forklift": "Техніка",
+                "yearOfProduction": "Рік виробництва",
+                "manufacturer": "Виробник",
+                "equipmentType": "Тип обладнання",
+                "description": "Опис",
+                "location": "Локація",
+                "company": "Компанія",
+                "region": "Регіон",
+                "contract": "Контракт"
+            }
+        },
+        "modal": {
+            "create": {
+                "title": "Створити обладнання",
+                "success": "Обладнання {{serialNumber}} успішно створено",
+                "error": "Не вдалося створити обладнання"
+            },
+            "update": {
+                "title": "Оновити обладнання",
+                "success": "Обладнання {{serialNumber}} успішно оновлено",
+                "error": "Не вдалося оновити обладнання"
+            },
+            "select": {
+                "title": "Обрати обладнання",
+                "selectedTableTitle": "Обране обладнання",
+                "searchTableTitle": "Пошук обладнання"
+            },
+            "form": {
+                "sections": {
+                    "general": "Загальна інформація",
+                    "location": "Розташування & Контракт",
+                    "attachment": "Деталі обладнання"
+                },
+                "fields": {
+                    "serialNumber": {
+                        "label": "Серійний номер (номер шасі)",
+                        "placeholder": "Введіть серійний номер",
+                        "validation": {
+                            "required": "Серійний номер обов’язковий",
+                            "max": "Серійний номер має містити не більше {{max}} символів"
+                        }
+                    },
+                    "model": {
+                        "label": "Модель",
+                        "placeholder": "Введіть модель",
+                        "validation": {
+                            "required": "Модель обов’язкова",
+                            "max": "Модель має містити не більше {{max}} символів"
+                        }
+                    },
+                    "yearOfProduction": {
+                        "label": "Рік виробництва",
+                        "placeholder": "Введіть рік виробництва",
+                        "validation": {
+                            "required": "Рік виробництва обов’язковий"
+                        }
+                    },
+                    "manufacturer": {
+                        "label": "Виробник",
+                        "placeholder": "Оберіть виробника",
+                        "validation": {
+                            "required": "Виробник обов’язковий"
+                        }
+                    },
+                    "equipmentType": {
+                        "label": "Тип обладнання",
+                        "placeholder": "Оберіть тип обладнання",
+                        "validation": {
+                            "required": "Тип обладнання обов’язковий"
+                        }
+                    },
+                    "description": {
+                        "label": "Опис",
+                        "placeholder": "Введіть опис",
+                        "validation": {
+                            "max": "Опис має містити не більше {{max}} символів"
+                        }
+                    },
+                    "location": {
+                        "label": "Локація",
+                        "placeholder": "Оберіть локацію",
+                        "validation": {
+                            "required": "Локація обов’язкова"
+                        }
+                    },
+                    "contract": {
+                        "label": "Контракт",
+                        "placeholder": "Оберіть контракт"
+                    }
+                }
+            }
+        },
+        "action": {
+            "delete": {
+                "confirmTitle": "Ви дійсно хочете видалити обладнання {{serialNumber}}?",
+                "confirmDescription": "Обладнання буде позначено як видалене. Усі пов’язані об’єкти залишаться, але обладнання буде відображатися як видалене.",
+                "success": "Обладнання {{serialNumber}} успішно видалено",
+                "error": "Не вдалося видалити обладнання {{serialNumber}}"
+            }
+        }
+    },
+
+    "contactPerson": {
+        "page": {
+            "root": {
+                "title": "Контактні особи",
+                "header": {
+                    "title": "Контактні особи",
+                    "addButton": "Додати контактну особу"
+                }
+            },
+            "detail": {
+                "title": "Контактні особи",
+                "notFound": "Контактну особу не знайдено",
+                "error": "Не вдалося завантажити контактну особу",
+                "header": {
+                    "title": "Контактні особи",
+                    "editButton": "Редагувати контактну особу",
+                    "deleteButton": "Видалити контактну особу"
+                },
+                "general": {
+                    "title": "Загальна інформація",
+                    "fullName": "Ім'я",
+                    "sex": "Стать",
+                    "email": "E-mail",
+                    "phone": "Телефон"
+                },
+                "company": {
+                    "title": "Інформація про компанію",
+                    "company": "Компанія",
+                    "locations": "Локації"
+                }
+            }
+        },
+        "table": {
+            "columns": {
+                "fullName": "Ім'я",
+                "email": "E-mail",
+                "phone": "Телефон",
+                "sex": "Стать",
+                "company": "Компанія",
+                "locations": "Локації"
+            }
+        },
+        "filter": {
+            "title": "Фільтр",
+            "sections": {
+                "general": "Загальна інформація",
+                "contact": "Контактна інформація",
+                "work": "Робоча інформація"
+            },
+            "fields": {
+                "fullName": {
+                    "label": "Ім'я",
+                    "placeholder": "Ім'я контактної особи містить"
+                },
+                "sex": {
+                    "label": "Стать",
+                    "placeholder": "Оберіть стать"
+                },
+                "email": {
+                    "label": "E-mail",
+                    "placeholder": "E-mail контактної особи містить"
+                },
+                "phone": {
+                    "label": "Телефон",
+                    "placeholder": "Телефон контактної особи містить"
+                },
+                "company": {
+                    "label": "Компанії",
+                    "placeholder": "Оберіть компанії"
+                },
+                "locations": {
+                    "label": "Локації",
+                    "placeholder": "Оберіть локації"
+                }
+            },
+            "actions": {
+                "search": "Пошук",
+                "reset": "Скинути"
+            }
+        },
+        "modal": {
+            "create": {
+                "title": "Створити контактну особу",
+                "success": "Контактну особу {{fullName}} успішно створено",
+                "error": "Не вдалося створити контактну особу"
+            },
+            "update": {
+                "title": "Редагувати контактну особу",
+                "success": "Контактну особу {{fullName}} успішно оновлено",
+                "error": "Не вдалося оновити контактну особу"
+            },
+            "form": {
+                "sections": {
+                    "general": "Загальна інформація",
+                    "contact": "Контактна інформація",
+                    "work": "Робоча інформація"
+                },
+                "fields": {
+                    "firstName": {
+                        "label": "Ім'я",
+                        "placeholder": "Ім'я",
+                        "validation": {
+                            "required": "Ім'я обов'язкове",
+                            "max": "Ім'я не може перевищувати {{max}} символів"
+                        }
+                    },
+                    "lastName": {
+                        "label": "Прізвище",
+                        "placeholder": "Прізвище",
+                        "validation": {
+                            "required": "Прізвище обов'язкове",
+                            "max": "Прізвище не може перевищувати {{max}} символів"
+                        }
+                    },
+                    "middleName": {
+                        "label": "По батькові",
+                        "placeholder": "По батькові",
+                        "validation": {
+                            "max": "По батькові не може перевищувати {{max}} символів"
+                        }
+                    },
+                    "sex": {
+                        "label": "Стать",
+                        "placeholder": "Оберіть стать",
+                        "validation": {
+                            "required": "Стать обов'язкова"
+                        }
+                    },
+                    "email": {
+                        "label": "E-mail",
+                        "placeholder": "E-mail адреса",
+                        "validation": {
+                            "required": "E-mail обов'язковий",
+                            "max": "E-mail не може перевищувати {{max}} символів",
+                            "pattern": "Невірний формат e-mail"
+                        }
+                    },
+                    "phone": {
+                        "label": "Телефон",
+                        "placeholder": "Номер телефону",
+                        "validation": {
+                            "required": "Номер телефону обов'язковий",
+                            "max": "Номер телефону не може перевищувати {{max}} символів",
+                            "pattern": "Невірний формат номера телефону"
+                        }
+                    },
+                    "company": {
+                        "label": "Компанія",
+                        "placeholder": "Оберіть компанію",
+                        "validation": {
+                            "required": "Компанія обов'язкова"
+                        }
+                    },
+                    "locations": {
+                        "label": "Локації",
+                        "placeholder": "Оберіть локації"
+                    }
+                }
+            }
+        }
+    },
+
+    "region": {
+        "page": {
+            "root": {
+                "title": "Регіони",
+                "notFound": "Регіон не знайдено",
+                "error": "Не вдалося завантажити регіон",
+                "header": {
+                    "title": "Регіони",
+                    "addButton": "Додати регіон"
+                }
+            },
+            "detail": {
+                "title": "Регіони",
+                "header": {
+                    "title": "Регіони",
+                    "editButton": "Редагувати регіон",
+                    "deleteButton": "Видалити регіон"
+                },
+                "general": {
+                    "title": "Загальна інформація",
+                    "name": "Назва",
+                    "description": "Опис",
+                    "status": "Статус"
+                },
+                "worker": {
+                    "serviceCoordinator": {
+                        "title": "Сервісні координатори регіону"
+                    },
+                    "serviceManager": {
+                        "title": "Сервісні менеджери регіону"
+                    }
+                },
+                "location": {
+                    "table": {
+                        "header": {
+                            "title": "Локації регіону",
+                            "addButton": "Додати локацію"
+                        }
+                    }
+                }
+            }
+        },
+        "table": {
+            "columns": {
+                "name": "Назва",
+                "description": "Опис"
+            }
+        },
+        "modal": {
+            "create": {
+                "title": "Створити регіон",
+                "success": "Регіон {{name}} успішно створено",
+                "error": "Не вдалося створити регіон"
+            },
+            "update": {
+                "title": "Редагувати регіон",
+                "success": "Регіон {{name}} успішно оновлено",
+                "error": "Не вдалося оновити регіон"
+            },
+            "form": {
+                "fields": {
+                    "name": {
+                        "label": "Назва",
+                        "placeholder": "Назва регіону",
+                        "validation": {
+                            "required": "Назва обов'язкова",
+                            "max": "Назва не може перевищувати {{max}} символів"
+                        }
+                    },
+                    "description": {
+                        "label": "Опис",
+                        "placeholder": "Опис регіону",
+                        "validation": {
+                            "max": "Опис не може перевищувати {{max}} символів"
+                        }
+                    }
+                }
+            }
+        },
+        "action": {
+            "delete": {
+                "confirmTitle": "Ви дійсно хочете видалити регіон {{name}}?",
+                "confirmDescription": "Регіон буде позначено як видалений. Усі об’єкти, пов’язані з цим регіоном, залишаться, але регіон відображатиметься як видалений.",
+                "success": "Регіон {{name}} успішно видалено",
+                "error": "Не вдалося видалити регіон {{name}}"
+            }
+        }
+    },
+
+    "location": {
+        "page": {
+            "root": {
+                "title": "Локації",
+                "header": {
+                    "title": "Локації",
+                    "addButton": "Додати локацію"
+                }
+            },
+            "detail": {
+                "title": "Локації",
+                "notFound": "Локацію не знайдено",
+                "error": "Не вдалося завантажити локацію",
+                "header": {
+                    "title": "Локації",
+                    "editButton": "Редагувати локацію",
+                    "deleteButton": "Видалити локацію"
+                },
+                "general": {
+                    "title": "Загальна інформація",
+                    "name": "Назва",
+                    "region": "Регіон",
+                    "company": "Компанія",
+                    "address": "Адреса",
+                    "description": "Опис",
+                    "status": "Статус"
+                },
+                "contactPerson": {
+                    "table": {
+                        "header": {
+                            "title": "Контактні особи локації",
+                            "addButton": "Додати контактну особу"
+                        }
+                    }
+                }
+            }
+        },
+        "table": {
+            "columns": {
+                "name": "Назва",
+                "region": "Регіон",
+                "address": "Адреса",
+                "company": "Компанія",
+                "description": "Опис"
+            }
+        },
+        "filter": {
+            "title": "Фільтр",
+            "fields": {
+                "name": {
+                    "label": "Назва",
+                    "placeholder": "Назва локації містить"
+                },
+                "address": {
+                    "label": "Адреса",
+                    "placeholder": "Адреса локації містить"
+                },
+                "regions": {
+                    "label": "Регіони",
+                    "placeholder": "Оберіть регіони"
+                },
+                "companies": {
+                    "label": "Компанії",
+                    "placeholder": "Оберіть компанії"
+                }
+            },
+            "actions": {
+                "search": "Пошук",
+                "reset": "Скинути"
+            }
+        },
+        "modal": {
+            "create": {
+                "title": "Створити локацію",
+                "success": "Локацію {{name}} успішно створено",
+                "error": "Не вдалося створити локацію"
+            },
+            "update": {
+                "title": "Редагувати локацію",
+                "success": "Локацію {{name}} успішно оновлено",
+                "error": "Не вдалося оновити локацію"
+            },
+            "select": {
+                "title": "Обрати локації",
+                "selectedTableTitle": "Обрані локації",
+                "searchTableTitle": "Пошук локацій"
+            },
+            "form": {
+                "fields": {
+                    "name": {
+                        "label": "Назва",
+                        "placeholder": "Назва локації",
+                        "validation": {
+                            "required": "Назва обов'язкова",
+                            "max": "Назва не може перевищувати {{max}} символів"
+                        }
+                    },
+                    "address": {
+                        "label": "Адреса",
+                        "placeholder": "Адреса локації",
+                        "validation": {
+                            "max": "Адреса не може перевищувати {{max}} символів"
+                        }
+                    },
+                    "region": {
+                        "label": "Регіон",
+                        "placeholder": "Регіон локації",
+                        "validation": {
+                            "required": "Регіон обов'язковий"
+                        }
+                    },
+                    "company": {
+                        "label": "Компанія",
+                        "placeholder": "Оберіть компанію",
+                        "validation": {
+                            "required": "Компанія обов’язкова"
+                        }
+                    },
+                    "description": {
+                        "label": "Опис",
+                        "placeholder": "Опис локації",
+                        "validation": {
+                            "max": "Опис не може перевищувати {{max}} символів"
+                        }
+                    }
+                }
+            }
+        },
+        "action": {
+            "delete": {
+                "confirmTitle": "Ви дійсно хочете видалити локацію {{name}}?",
+                "confirmDescription": "Локацію буде позначено як видалену. Усі об’єкти, пов’язані з цією локацією, залишаться, але локація відображатиметься як видалена.",
+                "success": "Локацію {{name}} успішно видалено",
+                "error": "Не вдалося видалити локацію {{name}}"
+            }
+        }
+    },
+
+    "manufacturer": {
+        "table": {
+            "columns": {
+                "name": "Назва",
+                "unitType": "Тип одиниці",
+                "description": "Опис"
+            }
+        },
+        "modal": {
+            "create": {
+                "title": "Створити виробника",
+                "success": "Виробника {{name}} успішно створено",
+                "error": "Не вдалося створити виробника"
+            },
+            "update": {
+                "title": "Редагувати виробника",
+                "success": "Виробника {{name}} успішно оновлено",
+                "error": "Не вдалося оновити виробника"
+            },
+            "form": {
+                "fields": {
+                    "name": {
+                        "label": "Назва",
+                        "placeholder": "Назва виробника",
+                        "validation": {
+                            "required": "Назва обов'язкова",
+                            "max": "Назва не може перевищувати {{max}} символів"
+                        }
+                    },
+                    "unitType": {
+                        "label": "Тип одиниці",
+                        "placeholder": "Оберіть тип одиниці",
+                        "validation": {
+                            "required": "Тип одиниці обов'язковий"
+                        }
+                    },
+                    "description": {
+                        "label": "Опис",
+                        "placeholder": "Опис виробника",
+                        "validation": {
+                            "max": "Опис не може перевищувати {{max}} символів"
+                        }
+                    }
+                }
+            }
+        },
+        "action": {
+            "delete": {
+                "confirmTitle": "Ви дійсно хочете видалити виробника {{name}}?",
+                "confirmDescription": "Виробника буде позначено як видаленого. Усі об’єкти, пов’язані з цим виробником, залишаться, але виробник відображатиметься як видалений.",
+                "success": "Виробника {{name}} успішно видалено",
+                "error": "Не вдалося видалити виробника {{name}}"
+            }
+        }
+    },
+
+    "equipmentType": {
+        "table": {
+            "columns": {
+                "name": "Назва",
+                "unitType": "Тип техніки",
+                "description": "Опис"
+            }
+        },
+        "modal": {
+            "create": {
+                "title": "Створити тип обладнання",
+                "success": "Тип техніки {{name}} успішно створено",
+                "error": "Не вдалося створити тип техніки"
+            },
+            "update": {
+                "title": "Редагувати тип обладнання",
+                "success": "Тип техніки {{name}} успішно оновлено",
+                "error": "Не вдалося оновити тип техніки"
+            },
+            "form": {
+                "fields": {
+                    "names": {
+                        "title": "Назви",
+                        "label": "Назва",
+                        "placeholder": "Назва типу обладнання",
+                        "validation": {
+                            "required": "Назва обов'язкова",
+                            "max": "Назва не може перевищувати {{max}} символів"
+                        }
+                    },
+                    "unitType": {
+                        "label": "Тип техніки",
+                        "placeholder": "Оберіть тип техніки",
+                        "validation": {
+                            "required": "Тип техніки обов'язковий"
+                        }
+                    },
+                    "descriptions": {
+                        "title": "Описи",
+                        "label": "Опис",
+                        "placeholder": "Опис типу техніки",
+                        "validation": {
+                            "max": "Опис не може перевищувати {{max}} символів"
+                        }
+                    }
+                }
+            }
+        },
+        "action": {
+            "delete": {
+                "confirmTitle": "Ви дійсно хочете видалити тип обладнання {{name}}?",
+                "confirmDescription": "Тип обладнання буде позначено як видалений. Усі об’єкти, пов’язані з цим типом обладнання, залишаться, але тип обладнання відображатиметься як видалений.",
+                "success": "Тип обладнання {{name}} успішно видалено",
+                "error": "Не вдалося видалити тип обладнання {{name}}"
+            }
+        }
+    },
+
+    "serviceRequestStatus": {
+        "table": {
+            "columns": {
+                "name": "Назва",
+                "statusGroup": "Група статусу",
+                "description": "Опис",
+                "defaultFlag": "Стандартний статус",
+                "emergencyFlag": "Аварійний статус"
+            },
+            "defaultFlag": {
+                "checkbox": {
+                    "hint": "Встановити цей статус як стандартний для нових сервісних заявок. Попередній стандартний статус буде замінено.",
+                    "success": "Стандартний статус змінено на {{name}}",
+                    "error": "Не вдалося змінити стандартний статус"
+                }
+            },
+            "emergencyFlag": {
+                "checkbox": {
+                    "hint": "Встановити цей статус як стандартний для аварійних сервісних заявок. Попередній аварійний статус буде замінено.",
+                    "success": "Аварійний статус змінено на {{name}}",
+                    "error": "Не вдалося змінити аварійний статус"
+                }
+            }
+        },
+        "modal": {
+            "create": {
+                "title": "Створити статус сервісної заявки",
+                "success": "Статус сервісної заявки {{name}} успішно створено",
+                "error": "Не вдалося створити статус сервісної заявки"
+            },
+            "update": {
+                "title": "Оновити статус сервісної заявки",
+                "success": "Статус сервісної заявки {{name}} успішно оновлено",
+                "error": "Не вдалося оновити статус сервісної заявки"
+            },
+            "form": {
+                "fields": {
+                    "names": {
+                        "title": "Назва",
+                        "label": "Назва",
+                        "placeholder": "Введіть назву статусу"
+                    },
+                    "descriptions": {
+                        "title": "Опис",
+                        "label": "Опис",
+                        "placeholder": "Введіть опис"
+                    },
+                    "statusGroup": {
+                        "label": "Група статусу",
+                        "placeholder": "Оберіть групу статусу",
+                        "validation": {
+                            "required": "Група статусу обов’язкова"
+                        }
+                    },
+                    "defaultFlag": {
+                        "label": "Стандартний статус"
+                    },
+                    "emergencyFlag": {
+                        "label": "Аварійний статус"
+                    }
+                },
+                "defaultFlag": {
+                    "placeholder": "Використовувати як стандартний статус",
+                    "hint": "Встановити цей статус як стандартний для нових сервісних заявок. Попередній стандартний статус буде замінено."
+                },
+                "emergencyFlag": {
+                    "placeholder": "Використовувати як аварійний статус",
+                    "hint": "Встановити цей статус як стандартний для аварійних сервісних заявок. Попередній аварійний статус буде замінено."
+                }
+            }
+        },
+        "action": {
+            "delete": {
+                "confirmTitle": "Ви дійсно хочете видалити статус сервісної заявки {{name}}?",
+                "confirmDescription": "Статус сервісної заявки буде позначено як видалений. Усі пов’язані об’єкти залишаться, але статус буде відображатися як видалений.",
+                "success": "Статус сервісної заявки {{name}} успішно видалено",
+                "error": "Не вдалося видалити статус сервісної заявки {{name}}"
+            }
+        }
+    },
+
+    "serviceRequestType": {
+        "table": {
+            "columns": {
+                "name": "Назва",
+                "statusGroup": "Група статусу",
+                "description": "Опис",
+                "emergencyFlag": "Аварійний тип"
+            },
+            "emergencyFlag": {
+                "checkbox": {
+                    "hint": "Встановити цей тип як стандартний для аварійних сервісних заявок. Попередній аварійний тип буде замінено.",
+                    "success": "Аварійний тип змінено на {{name}}",
+                    "error": "Не вдалося змінити аварійний тип"
+                }
+            }
+        },
+        "modal": {
+            "create": {
+                "title": "Створити тип сервісної заявки",
+                "success": "Тип сервісної заявки {{name}} успішно створено",
+                "error": "Не вдалося створити тип сервісної заявки"
+            },
+            "update": {
+                "title": "Оновити тип сервісної заявки",
+                "success": "Тип сервісної заявки {{name}} успішно оновлено",
+                "error": "Не вдалося оновити тип сервісної заявки"
+            },
+            "form": {
+                "fields": {
+                    "names": {
+                        "title": "Назва",
+                        "label": "Назва",
+                        "placeholder": "Введіть назву типу"
+                    },
+                    "descriptions": {
+                        "title": "Опис",
+                        "label": "Опис",
+                        "placeholder": "Введіть опис"
+                    },
+                    "statusGroup": {
+                        "label": "Група статусу",
+                        "placeholder": "Оберіть групу статусу",
+                        "validation": {
+                            "required": "Група статусу обов’язкова"
+                        }
+                    },
+                    "emergencyFlag": {
+                        "label": "Аварійний тип"
+                    }
+                },
+                "emergencyFlag": {
+                    "placeholder": "Використовувати як аварійний тип",
+                    "hint": "Встановити цей тип як стандартний для аварійних сервісних заявок. Попередній аварійний тип буде замінено."
+                }
+            }
+        },
+        "action": {
+            "delete": {
+                "confirmTitle": "Ви дійсно хочете видалити тип сервісної заявки {{name}}?",
+                "confirmDescription": "Тип сервісної заявки буде позначено як видалений. Усі пов’язані об’єкти залишаться, але тип буде відображатися як видалений.",
+                "success": "Тип сервісної заявки {{name}} успішно видалено",
+                "error": "Не вдалося видалити тип сервісної заявки {{name}}"
+            }
+        }
+    },
+
+    "history": {
+        "table": {
+            "columns": {
+                "title": "Дія",
+                "description": "Опис",
+                "createdAt": "Дата та час створення",
+                "createdByUser": "Створено користувачем"
+            }
+        }
+    },
+
+    "fileUpload": {
+        "uploadHint": "Натисніть або перетягніть {{type}} у цю область для завантаження",
+        "invalidFileType": "Підтримуються лише {{type}} типів: {{fileTypes}}",
+        "types": {
+            "image": "зображення",
+            "images": "зображення",
+            "file": "файл",
+            "files": "файли"
+        }
+    },
+
+    "avatar": {
+        "upload": {
+            "title": "Завантажити зображення аватара",
+            "success": "Аватар успішно завантажено",
+            "error": "Не вдалося завантажити аватар"
+        }
+    },
+
+    "table": {
+        "pagination": {
+            "total_one": "{{from}}-{{to}} з {{count}} запису",
+            "total_few": "{{from}}-{{to}} з {{count}} записів",
+            "total_many": "{{from}}-{{to}} з {{count}} записів",
+            "total_other": "{{from}}-{{to}} з {{count}} записів"
+        }
+    },
+
+    "input": {
+        "translation": {
+            "text": {
+                "warning": {
+                    "title": "Переклади",
+                    "description": "Значення англійською мовою є обов'язковим і буде використовуватися як значення за замовчуванням, якщо переклад відсутній."
+                }
+            },
+            "textArea": {
+                "warning": {
+                    "title": "Переклади",
+                    "description": "Значення англійською мовою не є обов'язковим, але буде використовуватися, якщо переклад для іншої мови відсутній."
+                }
+            }
+        }
+    },
+
+    "routing": {
+        "errors": {
+            "userLoadFailed": "Не вдалося завантажити користувача",
+            "pageNotFound": "Сторінку не знайдено"
+        }
+    },
+
+    "pagePath": {
+        "users": {
+            "title": "Користувачі",
+            "settings": {
+                "title": "Налаштування профілю"
+            }
+        },
+        "communications": {
+            "title": "Комунікації",
+            "chats": {
+                "title": "Чати"
+            }
+        },
+        "service": {
+            "title": "Сервіс",
+            "requests": {
+                "title": "Сервісні заявки"
+            },
+            "workers": {
+                "title": "Сервісні працівники"
+            }
+        },
+        "forklifts": {
+            "title": "Техніка",
+            "attachments": {
+                "title": "Обладнання"
+            }
+        },
+        "companies": {
+            "title": "Компанії",
+            "contactPeople": {
+                "title": "Контактні особи"
+            },
+            "contracts": {
+                "title": "Контракти"
+            }
+        },
+        "regions": {
+            "title": "Регіони"
+        },
+        "locations": {
+            "title": "Локації"
+        },
+        "settings": {
+            "title": "Налаштування",
+            "units": {
+                "title": "Одиниці техніки"
+            },
+            "requests": {
+                "title": "Налаштування заявок"
+            }
+        }
+    },
+
+    "noData": "Немає даних",
+
+    "errorHandler": {
+        "connectionError": "Помилка з'єднання"
+    },
+
+    "errors": {
+        "ROOT-SREQ-001": "Сервісна заявка з ID #{{id}} не існує",
+        "ROOT-SREQ-002": "Щоб закрити <request/>, група статусу має бути <statusGroupSuccess/> або <statusGroupCanceled/>, але отримано <currentStatus/> з групою статусу <currentStatusGroup/>.",
+        "ROOT-SREQ-003": "Сервісну заявку неможливо створити для одиниці техніки <unit/> з типом <type/>"
+    }
+}

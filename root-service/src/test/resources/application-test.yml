@@ -1,0 +1,10 @@
+spring:
+  config:
+    import:
+      - classpath:common-services-test.yml
+      - classpath:common-security-test.yml
+
+# logging:
+#   level:
+#     org.hibernate.SQL: DEBUG
+#     org.hibernate.orm.jdbc.bind: TRACE

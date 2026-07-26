@@ -1,0 +1,56 @@
+package ust.servicetool.service.root.configuration;
+
+import org.springframework.boot.test.context.TestConfiguration;
+import org.springframework.context.ApplicationContextInitializer;
+import org.springframework.context.ConfigurableApplicationContext;
+import org.springframework.core.env.ConfigurableEnvironment;
+import org.springframework.core.env.MapPropertySource;
+import org.testcontainers.containers.PostgreSQLContainer;
+import org.testcontainers.junit.jupiter.Container;
+
+import java.util.HashMap;
+import java.util.Map;
+
+/**
+ * TestContainers configuration for integration tests
+ * This class sets up a PostgreSQL container for integration tests
+ */
+@TestConfiguration
+public class TestContainersConfiguration {
+
+    @Container
+    public static final PostgreSQLContainer<?> postgreSQLContainer = new PostgreSQLContainer<>("postgres:14-alpine")
+            .withDatabaseName("testdb")
+            .withUsername("test")
+            .withPassword("test");
+
+    static {
+        postgreSQLContainer.start();
+    }
+
+    private static Map<String, Object> createConnectionConfiguration() {
+        Map<String, Object> properties = new HashMap<>();
+        properties.put("spring.datasource.url", postgreSQLContainer.getJdbcUrl());
+        properties.put("spring.datasource.username", postgreSQLContainer.getUsername());
+        properties.put("spring.datasource.password", postgreSQLContainer.getPassword());
+        properties.put("spring.flyway.user", postgreSQLContainer.getUsername());
+        properties.put("spring.flyway.password", postgreSQLContainer.getPassword());
+        properties.put("spring.flyway.url", postgreSQLContainer.getJdbcUrl());
+        return properties;
+    }
+
+    /**
+     * ApplicationContextInitializer to set up the TestContainers properties
+     */
+    public static class Initializer implements ApplicationContextInitializer<ConfigurableApplicationContext> {
+        @Override
+        public void initialize(ConfigurableApplicationContext applicationContext) {
+            ConfigurableEnvironment environment = applicationContext.getEnvironment();
+            MapPropertySource testContainers = new MapPropertySource(
+                    "testcontainers",
+                    createConnectionConfiguration()
+            );
+            environment.getPropertySources().addFirst(testContainers);
+        }
+    }
+}

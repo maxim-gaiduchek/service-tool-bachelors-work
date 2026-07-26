@@ -1,0 +1,17 @@
+spring:
+  config:
+    import:
+      - classpath:common-services.yml
+      - classpath:common-security.yml
+      - classpath:common-amqp-services.yml
+
+  thymeleaf:
+    prefix: classpath:/templates/
+    suffix: .html
+    mode: HTML
+    encoding: UTF-8
+    cache: false
+
+server:
+  servlet:
+    context-path: /notification

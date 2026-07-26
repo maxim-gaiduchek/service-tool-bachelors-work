@@ -1,0 +1,11 @@
+queues:
+  rabbit:
+    security:
+      create-credentials: security.create-credentials
+      update-credentials: security.update-credentials
+    chats:
+      update-service-request-closed: chats.update-service-request-closed
+    notification:
+      send-credentials: notification.send-credentials
+      send-auth-link: notification.send-auth-link
+      send-new-service-request: notification.send-new-service-request

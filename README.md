@@ -80,14 +80,14 @@ implementation of the backend, frontend, database model, deployment, and overall
 | Layer                       | Technology                                          |
 |-----------------------------|-----------------------------------------------------|
 | **Backend**                 | Java, Spring Boot, Spring Data JPA, Spring Security |
-| **Frontend**                | React, TypeScript, Vite                             |
+| **Frontend**                | React, TypeScript, Vite, Ant Design                 |
 | **Database**                | PostgreSQL, Flyway                                  |
 | **File Storage**            | MinIO                                               |
 | **Messaging**               | RabbitMQ, AMQP                                      |
 | **Real-time Communication** | WebSocket, STOMP, SockJS                            |
 | **Containerization**        | Docker, Docker Compose                              |
 | **Build Tools**             | Maven                                               |
-| **Config Documentation**       | Swagger, OpenAPI                                    |
+| **Config Documentation**    | Swagger, OpenAPI                                    |
 | **Authentication**          | JWT-based authentication                            |
 
 ---

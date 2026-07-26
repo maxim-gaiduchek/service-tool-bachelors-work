@@ -1,0 +1,9 @@
+spring:
+  config:
+    import:
+      - classpath:common-services-prod.yml
+      - classpath:common-security-prod.yml
+      - classpath:common-amqp-services-prod.yml
+
+server:
+  port: 8090

@@ -1,0 +1,93 @@
+{
+    "env": {
+        "browser": true,
+        "es2021": true
+    },
+    "extends": [
+        "airbnb",
+        "plugin:@typescript-eslint/recommended",
+        "plugin:import/typescript",
+        "prettier"
+    ],
+    "parser": "@typescript-eslint/parser",
+    "parserOptions": {
+        "ecmaFeatures": {
+            "jsx": true
+        },
+        "ecmaVersion": 12,
+        "sourceType": "module"
+    },
+    "plugins": [
+        "react",
+        "react-hooks",
+        "@typescript-eslint",
+        "simple-import-sort",
+        "import"
+    ],
+    "rules": {
+        "no-use-before-define": "off",
+        "react/react-in-jsx-scope": "off",
+        "react/jsx-uses-react": "off",
+        "react/jsx-filename-extension": ["warn", { "extensions": [".tsx"] }],
+        "react/jsx-props-no-spreading": "off",
+        "react/prop-types": "off",
+        "react/require-default-props": [
+            1,
+            { "ignoreFunctionalComponents": true }
+        ],
+        "react-hooks/rules-of-hooks": "error",
+        "react-hooks/exhaustive-deps": "warn",
+        "react/function-component-definition": [
+            2,
+            {
+                "namedComponents": ["function-declaration", "arrow-function"],
+                "unnamedComponents": ["function-expression", "arrow-function"]
+            }
+        ],
+        "import/extensions": [
+            "error",
+            "ignorePackages",
+            { "ts": "never", "tsx": "never" }
+        ],
+        "import/prefer-default-export": "off",
+        "import/no-cycle": "off",
+        "object-curly-newLine": "off",
+        "import/no-unresolved": [2],
+        "@typescript-eslint/ban-types": "off",
+        "no-restricted-imports": [
+            "error",
+            {
+                "patterns": [
+                    {
+                        "group": ["../*"],
+                        "message": "Use absolute imports instead of relative paths"
+                    }
+                ]
+            }
+        ],
+        "simple-import-sort/imports": [
+            "error",
+            {
+                "groups": [
+                    ["^react$", "^react-dom$"],
+                    ["^@?\\w"],
+                    [
+                        "^(auth|api|components|layouts|pages|routes|errors|utils|hooks)(/.*|$)"
+                    ],
+                    ["^\\.\\.(?!/?$)", "^\\.\\./?$"],
+                    ["^\\./(?=.*/)(?!/?$)", "^\\.(?!/?$)", "^\\./?$"],
+                    ["^.+\\.css$"]
+                ]
+            }
+        ]
+    },
+    "settings": {
+        "import/resolver": {
+            "typescript": {},
+            "node": {
+                "extensions": [" js", ".jsx", ".ts", ".tsx"],
+                "moduleDirectory": ["node_modules", "src/"]
+            }
+        }
+    }
+}

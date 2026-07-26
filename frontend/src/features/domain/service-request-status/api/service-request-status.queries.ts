@@ -1,0 +1,24 @@
+import { useQuery, type UseQueryResult } from '@tanstack/react-query';
+import {
+    serviceRequestStatusApi,
+    ServiceRequestStatusDto,
+    ServiceRequestStatusesSearchParams,
+    serviceRequestStatusKeysFactory,
+} from 'features/domain/service-request-status';
+import { CustomAxiosError } from 'features/errors';
+
+export const useServiceRequestStatusQuery = (
+    id: number,
+): UseQueryResult<ServiceRequestStatusDto, CustomAxiosError> =>
+    useQuery({
+        queryKey: serviceRequestStatusKeysFactory.requestStatus(id),
+        queryFn: () => serviceRequestStatusApi.get(id),
+    });
+
+export const useServiceRequestStatusesQuery = (
+    params?: ServiceRequestStatusesSearchParams,
+): UseQueryResult<ServiceRequestStatusDto[], CustomAxiosError> =>
+    useQuery({
+        queryKey: serviceRequestStatusKeysFactory.requestStatuses(params),
+        queryFn: () => serviceRequestStatusApi.getAll(params),
+    });

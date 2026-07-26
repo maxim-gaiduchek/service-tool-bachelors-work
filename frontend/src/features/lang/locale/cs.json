@@ -1,0 +1,2364 @@
+{
+    "lang": "Čeština",
+    "title": "Service Tool",
+
+    "role": {
+        "ROLE_ADMIN": "Administrátor",
+        "ROLE_SERVICE_COORDINATOR": "Servisní koordinátor",
+        "ROLE_SERVICE_MANAGER": "Servisní manažer",
+        "ROLE_COMPANY_CONTACT_PERSON": "Kontaktní osoba společnosti"
+    },
+
+    "sex": {
+        "MALE": "Muž",
+        "FEMALE": "Žena",
+        "UNDEFINED": "Neuvedeno"
+    },
+
+    "deletedStatus": {
+        "active": "Aktivní",
+        "deleted": "Smazáno"
+    },
+
+    "unitType": {
+        "FORKLIFT": "Technika",
+        "FORKLIFT_COMPONENT": "Příslušenství"
+    },
+
+    "unitOwnershipType": {
+        "RENTAL": "Pronájem",
+        "SALE": "Prodej",
+        "RENTAL_WITH_BUYOUT": "Pronájem s odkupem"
+    },
+
+    "statusGroup": {
+        "PENDING": "Čeká",
+        "IN_PROGRESS": "Probíhá",
+        "POSTPONED": "Odloženo",
+        "SUCCESSFUL": "Úspěšně dokončeno",
+        "CANCELED": "Zrušeno",
+        "UNDEFINED": "Nedefinováno"
+    },
+
+    "historyOperationType": {
+        "CREATE": "Vytvořeno",
+        "UPDATE": "Aktualizováno",
+        "DELETE": "Smazáno",
+        "CREATE_LINKED_ENTITY": "Vytvořen propojený objekt",
+        "UPDATE_LINKED_ENTITY": "Aktualizován propojený objekt",
+        "DELETE_LINKED_ENTITY": "Smazán propojený objekt"
+    },
+
+    "historyAction": {
+        "CREATE_FORKLIFT": "Technika vytvořena",
+        "UPDATE_FORKLIFT": "Technika aktualizována",
+        "DELETE_FORKLIFT": "Technika smazána",
+        "ATTACH_COMPONENTS_TO_FORKLIFT": "Příslušenství přidáno k technice",
+
+        "CREATE_FORKLIFT_COMPONENT": "Příslušenství vytvořeno",
+        "UPDATE_FORKLIFT_COMPONENT": "Příslušenství aktualizováno",
+        "DELETE_FORKLIFT_COMPONENT": "Příslušenství smazáno",
+        "ATTACH_COMPONENT_TO_FORKLIFT": "Příslušenství přidáno k technice",
+        "DETACH_COMPONENT_FROM_FORKLIFT": "Příslušenství odebráno z techniky",
+
+        "CREATE_CONTRACT": "Smlouva vytvořena",
+        "UPDATE_CONTRACT": "Smlouva aktualizována",
+        "DELETE_CONTRACT": "Smlouva smazána",
+        "END_CONTRACT": "Smlouva ukončena",
+
+        "CREATE_CONTRACT_FOR_FORKLIFT": "Smlouva vytvořena pro techniku",
+        "UPDATE_CONTRACT_FOR_FORKLIFT": "Smlouva aktualizována pro techniku",
+        "DELETE_CONTRACT_FOR_FORKLIFT": "Smlouva smazána pro techniku",
+        "END_CONTRACT_FOR_FORKLIFT": "Smlouva ukončena pro techniku",
+
+        "CREATE_CONTRACT_FOR_FORKLIFT_COMPONENT": "Smlouva vytvořena pro příslušenství",
+        "UPDATE_CONTRACT_FOR_FORKLIFT_COMPONENT": "Smlouva aktualizována pro příslušenství",
+        "DELETE_CONTRACT_FOR_FORKLIFT_COMPONENT": "Smlouva smazána pro příslušenství",
+        "END_CONTRACT_FOR_FORKLIFT_COMPONENT": "Smlouva ukončena pro příslušenství",
+
+        "CREATE_SERVICE_REQUEST": "Servisní požadavek vytvořen",
+        "CREATE_EMERGENCE_SERVICE_REQUEST": "Nouzový servisní požadavek vytvořen",
+        "UPDATE_SERVICE_REQUEST": "Servisní požadavek aktualizován",
+        "CLOSE_SERVICE_REQUEST": "Servisní požadavek uzavřen",
+
+        "CREATE_SERVICE_REQUEST_FOR_FORKLIFT": "Servisní požadavek vytvořen pro techniku",
+        "CREATE_EMERGENCE_SERVICE_REQUEST_FOR_FORKLIFT": "Nouzový servisní požadavek vytvořen pro techniku",
+        "UPDATE_SERVICE_REQUEST_FOR_FORKLIFT": "Servisní požadavek aktualizován pro techniku",
+        "CLOSE_SERVICE_REQUEST_FOR_FORKLIFT": "Servisní požadavek uzavřen pro techniku",
+
+        "CREATE_SERVICE_REQUEST_FOR_FORKLIFT_COMPONENT": "Servisní požadavek vytvořen pro příslušenství",
+        "CREATE_EMERGENCE_SERVICE_REQUEST_FOR_FORKLIFT_COMPONENT": "Nouzový servisní požadavek vytvořen pro příslušenství",
+        "UPDATE_SERVICE_REQUEST_FOR_FORKLIFT_COMPONENT": "Servisní požadavek aktualizován pro příslušenství",
+        "CLOSE_SERVICE_REQUEST_FOR_FORKLIFT_COMPONENT": "Servisní požadavek uzavřen pro příslušenství"
+    },
+
+    "router": {
+        "comingSoon": "Stránka se brzy objeví",
+        "pageNotFound": "Stránka nenalezena"
+    },
+
+    "loginPage": {
+        "title": "Přihlášení",
+        "submit": "Přihlásit se",
+        "fields": {
+            "login": {
+                "label": "Uživatelské jméno",
+                "placeholder": "Zadejte přihlašovací jméno"
+            },
+            "password": {
+                "label": "Heslo",
+                "placeholder": "Zadejte heslo"
+            }
+        },
+        "validation": {
+            "login": {
+                "required": "Přihlašovací jméno je povinné",
+                "min": "Musí obsahovat alespoň 3 znaky",
+                "max": "Nesmí překročit 255 znaků",
+                "pattern": "Povolena jsou pouze písmena, čísla a . _ % + - @"
+            },
+            "password": {
+                "required": "Heslo je povinné",
+                "min": "Heslo musí mít alespoň 3 znaky"
+            }
+        },
+        "errors": {
+            "loginFailedTitle": "Přihlášení se nezdařilo",
+            "loginFailedDescription": "Neplatné přihlašovací údaje nebo došlo k neočekávané chybě. Zkuste to prosím znovu."
+        }
+    },
+
+    "mainLayout": {
+        "navigationSider": {
+            "userProfileCard": {
+                "tooltip": "Přejít na profil",
+                "actions": {
+                    "changeRole": "Změnit roli",
+                    "logout": "Odhlásit se"
+                }
+            },
+
+            "communications": {
+                "title": "Komunikace",
+                "chats": "Chaty"
+            },
+            "service": {
+                "title": "Servis",
+                "requests": "Servisní požadavky",
+                "workers": "Servisní pracovníci"
+            },
+            "forklifts": {
+                "title": "Technika & Příslušenství",
+                "forklifts": "Technika",
+                "attachments": "Příslušenství"
+            },
+            "companies": {
+                "title": "Společnosti & Kontakty",
+                "companies": "Společnosti",
+                "contacts": "Kontakty",
+                "contracts": "Smlouvy"
+            },
+            "regions": {
+                "title": "Regiony & Lokality",
+                "regions": "Regiony",
+                "locations": "Lokality"
+            },
+            "settings": {
+                "title": "Nastavení",
+                "forklifts": "Technika & Příslušenství",
+                "requests": "Servisní požadavky"
+            }
+        }
+    },
+
+    "user": {
+        "page": {
+            "detail": {
+                "notFound": "Uživatel nebyl nalezen",
+                "error": "Nepodařilo se načíst uživatele",
+                "contacts": {
+                    "title": "Kontaktní informace",
+                    "email": "E-mail",
+                    "phone": "Telefon",
+                    "openSettings": "Otevřít nastavení"
+                }
+            }
+        },
+        "modal": {
+            "credentials": {
+                "title": "Přihlašovací údaje uživatele",
+                "authEnabled": "Povolit autentizaci",
+                "updateHint": "Přihlašovací údaje budou aktualizovány pouze při změně přihlašovacího jména, hesla nebo generování hesla.",
+                "generatePassword": "Automaticky vygenerovat silné heslo",
+                "login": {
+                    "label": "Přihlašovací jméno",
+                    "placeholder": "Přihlašovací jméno uživatele",
+                    "required": "Přihlašovací jméno je povinné",
+                    "min": "Přihlašovací jméno musí obsahovat alespoň {{min}} znaky",
+                    "max": "Přihlašovací jméno může obsahovat nejvýše {{max}} znaků",
+                    "pattern": "Přihlašovací jméno může obsahovat pouze písmena, číslice a následující znaky: . _ % + - @"
+                },
+                "password": {
+                    "label": "Heslo",
+                    "placeholder": "Heslo uživatele",
+                    "required": "Heslo je povinné",
+                    "min": "Heslo musí obsahovat alespoň 3 znaky"
+                }
+            }
+        }
+    },
+
+    "userSettingsPage": {
+        "title": "Nastavení uživatele",
+        "submit": "Uložit změny",
+        "reset": "Obnovit změny",
+        "avatar": {
+            "updateButton": "Aktualizovat avatar",
+            "deleteButton": "Smazat avatar",
+            "delete": {
+                "confirm": "Opravdu chcete smazat avatar?",
+                "success": "Avatar byl úspěšně smazán",
+                "error": "Nepodařilo se smazat avatar"
+            }
+        },
+        "general": {
+            "title": "Obecné informace",
+            "firstName": "Jméno",
+            "lastName": "Příjmení",
+            "middleName": "Prostřední jméno"
+        },
+        "contacts": {
+            "title": "Kontaktní informace",
+            "phone": "Telefon",
+            "email": "E-mail"
+        },
+        "validation": {
+            "max": "Maximálně {{max}} znaků",
+            "firstName": {
+                "required": "Jméno je povinné"
+            },
+            "lastName": {
+                "required": "Příjmení je povinné"
+            },
+            "phone": {
+                "required": "Telefon je povinný",
+                "pattern": "Neplatný formát telefonu"
+            },
+            "email": {
+                "required": "E-mail je povinný",
+                "invalid": "Neplatná e-mailová adresa"
+            }
+        },
+        "update": {
+            "success": "Nastavení bylo úspěšně aktualizováno",
+            "error": "Nepodařilo se aktualizovat nastavení"
+        }
+    },
+
+    "chat": {
+        "page": {
+            "root": {
+                "title": "Chaty",
+                "list": {
+                    "item": {
+                        "title": {
+                            "request": "Požadavek",
+                            "requestShort": "Požadavek #{{id}}",
+                            "chatType": "Chat {{type}}",
+                            "userWithId": "Uživatel #{{id}}"
+                        },
+                        "lastMessage": {
+                            "noMessages": "Žádné zprávy"
+                        }
+                    },
+                    "noChats": "Žádné chaty"
+                },
+                "message": {
+                    "container": {
+                        "chooseChat": "Vyberte chat pro zahájení komunikace",
+                        "chatCreated": "Vytvořen chat",
+                        "newMessages": "Nové zprávy",
+                        "today": "Dnes",
+                        "yesterday": "Včera",
+                        "item": {
+                            "edited": "upraveno"
+                        }
+                    },
+                    "input": {
+                        "placeholder": "Napište zprávu (Enter pro odeslání, Shift + Enter pro nový řádek)"
+                    }
+                },
+                "errors": {
+                    "connectionFailed": "Nepodařilo se připojit k chatům"
+                }
+            }
+        }
+    },
+
+    "serviceRequest": {
+        "page": {
+            "root": {
+                "header": {
+                    "title": "Servisní požadavky",
+                    "addButton": "Přidat servisní požadavek"
+                }
+            },
+            "detail": {
+                "header": {
+                    "title": "Servisní požadavek",
+                    "editButton": "Upravit servisní požadavek",
+                    "deleteButton": "Smazat servisní požadavek",
+                    "closeRequestButton": "Uzavřít servisní požadavek"
+                },
+                "contact": {
+                    "title": "Kontaktní informace",
+                    "contactPerson": "Kontaktní osoba",
+                    "company": "Společnost"
+                },
+                "preferredExecutionDateTime": {
+                    "title": "Preferované datum & Čas",
+                    "preferredExecutionDate": "Preferované datum",
+                    "preferredExecutionTime": "Preferovaný čas"
+                },
+                "issue": {
+                    "title": "Informace o problému",
+                    "requestType": "Typ požadavku",
+                    "issueDescription": "Popis problému"
+                },
+                "chat": {
+                    "title": "Chat",
+                    "redirect": "Otevřít chat",
+                    "create": {
+                        "title": "Vytvořit chat",
+                        "error": "Nepodařilo se vytvořit chat"
+                    },
+                    "load": {
+                        "error": "Nepodařilo se načíst chat"
+                    }
+                },
+                "status": {
+                    "title": "Stav",
+                    "requestStatus": "Stav požadavku",
+                    "resultComment": "Komentář k výsledku"
+                },
+                "forklift": {
+                    "table": {
+                        "header": {
+                            "title": "Technika"
+                        }
+                    }
+                },
+                "component": {
+                    "table": {
+                        "header": {
+                            "title": "Příslušenství"
+                        }
+                    }
+                },
+                "history": {
+                    "table": {
+                        "header": {
+                            "title": "Historie"
+                        },
+                        "field": {
+                            "requestType": {
+                                "title": "Typ požadavku"
+                            },
+                            "requestStatus": {
+                                "title": "Stav požadavku"
+                            },
+                            "createdByContactPerson": {
+                                "title": "Vytvořil"
+                            },
+                            "units": {
+                                "title": "Technika"
+                            },
+                            "issueDescription": {
+                                "title": "Popis problému"
+                            },
+                            "preferredExecutionDateTime": {
+                                "title": "Preferované datum & Čas"
+                            },
+                            "resultComment": {
+                                "title": "Komentář k výsledku"
+                            }
+                        }
+                    }
+                }
+            },
+            "general": {
+                "root": {
+                    "title": "Nastavení požadavků",
+                    "generalTitle": "Nastavení",
+                    "serviceRequestStatus": {
+                        "title": "Stavy servisních požadavků",
+                        "addButton": "Přidat stav servisního požadavku"
+                    },
+                    "serviceRequestType": {
+                        "title": "Typy servisních požadavků",
+                        "addButton": "Přidat typ servisního požadavku"
+                    }
+                }
+            }
+        },
+        "table": {
+            "columns": {
+                "id": "ID",
+                "createdAt": "Datum & Čas vytvoření",
+                "requestType": "Typ požadavku",
+                "requestStatus": "Stav požadavku",
+                "createdByContactPerson": "Vytvořil",
+                "units": "Technika",
+                "issueDescription": "Popis problému",
+                "preferredExecutionDateTime": "Preferované datum & Čas",
+                "resultComment": "Komentář k výsledku"
+            }
+        },
+        "filter": {
+            "title": "Filtr",
+            "sections": {
+                "requestStatusAndType": "Stav & Typ požadavku",
+                "unit": "Technika",
+                "preferredExecutionDateTime": "Preferované datum & Čas"
+            },
+            "fields": {
+                "requestTypes": {
+                    "label": "Typy požadavků",
+                    "placeholder": "Vyberte typy požadavků"
+                },
+                "requestStatuses": {
+                    "label": "Stavy požadavků",
+                    "placeholder": "Vyberte stavy požadavků"
+                },
+                "requestStatusGroups": {
+                    "label": "Skupiny stavů",
+                    "placeholder": "Vyberte skupiny stavů"
+                },
+                "forklifts": {
+                    "label": "Technika",
+                    "placeholder": "Vyberte techniku"
+                },
+                "forkliftComponents": {
+                    "label": "Příslušenství",
+                    "placeholder": "Vyberte příslušenství"
+                },
+                "locations": {
+                    "label": "Lokality",
+                    "placeholder": "Vyberte lokality"
+                },
+                "regions": {
+                    "label": "Regiony",
+                    "placeholder": "Vyberte regiony"
+                },
+                "companies": {
+                    "label": "Společnosti",
+                    "placeholder": "Vyberte společnosti"
+                },
+                "preferredExecutionDate": {
+                    "label": "Preferované datum",
+                    "min": {
+                        "placeholder": "Od data"
+                    },
+                    "max": {
+                        "placeholder": "Do data"
+                    }
+                },
+                "preferredExecutionTime": {
+                    "label": "Preferovaný čas",
+                    "min": {
+                        "placeholder": "Od času"
+                    },
+                    "max": {
+                        "placeholder": "Do času"
+                    }
+                }
+            },
+            "actions": {
+                "search": "Hledat",
+                "reset": "Resetovat"
+            }
+        },
+        "modal": {
+            "create": {
+                "title": "Vytvořit servisní požadavek",
+                "success": "Servisní požadavek #{{id}} byl úspěšně vytvořen",
+                "error": "Nepodařilo se vytvořit servisní požadavek"
+            },
+            "update": {
+                "title": "Upravit servisní požadavek",
+                "success": "Servisní požadavek #{{id}} byl úspěšně upraven",
+                "error": "Nepodařilo se upravit servisní požadavek"
+            },
+            "close": {
+                "title": "Uzavřít servisní požadavek",
+                "success": "Servisní požadavek #{{id}} byl úspěšně uzavřen",
+                "error": "Nepodařilo se uzavřít servisní požadavek #{{id}}",
+                "fields": {
+                    "requestStatus": {
+                        "label": "Stav požadavku",
+                        "placeholder": "Vyberte stav požadavku",
+                        "validation": {
+                            "required": "Stav požadavku je povinný"
+                        }
+                    },
+                    "resultComment": {
+                        "label": "Komentář k výsledku",
+                        "placeholder": "Zadejte komentář k výsledku",
+                        "validation": {
+                            "max": "Komentář může mít maximálně {{max}} znaků"
+                        }
+                    }
+                },
+                "ok": "Uzavřít požadavek"
+            },
+            "emergency": {
+                "title": "Vytvořit nouzový servisní požadavek",
+                "success": "Nouzový servisní požadavek #{{id}} byl úspěšně vytvořen",
+                "error": "Nepodařilo se vytvořit nouzový servisní požadavek",
+                "form": {
+                    "title": "Nouzový požadavek",
+                    "fields": {
+                        "issueDescription": {
+                            "label": "Popis problému",
+                            "placeholder": "Popište problém",
+                            "validation": {
+                                "max": "Popis může mít maximálně {{max}} znaků"
+                            }
+                        }
+                    }
+                }
+            },
+            "form": {
+                "sections": {
+                    "issue": "Informace o problému",
+                    "unit": "Technika",
+                    "preferredExecutionDateTime": "Preferované datum & Čas"
+                },
+                "fields": {
+                    "requestType": {
+                        "label": "Typ požadavku",
+                        "placeholder": "Vyberte typ požadavku",
+                        "validation": {
+                            "required": "Typ požadavku je povinný"
+                        }
+                    },
+                    "issueDescription": {
+                        "label": "Popis problému",
+                        "placeholder": "Popište problém",
+                        "validation": {
+                            "max": "Popis může mít maximálně {{max}} znaků"
+                        }
+                    },
+                    "forklifts": {
+                        "label": "Technika",
+                        "placeholder": "Vyberte techniku"
+                    },
+                    "forkliftComponents": {
+                        "label": "Příslušenství",
+                        "placeholder": "Vyberte příslušenství"
+                    },
+                    "units": {
+                        "validation": {
+                            "required": "Je nutné vybrat alespoň jednu jednotku techniky nebo příslušenství"
+                        }
+                    },
+                    "preferredExecutionDate": {
+                        "label": "Preferované datum",
+                        "placeholder": "Vyberte datum"
+                    },
+                    "preferredExecutionTime": {
+                        "label": "Preferovaný čas",
+                        "placeholder": "Vyberte čas"
+                    }
+                }
+            }
+        }
+    },
+
+    "company": {
+        "page": {
+            "root": {
+                "title": "Společnosti",
+                "header": {
+                    "title": "Společnosti",
+                    "addButton": "Přidat společnost"
+                }
+            },
+            "detail": {
+                "title": "Společnosti",
+                "notFound": "Společnost nebyla nalezena",
+                "error": "Nepodařilo se načíst společnost",
+                "header": {
+                    "title": "Společnosti",
+                    "editButton": "Upravit společnost",
+                    "deleteButton": "Smazat společnost"
+                },
+                "general": {
+                    "title": "Obecné informace",
+                    "name": "Název",
+                    "address": "Adresa",
+                    "description": "Popis",
+                    "status": "Stav"
+                },
+                "contactPerson": {
+                    "table": {
+                        "header": {
+                            "title": "Kontaktní osoby společnosti",
+                            "addButton": "Přidat kontaktní osobu"
+                        }
+                    }
+                }
+            }
+        },
+        "table": {
+            "columns": {
+                "name": "Název",
+                "address": "Adresa",
+                "description": "Popis"
+            }
+        },
+        "filter": {
+            "title": "Filtr",
+            "fields": {
+                "name": {
+                    "label": "Název",
+                    "placeholder": "Název společnosti obsahuje"
+                },
+                "address": {
+                    "label": "Adresa",
+                    "placeholder": "Adresa společnosti obsahuje"
+                }
+            },
+            "actions": {
+                "search": "Vyhledat",
+                "reset": "Obnovit"
+            }
+        },
+        "modal": {
+            "create": {
+                "title": "Vytvořit společnost",
+                "success": "Společnost {{name}} byla úspěšně vytvořena",
+                "error": "Nepodařilo se vytvořit společnost"
+            },
+            "update": {
+                "title": "Upravit společnost",
+                "success": "Společnost {{name}} byla úspěšně aktualizována",
+                "error": "Nepodařilo se aktualizovat společnost"
+            },
+            "form": {
+                "fields": {
+                    "name": {
+                        "label": "Název",
+                        "placeholder": "Název společnosti",
+                        "validation": {
+                            "required": "Název je povinný",
+                            "max": "Název nesmí překročit {{max}} znaků"
+                        }
+                    },
+                    "address": {
+                        "label": "Adresa",
+                        "placeholder": "Adresa společnosti",
+                        "validation": {
+                            "required": "Adresa je povinná",
+                            "max": "Adresa nesmí překročit {{max}} znaků"
+                        }
+                    },
+                    "description": {
+                        "label": "Popis",
+                        "placeholder": "Popis společnosti",
+                        "validation": {
+                            "max": "Popis nesmí překročit {{max}} znaků"
+                        }
+                    }
+                }
+            }
+        },
+        "action": {
+            "delete": {
+                "confirmTitle": "Opravdu chcete smazat společnost {{name}}?",
+                "confirmDescription": "Společnost bude označena jako smazaná. Všechny objekty propojené s touto společností zůstanou, ale společnost se bude zobrazovat jako smazaná.",
+                "success": "Společnost {{name}} byla úspěšně smazána",
+                "error": "Nepodařilo se smazat společnost {{name}}"
+            }
+        }
+    },
+
+    "contract": {
+        "page": {
+            "root": {
+                "header": {
+                    "title": "Smlouvy",
+                    "addButton": "Přidat smlouvu"
+                }
+            },
+            "detail": {
+                "header": {
+                    "title": "Smlouva",
+                    "editButton": "Upravit smlouvu"
+                }
+            }
+        },
+        "table": {
+            "columns": {
+                "id": "ID",
+                "company": "Společnost",
+                "unit": "Technika",
+                "location": "Lokalita",
+                "region": "Region",
+                "ownershipType": "Typ vlastnictví",
+                "contractStartDate": "Datum začátku",
+                "contractEndDate": "Datum ukončení",
+                "description": "Popis"
+            }
+        },
+        "filter": {
+            "title": "Filtr",
+            "sections": {
+                "contact": "Kontaktní informace",
+                "contract": "Informace o smlouvě"
+            },
+            "fields": {
+                "company": {
+                    "label": "Společnost",
+                    "placeholder": "Vyberte společnosti"
+                },
+                "location": {
+                    "label": "Lokalita",
+                    "placeholder": "Vyberte lokality"
+                },
+                "region": {
+                    "label": "Region",
+                    "placeholder": "Vyberte regiony"
+                },
+                "ownershipType": {
+                    "label": "Typ vlastnictví",
+                    "placeholder": "Vyberte typy vlastnictví"
+                },
+                "contractStartDate": {
+                    "label": "Datum začátku",
+                    "min": {
+                        "placeholder": "Od data"
+                    },
+                    "max": {
+                        "placeholder": "Do data"
+                    }
+                },
+                "contractEndDate": {
+                    "label": "Datum ukončení",
+                    "min": {
+                        "placeholder": "Od data"
+                    },
+                    "max": {
+                        "placeholder": "Do data"
+                    }
+                }
+            },
+            "actions": {
+                "search": "Hledat",
+                "reset": "Resetovat"
+            }
+        },
+        "modal": {
+            "create": {
+                "title": "Vytvořit smlouvu",
+                "success": "Smlouva #{{id}} byla úspěšně vytvořena",
+                "error": "Nepodařilo se vytvořit smlouvu"
+            },
+            "update": {
+                "title": "Upravit smlouvu",
+                "success": "Smlouva #{{id}} byla úspěšně upravena",
+                "error": "Nepodařilo se upravit smlouvu"
+            },
+            "form": {
+                "fields": {
+                    "unit": {
+                        "label": "Technika",
+                        "validation": {
+                            "required": "Technika je povinná"
+                        }
+                    },
+                    "forklift": {
+                        "placeholder": "Vyberte techniku"
+                    },
+                    "forkliftComponent": {
+                        "placeholder": "Vyberte příslušenství"
+                    },
+                    "company": {
+                        "label": "Společnost",
+                        "placeholder": "Vyberte společnost",
+                        "validation": {
+                            "required": "Společnost je povinná"
+                        }
+                    },
+                    "location": {
+                        "label": "Lokalita",
+                        "placeholder": "Vyberte lokalitu",
+                        "validation": {
+                            "required": "Lokalita je povinná"
+                        }
+                    },
+                    "ownershipType": {
+                        "label": "Typ vlastnictví",
+                        "placeholder": "Vyberte typ vlastnictví",
+                        "validation": {
+                            "required": "Typ vlastnictví je povinný"
+                        }
+                    },
+                    "contractStartDate": {
+                        "label": "Datum začátku",
+                        "placeholder": "Vyberte datum začátku",
+                        "validation": {
+                            "required": "Datum začátku je povinné"
+                        }
+                    },
+                    "contractEndDate": {
+                        "label": "Datum ukončení",
+                        "placeholder": "Vyberte datum ukončení"
+                    },
+                    "description": {
+                        "label": "Popis",
+                        "placeholder": "Zadejte popis",
+                        "validation": {
+                            "max": "Popis může mít maximálně {{max}} znaků"
+                        }
+                    }
+                }
+            }
+        }
+    },
+
+    "worker": {
+        "page": {
+            "root": {
+                "title": "Pracovníci",
+                "header": {
+                    "title": "Pracovníci",
+                    "addButton": "Přidat pracovníka"
+                }
+            },
+            "detail": {
+                "title": "Pracovníci",
+                "notFound": "Pracovník nebyl nalezen",
+                "error": "Nepodařilo se načíst pracovníka",
+                "header": {
+                    "title": "Pracovníci",
+                    "editButton": "Upravit pracovníka",
+                    "deleteButton": "Smazat pracovníka"
+                },
+                "general": {
+                    "title": "Obecné informace",
+                    "fullName": "Jméno",
+                    "sex": "Pohlaví",
+                    "email": "E-mail",
+                    "phone": "Telefon"
+                },
+                "work": {
+                    "title": "Pracovní informace",
+                    "regions": "Regiony",
+                    "roles": "Role"
+                }
+            }
+        },
+        "table": {
+            "columns": {
+                "fullName": "Jméno",
+                "email": "E-mail",
+                "phone": "Telefon",
+                "sex": "Pohlaví",
+                "regions": "Region",
+                "roles": "Role"
+            }
+        },
+        "filter": {
+            "title": "Filtr",
+            "sections": {
+                "general": "Obecné informace",
+                "contact": "Kontaktní informace",
+                "work": "Pracovní informace"
+            },
+            "fields": {
+                "fullName": {
+                    "label": "Jméno",
+                    "placeholder": "Jméno pracovníka obsahuje"
+                },
+                "sex": {
+                    "label": "Pohlaví",
+                    "placeholder": "Vyberte pohlaví"
+                },
+                "email": {
+                    "label": "E-mail",
+                    "placeholder": "E-mail pracovníka obsahuje"
+                },
+                "phone": {
+                    "label": "Telefon",
+                    "placeholder": "Telefon pracovníka obsahuje"
+                },
+                "regions": {
+                    "label": "Regiony",
+                    "placeholder": "Vyberte regiony"
+                },
+                "roles": {
+                    "label": "Role",
+                    "placeholder": "Vyberte role"
+                }
+            },
+            "actions": {
+                "search": "Vyhledat",
+                "reset": "Obnovit"
+            }
+        },
+        "modal": {
+            "create": {
+                "title": "Vytvořit pracovníka",
+                "success": "Pracovník {{fullName}} byl úspěšně vytvořen",
+                "error": "Nepodařilo se vytvořit pracovníka"
+            },
+            "update": {
+                "title": "Upravit pracovníka",
+                "success": "Pracovník {{fullName}} byl úspěšně aktualizován",
+                "error": "Nepodařilo se aktualizovat pracovníka"
+            },
+            "form": {
+                "sections": {
+                    "general": "Obecné informace",
+                    "contact": "Kontaktní informace",
+                    "work": "Pracovní informace"
+                },
+                "fields": {
+                    "firstName": {
+                        "label": "Jméno",
+                        "placeholder": "Jméno",
+                        "validation": {
+                            "required": "Jméno je povinné",
+                            "max": "Jméno nesmí překročit {{max}} znaků"
+                        }
+                    },
+                    "lastName": {
+                        "label": "Příjmení",
+                        "placeholder": "Příjmení",
+                        "validation": {
+                            "required": "Příjmení je povinné",
+                            "max": "Příjmení nesmí překročit {{max}} znaků"
+                        }
+                    },
+                    "middleName": {
+                        "label": "Prostřední jméno",
+                        "placeholder": "Prostřední jméno",
+                        "validation": {
+                            "max": "Prostřední jméno nesmí překročit {{max}} znaků"
+                        }
+                    },
+                    "sex": {
+                        "label": "Pohlaví",
+                        "placeholder": "Vyberte pohlaví",
+                        "validation": {
+                            "required": "Pohlaví je povinné"
+                        }
+                    },
+                    "email": {
+                        "label": "E-mail",
+                        "placeholder": "E-mailová adresa",
+                        "validation": {
+                            "required": "E-mail je povinný",
+                            "max": "E-mail nesmí překročit {{max}} znaků",
+                            "pattern": "Neplatný formát e-mailu"
+                        }
+                    },
+                    "phone": {
+                        "label": "Telefon",
+                        "placeholder": "Telefonní číslo",
+                        "validation": {
+                            "required": "Telefonní číslo je povinné",
+                            "max": "Telefonní číslo nesmí překročit {{max}} znaků",
+                            "pattern": "Neplatný formát telefonního čísla"
+                        }
+                    },
+                    "regions": {
+                        "label": "Regiony",
+                        "placeholder": "Vyberte regiony",
+                        "validation": {
+                            "required": "Region je povinný"
+                        }
+                    },
+                    "roles": {
+                        "label": "Role",
+                        "placeholder": "Vyberte role",
+                        "validation": {
+                            "required": "Role je povinná"
+                        }
+                    }
+                }
+            }
+        }
+    },
+
+    "unit": {
+        "page": {
+            "general": {
+                "root": {
+                    "title": "Nastavení jednotek techniky",
+                    "manufacturer": {
+                        "title": "Výrobci",
+                        "addButton": "Přidat výrobce"
+                    },
+                    "equipmentType": {
+                        "title": "Typy zařízení",
+                        "addButton": "Přidat typ zařízení"
+                    }
+                }
+            },
+            "detail": {
+                "title": "Jednotky",
+                "notFound": "Jednotka nebyla nalezena",
+                "error": "Nepodařilo se načíst jednotku",
+                "document": {
+                    "modal": {
+                        "create": {
+                            "title": "Přidat dokument",
+                            "success": "Dokument byl úspěšně nahrán",
+                            "error": "Nepodařilo se nahrát dokument"
+                        },
+                        "form": {
+                            "sections": {
+                                "general": "Obecné informace",
+                                "document": "Dokument"
+                            },
+                            "fields": {
+                                "name": {
+                                    "label": "Název",
+                                    "placeholder": "Zadejte název dokumentu",
+                                    "validation": {
+                                        "required": "Název je povinný",
+                                        "max": "Název může mít maximálně {{max}} znaků"
+                                    }
+                                },
+                                "description": {
+                                    "label": "Popis",
+                                    "placeholder": "Zadejte popis",
+                                    "validation": {
+                                        "max": "Popis může mít maximálně {{max}} znaků"
+                                    }
+                                },
+                                "link": {
+                                    "label": "Odkaz",
+                                    "placeholder": "Zadejte odkaz na dokument"
+                                }
+                            },
+                            "validation": {
+                                "linkOrFileRequired": "Zadejte odkaz nebo nahrajte soubor"
+                            },
+                            "or": "Nebo"
+                        }
+                    },
+                    "table": {
+                        "header": {
+                            "title": "Dokumenty",
+                            "addButton": "Přidat dokument"
+                        },
+                        "columns": {
+                            "name": "Název",
+                            "description": "Popis",
+                            "type": "Typ",
+                            "size": "Velikost"
+                        }
+                    },
+                    "action": {
+                        "delete": {
+                            "confirmTitle": "Opravdu chcete smazat dokument {{name}}?",
+                            "confirmDescription": "Dokument bude smazán. Tuto akci nelze vrátit zpět.",
+                            "success": "Dokument {{name}} byl úspěšně smazán",
+                            "error": "Nepodařilo se smazat dokument {{name}}"
+                        }
+                    }
+                }
+            }
+        }
+    },
+
+    "forklift": {
+        "page": {
+            "root": {
+                "title": "Technika",
+                "header": {
+                    "title": "Technika",
+                    "addButton": "Přidat techniku"
+                }
+            },
+            "detail": {
+                "title": "Technika",
+                "notFound": "Technika nebyla nalezena",
+                "error": "Nepodařilo se načíst techniku",
+                "header": {
+                    "title": "Technika",
+                    "editButton": "Upravit techniku",
+                    "createServiceRequestButton": "Vytvořit servisní požadavek",
+                    "createEmergenceServiceRequestButton": "Vytvořit nouzový servisní požadavek",
+                    "deleteButton": "Smazat techniku"
+                },
+                "general": {
+                    "title": "Obecné informace",
+                    "serialNumber": "Sériové číslo",
+                    "model": "Model",
+                    "yearOfProduction": "Rok výroby",
+                    "description": "Popis"
+                },
+                "location": {
+                    "title": "Informace o umístění",
+                    "location": "Lokalita",
+                    "region": "Region",
+                    "company": "Společnost",
+                    "contract": "Smlouva"
+                },
+                "forklift": {
+                    "title": "Detaily techniky",
+                    "operatingHours": "Motohodiny",
+                    "manufacturer": "Výrobce",
+                    "equipmentType": "Typ zařízení"
+                },
+                "attachment": {
+                    "table": {
+                        "header": {
+                            "title": "Příslušenství",
+                            "action": {
+                                "add": {
+                                    "button": "Přidat příslušenství",
+                                    "success": "Příslušenství bylo úspěšně přidáno k technice {{serialNumber}}",
+                                    "error": "Nepodařilo se přidat příslušenství k technice {{serialNumber}}"
+                                }
+                            }
+                        }
+                    }
+                },
+                "history": {
+                    "table": {
+                        "header": {
+                            "title": "Historie"
+                        },
+                        "field": {
+                            "serialNumber": {
+                                "title": "Sériové číslo"
+                            },
+                            "model": {
+                                "title": "Model"
+                            },
+                            "yearOfProduction": {
+                                "title": "Rok výroby"
+                            },
+                            "manufacturer": {
+                                "title": "Výrobce"
+                            },
+                            "equipmentType": {
+                                "title": "Typ zařízení"
+                            },
+                            "operatingHours": {
+                                "title": "Motohodiny"
+                            },
+                            "description": {
+                                "title": "Popis"
+                            },
+                            "components": {
+                                "title": "Příslušenství"
+                            },
+                            "contract": {
+                                "title": "Smlouva",
+                                "description": "Smlouva"
+                            },
+                            "serviceRequest": {
+                                "title": "Servisní požadavek",
+                                "description": "Servisní požadavek"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "filter": {
+            "title": "Filtr",
+            "sections": {
+                "general": "Obecné informace",
+                "location": "Umístění techniky",
+                "forklift": "Detaily techniky"
+            },
+            "fields": {
+                "serialNumber": {
+                    "label": "Sériové číslo",
+                    "placeholder": "Sériové číslo obsahuje"
+                },
+                "model": {
+                    "label": "Model",
+                    "placeholder": "Model obsahuje"
+                },
+                "yearOfProduction": {
+                    "label": "Rok výroby",
+                    "min": {
+                        "placeholder": "Od roku"
+                    },
+                    "max": {
+                        "placeholder": "Do roku"
+                    }
+                },
+                "manufacturer": {
+                    "label": "Výrobce",
+                    "placeholder": "Vyberte výrobce"
+                },
+                "equipmentType": {
+                    "label": "Typ zařízení",
+                    "placeholder": "Vyberte typy zařízení"
+                },
+                "operatingHours": {
+                    "label": "Motohodiny",
+                    "min": {
+                        "placeholder": "Od motohodin"
+                    },
+                    "max": {
+                        "placeholder": "Do motohodin"
+                    }
+                },
+                "location": {
+                    "label": "Lokality",
+                    "placeholder": "Vyberte lokality"
+                },
+                "companies": {
+                    "label": "Společnosti",
+                    "placeholder": "Vyberte společnosti"
+                },
+                "regions": {
+                    "label": "Regiony",
+                    "placeholder": "Vyberte regiony"
+                }
+            },
+            "actions": {
+                "search": "Hledat",
+                "reset": "Resetovat"
+            }
+        },
+        "table": {
+            "columns": {
+                "serialNumber": "Sériové číslo",
+                "model": "Model",
+                "yearOfProduction": "Rok výroby",
+                "manufacturer": "Výrobce",
+                "equipmentType": "Typ zařízení",
+                "operatingHours": "Motohodiny",
+                "description": "Popis",
+                "location": "Lokalita",
+                "company": "Společnost",
+                "region": "Region",
+                "contract": "Kontrakt"
+            }
+        },
+        "modal": {
+            "create": {
+                "title": "Vytvořit techniku",
+                "success": "Technika {{serialNumber}} byla úspěšně vytvořena",
+                "error": "Nepodařilo se vytvořit techniku"
+            },
+            "update": {
+                "title": "Upravit techniku",
+                "success": "Technika {{serialNumber}} byla úspěšně upravena",
+                "error": "Nepodařilo se upravit techniku"
+            },
+            "select": {
+                "title": "Vybrat techniku",
+                "selectedTableTitle": "Vybraná technika",
+                "searchTableTitle": "Vyhledat techniku"
+            },
+            "form": {
+                "sections": {
+                    "general": "Obecné informace",
+                    "location": "Umístění & Smlouva",
+                    "forklift": "Detaily techniky"
+                },
+                "fields": {
+                    "serialNumber": {
+                        "label": "Sériové číslo",
+                        "placeholder": "Zadejte sériové číslo",
+                        "validation": {
+                            "required": "Sériové číslo je povinné",
+                            "max": "Sériové číslo může mít maximálně {{max}} znaků"
+                        }
+                    },
+                    "model": {
+                        "label": "Model",
+                        "placeholder": "Zadejte model",
+                        "validation": {
+                            "required": "Model je povinný",
+                            "max": "Model může mít maximálně {{max}} znaků"
+                        }
+                    },
+                    "yearOfProduction": {
+                        "label": "Rok výroby",
+                        "placeholder": "Zadejte rok výroby",
+                        "validation": {
+                            "required": "Rok výroby je povinný"
+                        }
+                    },
+                    "manufacturer": {
+                        "label": "Výrobce",
+                        "placeholder": "Vyberte výrobce",
+                        "validation": {
+                            "required": "Výrobce je povinný"
+                        }
+                    },
+                    "equipmentType": {
+                        "label": "Typ zařízení",
+                        "placeholder": "Vyberte typ zařízení",
+                        "validation": {
+                            "required": "Typ zařízení je povinný"
+                        }
+                    },
+                    "operatingHours": {
+                        "label": "Motohodiny",
+                        "placeholder": "Zadejte motohodiny",
+                        "validation": {
+                            "required": "Motohodiny jsou povinné"
+                        }
+                    },
+                    "description": {
+                        "label": "Popis",
+                        "placeholder": "Zadejte popis",
+                        "validation": {
+                            "max": "Popis může mít maximálně {{max}} znaků"
+                        }
+                    },
+                    "location": {
+                        "label": "Lokalita",
+                        "placeholder": "Vyberte lokalitu",
+                        "validation": {
+                            "required": "Lokalita je povinná"
+                        }
+                    },
+                    "contract": {
+                        "label": "Smlouva",
+                        "placeholder": "Vyberte smlouvu"
+                    }
+                }
+            }
+        },
+        "action": {
+            "delete": {
+                "confirmTitle": "Opravdu chcete smazat techniku {{serialNumber}}?",
+                "confirmDescription": "Technika bude označena jako smazaná. Všechny související objekty zůstanou, ale technika bude zobrazena jako smazaná.",
+                "success": "Technika {{serialNumber}} byla úspěšně smazána",
+                "error": "Nepodařilo se smazat techniku {{serialNumber}}"
+            }
+        }
+    },
+
+    "forkliftComponent": {
+        "page": {
+            "root": {
+                "title": "Příslušenství",
+                "header": {
+                    "title": "Příslušenství",
+                    "addButton": "Přidat příslušenství"
+                }
+            },
+            "detail": {
+                "title": "Příslušenství",
+                "notFound": "Příslušenství nebylo nalezeno",
+                "error": "Nepodařilo se načíst příslušenství",
+                "header": {
+                    "title": "Příslušenství",
+                    "editButton": "Upravit příslušenství",
+                    "createServiceRequestButton": "Vytvořit servisní požadavek",
+                    "createEmergenceServiceRequestButton": "Vytvořit nouzový servisní požadavek",
+                    "deleteButton": "Smazat příslušenství"
+                },
+                "general": {
+                    "title": "Obecné informace",
+                    "serialNumber": "Sériové číslo",
+                    "model": "Model",
+                    "yearOfProduction": "Rok výroby",
+                    "description": "Popis"
+                },
+                "location": {
+                    "title": "Informace o umístění",
+                    "location": "Lokalita",
+                    "region": "Region",
+                    "company": "Společnost",
+                    "contract": "Smlouva"
+                },
+                "forkliftComponent": {
+                    "title": "Detaily příslušenství",
+                    "manufacturer": "Výrobce",
+                    "equipmentType": "Typ zařízení"
+                },
+                "history": {
+                    "table": {
+                        "header": {
+                            "title": "Historie"
+                        },
+                        "field": {
+                            "serialNumber": {
+                                "title": "Sériové číslo"
+                            },
+                            "model": {
+                                "title": "Model"
+                            },
+                            "yearOfProduction": {
+                                "title": "Rok výroby"
+                            },
+                            "manufacturer": {
+                                "title": "Výrobce"
+                            },
+                            "equipmentType": {
+                                "title": "Typ zařízení"
+                            },
+                            "description": {
+                                "title": "Popis"
+                            },
+                            "contract": {
+                                "title": "Smlouva",
+                                "description": "Smlouva"
+                            },
+                            "serviceRequest": {
+                                "title": "Servisní požadavek",
+                                "description": "Servisní požadavek"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "filter": {
+            "title": "Filtr",
+            "sections": {
+                "general": "Obecné informace",
+                "location": "Umístění & Smlouva",
+                "attachment": "Detaily příslušenství"
+            },
+            "fields": {
+                "serialNumber": {
+                    "label": "Sériové číslo",
+                    "placeholder": "Sériové číslo obsahuje"
+                },
+                "model": {
+                    "label": "Model",
+                    "placeholder": "Model obsahuje"
+                },
+                "yearOfProduction": {
+                    "label": "Rok výroby",
+                    "min": {
+                        "placeholder": "Od roku"
+                    },
+                    "max": {
+                        "placeholder": "Do roku"
+                    }
+                },
+                "manufacturer": {
+                    "label": "Výrobce",
+                    "placeholder": "Vyberte výrobce"
+                },
+                "equipmentType": {
+                    "label": "Typ zařízení",
+                    "placeholder": "Vyberte typy zařízení"
+                },
+                "location": {
+                    "label": "Lokality",
+                    "placeholder": "Vyberte lokality"
+                },
+                "companies": {
+                    "label": "Společnosti",
+                    "placeholder": "Vyberte společnosti"
+                },
+                "regions": {
+                    "label": "Regiony",
+                    "placeholder": "Vyberte regiony"
+                }
+            },
+            "actions": {
+                "search": "Hledat",
+                "reset": "Resetovat"
+            }
+        },
+        "table": {
+            "columns": {
+                "serialNumber": "Sériové číslo",
+                "model": "Model",
+                "forklift": "Technika",
+                "yearOfProduction": "Rok výroby",
+                "manufacturer": "Výrobce",
+                "equipmentType": "Typ zařízení",
+                "description": "Popis",
+                "location": "Lokalita",
+                "company": "Společnost",
+                "region": "Region",
+                "contract": "Smlouva"
+            }
+        },
+        "modal": {
+            "create": {
+                "title": "Vytvořit příslušenství",
+                "success": "Příslušenství {{serialNumber}} bylo úspěšně vytvořeno",
+                "error": "Nepodařilo se vytvořit příslušenství"
+            },
+            "update": {
+                "title": "Upravit příslušenství",
+                "success": "Příslušenství {{serialNumber}} bylo úspěšně upraveno",
+                "error": "Nepodařilo se upravit příslušenství"
+            },
+            "select": {
+                "title": "Vybrat příslušenství",
+                "selectedTableTitle": "Vybrané příslušenství",
+                "searchTableTitle": "Vyhledat příslušenství"
+            },
+            "form": {
+                "sections": {
+                    "general": "Obecné informace",
+                    "product": "Detaily produktu"
+                },
+                "fields": {
+                    "serialNumber": {
+                        "label": "Sériové číslo",
+                        "placeholder": "Zadejte sériové číslo",
+                        "validation": {
+                            "required": "Sériové číslo je povinné",
+                            "max": "Sériové číslo může mít maximálně {{max}} znaků"
+                        }
+                    },
+                    "model": {
+                        "label": "Model",
+                        "placeholder": "Zadejte model",
+                        "validation": {
+                            "required": "Model je povinný",
+                            "max": "Model může mít maximálně {{max}} znaků"
+                        }
+                    },
+                    "yearOfProduction": {
+                        "label": "Rok výroby",
+                        "placeholder": "Zadejte rok výroby",
+                        "validation": {
+                            "required": "Rok výroby je povinný"
+                        }
+                    },
+                    "manufacturer": {
+                        "label": "Výrobce",
+                        "placeholder": "Vyberte výrobce",
+                        "validation": {
+                            "required": "Výrobce je povinný"
+                        }
+                    },
+                    "equipmentType": {
+                        "label": "Typ zařízení",
+                        "placeholder": "Vyberte typ zařízení",
+                        "validation": {
+                            "required": "Typ zařízení je povinný"
+                        }
+                    },
+                    "description": {
+                        "label": "Popis",
+                        "placeholder": "Zadejte popis",
+                        "validation": {
+                            "max": "Popis může mít maximálně {{max}} znaků"
+                        }
+                    },
+                    "location": {
+                        "label": "Lokalita",
+                        "placeholder": "Vyberte lokalitu",
+                        "validation": {
+                            "required": "Lokalita je povinná"
+                        }
+                    },
+                    "contract": {
+                        "label": "Smlouva",
+                        "placeholder": "Vyberte smlouvu"
+                    }
+                }
+            }
+        },
+        "action": {
+            "delete": {
+                "confirmTitle": "Opravdu chcete smazat příslušenství {{serialNumber}}?",
+                "confirmDescription": "Příslušenství bude označeno jako smazané. Všechny související objekty zůstanou, ale příslušenství bude zobrazeno jako smazané.",
+                "success": "Příslušenství {{serialNumber}} bylo úspěšně smazáno",
+                "error": "Nepodařilo se smazat příslušenství {{serialNumber}}"
+            }
+        }
+    },
+
+    "contactPerson": {
+        "page": {
+            "root": {
+                "title": "Kontaktní osoby",
+                "header": {
+                    "title": "Kontaktní osoby",
+                    "addButton": "Přidat kontaktní osobu"
+                }
+            },
+            "detail": {
+                "title": "Kontaktní osoby",
+                "notFound": "Kontaktní osoba nebyla nalezena",
+                "error": "Nepodařilo se načíst kontaktní osobu",
+                "header": {
+                    "title": "Kontaktní osoby",
+                    "editButton": "Upravit kontaktní osobu",
+                    "deleteButton": "Smazat kontaktní osobu"
+                },
+                "general": {
+                    "title": "Obecné informace",
+                    "fullName": "Jméno",
+                    "sex": "Pohlaví",
+                    "email": "E-mail",
+                    "phone": "Telefon"
+                },
+                "company": {
+                    "title": "Informace o společnosti",
+                    "company": "Společnost",
+                    "locations": "Lokality"
+                }
+            }
+        },
+        "table": {
+            "columns": {
+                "fullName": "Jméno",
+                "email": "E-mail",
+                "phone": "Telefon",
+                "sex": "Pohlaví",
+                "company": "Společnost",
+                "locations": "Lokality"
+            }
+        },
+        "filter": {
+            "title": "Filtr",
+            "sections": {
+                "general": "Obecné informace",
+                "contact": "Kontaktní informace",
+                "work": "Pracovní informace"
+            },
+            "fields": {
+                "fullName": {
+                    "label": "Jméno",
+                    "placeholder": "Jméno kontaktní osoby obsahuje"
+                },
+                "sex": {
+                    "label": "Pohlaví",
+                    "placeholder": "Vyberte pohlaví"
+                },
+                "email": {
+                    "label": "E-mail",
+                    "placeholder": "E-mail kontaktní osoby obsahuje"
+                },
+                "phone": {
+                    "label": "Telefon",
+                    "placeholder": "Telefon kontaktní osoby obsahuje"
+                },
+                "company": {
+                    "label": "Společnosti",
+                    "placeholder": "Vyberte společnosti"
+                },
+                "locations": {
+                    "label": "Lokality",
+                    "placeholder": "Vyberte lokality"
+                }
+            },
+            "actions": {
+                "search": "Vyhledat",
+                "reset": "Obnovit"
+            }
+        },
+        "modal": {
+            "create": {
+                "title": "Vytvořit kontaktní osobu",
+                "success": "Kontaktní osoba {{fullName}} byla úspěšně vytvořena",
+                "error": "Nepodařilo se vytvořit kontaktní osobu"
+            },
+            "update": {
+                "title": "Upravit kontaktní osobu",
+                "success": "Kontaktní osoba {{fullName}} byla úspěšně aktualizována",
+                "error": "Nepodařilo se aktualizovat kontaktní osobu"
+            },
+            "form": {
+                "sections": {
+                    "general": "Obecné informace",
+                    "contact": "Kontaktní informace",
+                    "work": "Pracovní informace"
+                },
+                "fields": {
+                    "firstName": {
+                        "label": "Jméno",
+                        "placeholder": "Jméno",
+                        "validation": {
+                            "required": "Jméno je povinné",
+                            "max": "Jméno nesmí překročit {{max}} znaků"
+                        }
+                    },
+                    "lastName": {
+                        "label": "Příjmení",
+                        "placeholder": "Příjmení",
+                        "validation": {
+                            "required": "Příjmení je povinné",
+                            "max": "Příjmení nesmí překročit {{max}} znaků"
+                        }
+                    },
+                    "middleName": {
+                        "label": "Prostřední jméno",
+                        "placeholder": "Prostřední jméno",
+                        "validation": {
+                            "max": "Prostřední jméno nesmí překročit {{max}} znaků"
+                        }
+                    },
+                    "sex": {
+                        "label": "Pohlaví",
+                        "placeholder": "Vyberte pohlaví",
+                        "validation": {
+                            "required": "Pohlaví je povinné"
+                        }
+                    },
+                    "email": {
+                        "label": "E-mail",
+                        "placeholder": "E-mailová adresa",
+                        "validation": {
+                            "required": "E-mail je povinný",
+                            "max": "E-mail nesmí překročit {{max}} znaků",
+                            "pattern": "Neplatný formát e-mailu"
+                        }
+                    },
+                    "phone": {
+                        "label": "Telefon",
+                        "placeholder": "Telefonní číslo",
+                        "validation": {
+                            "required": "Telefonní číslo je povinné",
+                            "max": "Telefonní číslo nesmí překročit {{max}} znaků",
+                            "pattern": "Neplatný formát telefonního čísla"
+                        }
+                    },
+                    "company": {
+                        "label": "Společnost",
+                        "placeholder": "Vyberte společnost",
+                        "validation": {
+                            "required": "Společnost je povinná"
+                        }
+                    },
+                    "locations": {
+                        "label": "Lokality",
+                        "placeholder": "Vyberte lokality"
+                    }
+                }
+            }
+        }
+    },
+
+    "region": {
+        "page": {
+            "root": {
+                "title": "Regiony",
+                "notFound": "Region nebyl nalezen",
+                "error": "Nepodařilo se načíst region",
+                "header": {
+                    "title": "Regiony",
+                    "addButton": "Přidat region"
+                }
+            },
+            "detail": {
+                "title": "Regiony",
+                "header": {
+                    "title": "Regiony",
+                    "editButton": "Upravit region",
+                    "deleteButton": "Smazat region"
+                },
+                "general": {
+                    "title": "Obecné informace",
+                    "name": "Název",
+                    "description": "Popis",
+                    "status": "Stav"
+                },
+                "worker": {
+                    "serviceCoordinator": {
+                        "title": "Servisní koordinátoři regionu"
+                    },
+                    "serviceManager": {
+                        "title": "Servisní manažeři regionu"
+                    }
+                },
+                "location": {
+                    "table": {
+                        "header": {
+                            "title": "Lokality regionu",
+                            "addButton": "Přidat lokalitu"
+                        }
+                    }
+                }
+            }
+        },
+        "table": {
+            "columns": {
+                "name": "Název",
+                "description": "Popis"
+            }
+        },
+        "modal": {
+            "create": {
+                "title": "Vytvořit region",
+                "success": "Region {{name}} byl úspěšně vytvořen",
+                "error": "Nepodařilo se vytvořit region"
+            },
+            "update": {
+                "title": "Upravit region",
+                "success": "Region {{name}} byl úspěšně aktualizován",
+                "error": "Nepodařilo se aktualizovat region"
+            },
+            "form": {
+                "fields": {
+                    "name": {
+                        "label": "Název",
+                        "placeholder": "Název regionu",
+                        "validation": {
+                            "required": "Název je povinný",
+                            "max": "Název nesmí překročit {{max}} znaků"
+                        }
+                    },
+                    "description": {
+                        "label": "Popis",
+                        "placeholder": "Popis regionu",
+                        "validation": {
+                            "max": "Popis nesmí překročit {{max}} znaků"
+                        }
+                    }
+                }
+            }
+        },
+        "action": {
+            "delete": {
+                "confirmTitle": "Opravdu chcete smazat region {{name}}?",
+                "confirmDescription": "Region bude označen jako smazaný. Všechny objekty propojené s tímto regionem zůstanou, ale region se bude zobrazovat jako smazaný.",
+                "success": "Region {{name}} byl úspěšně smazán",
+                "error": "Nepodařilo se smazat region {{name}}"
+            }
+        }
+    },
+
+    "location": {
+        "page": {
+            "root": {
+                "title": "Lokality",
+                "header": {
+                    "title": "Lokality",
+                    "addButton": "Přidat lokalitu"
+                }
+            },
+            "detail": {
+                "title": "Lokality",
+                "notFound": "Lokalita nebyla nalezena",
+                "error": "Nepodařilo se načíst lokalitu",
+                "header": {
+                    "title": "Lokality",
+                    "editButton": "Upravit lokalitu",
+                    "deleteButton": "Smazat lokalitu"
+                },
+                "general": {
+                    "title": "Obecné informace",
+                    "name": "Název",
+                    "region": "Region",
+                    "company": "Společnost",
+                    "address": "Adresa",
+                    "description": "Popis",
+                    "status": "Stav"
+                },
+                "contactPerson": {
+                    "table": {
+                        "header": {
+                            "title": "Kontaktní osoby lokality",
+                            "addButton": "Přidat kontaktní osobu"
+                        }
+                    }
+                }
+            }
+        },
+        "table": {
+            "columns": {
+                "name": "Název",
+                "region": "Region",
+                "address": "Adresa",
+                "company": "Společnost",
+                "description": "Popis"
+            }
+        },
+        "filter": {
+            "title": "Filtr",
+            "fields": {
+                "name": {
+                    "label": "Název",
+                    "placeholder": "Název lokality obsahuje"
+                },
+                "address": {
+                    "label": "Adresa",
+                    "placeholder": "Adresa lokality obsahuje"
+                },
+                "regions": {
+                    "label": "Regiony",
+                    "placeholder": "Vyberte regiony"
+                },
+                "companies": {
+                    "label": "Společnosti",
+                    "placeholder": "Vyberte společnosti"
+                }
+            },
+            "actions": {
+                "search": "Vyhledat",
+                "reset": "Obnovit"
+            }
+        },
+        "modal": {
+            "create": {
+                "title": "Vytvořit lokalitu",
+                "success": "Lokalita {{name}} byla úspěšně vytvořena",
+                "error": "Nepodařilo se vytvořit lokalitu"
+            },
+            "update": {
+                "title": "Upravit lokalitu",
+                "success": "Lokalita {{name}} byla úspěšně aktualizována",
+                "error": "Nepodařilo se aktualizovat lokalitu"
+            },
+            "select": {
+                "title": "Vybrat lokality",
+                "selectedTableTitle": "Vybrané lokality",
+                "searchTableTitle": "Vyhledat lokality"
+            },
+            "form": {
+                "fields": {
+                    "name": {
+                        "label": "Název",
+                        "placeholder": "Název lokality",
+                        "validation": {
+                            "required": "Název je povinný",
+                            "max": "Název nesmí překročit {{max}} znaků"
+                        }
+                    },
+                    "address": {
+                        "label": "Adresa",
+                        "placeholder": "Adresa lokality",
+                        "validation": {
+                            "max": "Adresa nesmí překročit {{max}} znaků"
+                        }
+                    },
+                    "region": {
+                        "label": "Region",
+                        "placeholder": "Region lokality",
+                        "validation": {
+                            "required": "Region je povinný"
+                        }
+                    },
+                    "company": {
+                        "label": "Společnost",
+                        "placeholder": "Vyberte společnost",
+                        "validation": {
+                            "required": "Společnost je povinná"
+                        }
+                    },
+                    "description": {
+                        "label": "Popis",
+                        "placeholder": "Popis lokality",
+                        "validation": {
+                            "max": "Popis nesmí překročit {{max}} znaků"
+                        }
+                    }
+                }
+            }
+        },
+        "action": {
+            "delete": {
+                "confirmTitle": "Opravdu chcete smazat lokalitu {{name}}?",
+                "confirmDescription": "Lokalita bude označena jako smazaná. Všechny objekty propojené s touto lokalitou zůstanou, ale lokalita se bude zobrazovat jako smazaná.",
+                "success": "Lokalita {{name}} byla úspěšně smazána",
+                "error": "Nepodařilo se smazat lokalitu {{name}}"
+            }
+        }
+    },
+
+    "manufacturer": {
+        "table": {
+            "columns": {
+                "name": "Název",
+                "unitType": "Typ jednotky",
+                "description": "Popis"
+            }
+        },
+        "modal": {
+            "create": {
+                "title": "Vytvořit výrobce",
+                "success": "Výrobce {{name}} byl úspěšně vytvořen",
+                "error": "Nepodařilo se vytvořit výrobce"
+            },
+            "update": {
+                "title": "Upravit výrobce",
+                "success": "Výrobce {{name}} byl úspěšně aktualizován",
+                "error": "Nepodařilo se aktualizovat výrobce"
+            },
+            "form": {
+                "fields": {
+                    "name": {
+                        "label": "Název",
+                        "placeholder": "Název výrobce",
+                        "validation": {
+                            "required": "Název je povinný",
+                            "max": "Název nesmí překročit {{max}} znaků"
+                        }
+                    },
+                    "unitType": {
+                        "label": "Typ jednotky",
+                        "placeholder": "Vyberte typ jednotky",
+                        "validation": {
+                            "required": "Typ jednotky je povinný"
+                        }
+                    },
+                    "description": {
+                        "label": "Popis",
+                        "placeholder": "Popis výrobce",
+                        "validation": {
+                            "max": "Popis nesmí překročit {{max}} znaků"
+                        }
+                    }
+                }
+            }
+        },
+        "action": {
+            "delete": {
+                "confirmTitle": "Opravdu chcete smazat výrobce {{name}}?",
+                "confirmDescription": "Výrobce bude označen jako smazaný. Všechny objekty propojené s tímto výrobcem zůstanou, ale výrobce se bude zobrazovat jako smazaný.",
+                "success": "Výrobce {{name}} byl úspěšně smazán",
+                "error": "Nepodařilo se smazat výrobce {{name}}"
+            }
+        }
+    },
+
+    "equipmentType": {
+        "table": {
+            "columns": {
+                "name": "Název",
+                "unitType": "Typ jednotky",
+                "description": "Popis"
+            }
+        },
+        "modal": {
+            "create": {
+                "title": "Vytvořit typ zařízení",
+                "success": "Typ zařízení {{name}} byl úspěšně vytvořen",
+                "error": "Nepodařilo se vytvořit typ zařízení"
+            },
+            "update": {
+                "title": "Upravit typ zařízení",
+                "success": "Typ zařízení {{name}} byl úspěšně aktualizován",
+                "error": "Nepodařilo se aktualizovat typ zařízení"
+            },
+            "form": {
+                "fields": {
+                    "names": {
+                        "title": "Názvy",
+                        "label": "Název",
+                        "placeholder": "Název typu zařízení",
+                        "validation": {
+                            "required": "Název je povinný",
+                            "max": "Název nesmí překročit {{max}} znaků"
+                        }
+                    },
+                    "unitType": {
+                        "label": "Typ jednotky",
+                        "placeholder": "Vyberte typ jednotky",
+                        "validation": {
+                            "required": "Typ jednotky je povinný"
+                        }
+                    },
+                    "descriptions": {
+                        "title": "Popisy",
+                        "label": "Popis",
+                        "placeholder": "Popis typu zařízení",
+                        "validation": {
+                            "max": "Popis nesmí překročit {{max}} znaků"
+                        }
+                    }
+                }
+            }
+        },
+        "action": {
+            "delete": {
+                "confirmTitle": "Opravdu chcete smazat typ zařízení {{name}}?",
+                "confirmDescription": "Typ zařízení bude označen jako smazaný. Všechny objekty propojené s tímto typem zařízení zůstanou, ale typ zařízení se bude zobrazovat jako smazaný.",
+                "success": "Typ zařízení {{name}} byl úspěšně smazán",
+                "error": "Nepodařilo se smazat typ zařízení {{name}}"
+            }
+        }
+    },
+
+    "serviceRequestStatus": {
+        "table": {
+            "columns": {
+                "name": "Název",
+                "statusGroup": "Skupina stavu",
+                "description": "Popis",
+                "defaultFlag": "Výchozí stav",
+                "emergencyFlag": "Nouzový stav"
+            },
+            "defaultFlag": {
+                "checkbox": {
+                    "hint": "Nastavit tento stav jako výchozí pro nové servisní požadavky. Předchozí výchozí stav bude nahrazen.",
+                    "success": "Výchozí stav byl změněn na {{name}}",
+                    "error": "Nepodařilo se změnit výchozí stav"
+                }
+            },
+            "emergencyFlag": {
+                "checkbox": {
+                    "hint": "Nastavit tento stav jako výchozí pro nouzové servisní požadavky. Předchozí nouzový stav bude nahrazen.",
+                    "success": "Nouzový stav byl změněn na {{name}}",
+                    "error": "Nepodařilo se změnit nouzový stav"
+                }
+            }
+        },
+        "modal": {
+            "create": {
+                "title": "Vytvořit stav servisního požadavku",
+                "success": "Stav servisního požadavku {{name}} byl úspěšně vytvořen",
+                "error": "Nepodařilo se vytvořit stav servisního požadavku"
+            },
+            "update": {
+                "title": "Upravit stav servisního požadavku",
+                "success": "Stav servisního požadavku {{name}} byl úspěšně upraven",
+                "error": "Nepodařilo se upravit stav servisního požadavku"
+            },
+            "form": {
+                "fields": {
+                    "names": {
+                        "title": "Název",
+                        "label": "Název",
+                        "placeholder": "Zadejte název stavu"
+                    },
+                    "descriptions": {
+                        "title": "Popis",
+                        "label": "Popis",
+                        "placeholder": "Zadejte popis"
+                    },
+                    "statusGroup": {
+                        "label": "Skupina stavu",
+                        "placeholder": "Vyberte skupinu stavu",
+                        "validation": {
+                            "required": "Skupina stavu je povinná"
+                        }
+                    },
+                    "defaultFlag": {
+                        "label": "Výchozí stav"
+                    },
+                    "emergencyFlag": {
+                        "label": "Nouzový stav"
+                    }
+                },
+                "defaultFlag": {
+                    "placeholder": "Použít jako výchozí stav",
+                    "hint": "Nastavit tento stav jako výchozí pro nové servisní požadavky. Předchozí výchozí stav bude nahrazen."
+                },
+                "emergencyFlag": {
+                    "placeholder": "Použít jako nouzový stav",
+                    "hint": "Nastavit tento stav jako výchozí pro nouzové servisní požadavky. Předchozí nouzový stav bude nahrazen."
+                }
+            }
+        },
+        "action": {
+            "delete": {
+                "confirmTitle": "Opravdu chcete smazat stav servisního požadavku {{name}}?",
+                "confirmDescription": "Stav servisního požadavku bude označen jako smazaný. Všechny související objekty zůstanou, ale stav bude zobrazen jako smazaný.",
+                "success": "Stav servisního požadavku {{name}} byl úspěšně smazán",
+                "error": "Nepodařilo se smazat stav servisního požadavku {{name}}"
+            }
+        }
+    },
+
+    "serviceRequestType": {
+        "table": {
+            "columns": {
+                "name": "Název",
+                "statusGroup": "Skupina stavu",
+                "description": "Popis",
+                "emergencyFlag": "Nouzový typ"
+            },
+            "emergencyFlag": {
+                "checkbox": {
+                    "hint": "Nastavit tento typ jako výchozí pro nouzové servisní požadavky. Předchozí nouzový typ bude nahrazen.",
+                    "success": "Nouzový typ byl změněn na {{name}}",
+                    "error": "Nepodařilo se změnit nouzový typ"
+                }
+            }
+        },
+        "modal": {
+            "create": {
+                "title": "Vytvořit typ servisního požadavku",
+                "success": "Typ servisního požadavku {{name}} byl úspěšně vytvořen",
+                "error": "Nepodařilo se vytvořit typ servisního požadavku"
+            },
+            "update": {
+                "title": "Upravit typ servisního požadavku",
+                "success": "Typ servisního požadavku {{name}} byl úspěšně upraven",
+                "error": "Nepodařilo se upravit typ servisního požadavku"
+            },
+            "form": {
+                "fields": {
+                    "names": {
+                        "title": "Název",
+                        "label": "Název",
+                        "placeholder": "Zadejte název typu"
+                    },
+                    "descriptions": {
+                        "title": "Popis",
+                        "label": "Popis",
+                        "placeholder": "Zadejte popis"
+                    },
+                    "statusGroup": {
+                        "label": "Skupina stavu",
+                        "placeholder": "Vyberte skupinu stavu",
+                        "validation": {
+                            "required": "Skupina stavu je povinná"
+                        }
+                    },
+                    "emergencyFlag": {
+                        "label": "Nouzový typ"
+                    }
+                },
+                "emergencyFlag": {
+                    "placeholder": "Použít jako nouzový typ",
+                    "hint": "Nastavit tento typ jako výchozí pro nouzové servisní požadavky. Předchozí nouzový typ bude nahrazen."
+                }
+            }
+        },
+        "action": {
+            "delete": {
+                "confirmTitle": "Opravdu chcete smazat typ servisního požadavku {{name}}?",
+                "confirmDescription": "Typ servisního požadavku bude označen jako smazaný. Všechny související objekty zůstanou, ale typ bude zobrazen jako smazaný.",
+                "success": "Typ servisního požadavku {{name}} byl úspěšně smazán",
+                "error": "Nepodařilo se smazat typ servisního požadavku {{name}}"
+            }
+        }
+    },
+
+    "history": {
+        "table": {
+            "columns": {
+                "title": "Akce",
+                "description": "Popis",
+                "createdAt": "Datum & Čas vytvoření",
+                "createdByUser": "Vytvořil"
+            }
+        }
+    },
+
+    "fileUpload": {
+        "uploadHint": "Klikněte nebo přetáhněte {{type}} do této oblasti pro nahrání",
+        "invalidFileType": "Jsou povoleny pouze {{type}} typu: {{fileTypes}}",
+        "types": {
+            "image": "obrázek",
+            "images": "obrázky",
+            "file": "soubor",
+            "files": "soubory"
+        }
+    },
+
+    "avatar": {
+        "updateButton": "Aktualizovat avatar",
+        "deleteButton": "Smazat avatar",
+        "upload": {
+            "title": "Nahrát obrázek avatara",
+            "success": "Avatar byl úspěšně nahrán",
+            "error": "Nepodařilo se nahrát avatar"
+        },
+        "delete": {
+            "confirm": "Opravdu chcete smazat avatar?",
+            "success": "Avatar byl úspěšně smazán",
+            "error": "Nepodařilo se smazat avatar"
+        }
+    },
+
+    "table": {
+        "pagination": {
+            "total_one": "{{from}}-{{to}} z {{count}} položky",
+            "total_few": "{{from}}-{{to}} z {{count}} položek",
+            "total_other": "{{from}}-{{to}} z {{count}} položek"
+        }
+    },
+
+    "input": {
+        "translation": {
+            "text": {
+                "warning": {
+                    "title": "Překlady",
+                    "description": "Hodnota v angličtině je povinná a bude použita jako výchozí, pokud překlad chybí."
+                }
+            },
+            "textArea": {
+                "warning": {
+                    "title": "Překlady",
+                    "description": "Hodnota v angličtině není povinná, ale bude použita, pokud překlad pro jiný jazyk chybí."
+                }
+            }
+        }
+    },
+
+    "routing": {
+        "errors": {
+            "userLoadFailed": "Nepodařilo se načíst uživatele",
+            "pageNotFound": "Stránka nenalezena"
+        }
+    },
+
+    "pagePath": {
+        "users": {
+            "title": "Uživatelé",
+            "settings": {
+                "title": "Nastavení profilu"
+            }
+        },
+        "communications": {
+            "title": "Komunikace",
+            "chats": {
+                "title": "Chaty"
+            }
+        },
+        "service": {
+            "title": "Servis",
+            "requests": {
+                "title": "Servisní požadavky"
+            },
+            "workers": {
+                "title": "Servisní pracovníci"
+            }
+        },
+        "forklifts": {
+            "title": "Technika",
+            "attachments": {
+                "title": "Příslušenství"
+            }
+        },
+        "companies": {
+            "title": "Společnosti",
+            "contactPeople": {
+                "title": "Kontaktní osoby"
+            },
+            "contracts": {
+                "title": "Smlouvy"
+            }
+        },
+        "regions": {
+            "title": "Regiony"
+        },
+        "locations": {
+            "title": "Lokality"
+        },
+        "settings": {
+            "title": "Nastavení",
+            "units": {
+                "title": "Jednotky techniky"
+            },
+            "requests": {
+                "title": "Nastavení požadavků"
+            }
+        }
+    },
+
+    "noData": "Žádná data",
+
+    "errorHandler": {
+        "connectionError": "Chyba připojení"
+    },
+
+    "errors": {
+        "ROOT-SREQ-001": "Servisní požadavek s ID #{{id}} neexistuje",
+        "ROOT-SREQ-002": "Pro uzavření <request/> musí být skupina stavu <statusGroupSuccess/> nebo <statusGroupCanceled/>, ale aktuálně je <currentStatus/> se skupinou stavu <currentStatusGroup/>.",
+        "ROOT-SREQ-003": "Servisní požadavek nelze vytvořit pro jednotku <unit/> typu <type/>"
+    }
+}

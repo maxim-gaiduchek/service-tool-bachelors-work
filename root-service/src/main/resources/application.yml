@@ -1,0 +1,19 @@
+spring:
+  config:
+    import:
+      - classpath:common-services.yml
+      - classpath:common-security.yml
+      - classpath:common-amqp-services.yml
+      - classpath:common-document-services.yml
+
+  jpa:
+    properties:
+      hibernate:
+        default_schema: public
+
+  flyway:
+    schemas: public
+
+server:
+  servlet:
+    context-path: /root

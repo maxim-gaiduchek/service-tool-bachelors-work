@@ -1,0 +1,134 @@
+import { TableProps } from 'antd';
+import { PATHS } from 'app/router';
+import dayjs from 'features/dates';
+import {
+    ServiceRequestDto,
+    ServiceRequestTableColumnsActionButtons,
+} from 'features/domain/service-request';
+import { ServiceRequestStatusBadge } from 'features/domain/service-request-status';
+import { ServiceRequestTypeBadge } from 'features/domain/service-request-type';
+import { UnitsLinksCol } from 'features/domain/unit';
+import { UserBadge } from 'features/domain/user';
+import { useTranslation } from 'react-i18next';
+
+import {
+    ColumnConfig,
+    useTableColumns,
+    UseTableColumnsParams,
+} from 'components/tables';
+import { LinkText } from 'components/text';
+
+interface UseServiceRequestsTableColumnsHook extends Pick<
+    UseTableColumnsParams<ServiceRequestDto>,
+    'sortBy' | 'sortDirection' | 'excludeSorter'
+> {
+    showActions?: boolean;
+}
+
+export const useServiceRequestsTableColumns = ({
+    showActions = true,
+    ...props
+}: UseServiceRequestsTableColumnsHook = {}): TableProps<ServiceRequestDto>['columns'] => {
+    const { t } = useTranslation();
+    const ns = 'serviceRequest.table';
+
+    const actionsColumn: ColumnConfig<ServiceRequestDto> = {
+        key: 'actions',
+        title: false,
+        align: 'center',
+        fixed: 'end',
+        render: (serviceRequest) => (
+            <ServiceRequestTableColumnsActionButtons
+                serviceRequest={serviceRequest}
+            />
+        ),
+    };
+
+    return useTableColumns<ServiceRequestDto>({
+        ns,
+        columns: [
+            {
+                key: 'id',
+                dataIndex: 'id',
+                minWidth: 70,
+                fixed: 'start',
+                render: (id) => (
+                    <LinkText to={PATHS.SERVICE.REQUESTS.DETAIL(id)}>
+                        {id}
+                    </LinkText>
+                ),
+                sortKey: 'id',
+            },
+            {
+                key: 'createdAt',
+                dataIndex: 'createdAt',
+                render: (createdAt) => dayjs(createdAt).format('L LT'),
+                sortKey: 'createdAt',
+            },
+            {
+                key: 'requestType',
+                dataIndex: 'requestType',
+                render: (requestType) => (
+                    <ServiceRequestTypeBadge type={requestType} />
+                ),
+                sortKey: 'requestType',
+            },
+            {
+                key: 'requestStatus',
+                dataIndex: 'requestStatus',
+                render: (requestStatus) => (
+                    <ServiceRequestStatusBadge status={requestStatus} />
+                ),
+                sortKey: 'requestType',
+            },
+            {
+                key: 'createdByContactPerson',
+                dataIndex: 'createdByContactPerson',
+                render: (createdByContactPerson) => (
+                    <UserBadge user={createdByContactPerson} />
+                ),
+                sortKey: 'createdByContactPerson',
+            },
+            {
+                key: 'units',
+                dataIndex: 'units',
+                render: (units) => <UnitsLinksCol units={units} />,
+                sortKey: 'unit',
+            },
+            {
+                key: 'issueDescription',
+                title: t(`${ns}.columns.issueDescription`),
+                dataIndex: 'issueDescription',
+                width: 300,
+            },
+            {
+                key: 'preferredExecutionDateTime',
+                render: (
+                    _,
+                    { preferredExecutionDate, preferredExecutionTime },
+                ) => {
+                    if (!preferredExecutionDate && !preferredExecutionTime) {
+                        return null;
+                    }
+                    if (preferredExecutionDate && preferredExecutionTime) {
+                        return dayjs(
+                            `${preferredExecutionDate} ${preferredExecutionTime}`,
+                            'YYYY-MM-DD HH:mm',
+                        ).format('L LT');
+                    }
+                    return dayjs(preferredExecutionDate, 'YYYY-MM-DD').format(
+                        'L',
+                    );
+                },
+                sortKey: 'preferredExecutionDateTime',
+            },
+            {
+                key: 'resultComment',
+                dataIndex: 'resultComment',
+                width: 300,
+            },
+            ...(showActions ? [actionsColumn] : []),
+        ],
+        ...props,
+    });
+};
