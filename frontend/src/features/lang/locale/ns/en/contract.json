@@ -1,0 +1,230 @@
+{
+    "name_one": "Contract",
+    "nameLower_one": "contract",
+    "name_other": "Contracts",
+    "nameLower_other": "contracts",
+
+    "page": {
+        "root": {
+            "title": "Contracts",
+            "header": {
+                "title": "Contracts",
+                "addButton": "Add contract"
+            }
+        },
+        "detail": {
+            "title": "Contracts",
+            "header": {
+                "title": "Contract #{{id}}",
+                "editButton": "Edit contract"
+            },
+            "general": {
+                "title": "General information",
+                "company": "Company",
+                "ownershipType": "Ownership type",
+                "contractStartDate": "Contract start date",
+                "contractEndDate": "Contract end date",
+                "description": "Description"
+            },
+            "truck": {
+                "table": {
+                    "header": {
+                        "title": "Trucks",
+                        "add": {
+                            "button": "Add truck",
+                            "success": "Trucks have been successfully added to contract #{{id}}",
+                            "error": "Failed to add trucks to contract"
+                        }
+                    }
+                }
+            },
+            "attachment": {
+                "table": {
+                    "header": {
+                        "title": "Attachments",
+                        "add": {
+                            "button": "Add attachment",
+                            "success": "Attachments have been successfully added to contract #{{id}}",
+                            "error": "Failed to add attachments to contract"
+                        }
+                    }
+                }
+            },
+            "history": {
+                "table": {
+                    "header": {
+                        "title": "History"
+                    },
+                    "field": {
+                        "id": {
+                            "title": "ID"
+                        },
+                        "createdAt": {
+                            "title": "Created at"
+                        },
+                        "ownershipType": {
+                            "title": "Ownership type"
+                        },
+                        "contractStartDate": {
+                            "title": "Contract start date"
+                        },
+                        "contractEndDate": {
+                            "title": "Contract end date"
+                        },
+                        "description": {
+                            "title": "Description"
+                        },
+                        "company": {
+                            "title": "Company"
+                        },
+                        "units": {
+                            "title": "Units"
+                        }
+                    }
+                }
+            }
+        }
+    },
+
+    "table": {
+        "columns": {
+            "id": "ID",
+            "company": "Company",
+            "unit": "Unit",
+            "location": "Location",
+            "region": "Region",
+            "ownershipType": "Ownership type",
+            "contractStartDate": "Start date",
+            "contractEndDate": "End date",
+            "description": "Description"
+        }
+    },
+
+    "filter": {
+        "title": "Filter",
+        "sections": {
+            "contact": "Contact information",
+            "contract": "Contract information"
+        },
+        "fields": {
+            "company": {
+                "label": "Company",
+                "placeholder": "Select companies"
+            },
+            "location": {
+                "label": "Location",
+                "placeholder": "Select locations"
+            },
+            "region": {
+                "label": "Region",
+                "placeholder": "Select regions"
+            },
+            "ownershipType": {
+                "label": "Ownership type",
+                "placeholder": "Select ownership types"
+            },
+            "contractStartDate": {
+                "label": "Start date",
+                "min": {
+                    "placeholder": "From date"
+                },
+                "max": {
+                    "placeholder": "To date"
+                }
+            },
+            "contractEndDate": {
+                "label": "End date",
+                "min": {
+                    "placeholder": "From date"
+                },
+                "max": {
+                    "placeholder": "To date"
+                }
+            }
+        },
+        "actions": {
+            "search": "Search",
+            "reset": "Reset"
+        }
+    },
+
+    "modal": {
+        "create": {
+            "title": "Create contract",
+            "success": "Contract #{{id}} has been created successfully",
+            "error": "Failed to create contract"
+        },
+        "update": {
+            "title": "Update contract",
+            "success": "Contract #{{id}} has been updated successfully",
+            "error": "Failed to update contract"
+        },
+        "form": {
+            "fields": {
+                "unit": {
+                    "label": "Unit",
+                    "validation": {
+                        "required": "Unit is required"
+                    }
+                },
+                "forklift": {
+                    "placeholder": "Select truck"
+                },
+                "forkliftComponent": {
+                    "placeholder": "Select attachment"
+                },
+                "company": {
+                    "label": "Company",
+                    "placeholder": "Select company",
+                    "validation": {
+                        "required": "Company is required"
+                    }
+                },
+                "location": {
+                    "label": "Location",
+                    "placeholder": "Select location",
+                    "validation": {
+                        "required": "Location is required"
+                    }
+                },
+                "ownershipType": {
+                    "label": "Ownership type",
+                    "placeholder": "Select ownership type",
+                    "validation": {
+                        "required": "Ownership type is required"
+                    }
+                },
+                "contractStartDate": {
+                    "label": "Start date",
+                    "placeholder": "Select start date",
+                    "validation": {
+                        "required": "Start date is required"
+                    }
+                },
+                "contractEndDate": {
+                    "label": "End date",
+                    "placeholder": "Select end date"
+                },
+                "description": {
+                    "label": "Description",
+                    "placeholder": "Enter description",
+                    "validation": {
+                        "max": "Description must be at most {{max}} characters long"
+                    }
+                }
+            }
+        }
+    },
+
+    "text": {
+        "link": {
+            "ended": "Ended"
+        }
+    },
+
+    "unitOwnershipType": {
+        "RENTAL": "Rental",
+        "SALE": "Sale",
+        "RENTAL_WITH_BUYOUT": "Rental with buyout"
+    }
+}

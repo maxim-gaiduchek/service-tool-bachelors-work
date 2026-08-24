@@ -15,6 +15,7 @@ import { useTranslation } from 'react-i18next';
 
 import { StretchedFlex } from 'components/containers';
 import {
+    areEntitiesEqual,
     UseEntityTableSelectModalProps,
     UseEntityTableSelectModalResult,
 } from 'components/inputs';
@@ -43,7 +44,9 @@ export const useForkliftTableSelectModal = ({
         });
 
     useEffect(() => {
-        setSelectedForklifts(values);
+        setSelectedForklifts((prev) =>
+            areEntitiesEqual(prev, values) ? prev : values,
+        );
     }, [values]);
 
     useEffect(() => {

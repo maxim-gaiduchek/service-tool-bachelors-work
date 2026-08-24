@@ -1,6 +1,7 @@
 import React, { type PropsWithChildren, useEffect } from 'react';
 
 import {
+    keepPreviousData,
     MutationCache,
     QueryCache,
     QueryClient,
@@ -33,16 +34,19 @@ const queryClient = new QueryClient({
     }),
     defaultOptions: {
         queries: {
-            staleTime: 5 * 60 * 1000, // 5 * 60 * 1000
+            staleTime: 5 * 60 * 1000,
+            placeholderData: keepPreviousData,
         },
     },
 });
 
 const Provider: React.FC<PropsWithChildren> = ({ children }) => {
     const { notification } = useApp();
+
     useEffect(() => {
         notificationInstance = notification;
     }, [notification]);
+
     return (
         <QueryClientProvider client={queryClient}>
             {children}

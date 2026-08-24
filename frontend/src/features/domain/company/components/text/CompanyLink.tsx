@@ -3,9 +3,12 @@ import React from 'react';
 import { PATHS } from 'app/router';
 import { CompanyDto } from 'features/domain/company';
 
-import { LinkText } from 'components/text';
+import { LinkText, LinkTextProps } from 'components/text';
 
-export interface CompanyLinkProps {
+export interface CompanyLinkProps extends Omit<
+    LinkTextProps,
+    'deleted' | 'to'
+> {
     company: CompanyDto;
 }
 

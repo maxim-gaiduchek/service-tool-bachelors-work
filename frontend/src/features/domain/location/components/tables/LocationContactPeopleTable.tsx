@@ -10,7 +10,7 @@ import { usePagination, useSorting } from 'features/search';
 
 import { StretchedFlex } from 'components/containers';
 
-import { LocationContactPeopleTableHeader } from './headers/LocationContactPeopleTableHeader';
+import { LocationContactPeopleTableHeader } from './headers';
 
 interface LocationContactPeopleTableProps {
     location: LocationDto;

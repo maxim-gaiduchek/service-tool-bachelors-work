@@ -1,5 +1,8 @@
 package ust.servicetool.service.chats.domain.message.service;
 
+import org.springframework.web.multipart.MultipartFile;
+import ust.servicetool.common.services.document.domain.event.minio.dto.MinioEventDto;
+import ust.servicetool.common.services.document.domain.event.minio.dto.MinioEventRecordDto;
 import ust.servicetool.service.chats.domain.chat.ChatHistoryType;
 import ust.servicetool.service.chats.domain.message.Message;
 import ust.servicetool.service.chats.domain.message.dto.MessageDto;
@@ -43,4 +46,8 @@ public interface MessageService {
     void delete(MessageDto messageDto);
 
     void delete(UUID id);
+
+    Message uploadDocument(UUID id, MultipartFile file);
+
+    Message setMessageDocumentProcessedAndSend(MinioEventDto event, MinioEventRecordDto eventRecord);
 }

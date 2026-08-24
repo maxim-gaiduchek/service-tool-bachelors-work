@@ -7,6 +7,8 @@ import {
     CompanyPage,
     ContactPeoplePage,
     ContactPersonPage,
+    ContractPage,
+    ContractsPage,
     ForkliftComponentPage,
     ForkliftComponentsPage,
     ForkliftPage,
@@ -143,13 +145,13 @@ export const Routing = () => {
                             />
                         </Route>
 
-                        {/*<Route path="contracts">
+                        <Route path="contracts">
                             <Route index element={<ContractsPage />} />
                             <Route
                                 path=":contractId"
                                 element={<ContractPage />}
                             />
-                        </Route>*/}
+                        </Route>
                     </Route>
 
                     <Route path="units">

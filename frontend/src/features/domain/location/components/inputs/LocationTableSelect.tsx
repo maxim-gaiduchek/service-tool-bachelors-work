@@ -1,6 +1,7 @@
 import React from 'react';
 
 import { EnvironmentOutlined } from '@ant-design/icons';
+import { UseEntitiesQueryByIds } from 'features/api';
 import {
     LocationDto,
     useLocationsQuery,
@@ -12,7 +13,6 @@ import {
     EntityTableSelectMultipleProps,
     EntityTableSelectProps,
     EntityTableSelectSingleProps,
-    UseEntitiesQueryByIds,
 } from 'components/inputs';
 import { DeletedStatus } from 'components/text';
 

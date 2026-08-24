@@ -1,0 +1,141 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  width: 420px;
+  max-width: 100%;
+  margin-top: 6px;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.item {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 6px;
+}
+
+/*
+ * Ant Design Image consists of:
+ *
+ * .ant-image
+ *   └── img.ant-image-img
+ *
+ * Both need to fill the grid item.
+ */
+
+.item :global(.ant-image) {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.item :global(.ant-image-img) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/*
+ * Single image:
+ *
+ * The actual size and aspect ratio are provided
+ * by the component through inline styles based
+ * on the original image dimensions.
+ */
+
+.single {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+}
+
+.single .item {
+  width: 100%;
+  max-width: 420px;
+  max-height: 420px;
+  aspect-ratio: auto;
+}
+
+.single .item :global(.ant-image) {
+  width: 100%;
+  height: 100%;
+}
+
+.single .item :global(.ant-image-img) {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/*
+ * Last image alone in a row.
+ *
+ * It occupies all three grid columns.
+ */
+
+.last {
+  grid-column: 1 / -1;
+  aspect-ratio: 3 / 1;
+  max-height: 180px;
+}
+
+.last :global(.ant-image) {
+  width: 100%;
+  height: 100%;
+}
+
+.last :global(.ant-image-img) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/*
+ * Upload progress overlay.
+ */
+
+.uploadOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: var(--ant-color-bg-mask);
+}
+
+/*
+ * Placeholder displayed while the image itself
+ * is being loaded.
+ */
+
+.imagePlaceholder {
+  position: absolute;
+  inset: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: var(--ant-color-bg-mask);
+}
+
+/*
+ * Keep the Image element in the layout while
+ * hiding it until the actual image is loaded.
+ */
+
+.imageLoading {
+  visibility: hidden;
+}
+
+.imageLoaded {
+  visibility: visible;
+}

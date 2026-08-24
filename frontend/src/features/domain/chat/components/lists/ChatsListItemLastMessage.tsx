@@ -1,8 +1,10 @@
 import React from 'react';
 
 import { Typography } from 'antd';
-import { ChatDto } from 'features/domain/chat';
 import { useTranslation } from 'react-i18next';
+
+import { ChatDto } from 'features/domain/chat';
+import { useUserName } from 'features/domain/user';
 
 interface ChatsListItemLastMessageProps {
     chat: ChatDto;
@@ -10,19 +12,46 @@ interface ChatsListItemLastMessageProps {
 
 export const ChatsListItemLastMessage: React.FC<
     ChatsListItemLastMessageProps
-> = ({ chat }) => {
-    const { t } = useTranslation();
-    const ns = 'chat.page.root.list.item.lastMessage';
+> = ({ chat: { unread, lastMessage, type } }) => {
+    const { t } = useTranslation('chats', {
+        keyPrefix: 'page.root.list.item.lastMessage',
+    });
 
-    // TODO refactor later
-    const { unread, lastMessage } = chat;
+    const { firstName, lastName } = lastMessage?.sender.user ?? {};
+    const userName = useUserName({ firstName, lastName });
+
+    const attachmentsCount = lastMessage?.documentsCount ?? 0;
+
+    const attachments = attachmentsCount
+        ? t('attachments', { count: attachmentsCount })
+        : '';
+
+    const messageText = lastMessage?.content ?? '';
+
+    let messageContent;
+
+    if (attachments && messageText) {
+        messageContent = `${attachments} - ${messageText}`;
+    } else if (attachments) {
+        messageContent = attachments;
+    } else if (messageText) {
+        messageContent = messageText;
+    } else {
+        messageContent = t('noMessages');
+    }
+
+    const senderPrefix =
+        lastMessage && userName && type !== 'PRIVATE' ? `${userName}: ` : '';
+
+    const content = `${senderPrefix}${messageContent}`;
+
     return (
         <Typography.Text
             type={unread ? undefined : 'secondary'}
             ellipsis
             style={{ fontSize: 13 }}
         >
-            {lastMessage?.content ?? t(`${ns}.noMessages`)}
+            {content}
         </Typography.Text>
     );
 };

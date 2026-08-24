@@ -1,0 +1,27 @@
+.container {
+  width: 100%;
+  min-width: 0;
+  padding: 16px;
+  overflow-x: auto;
+  overflow-y: hidden;
+
+  background: var(--ant-color-bg-container);
+  border-top: 1px solid var(--ant-color-border);
+
+  scrollbar-width: thin;
+}
+
+.upload {
+  display: inline-block;
+  width: max-content;
+}
+
+.upload :global(.ant-upload-list-picture-card) {
+  display: flex;
+  flex-wrap: nowrap;
+  width: max-content;
+}
+
+.upload :global(.ant-upload-list-item-container) {
+  flex: 0 0 auto;
+}

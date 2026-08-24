@@ -72,7 +72,7 @@ export const ForkliftsTable: React.FC<ForkliftsTableProps> = ({
             columns={columns}
             data={data ?? forkliftsPage?.forklifts}
             loading={forkliftsLoading}
-            pagination={paginationConfig}
+            pagination={paginationConfig?.config}
             onChange={(_, __, sorter) => {
                 sortingConfig?.handleSorterChange(sorter);
             }}

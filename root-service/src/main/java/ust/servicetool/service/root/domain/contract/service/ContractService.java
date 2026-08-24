@@ -19,5 +19,7 @@ public interface ContractService {
 
     Contract update(Long id, ContractDto contractDto);
 
+    Contract updateUnits(Long id, ContractDto contractDto);
+
     Contract endContract(Long id);
 }

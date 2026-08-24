@@ -1,7 +1,5 @@
 import React from 'react';
-import { StretchedFlex } from 'components/containers';
 
-import { ForkliftAttachmentsTableHeader } from './headers';
 import { ForkliftDto } from 'features/domain/forklift';
 import {
     ForkliftComponentsSortVariant,
@@ -9,6 +7,10 @@ import {
     useForkliftComponentFiltering,
 } from 'features/domain/forklift-component';
 import { usePagination, useSorting } from 'features/search';
+
+import { StretchedFlex } from 'components/containers';
+
+import { ForkliftAttachmentsTableHeader } from './headers';
 
 interface ForkliftAttachmentsTableProps {
     forklift: ForkliftDto;

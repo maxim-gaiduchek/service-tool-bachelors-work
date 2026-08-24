@@ -1,11 +1,14 @@
 import React from 'react';
 
 import { Badge, Card, Col, Row, Space, theme, Typography } from 'antd';
+
+import { CenteredLayout } from 'components/layout';
+
 import dayjs from 'features/dates';
 
-import { ChatsListItemLastMessage } from './ChatsListItemLastMessage';
 import { ChatAvatar, ChatDto, ChatTitle } from 'features/domain/chat';
-import { CenteredLayout } from 'components/layout';
+
+import { ChatsListItemLastMessage } from './ChatsListItemLastMessage';
 
 interface ChatsListItemProps {
     chat: ChatDto;
@@ -58,9 +61,14 @@ export const ChatsListItem: React.FC<ChatsListItemProps> = ({
                 wrap={false}
                 style={{ padding: 12 }}
             >
-                <Col flex="50px">
+                <Col flex="85px">
                     <CenteredLayout>
-                        <ChatAvatar chat={chat} />
+                        <ChatAvatar
+                            chat={chat}
+                            avatarGroupProps={{
+                                max: { popover: { open: false } },
+                            }}
+                        />
                     </CenteredLayout>
                 </Col>
 
@@ -91,7 +99,7 @@ export const ChatsListItem: React.FC<ChatsListItemProps> = ({
                                 whiteSpace: 'nowrap',
                             }}
                         >
-                            {formatTime(lastMessage?.createdAt)}
+                            {formatTime(lastMessage?.processedAt)}
                         </Typography.Text>
 
                         {unread ? (

@@ -11,6 +11,7 @@ import lombok.Setter;
 import lombok.experimental.SuperBuilder;
 
 import java.time.LocalDate;
+import java.util.List;
 
 @NoArgsConstructor
 @AllArgsConstructor
@@ -23,7 +24,7 @@ public class ContractHistoryDto implements BaseEntityHistoryDto {
     private UnitOwnershipType ownershipType;
     private LocalDate contractStartDate;
     private LocalDate contractEndDate;
-    private UnitBaseInfoDto unit;
+    private List<UnitBaseInfoDto> units;
     private BaseInfoDto company;
     private BaseInfoDto location;
 }

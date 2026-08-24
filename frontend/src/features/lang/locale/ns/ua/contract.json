@@ -1,0 +1,230 @@
+{
+    "name_one": "Контракт",
+    "nameLower_one": "контракт",
+    "name_other": "Контракти",
+    "nameLower_other": "контракти",
+
+    "page": {
+        "root": {
+            "title": "Контракти",
+            "header": {
+                "title": "Контракти",
+                "addButton": "Додати контракт"
+            }
+        },
+        "detail": {
+            "title": "Контракти",
+            "header": {
+                "title": "Контракт #{{id}}",
+                "editButton": "Редагувати контракт"
+            },
+            "general": {
+                "title": "Загальна інформація",
+                "company": "Компанія",
+                "ownershipType": "Тип власності",
+                "contractStartDate": "Дата початку контракту",
+                "contractEndDate": "Дата завершення контракту",
+                "description": "Опис"
+            },
+            "truck": {
+                "table": {
+                    "header": {
+                        "title": "Техніка",
+                        "add": {
+                            "button": "Додати техніку",
+                            "success": "Техніку успішно додано до контракту #{{id}}",
+                            "error": "Не вдалося додати техніку до контракту"
+                        }
+                    }
+                }
+            },
+            "attachment": {
+                "table": {
+                    "header": {
+                        "title": "Обладнання",
+                        "add": {
+                            "button": "Додати обладнання",
+                            "success": "Обладнання успішно додано до контракту #{{id}}",
+                            "error": "Не вдалося додати обладнання до контракту"
+                        }
+                    }
+                }
+            },
+            "history": {
+                "table": {
+                    "header": {
+                        "title": "Історія"
+                    },
+                    "field": {
+                        "id": {
+                            "title": "ID"
+                        },
+                        "createdAt": {
+                            "title": "Дата створення"
+                        },
+                        "ownershipType": {
+                            "title": "Тип власності"
+                        },
+                        "contractStartDate": {
+                            "title": "Дата початку контракту"
+                        },
+                        "contractEndDate": {
+                            "title": "Дата завершення контракту"
+                        },
+                        "description": {
+                            "title": "Опис"
+                        },
+                        "company": {
+                            "title": "Компанія"
+                        },
+                        "units": {
+                            "title": "Одиниці обладнання"
+                        }
+                    }
+                }
+            }
+        }
+    },
+
+    "table": {
+        "columns": {
+            "id": "ID",
+            "company": "Компанія",
+            "unit": "Техніка",
+            "location": "Локація",
+            "region": "Регіон",
+            "ownershipType": "Тип володіння",
+            "contractStartDate": "Дата початку",
+            "contractEndDate": "Дата завершення",
+            "description": "Опис"
+        }
+    },
+
+    "filter": {
+        "title": "Фільтр",
+        "sections": {
+            "contact": "Контактна інформація",
+            "contract": "Інформація про контракт"
+        },
+        "fields": {
+            "company": {
+                "label": "Компанія",
+                "placeholder": "Оберіть компанії"
+            },
+            "location": {
+                "label": "Локація",
+                "placeholder": "Оберіть локації"
+            },
+            "region": {
+                "label": "Регіон",
+                "placeholder": "Оберіть регіони"
+            },
+            "ownershipType": {
+                "label": "Тип володіння",
+                "placeholder": "Оберіть типи володіння"
+            },
+            "contractStartDate": {
+                "label": "Дата початку",
+                "min": {
+                    "placeholder": "Від дати"
+                },
+                "max": {
+                    "placeholder": "До дати"
+                }
+            },
+            "contractEndDate": {
+                "label": "Дата завершення",
+                "min": {
+                    "placeholder": "Від дати"
+                },
+                "max": {
+                    "placeholder": "До дати"
+                }
+            }
+        },
+        "actions": {
+            "search": "Пошук",
+            "reset": "Скинути"
+        }
+    },
+
+    "modal": {
+        "create": {
+            "title": "Створити контракт",
+            "success": "Контракт #{{id}} успішно створено",
+            "error": "Не вдалося створити контракт"
+        },
+        "update": {
+            "title": "Оновити контракт",
+            "success": "Контракт #{{id}} успішно оновлено",
+            "error": "Не вдалося оновити контракт"
+        },
+        "form": {
+            "fields": {
+                "unit": {
+                    "label": "Техніка",
+                    "validation": {
+                        "required": "Техніка обов’язкова"
+                    }
+                },
+                "forklift": {
+                    "placeholder": "Оберіть техніку"
+                },
+                "forkliftComponent": {
+                    "placeholder": "Оберіть обладнання"
+                },
+                "company": {
+                    "label": "Компанія",
+                    "placeholder": "Оберіть компанію",
+                    "validation": {
+                        "required": "Компанія обов’язкова"
+                    }
+                },
+                "location": {
+                    "label": "Локація",
+                    "placeholder": "Оберіть локацію",
+                    "validation": {
+                        "required": "Локація обов’язкова"
+                    }
+                },
+                "ownershipType": {
+                    "label": "Тип володіння",
+                    "placeholder": "Оберіть тип володіння",
+                    "validation": {
+                        "required": "Тип володіння обов’язковий"
+                    }
+                },
+                "contractStartDate": {
+                    "label": "Дата початку",
+                    "placeholder": "Оберіть дату початку",
+                    "validation": {
+                        "required": "Дата початку обов’язкова"
+                    }
+                },
+                "contractEndDate": {
+                    "label": "Дата завершення",
+                    "placeholder": "Оберіть дату завершення"
+                },
+                "description": {
+                    "label": "Опис",
+                    "placeholder": "Введіть опис",
+                    "validation": {
+                        "max": "Опис має містити не більше {{max}} символів"
+                    }
+                }
+            }
+        }
+    },
+
+    "text": {
+        "link": {
+            "ended": "Завершено"
+        }
+    },
+
+    "unitOwnershipType": {
+        "RENTAL": "Оренда",
+        "SALE": "Продаж",
+        "RENTAL_WITH_BUYOUT": "Оренда з викупом"
+    }
+}

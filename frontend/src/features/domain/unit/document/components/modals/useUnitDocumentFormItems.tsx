@@ -9,7 +9,7 @@ import { Divider, FormInstance, Input } from 'antd';
 import { useTranslation } from 'react-i18next';
 
 import { Form, FormProps, NamePath } from 'components/forms';
-import { CustomFileUpload, LinkInput } from 'components/inputs';
+import { CustomFileUploadDragger, LinkInput } from 'components/inputs';
 
 interface UseUnitDocumentFormItemsProps<T> {
     form: FormInstance<T>;
@@ -154,7 +154,7 @@ export const useUnitDocumentFormItems = <T,>({
                                     },
                                 ],
                                 children: (
-                                    <CustomFileUpload disabled={!!linkWatch} />
+                                    <CustomFileUploadDragger disabled={!!linkWatch} />
                                 ),
                             },
                         ],

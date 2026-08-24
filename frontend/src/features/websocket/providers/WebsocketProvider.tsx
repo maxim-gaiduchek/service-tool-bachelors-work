@@ -8,11 +8,12 @@ import React, {
 } from 'react';
 
 import { Client, Frame, IMessage, StompSubscription } from '@stomp/stompjs';
-import { API } from 'features/api';
-import { useAuthentication } from 'features/auth';
 import SockJS from 'sockjs-client';
 
 import { createContext } from 'utils/create-context';
+
+import { API } from 'features/api';
+import { useAuthentication } from 'features/auth';
 
 export type WebsocketUpdateHandler<TMessage = unknown> = (
     message: TMessage,
@@ -50,16 +51,6 @@ const [useWebsocket, WebsocketProvider] = createContext<WebsocketContextValue>({
     contextDebugName: 'useWebsocket',
 });
 
-const getWsUrl = () => {
-    const base = API.CHATS_WEBSOCKET;
-
-    if (base.startsWith('http')) {
-        return base;
-    }
-
-    return `${window.location.origin}${base}`;
-};
-
 const Provider: React.FC<PropsWithChildren> = ({ children }) => {
     const { accessToken } = useAuthentication();
 
@@ -89,7 +80,9 @@ const Provider: React.FC<PropsWithChildren> = ({ children }) => {
             heartbeatIncoming: 10000,
             heartbeatOutgoing: 10000,
             debug: (message) => {
-                console.log('[STOMP]', message);
+                if (import.meta.env.DEV) {
+                    console.log('[STOMP]', message);
+                }
             },
             onConnect: () => {
                 destinationsRef.current.forEach(
@@ -108,10 +101,12 @@ const Provider: React.FC<PropsWithChildren> = ({ children }) => {
                                         },
                                     );
                                 } catch (error) {
-                                    console.error(
-                                        `Failed to parse websocket message for destination ${destination}`,
-                                        error,
-                                    );
+                                    if (import.meta.env.DEV) {
+                                        console.error(
+                                            `Failed to parse websocket message for destination ${destination}`,
+                                            error,
+                                        );
+                                    }
                                 }
                             },
                             getAuthorizationHeader(),
@@ -127,8 +122,10 @@ const Provider: React.FC<PropsWithChildren> = ({ children }) => {
                 setIsLoading(false);
             },
             onStompError: (frame: Frame) => {
-                console.error('[STOMP ERROR]', frame.headers.message);
-                console.error('[STOMP ERROR BODY]', frame.body);
+                if (import.meta.env.DEV) {
+                    console.error('[STOMP ERROR]', frame.headers.message);
+                    console.error('[STOMP ERROR BODY]', frame.body);
+                }
             },
             onWebSocketClose: () => {
                 setIsConnected(false);
@@ -138,7 +135,9 @@ const Provider: React.FC<PropsWithChildren> = ({ children }) => {
                 });
             },
             onWebSocketError: (event: Event) => {
+                if (import.meta.env.DEV) {
                 console.error('[WS ERROR]', event);
+                }
             },
         });
         clientRef.current = client;
@@ -192,10 +191,12 @@ const Provider: React.FC<PropsWithChildren> = ({ children }) => {
                             listener(parsedBody, message);
                         });
                     } catch (error) {
-                        console.error(
-                            `Failed to parse websocket message for destination ${destination}`,
-                            error,
-                        );
+                        if (import.meta.env.DEV) {
+                            console.error(
+                                `Failed to parse websocket message for destination ${destination}`,
+                                error,
+                            );
+                        }
                     }
                 },
                 getAuthorizationHeader(),
@@ -259,7 +260,7 @@ const Provider: React.FC<PropsWithChildren> = ({ children }) => {
             headers?: Record<string, string>,
         ) => {
             const client = clientRef.current;
-            if (!client || !client.connected) {
+            if (!client?.connected) {
                 console.warn(
                     `Cannot publish to ${destination}: websocket is not connected`,
                 );
@@ -279,13 +280,13 @@ const Provider: React.FC<PropsWithChildren> = ({ children }) => {
 
     useEffect(() => {
         if (!accessToken) {
-            void disconnect();
+            disconnect();
             return;
         }
         connect();
 
         return () => {
-            void disconnect();
+            disconnect();
         };
     }, [accessToken, connect, disconnect]);
 
@@ -302,7 +303,7 @@ const Provider: React.FC<PropsWithChildren> = ({ children }) => {
             return;
         }
         if (client.connected) {
-            void disconnect().then(() => {
+            disconnect().then(() => {
                 connect();
             });
         }

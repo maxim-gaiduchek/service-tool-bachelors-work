@@ -1,0 +1,138 @@
+{
+    "name_one": "Chat",
+    "name_other": "Chats",
+    "nameLower_one": "chat",
+    "nameLower_other": "chats",
+    "nameWithId": "Chat #{{id}}",
+    "nameLowerWithId": "chat #{{id}}",
+    "id": "#{{id}}",
+
+    "type": {
+        "GROUP": {
+            "value": "Group",
+            "name": "Group chat"
+        },
+        "PRIVATE": {
+            "value": "Private",
+            "name": "Private chat"
+        },
+        "SERVICE_REQUEST": {
+            "value": "Service request",
+            "name": "Service request chat"
+        }
+    },
+
+    "page": {
+        "root": {
+            "title": "Chats",
+            "list": {
+                "header": {
+                    "search": {
+                        "placeholder": "Search chats"
+                    },
+                    "tabs": {
+                        "allChats": {
+                            "label": "All"
+                        },
+                        "privateChats": {
+                            "label": "Private"
+                        },
+                        "groupChats": {
+                            "label": "Group"
+                        },
+                        "serviceRequestChats": {
+                            "label": "Service requests"
+                        },
+                        "closedChats": {
+                            "label": "Closed"
+                        }
+                    }
+                },
+                "item": {
+                    "title": {
+                        "request": "Request",
+                        "requestShort": "Request #{{id}}",
+                        "chatType": "Chat {{type}}",
+                        "userWithId": "User #{{id}}"
+                    },
+                    "lastMessage": {
+                        "attachments_one": "{{count}} attachment",
+                        "attachments_other": "{{count}} attachments",
+                        "noMessages": "No messages"
+                    }
+                },
+                "noChats": "No chats"
+            },
+            "message": {
+                "container": {
+                    "chooseChat": "Choose a chat to start messaging",
+                    "chatCreated": "Chat created",
+                    "newMessages": "New messages"
+                },
+                "item": {
+                    "edited": "edited",
+                    "editedAt": "Edited {{editedAtDate}} at {{editedAtTime}}",
+                    "menu": {
+                        "actions": {
+                            "copy": {
+                                "title": "Copy",
+                                "success": "Message copied",
+                                "error": "Failed to copy message"
+                            },
+                            "edit": {
+                                "title": "Edit",
+                                "success": "Message edited",
+                                "error": "Failed to edit message"
+                            },
+                            "delete": {
+                                "title": "Delete",
+                                "confirm": "Delete message",
+                                "cancel": "Cancel",
+                                "success": "Message deleted",
+                                "error": "Failed to delete message"
+                            }
+                        }
+                    }
+                },
+                "input": {
+                    "placeholder": "Type a message (Enter to send, Shift + Enter for a new line)",
+                    "error": "Failed to send message",
+                    "attachment": {
+                        "button": {
+                            "dropdown": {
+                                "images": {
+                                    "label": "Add images"
+                                },
+                                "files": {
+                                    "label": "Add files"
+                                }
+                            }
+                        },
+                        "overlay": {
+                            "images": {
+                                "label": "Drop images here",
+                                "description_one": "Up to {{count}} image",
+                                "description_other": "Up to {{count}} images"
+                            },
+                            "files": {
+                                "label": "Drop files here",
+                                "description_one": "Up to {{count}} file",
+                                "description_other": "Up to {{count}} files"
+                            }
+                        }
+                    }
+                }
+            },
+            "errors": {
+                "connectionFailed": "Failed to connect to chats"
+            }
+        }
+    },
+
+    "date": {
+        "today": "Today",
+        "todayLower": "today",
+        "yesterday": "Yesterday",
+        "yesterdayLower": "yesterday"
+    }
+}

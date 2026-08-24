@@ -1,0 +1,146 @@
+{
+    "name_one": "Чат",
+    "name_other": "Чати",
+    "nameLower_one": "чат",
+    "nameLower_other": "чати",
+    "nameWithId_one": "Чат #{{id}}",
+    "nameWithId_other": "Чати #{{id}}",
+    "nameLowerWithId_one": "чат #{{id}}",
+    "nameLowerWithId_other": "чати #{{id}}",
+    "id": "#{{id}}",
+
+    "type": {
+        "GROUP": {
+            "value": "Груповий",
+            "name": "Груповий чат"
+        },
+        "PRIVATE": {
+            "value": "Приватний",
+            "name": "Приватний чат"
+        },
+        "SERVICE_REQUEST": {
+            "value": "Сервісна заявка",
+            "name": "Чат сервісної заявки"
+        }
+    },
+
+    "page": {
+        "root": {
+            "title": "Чати",
+            "list": {
+                "header": {
+                    "search": {
+                        "placeholder": "Пошук чатів"
+                    },
+                    "tabs": {
+                        "allChats": {
+                            "label": "Усі"
+                        },
+                        "privateChats": {
+                            "label": "Приватні"
+                        },
+                        "groupChats": {
+                            "label": "Групові"
+                        },
+                        "serviceRequestChats": {
+                            "label": "Сервісні заявки"
+                        },
+                        "closedChats": {
+                            "label": "Закриті"
+                        }
+                    }
+                },
+                "item": {
+                    "title": {
+                        "request": "Заявка",
+                        "requestShort": "Заявка #{{id}}",
+                        "chatType": "Чат {{type}}",
+                        "userWithId": "Користувач #{{id}}"
+                    },
+                    "lastMessage": {
+                        "attachments_one": "{{count}} вкладення",
+                        "attachments_few": "{{count}} вкладення",
+                        "attachments_many": "{{count}} вкладень",
+                        "attachments_other": "{{count}} вкладення",
+                        "noMessages": "Немає повідомлень"
+                    }
+                },
+                "noChats": "Немає чатів"
+            },
+            "message": {
+                "container": {
+                    "chooseChat": "Оберіть чат, щоб почати спілкування",
+                    "chatCreated": "Створено чат",
+                    "newMessages": "Нові повідомлення"
+                },
+                "item": {
+                    "edited": "змінено",
+                    "editedAt": "Змінено {{editedAtDate}} о {{editedAtTime}}",
+                    "menu": {
+                        "actions": {
+                            "copy": {
+                                "title": "Копіювати",
+                                "success": "Повідомлення скопійовано",
+                                "error": "Не вдалося скопіювати повідомлення"
+                            },
+                            "edit": {
+                                "title": "Редагувати",
+                                "success": "Повідомлення відредаговано",
+                                "error": "Не вдалося відредагувати повідомлення"
+                            },
+                            "delete": {
+                                "title": "Видалити",
+                                "confirm": "Видалити повідомлення",
+                                "cancel": "Скасувати",
+                                "success": "Повідомлення видалено",
+                                "error": "Не вдалося видалити повідомлення"
+                            }
+                        }
+                    }
+                },
+                "input": {
+                    "placeholder": "Введіть повідомлення (Enter — надіслати, Shift + Enter — новий рядок)",
+                    "error": "Не вдалося надіслати повідомлення",
+                    "attachment": {
+                        "button": {
+                            "dropdown": {
+                                "images": {
+                                    "label": "Додати зображення"
+                                },
+                                "files": {
+                                    "label": "Додати файли"
+                                }
+                            }
+                        },
+                        "overlay": {
+                            "images": {
+                                "label": "Перетягніть сюди зображення",
+                                "description_one": "До {{count}} зображення",
+                                "description_few": "До {{count}} зображень",
+                                "description_many": "До {{count}} зображень",
+                                "description_other": "До {{count}} зображення"
+                            },
+                            "files": {
+                                "label": "Перетягніть сюди файли",
+                                "description_one": "До {{count}} файлу",
+                                "description_few": "До {{count}} файлів",
+                                "description_many": "До {{count}} файлів",
+                                "description_other": "До {{count}} файлу"
+                            }
+                        }
+                    }
+                }
+            },
+            "errors": {
+                "connectionFailed": "Не вдалося підключитися до чатів"
+            }
+        }
+    },
+
+    "date": {
+        "today": "Сьогодні",
+        "todayLower": "сьогодні",
+        "yesterday": "Вчора",
+        "yesterdayLower": "вчора"
+    }
+}

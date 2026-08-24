@@ -1,4 +1,6 @@
 export * from './ForkliftComponentLink';
 export * from './ForkliftComponentGeneralInfoCard';
-export * from 'features/domain/forklift-component/components/containers/ForkliftComponentLocationDetailsCard';
+export * from './ForkliftComponentLocationDetailsCard';
 export * from './ForkliftComponentDetailsCard';
+export * from './ForkliftComponentForkliftInfoCard';
+export * from './ForkliftComponentContractInfoCard';

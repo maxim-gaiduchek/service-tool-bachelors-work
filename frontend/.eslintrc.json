@@ -74,9 +74,25 @@
                     [
                         "^(auth|api|components|layouts|pages|routes|errors|utils|hooks)(/.*|$)"
                     ],
+                    ["^components(/.*|$)"],
+                    ["^features/(?!domain(?:/|$))"],
+                    ["^features/domain(/.*|$)"],
+                    ["^pages(/.*|$)"],
+                    ["^hooks(/.*|$)"],
+                    ["^styles(/.*|$)"],
+                    ["^utils(/.*|$)"],
                     ["^\\.\\.(?!/?$)", "^\\.\\./?$"],
                     ["^\\./(?=.*/)(?!/?$)", "^\\.(?!/?$)", "^\\./?$"],
-                    ["^.+\\.css$"]
+                    ["^.+\\.(css|scss)$"]
+                ]
+            }
+        ],
+        "import/no-extraneous-dependencies": [
+            "error",
+            {
+                "devDependencies": [
+                    "**/vite.config.{js,ts}",
+                    "**/*.config.{js,ts}"
                 ]
             }
         ]

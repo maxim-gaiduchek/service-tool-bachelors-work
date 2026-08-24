@@ -1,6 +1,7 @@
 import { TableProps } from 'antd';
 import { PATHS } from 'app/router';
 import { CompanyLink } from 'features/domain/company';
+import { ContractLink } from 'features/domain/contract';
 import { EquipmentTypeBadge } from 'features/domain/equipment-type';
 import {
     ForkliftDto,
@@ -15,7 +16,7 @@ import {
     useTableColumns,
     UseTableColumnsParams,
 } from 'components/tables';
-import { LinkText } from 'components/text';
+import { LinkText, NoData } from 'components/text';
 
 interface UseForkliftsTableColumnsHook extends Pick<
     UseTableColumnsParams<ForkliftDto>,
@@ -98,26 +99,17 @@ export const useForkliftsTableColumns = ({
                 render: ({ region }) => <RegionLink region={region} />,
                 sortKey: 'region',
             },
-            /* {
+            {
                 key: 'contract',
                 dataIndex: 'contract',
                 render: (contract) =>
                     contract ? (
-                        <LinkText
-                            to={PATHS.COMPANIES.CONTRACTS.DETAIL(contract.id)}
-                        >
-                            #{contract.id}
-                        </LinkText>
+                        <ContractLink contract={contract} />
                     ) : (
                         <NoData />
                     ),
-                sorter: true,
-                sortOrder:
-                    sortBy === 'contract' && sortDirection
-                        ? toAntSortDirectionMap[sortDirection]
-                        : undefined,
                 sortKey: 'contract',
-            }, */ // TODO
+            },
             {
                 key: 'yearOfProduction',
                 dataIndex: 'yearOfProduction',

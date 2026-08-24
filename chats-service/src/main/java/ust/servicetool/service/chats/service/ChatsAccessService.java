@@ -18,6 +18,8 @@ public interface ChatsAccessService extends AccessService {
 
     boolean hasAccessToChat(Chat chat, Principal principal);
 
+    boolean hasAccessToChatByMessage(UUID messageId);
+
     boolean hasAccessToChatByMessage(UUID messageId, Principal principal);
 
     boolean isAuthorizedUserPresentInServiceRequest(Long serviceRequestId);

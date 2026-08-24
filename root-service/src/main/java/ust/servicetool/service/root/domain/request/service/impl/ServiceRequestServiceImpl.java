@@ -9,7 +9,6 @@ import ust.servicetool.common.services.domain.BaseEntity;
 import ust.servicetool.common.services.domain.request.dto.ServiceRequestUsersDto;
 import ust.servicetool.common.services.exception.EntityNotFoundException;
 import ust.servicetool.common.services.exception.ValidationException;
-import ust.servicetool.service.root.domain.contract.service.ContractService;
 import ust.servicetool.service.root.domain.exception.mapper.ErrorParamMapper;
 import ust.servicetool.service.root.domain.general.ServiceRequestStatus;
 import ust.servicetool.service.root.domain.general.ServiceRequestStatusGroup;
@@ -61,7 +60,6 @@ public class ServiceRequestServiceImpl implements ServiceRequestService {
     private final ContactPersonService contactPersonService;
     private final HistoryService historyService;
     private final AuthorizedUserService authorizedUserService;
-    private final ContractService contractService;
     private final WorkerService workerService;
     private final ChatsService chatsService;
 

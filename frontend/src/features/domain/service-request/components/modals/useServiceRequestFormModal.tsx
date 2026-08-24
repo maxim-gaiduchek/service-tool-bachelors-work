@@ -1,5 +1,9 @@
 import { useServiceRequestFormItems } from 'features/domain/service-request';
-import { toTypeToUnitsMap, UnitDto } from 'features/domain/unit';
+import {
+    toTypeToUnitsMap,
+    UnitBaseInfoDto,
+    UnitDto,
+} from 'features/domain/unit';
 
 import {
     Form,
@@ -10,12 +14,12 @@ import {
 } from 'components/forms';
 
 interface ExpectedServiceRequestDto {
-    units?: UnitDto[];
+    units?: (UnitDto | UnitBaseInfoDto)[];
 }
 
 type ServiceRequestFormParams<T extends ExpectedServiceRequestDto> = T & {
-    forklift?: UnitDto;
-    forkliftComponent?: UnitDto;
+    forklift?: UnitDto | UnitBaseInfoDto;
+    forkliftComponent?: UnitDto | UnitBaseInfoDto;
 };
 
 export const useServiceRequestFormModal = <

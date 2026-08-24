@@ -11,8 +11,8 @@ export type ForkliftComponentFilteringConfig =
 export const useForkliftComponentFiltering = ({
     mapper,
     ...filteringParams
-}: UseFilteringProps<ForkliftComponentsSearchParams> = {}) => {
-    return useFiltering({
+}: UseFilteringProps<ForkliftComponentsSearchParams> = {}) =>
+    useFiltering({
         ...filteringParams,
         mapper: (searchParams) => {
             if (mapper) {
@@ -39,7 +39,10 @@ export const useForkliftComponentFiltering = ({
                 equipmentTypeIds: searchParams
                     .getAll('manufacturerIds')
                     .map(Number),
+                contractIds: searchParams.getAll('contractIds').map(Number),
+                companyIds: searchParams.getAll('companyIds').map(Number),
+                locationIds: searchParams.getAll('locationIds').map(Number),
+                regionIds: searchParams.getAll('regionIds').map(Number),
             };
         },
     });
-};

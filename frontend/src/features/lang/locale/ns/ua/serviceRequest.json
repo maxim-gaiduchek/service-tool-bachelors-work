@@ -1,0 +1,290 @@
+{
+    "name_one": "Заявка",
+    "name_other": "Заявки",
+    "nameLower_one": "заявка",
+    "nameLower_other": "заявки",
+    "nameWithId": "Заявка #{{id}}",
+    "nameLowerWithId": "заявка #{{id}}",
+    "id": "#{{id}}",
+
+    "page": {
+        "root": {
+            "header": {
+                "title": "Сервісні заявки",
+                "addButton": "Додати сервісну заявку"
+            }
+        },
+        "detail": {
+            "header": {
+                "title": "Сервісна заявка",
+                "editButton": "Редагувати сервісну заявку",
+                "deleteButton": "Видалити сервісну заявку",
+                "closeRequestButton": "Закрити сервісну заявку"
+            },
+            "contact": {
+                "title": "Контактна інформація",
+                "contactPerson": "Контактна особа",
+                "company": "Компанія"
+            },
+            "preferredExecutionDateTime": {
+                "title": "Бажана дата та час",
+                "preferredExecutionDate": "Бажана дата",
+                "preferredExecutionTime": "Бажаний час"
+            },
+            "issue": {
+                "title": "Інформація про проблему",
+                "requestType": "Тип заявки",
+                "issueDescription": "Опис проблеми"
+            },
+            "chat": {
+                "title": "Чат",
+                "redirect": "Відкрити чат",
+                "create": {
+                    "title": "Створити чат",
+                    "error": "Не вдалося створити чат"
+                },
+                "load": {
+                    "error": "Не вдалося завантажити чат"
+                }
+            },
+            "status": {
+                "title": "Статус",
+                "requestStatus": "Статус заявки",
+                "resultComment": "Коментар до результату"
+            },
+            "forklift": {
+                "table": {
+                    "header": {
+                        "title": "Техніка"
+                    }
+                }
+            },
+            "component": {
+                "table": {
+                    "header": {
+                        "title": "Обладнання"
+                    }
+                }
+            },
+            "history": {
+                "table": {
+                    "header": {
+                        "title": "Історія"
+                    },
+                    "field": {
+                        "requestType": {
+                            "title": "Тип заявки"
+                        },
+                        "requestStatus": {
+                            "title": "Статус заявки"
+                        },
+                        "createdByContactPerson": {
+                            "title": "Створено користувачем"
+                        },
+                        "units": {
+                            "title": "Техніка"
+                        },
+                        "issueDescription": {
+                            "title": "Опис проблеми"
+                        },
+                        "preferredExecutionDateTime": {
+                            "title": "Бажана дата та час"
+                        },
+                        "resultComment": {
+                            "title": "Коментар до результату"
+                        }
+                    }
+                }
+            }
+        },
+        "general": {
+            "root": {
+                "title": "Налаштування заявок",
+                "generalTitle": "Налаштування",
+                "serviceRequestStatus": {
+                    "title": "Статуси сервісних заявок",
+                    "addButton": "Додати статус сервісної заявки"
+                },
+                "serviceRequestType": {
+                    "title": "Типи сервісних заявок",
+                    "addButton": "Додати тип сервісної заявки"
+                }
+            }
+        }
+    },
+
+    "table": {
+        "columns": {
+            "id": "ID",
+            "createdAt": "Дата та час створення",
+            "requestType": "Тип заявки",
+            "requestStatus": "Статус заявки",
+            "createdByContactPerson": "Створено користувачем",
+            "units": "Техніка",
+            "issueDescription": "Опис проблеми",
+            "preferredExecutionDateTime": "Бажана дата та час",
+            "resultComment": "Коментар до результату"
+        }
+    },
+
+    "filter": {
+        "title": "Фільтр",
+        "sections": {
+            "requestStatusAndType": "Статус та тип заявки",
+            "unit": "Техніка",
+            "preferredExecutionDateTime": "Бажана дата та час"
+        },
+        "fields": {
+            "requestTypes": {
+                "label": "Типи заявок",
+                "placeholder": "Оберіть типи заявок"
+            },
+            "requestStatuses": {
+                "label": "Статуси заявок",
+                "placeholder": "Оберіть статуси заявок"
+            },
+            "requestStatusGroups": {
+                "label": "Групи статусів",
+                "placeholder": "Оберіть групи статусів"
+            },
+            "forklifts": {
+                "label": "Техніка",
+                "placeholder": "Оберіть техніку"
+            },
+            "forkliftComponents": {
+                "label": "Обладнання",
+                "placeholder": "Оберіть обладнання"
+            },
+            "locations": {
+                "label": "Локації",
+                "placeholder": "Оберіть локації"
+            },
+            "regions": {
+                "label": "Регіони",
+                "placeholder": "Оберіть регіони"
+            },
+            "companies": {
+                "label": "Компанії",
+                "placeholder": "Оберіть компанії"
+            },
+            "preferredExecutionDate": {
+                "label": "Бажана дата",
+                "min": {
+                    "placeholder": "Від дати"
+                },
+                "max": {
+                    "placeholder": "До дати"
+                }
+            },
+            "preferredExecutionTime": {
+                "label": "Бажаний час",
+                "min": {
+                    "placeholder": "Від часу"
+                },
+                "max": {
+                    "placeholder": "До часу"
+                }
+            }
+        },
+        "actions": {
+            "search": "Пошук",
+            "reset": "Скинути"
+        }
+    },
+
+    "modal": {
+        "create": {
+            "title": "Створити сервісну заявку",
+            "success": "Сервісну заявку #{{id}} успішно створено",
+            "error": "Не вдалося створити сервісну заявку"
+        },
+        "update": {
+            "title": "Оновити сервісну заявку",
+            "success": "Сервісну заявку #{{id}} успішно оновлено",
+            "error": "Не вдалося оновити сервісну заявку"
+        },
+        "close": {
+            "title": "Закрити сервісну заявку",
+            "success": "Сервісну заявку #{{id}} успішно закрито",
+            "error": "Не вдалося закрити сервісну заявку #{{id}}",
+            "fields": {
+                "requestStatus": {
+                    "label": "Статус заявки",
+                    "placeholder": "Оберіть статус заявки",
+                    "validation": {
+                        "required": "Статус заявки обов’язковий"
+                    }
+                },
+                "resultComment": {
+                    "label": "Коментар до результату",
+                    "placeholder": "Введіть коментар до результату",
+                    "validation": {
+                        "max": "Коментар має містити не більше {{max}} символів"
+                    }
+                }
+            },
+            "ok": "Закрити заявку"
+        },
+        "emergency": {
+            "title": "Створити аварійну сервісну заявку",
+            "success": "Аварійну сервісну заявку #{{id}} успішно створено",
+            "error": "Не вдалося створити аварійну сервісну заявку",
+            "form": {
+                "title": "Аварійна заявка",
+                "fields": {
+                    "issueDescription": {
+                        "label": "Опис проблеми",
+                        "placeholder": "Опишіть проблему",
+                        "validation": {
+                            "max": "Опис має містити не більше {{max}} символів"
+                        }
+                    }
+                }
+            }
+        },
+        "form": {
+            "sections": {
+                "issue": "Інформація про проблему",
+                "unit": "Техніка",
+                "preferredExecutionDateTime": "Бажана дата та час"
+            },
+            "fields": {
+                "requestType": {
+                    "label": "Тип заявки",
+                    "placeholder": "Оберіть тип заявки",
+                    "validation": {
+                        "required": "Тип заявки обов’язковий"
+                    }
+                },
+                "issueDescription": {
+                    "label": "Опис проблеми",
+                    "placeholder": "Опишіть проблему",
+                    "validation": {
+                        "max": "Опис має містити не більше {{max}} символів"
+                    }
+                },
+                "forklifts": {
+                    "label": "Техніка",
+                    "placeholder": "Оберіть техніку"
+                },
+                "forkliftComponents": {
+                    "label": "Обладнання",
+                    "placeholder": "Оберіть обладнання"
+                },
+                "units": {
+                    "validation": {
+                        "required": "Потрібно обрати хоча б одну одиницю техніки (техніку або обладнання)"
+                    }
+                },
+                "preferredExecutionDate": {
+                    "label": "Бажана дата",
+                    "placeholder": "Оберіть дату"
+                },
+                "preferredExecutionTime": {
+                    "label": "Бажаний час",
+                    "placeholder": "Оберіть час"
+                }
+            }
+        }
+    }
+}

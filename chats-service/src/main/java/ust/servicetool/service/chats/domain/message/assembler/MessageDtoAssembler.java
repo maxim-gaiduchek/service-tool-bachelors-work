@@ -1,23 +1,22 @@
 package ust.servicetool.service.chats.domain.message.assembler;
 
+import lombok.RequiredArgsConstructor;
+import org.apache.commons.collections4.CollectionUtils;
+import org.springframework.stereotype.Component;
 import ust.servicetool.common.security.service.SecurityProvider;
-import ust.servicetool.common.services.document.domain.document.Document;
-import ust.servicetool.common.services.document.domain.document.DocumentType;
 import ust.servicetool.common.services.document.domain.service.FileStorageService;
 import ust.servicetool.common.services.domain.UuidBaseEntity;
 import ust.servicetool.common.services.domain.user.dto.UserBaseInfoCommonDto;
 import ust.servicetool.service.chats.domain.chat.ChatMember;
 import ust.servicetool.service.chats.domain.chat.utils.ChatUtils;
+import ust.servicetool.service.chats.domain.document.MessageDocument;
+import ust.servicetool.service.chats.domain.document.mapper.MessageDocumentMapper;
 import ust.servicetool.service.chats.domain.message.Message;
 import ust.servicetool.service.chats.domain.message.MessageActionType;
-import ust.servicetool.service.chats.domain.message.MessageDocument;
 import ust.servicetool.service.chats.domain.message.dto.MessageDto;
 import ust.servicetool.service.chats.domain.message.mapper.MessageMapper;
 import ust.servicetool.service.chats.domain.message.service.MessageService;
 import ust.servicetool.service.chats.domain.user.service.UserService;
-import lombok.RequiredArgsConstructor;
-import org.apache.commons.collections4.CollectionUtils;
-import org.springframework.stereotype.Component;
 
 import java.security.Principal;
 import java.util.Collection;
@@ -40,12 +39,14 @@ public class MessageDtoAssembler {
     private final SecurityProvider securityProvider;
     private final FileStorageService fileStorageService;
     private final UserService userService;
+    private final MessageDocumentMapper messageDocumentMapper;
 
     public MessageDto toDto(Message message) {
         return messageDtoAssembler(message)
                 .withDocuments()
                 .withSeen()
                 .withSeenBy()
+                .withSender()
                 .assemble();
     }
 
@@ -94,11 +95,19 @@ public class MessageDtoAssembler {
     // builders
 
     public MessageDtoAssemblerBuilder messageDtoAssembler(Message message) {
-        return new MessageDtoAssemblerBuilder(message);
+        return new MessageDtoAssemblerBuilder(message, false);
+    }
+
+    public MessageDtoAssemblerBuilder messageDtoAssembler(Message message, boolean withDocumentUploadUrls) {
+        return new MessageDtoAssemblerBuilder(message, withDocumentUploadUrls);
     }
 
     public MessageDtosAssemblerBuilder messageDtosAssembler(Collection<Message> messages) {
-        return new MessageDtosAssemblerBuilder(messages);
+        return new MessageDtosAssemblerBuilder(messages, false);
+    }
+
+    public MessageDtosAssemblerBuilder messageDtosAssembler(Collection<Message> messages, boolean withDocumentUploadUrls) {
+        return new MessageDtosAssemblerBuilder(messages, withDocumentUploadUrls);
     }
 
     // chat dto builder
@@ -107,19 +116,22 @@ public class MessageDtoAssembler {
 
         protected final Collection<Message> messages;
         protected final Set<UUID> messageIds;
+        protected final boolean withDocumentUploadUrls;
 
         protected Map<UUID, UserBaseInfoCommonDto> senderUsersToMessageMap = new HashMap<>();
-        protected Map<UUID, Map<DocumentType, List<Document>>> documentsToMessageMap = new HashMap<>();
+        protected Map<UUID, List<MessageDocument>> messageDocumentsToMessageMap = new HashMap<>();
+        protected Map<UUID, Integer> documentsCountToMessageMap = new HashMap<>();
         protected Map<UUID, Boolean> seenToMessageMap = new HashMap<>();
         protected Map<UUID, Set<Long>> seenByToMessageMap = new HashMap<>();
 
-        protected AbstractMessageDtoAssemblerBuilder(Collection<Message> messages) {
+        protected AbstractMessageDtoAssemblerBuilder(Collection<Message> messages, boolean withDocumentUploadUrls) {
             this.messages = CollectionUtils.emptyIfNull(messages).stream()
                     .filter(Objects::nonNull)
                     .toList();
             messageIds = this.messages.stream()
                     .map(UuidBaseEntity::getId)
                     .collect(Collectors.toSet());
+            this.withDocumentUploadUrls = withDocumentUploadUrls;
         }
 
         public T withSender() {
@@ -136,10 +148,14 @@ public class MessageDtoAssembler {
         }
 
         public T withDocuments() {
-            documentsToMessageMap = messages.stream()
-                    .collect(Collectors.toMap(UuidBaseEntity::getId, message -> message.getDocuments().stream()
-                            .map(MessageDocument::getDocument)
-                            .collect(Collectors.groupingBy(Document::getDocumentType))));
+            messageDocumentsToMessageMap = messages.stream()
+                    .collect(Collectors.toMap(UuidBaseEntity::getId, Message::getDocuments)); // TODO request
+            return self();
+        }
+
+        public T withDocumentsCount() {
+            documentsCountToMessageMap = messages.stream()
+                    .collect(Collectors.toMap(UuidBaseEntity::getId, message -> message.getDocuments().size())); // TODO request
             return self();
         }
 
@@ -180,22 +196,34 @@ public class MessageDtoAssembler {
         public abstract D assemble();
 
         protected MessageDto assembleMessageDto(Message message) {
+            if (message == null) {
+                return null;
+            }
             var messageDto = messageMapper.toDto(message);
             var senderUser = senderUsersToMessageMap.get(message.getId());
-            var documents = documentsToMessageMap.getOrDefault(message.getId(), Map.of());
-            var images = documents.getOrDefault(DocumentType.IMAGE, List.of()).stream()
-                    .map(fileStorageService::getLink)
+            var documents = messageDocumentsToMessageMap.getOrDefault(message.getId(), List.of()).stream()
+                    .map(messageDocument -> {
+                        var document = messageDocument.getDocument();
+                        if (document == null) {
+                            return null;
+                        }
+                        var url = fileStorageService.getLink(document);
+                        String uploadUrl = null;
+                        if (withDocumentUploadUrls) {
+                            uploadUrl = fileStorageService.getUploadLink(document);
+                        }
+                        return messageDocumentMapper.toDto(document, url, uploadUrl, messageDocument.getTemporaryId());
+                    })
+                    .filter(Objects::nonNull)
                     .toList();
-            var files = documents.getOrDefault(DocumentType.DOCUMENT, List.of()).stream()
-                    .map(fileStorageService::getLink)
-                    .toList();
+            var documentsCount = documentsCountToMessageMap.get(message.getId());
             var seen = seenToMessageMap.get(message.getId());
             var seenBy = seenByToMessageMap.get(message.getId());
             if (senderUser != null) {
                 messageDto.getSender().setUser(senderUser);
             }
-            messageDto.setImages(images);
-            messageDto.setFiles(files);
+            messageDto.setDocuments(documents);
+            messageDto.setDocumentsCount(documentsCount);
             messageDto.setSeen(seen);
             messageDto.setSeenBy(seenBy);
             return messageDto;
@@ -204,8 +232,8 @@ public class MessageDtoAssembler {
 
     public class MessageDtosAssemblerBuilder extends AbstractMessageDtoAssemblerBuilder<MessageDtoAssembler.MessageDtosAssemblerBuilder, List<MessageDto>> {
 
-        public MessageDtosAssemblerBuilder(Collection<Message> chats) {
-            super(chats);
+        public MessageDtosAssemblerBuilder(Collection<Message> chats, boolean withDocumentUploadUrls) {
+            super(chats, withDocumentUploadUrls);
         }
 
         @Override
@@ -223,11 +251,11 @@ public class MessageDtoAssembler {
 
     public class MessageDtoAssemblerBuilder extends AbstractMessageDtoAssemblerBuilder<MessageDtoAssembler.MessageDtoAssemblerBuilder, MessageDto> {
 
-        private final Message chat;
+        private final Message message;
 
-        public MessageDtoAssemblerBuilder(Message chat) {
-            super(Optional.ofNullable(chat).map(List::of).orElse(null));
-            this.chat = chat;
+        public MessageDtoAssemblerBuilder(Message message, boolean withDocumentUploadUrls) {
+            super(Optional.ofNullable(message).map(List::of).orElse(null), withDocumentUploadUrls);
+            this.message = message;
         }
 
         @Override
@@ -237,7 +265,7 @@ public class MessageDtoAssembler {
 
         @Override
         public MessageDto assemble() {
-            return Optional.ofNullable(chat)
+            return Optional.ofNullable(message)
                     .map(this::assembleMessageDto)
                     .orElse(null);
         }

@@ -4,7 +4,7 @@ import {
     UpdateServiceRequestDto,
     useServiceRequestUpdateMutation,
 } from 'features/domain/service-request';
-import { UnitDto } from 'features/domain/unit';
+import { UnitBaseInfoDto, UnitDto } from 'features/domain/unit';
 import { useTranslation } from 'react-i18next';
 
 import { useServiceRequestFormModal } from './useServiceRequestFormModal';
@@ -17,7 +17,7 @@ interface UpdateServiceRequestFormDto extends Omit<
     UpdateServiceRequestDto,
     'units'
 > {
-    units: UnitDto[];
+    units: (UnitDto | UnitBaseInfoDto)[];
 }
 
 export const useServiceRequestUpdateModal = ({

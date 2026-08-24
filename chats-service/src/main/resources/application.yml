@@ -17,3 +17,9 @@ spring:
 server:
   servlet:
     context-path: /chats
+
+queues:
+  rabbit:
+    documents:
+      minio:
+        events: documents.chats-minio-events

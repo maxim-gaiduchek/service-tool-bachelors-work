@@ -7,13 +7,16 @@ import { chatKeysFactory } from './chat.keys';
 
 export const useUserChatsQuery = (
     userId: number,
+    staleTime: number | undefined = undefined,
+    refetchOnMount: boolean | undefined = undefined,
+    refetchOnWindowFocus: boolean | undefined = undefined,
 ): UseQueryResult<ChatDto[], CustomAxiosError> =>
     useQuery({
         queryKey: chatKeysFactory.userChats(userId),
         queryFn: () => chatApi.getUserChats(userId),
-        staleTime: 0,
-        refetchOnMount: true,
-        refetchOnWindowFocus: true,
+        staleTime,
+        refetchOnMount,
+        refetchOnWindowFocus,
     });
 
 export const useServiceRequestChatQuery = (

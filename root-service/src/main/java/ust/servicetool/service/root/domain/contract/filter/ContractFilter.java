@@ -1,5 +1,12 @@
 package ust.servicetool.service.root.domain.contract.filter;
 
+import jakarta.persistence.criteria.Expression;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+import lombok.experimental.SuperBuilder;
+import org.springframework.data.jpa.domain.Specification;
 import ust.servicetool.common.security.domain.Role;
 import ust.servicetool.common.services.domain.BaseEntity;
 import ust.servicetool.common.services.domain.search.filter.GeneralFilter;
@@ -12,13 +19,6 @@ import ust.servicetool.service.root.domain.user.ContactPerson;
 import ust.servicetool.service.root.domain.user.Worker;
 import ust.servicetool.service.root.utils.specification.RootSpecificationBuilder;
 import ust.servicetool.service.root.utils.specification.RootSpecificationUserCondition;
-import jakarta.persistence.criteria.Expression;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
-import lombok.experimental.SuperBuilder;
-import org.springframework.data.jpa.domain.Specification;
 
 import java.time.LocalDate;
 import java.util.Collection;

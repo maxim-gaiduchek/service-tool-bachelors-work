@@ -1,3 +1,4 @@
+import { ContractDto } from 'features/domain/contract';
 import { EquipmentTypeDto } from 'features/domain/equipment-type';
 import { LocationDto } from 'features/domain/location';
 import { ManufacturerDto } from 'features/domain/manufacturer';
@@ -14,4 +15,13 @@ export interface UnitDto {
     manufacturer: ManufacturerDto;
     equipmentType: EquipmentTypeDto;
     location: LocationDto;
+    contract?: ContractDto;
+}
+
+export interface UnitBaseInfoDto {
+    id: number;
+    serialNumber: string;
+    model: string;
+    type: UnitType;
+    deleted: boolean;
 }

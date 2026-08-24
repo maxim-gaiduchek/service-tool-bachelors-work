@@ -1,41 +1,46 @@
-import React from 'react';
+import React, { PropsWithChildren } from 'react';
 
 import { Typography } from 'antd';
-import { PATHS } from 'app/router';
+import { TextProps } from 'antd/es/typography/Text';
 import { ServiceRequestDto } from 'features/domain/service-request';
-
-import { LinkText } from 'components/text';
+import { useTranslation } from 'react-i18next';
 
 interface ServiceRequestBadgePropsWithRequestDto {
     request: ServiceRequestDto;
 }
 
 interface ServiceRequestBadgePropsWithRequestId {
-    requestId: number;
+    requestId?: number;
 }
 
-type ServiceRequestBadgeProps =
+type BaseServiceRequestBadgeProps =
     | ServiceRequestBadgePropsWithRequestDto
     | ServiceRequestBadgePropsWithRequestId;
 
-interface ServiceRequestBadgeExtraProps {
-    withLink?: boolean;
-}
+type ServiceRequestBadgeProps = BaseServiceRequestBadgeProps &
+    PropsWithChildren &
+    TextProps & {
+        withPrefix?: boolean;
+    };
 
-export const ServiceRequestBadge: React.FC<
-    ServiceRequestBadgeProps & ServiceRequestBadgeExtraProps
-> = ({ withLink = false, ...props }) => {
+export const ServiceRequestBadge: React.FC<ServiceRequestBadgeProps> = ({
+    withPrefix = true,
+    children,
+    ...props
+}) => {
     const requestId = 'request' in props ? props.request.id : props.requestId;
+    const { t } = useTranslation('serviceRequest');
 
-    const content = <Typography.Text>#{requestId}</Typography.Text>;
-
-    if (!withLink) {
-        return content;
+    let content;
+    if (children) {
+        content = children;
+    } else if (requestId) {
+        content = t(withPrefix ? 'nameWithId' : 'id', {
+            id: requestId,
+        });
+    } else {
+        content = t('name');
     }
 
-    return (
-        <LinkText to={PATHS.SERVICE.REQUESTS.DETAIL(requestId)}>
-            {content}
-        </LinkText>
-    );
+    return <Typography.Text {...props}>{content}</Typography.Text>;
 };

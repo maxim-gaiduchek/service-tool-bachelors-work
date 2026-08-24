@@ -27,28 +27,9 @@ public class ChatUtils {
                 .orElse(null);
     }
 
-    /*public ChatMember fetchOtherChatMember(Chat chat, Long userId) {
-        if (ChatType.GROUP.equals(chat.getType())) {
-            return null;
-        }
-        return CollectionUtils.emptyIfNull(chat.getMembers()).stream()
-                .filter(chatMember -> !chatMember.getUserId().equals(userId))
-                .findAny()
-                .orElse(null);
-    }*/
-
     public List<Chat> fetchChatsByType(List<Chat> chats, ChatType chatType) {
         return CollectionUtils.emptyIfNull(chats).stream()
                 .filter(chat -> Objects.equals(chat.getType(), chatType))
                 .toList();
     }
-
-    /*public List<ChatMember> fetchAllActiveChatMembers(Chat chat) {
-        if (chat == null) {
-            return null;
-        }
-        return chat.getMembers().stream()
-                .filter(member -> ChatMemberStatus.ACTIVE.equals(member.getStatus()))
-                .toList();
-    }*/
 }

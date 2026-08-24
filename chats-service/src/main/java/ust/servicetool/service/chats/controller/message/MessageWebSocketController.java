@@ -35,8 +35,10 @@ public class MessageWebSocketController {
         );
         var userId = securityProvider.fetchUserId(principal);
         var message = messageService.save(messageDto, userId);
-        messageProducer.sendMessage(message, messageDto.getTemporaryId());
-        chatProducer.sendUpdate(message.getChat());
+        if (message.getProcessed()) {
+            messageProducer.sendMessage(message.getId(), messageDto.getTemporaryId());
+            chatProducer.sendUpdateByMessageId(message.getId());
+        }
     }
 
     @MessageMapping("/chats/message.seen")
@@ -48,8 +50,8 @@ public class MessageWebSocketController {
         );
         var seenByUserId = securityProvider.fetchUserId(principal);
         var updatedMessage = messageService.updateSeenBy(messageDto, seenByUserId);
-        messageProducer.sendMessageSeen(updatedMessage, seenByUserId);
-        chatProducer.sendUpdate(updatedMessage.getChat(), seenByUserId);
+        messageProducer.sendMessageSeen(updatedMessage.getId(), seenByUserId);
+        chatProducer.sendUpdateByMessageId(updatedMessage.getId(), seenByUserId);
     }
 
     @MessageMapping("/chats/message.edit")
@@ -60,9 +62,8 @@ public class MessageWebSocketController {
                 () -> accessService.hasAccessToChatByMessage(messageDto.getId(), principal)
         );
         var editedMessage = messageService.edit(messageDto);
-        var chat = editedMessage.getChat();
-        messageProducer.sendMessageEdit(editedMessage, chat);
-        chatProducer.sendUpdate(chat);
+        messageProducer.sendMessageEdit(editedMessage.getId());
+        chatProducer.sendUpdateByMessageId(editedMessage.getId());
     }
 
     @MessageMapping("/chats/message.delete")
@@ -73,9 +74,10 @@ public class MessageWebSocketController {
                 () -> accessService.hasAccessToChatByMessage(messageDto.getId(), principal)
         );
         var message = messageService.getByIdOrThrow(messageDto.getId());
-        var chat = message.getChat();
+        var messageId = message.getId();
+        var chatId = message.getChat().getId();
         messageService.delete(messageDto);
-        messageProducer.sendMessageDelete(message, chat);
-        chatProducer.sendUpdate(chat);
+        messageProducer.sendMessageDelete(messageId, chatId);
+        chatProducer.sendUpdate(chatId);
     }
 }

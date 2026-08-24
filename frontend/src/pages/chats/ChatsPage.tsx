@@ -1,14 +1,12 @@
-import { useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 
 import { PATHS } from 'app/router';
-import { useUser } from "features/auth";
 import {
     ChatContainer,
     ChatDto,
     ChatsList,
-    fetchChatTitle,
+    useChatTitle,
 } from 'features/domain/chat';
-import { useLanguageConfig } from 'features/lang';
 import { useWebsocket } from 'features/websocket';
 import { UUID } from 'node:crypto';
 import { useTranslation } from 'react-i18next';
@@ -17,12 +15,14 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { StretchedFlex } from 'components/containers';
 import { ErrorLayout, LoadingLayout } from 'components/layout';
 import { DocumentTitle } from 'components/meta';
+import { PageHeader } from 'components/text';
 
-export const ChatsPage = () => {
-    const params = useParams<{ chatId: string | undefined }>();
-    const chatId = params.chatId as UUID ?? undefined;
+export const ChatsPage: React.FC = () => {
+    const { chatId: chatIdParam } = useParams<{
+        chatId: string | undefined;
+    }>();
 
-    const [activeChatId, setActiveChatId] = useState<UUID | undefined>(chatId);
+    const activeChatId = chatIdParam as UUID | undefined;
     const [activeChat, setActiveChat] = useState<ChatDto | undefined>(
         undefined,
     );
@@ -31,27 +31,30 @@ export const ChatsPage = () => {
 
     const navigate = useNavigate();
 
-    const { t } = useTranslation();
-    const { lang } = useLanguageConfig();
-    const ns = 'chat.page.root';
+    const { t } = useTranslation('chats', {
+        keyPrefix: 'page.root',
+    });
 
-    const { user } = useUser();
-    const userId = user!.id;
+    const activeChatTitle = useChatTitle(activeChat);
+
+    const handleOnChatSelect = useCallback(
+        (chat: ChatDto | undefined) => {
+            setActiveChat(chat);
+            if (chat) {
+                navigate(PATHS.COMMUNICATIONS.CHATS.DETAIL(chat.id));
+            } else {
+                navigate(PATHS.COMMUNICATIONS.CHATS.ROOT);
+            }
+        },
+        [navigate],
+    );
 
     useEffect(() => {
         if (activeChatId) {
-            navigate(PATHS.COMMUNICATIONS.CHATS.DETAIL(activeChatId));
-        } else {
-            navigate(PATHS.COMMUNICATIONS.CHATS.ROOT);
+            return;
         }
-    }, [activeChatId, navigate]);
-
-    const activeChatTitle = useMemo(() => {
-        if (!activeChat) {
-            return undefined;
-        }
-        return fetchChatTitle(activeChat, userId, lang, t);
-    }, [activeChat, lang, t, userId]);
+        setActiveChat(undefined);
+    }, [activeChatId]);
 
     return (
         <StretchedFlex
@@ -64,25 +67,43 @@ export const ChatsPage = () => {
             <DocumentTitle
                 path={[
                     ...(activeChatTitle ? [activeChatTitle] : []),
-                    t(`${ns}.title`),
+                    t('title'),
                 ]}
             />
+
             {isLoading && <LoadingLayout />}
+
             {!isLoading && !isConnected && (
-                <ErrorLayout
-                    error={500}
-                    title={t(`${ns}.errors.connectionFailed`)}
-                />
+                <ErrorLayout error={500} title={t('errors.connectionFailed')} />
             )}
+
             {!isLoading && isConnected && (
                 <StretchedFlex byWidth byHeight gap="middle">
-                    <ChatsList
-                        onChatSelect={(chat) => {
-                            setActiveChat(chat);
-                            setActiveChatId(chat.id);
-                        }}
-                        activeChat={activeChat}
-                    />
+                    <StretchedFlex
+                        vertical
+                        byHeight
+                        style={{ width: '30%' }}
+                        gap="large"
+                    >
+                        <PageHeader
+                            title={t('title')}
+                            path
+                            extraPath={
+                                activeChatTitle
+                                    ? [
+                                          {
+                                              path: activeChatTitle,
+                                          },
+                                      ]
+                                    : undefined
+                            }
+                        />
+
+                        <ChatsList
+                            activeChatId={activeChatId}
+                            onChatSelect={handleOnChatSelect}
+                        />
+                    </StretchedFlex>
                     <ChatContainer chat={activeChat} />
                 </StretchedFlex>
             )}

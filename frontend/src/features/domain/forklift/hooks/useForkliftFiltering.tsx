@@ -38,6 +38,10 @@ export const useForkliftFiltering = ({
                 equipmentTypeIds: searchParams
                     .getAll('manufacturerIds')
                     .map(Number),
+                contractIds: searchParams.getAll('contractIds').map(Number),
+                companyIds: searchParams.getAll('companyIds').map(Number),
+                locationIds: searchParams.getAll('locationIds').map(Number),
+                regionIds: searchParams.getAll('regionIds').map(Number),
                 operatingHoursMin: searchParams.get('operatingHoursMin')
                     ? Number(searchParams.get('operatingHoursMin'))
                     : undefined,

@@ -2,7 +2,7 @@ import { IdDto } from 'features/common';
 import { ContactPersonDto } from 'features/domain/contact-person';
 import { ServiceRequestStatusDto } from 'features/domain/service-request-status';
 import { ServiceRequestTypeDto } from 'features/domain/service-request-type';
-import { UnitDto } from 'features/domain/unit';
+import { UnitBaseInfoDto } from 'features/domain/unit';
 
 export interface ServiceRequestDto {
     id: number;
@@ -13,7 +13,7 @@ export interface ServiceRequestDto {
     resultComment?: string;
     requestType: ServiceRequestTypeDto;
     requestStatus: ServiceRequestStatusDto;
-    units: UnitDto[];
+    units: UnitBaseInfoDto[];
     createdByContactPerson: ContactPersonDto;
 }
 

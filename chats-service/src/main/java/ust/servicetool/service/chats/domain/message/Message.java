@@ -19,6 +19,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.experimental.FieldNameConstants;
 import lombok.experimental.SuperBuilder;
+import ust.servicetool.service.chats.domain.document.MessageDocument;
 
 import java.time.ZonedDateTime;
 import java.util.ArrayList;
@@ -49,6 +50,8 @@ public class Message extends UuidBaseEntity {
     private List<MessageDocument> documents;
     @Column(name = "edited_at")
     private ZonedDateTime editedAt;
+    @Column(name = "processed_at")
+    private ZonedDateTime processedAt;
     @Column(name = "processed")
     private Boolean processed;
     @Column(name = "deleted")

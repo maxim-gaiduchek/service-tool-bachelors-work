@@ -47,13 +47,13 @@ public class XApiKeyFilter extends OncePerRequestFilter {
             filterChain.doFilter(request, response);
             return;
         }
-        var requestApiKey = request.getHeader(X_API_KEY);
-        if (!isValidApiKey(requestApiKey)) {
+        var apiKey = request.getHeader(X_API_KEY);
+        if (!isValidApiKey(apiKey)) {
             var exception = new AuthorizationException(AccessExceptionCode.X_API_KEY_REQUIRED);
             customAuthenticationEntryPoint.commence(request, response, exception);
             return;
         }
-        var authentication = new ApiKeyAuthentication(requestApiKey);
+        var authentication = new ApiKeyAuthentication(apiKey);
         authentication.setAuthenticated(true);
         SecurityContextHolder.getContext().setAuthentication(authentication);
         filterChain.doFilter(request, response);

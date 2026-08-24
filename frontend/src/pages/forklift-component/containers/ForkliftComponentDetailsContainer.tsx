@@ -1,8 +1,10 @@
 import React from 'react';
 
 import {
+    ForkliftComponentContractInfoCard,
     ForkliftComponentDetailsCard,
     ForkliftComponentDto,
+    ForkliftComponentForkliftInfoCard,
     ForkliftComponentGeneralInfoCard,
     ForkliftComponentLocationDetailsCard,
 } from 'features/domain/forklift-component';
@@ -32,6 +34,14 @@ export const ForkliftComponentDetailsContainer: React.FC<
                                     />
                                 ),
                             },
+                            {
+                                key: 'forklift-info',
+                                children: (
+                                    <ForkliftComponentForkliftInfoCard
+                                        forkliftComponent={forkliftComponent}
+                                    />
+                                ),
+                            },
                         ],
                     },
                     {
@@ -41,6 +51,14 @@ export const ForkliftComponentDetailsContainer: React.FC<
                                 key: 'location-detail-info',
                                 children: (
                                     <ForkliftComponentLocationDetailsCard
+                                        forkliftComponent={forkliftComponent}
+                                    />
+                                ),
+                            },
+                            {
+                                key: 'contract-info',
+                                children: (
+                                    <ForkliftComponentContractInfoCard
                                         forkliftComponent={forkliftComponent}
                                     />
                                 ),

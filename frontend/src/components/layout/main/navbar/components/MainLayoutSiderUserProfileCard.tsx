@@ -24,7 +24,7 @@ import { Link } from 'react-router-dom';
 import { LinkIcon, TextWithIcon } from 'components/text';
 
 export const MainLayoutSiderUserProfileCard = () => {
-    const { user, isLoading: isUserLoading } = useUser();
+    const { user } = useUser();
 
     const { logout } = useAuthentication();
     const userRoleChangeMutation = useUserUpdateCurrentRoleMutation();
@@ -106,7 +106,7 @@ export const MainLayoutSiderUserProfileCard = () => {
     }
 
     return (
-        <Card actions={userCardActions} loading={isUserLoading}>
+        <Card actions={userCardActions}>
             <Card.Meta
                 avatar={
                     <Link to={userLinkTo}>

@@ -13,3 +13,4 @@ export * from './forklift';
 export * from './forklift-component';
 export * from './service-request';
 export * from './unit';
+export * from './contract';

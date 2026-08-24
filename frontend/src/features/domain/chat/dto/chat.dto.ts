@@ -22,3 +22,7 @@ export interface ChatDto {
 export interface CreateServiceRequestChat {
     serviceRequest: IdDto;
 }
+
+export interface SendMessageChatDto {
+    id: UUID;
+}

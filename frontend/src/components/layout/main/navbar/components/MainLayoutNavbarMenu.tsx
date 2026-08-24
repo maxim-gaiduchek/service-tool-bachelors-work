@@ -16,6 +16,7 @@ import { Menu } from 'antd';
 import { ItemType, SubMenuType } from 'antd/es/menu/interface';
 import { PATHS } from 'app/router/paths';
 import { useUser } from 'features/auth';
+import { UnreadMessagesCountBadge } from 'features/domain/chat';
 import { Role } from 'features/domain/user';
 import { useTranslation } from 'react-i18next';
 import { useLocation, useNavigate } from 'react-router-dom';
@@ -52,6 +53,9 @@ export const MainLayoutNavbarMenu = () => {
                     label: t(`${ns}.communications.chats`),
                     icon: <MessageOutlined />,
                     onClick: () => navigate(PATHS.COMMUNICATIONS.CHATS.ROOT),
+                    extra: (
+                        <UnreadMessagesCountBadge key="mainLayoutNavbarMenuCommunicationsChats" />
+                    ),
                 },
             ],
         },
@@ -128,13 +132,18 @@ export const MainLayoutNavbarMenu = () => {
                     onClick: () =>
                         navigate(PATHS.COMPANIES.CONTACT_PEOPLE.ROOT),
                 },
-                /* {
+                {
                     key: 'companies-contracts',
                     pathPrefix: PATHS.COMPANIES.CONTRACTS.ROOT,
+                    allowedRoles: [
+                        'ROLE_ADMIN',
+                        'ROLE_SERVICE_COORDINATOR',
+                        'ROLE_SERVICE_MANAGER',
+                    ],
                     label: t(`${ns}.companies.contracts`),
                     icon: <FileTextOutlined />,
                     onClick: () => navigate(PATHS.COMPANIES.CONTRACTS.ROOT),
-                }, */ // TODO
+                },
             ],
         },
         {
@@ -209,9 +218,8 @@ export const MainLayoutNavbarMenu = () => {
             .flatMap((item) => item.children)
             .filter((subitem) => path.startsWith(subitem.pathPrefix))
             .map((subitem) => subitem.key as string);
-        return selectedKeysCandidates.length > 0
-            ? [selectedKeysCandidates[selectedKeysCandidates.length - 1]]
-            : undefined;
+        const selectedKey = selectedKeysCandidates.at(-1);
+        return selectedKey ? [selectedKey] : undefined;
     }, [location.pathname, siderMenuItems]);
 
     return (
@@ -221,7 +229,7 @@ export const MainLayoutNavbarMenu = () => {
             defaultOpenKeys={defaultOpenKeys}
             selectedKeys={selectedKeys}
             style={{
-                border: 'none'
+                border: 'none',
             }}
         />
     );

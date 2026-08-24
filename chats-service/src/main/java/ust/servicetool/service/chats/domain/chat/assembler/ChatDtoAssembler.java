@@ -1,5 +1,9 @@
 package ust.servicetool.service.chats.domain.chat.assembler;
 
+import lombok.RequiredArgsConstructor;
+import org.apache.commons.collections4.CollectionUtils;
+import org.apache.commons.collections4.SetUtils;
+import org.springframework.stereotype.Component;
 import ust.servicetool.common.security.service.SecurityProvider;
 import ust.servicetool.common.services.domain.UuidBaseEntity;
 import ust.servicetool.common.services.domain.request.dto.ServiceRequestCommonDto;
@@ -9,15 +13,11 @@ import ust.servicetool.service.chats.domain.chat.ChatMember;
 import ust.servicetool.service.chats.domain.chat.dto.ChatDto;
 import ust.servicetool.service.chats.domain.chat.mapper.ChatMapper;
 import ust.servicetool.service.chats.domain.chat.mapper.ChatMemberMapper;
-import ust.servicetool.service.chats.domain.message.Message;
-import ust.servicetool.service.chats.domain.message.mapper.MessageMapper;
+import ust.servicetool.service.chats.domain.message.assembler.MessageDtoAssembler;
+import ust.servicetool.service.chats.domain.message.dto.MessageDto;
 import ust.servicetool.service.chats.domain.message.service.MessageService;
 import ust.servicetool.service.chats.domain.request.service.ServiceRequestService;
 import ust.servicetool.service.chats.domain.user.service.UserService;
-import lombok.RequiredArgsConstructor;
-import org.apache.commons.collections4.CollectionUtils;
-import org.apache.commons.collections4.SetUtils;
-import org.springframework.stereotype.Component;
 
 import java.security.Principal;
 import java.util.Collection;
@@ -39,9 +39,9 @@ public class ChatDtoAssembler {
     private final UserService userService;
     private final ChatMemberMapper chatMemberMapper;
     private final MessageService messageService;
-    private final MessageMapper messageMapper;
     private final SecurityProvider securityProvider;
     private final ServiceRequestService serviceRequestService;
+    private final MessageDtoAssembler messageDtoAssembler;
 
     public ChatDto toDto(Chat chat) {
         return chatDtoAssembler(chat)
@@ -106,7 +106,7 @@ public class ChatDtoAssembler {
         protected final Set<UUID> chatIds;
 
         protected Map<UUID, List<UserBaseInfoCommonDto>> usersToChatMap = new HashMap<>();
-        protected Map<UUID, Message> lastMessagesToChatMap = new HashMap<>();
+        protected Map<UUID, MessageDto> lastMessageDtosToChatMap = new HashMap<>();
         protected Map<UUID, Long> unreadCountsToChatMap = new HashMap<>();
         protected Map<Long, ServiceRequestCommonDto> serviceRequestsMap = new HashMap<>();
 
@@ -141,8 +141,18 @@ public class ChatDtoAssembler {
                     .map(Chat::getLastMessageId)
                     .filter(Objects::nonNull)
                     .collect(Collectors.toSet());
-            lastMessagesToChatMap = messageService.getAllByIdsOrThrow(messageIds).stream()
-                    .collect(Collectors.toMap(message -> message.getChat().getId(), Function.identity()));
+            var messages = messageService.getAllByIdsOrThrow(messageIds);
+            var messageIdToChatIdMap = messages.stream()
+                    .filter(message -> message.getChat() != null)
+                    .filter(message -> message.getChat().getId() != null)
+                    .collect(Collectors.toMap(UuidBaseEntity::getId, message -> message.getChat().getId()));
+            lastMessageDtosToChatMap = messageDtoAssembler.messageDtosAssembler(messages)
+                    .withSender()
+                    .withDocumentsCount()
+                    .assemble()
+                    .stream()
+                    .collect(Collectors.toMap(messageDto -> messageIdToChatIdMap.get(messageDto.getId()),
+                            Function.identity()));
             return self();
         }
 
@@ -176,12 +186,14 @@ public class ChatDtoAssembler {
         public abstract D assemble();
 
         protected ChatDto assembleChatDto(Chat chat) {
+            if (chat == null) {
+                return null;
+            }
             var chatDto = chatMapper.toDto(chat);
             var usersMap = usersToChatMap.get(chat.getId()).stream()
                     .collect(Collectors.toMap(UserBaseInfoCommonDto::getId, Function.identity()));
             var memberDtos = chatMemberMapper.toDtos(chat.getMembers(), usersMap);
-            var lastMessage = lastMessagesToChatMap.get(chat.getId());
-            var lastMessageDto = messageMapper.toDto(lastMessage);
+            var lastMessageDto = lastMessageDtosToChatMap.get(chat.getId());
             var unread = unreadCountsToChatMap.get(chat.getId());
             var serviceRequest = serviceRequestsMap.get(chat.getServiceRequestId());
             chatDto.setMembers(memberDtos);

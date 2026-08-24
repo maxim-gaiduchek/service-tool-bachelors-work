@@ -1,0 +1,290 @@
+{
+    "name_one": "Request",
+    "name_other": "Requests",
+    "nameLower_one": "request",
+    "nameLower_other": "requests",
+    "nameWithId": "Request #{{id}}",
+    "nameLowerWithId": "request #{{id}}",
+    "id": "#{{id}}",
+
+    "page": {
+        "root": {
+            "header": {
+                "title": "Service requests",
+                "addButton": "Add service request"
+            }
+        },
+        "detail": {
+            "header": {
+                "title": "Service request",
+                "editButton": "Edit service request",
+                "deleteButton": "Delete service request",
+                "closeRequestButton": "Close service request"
+            },
+            "contact": {
+                "title": "Contact information",
+                "contactPerson": "Contact person",
+                "company": "Company"
+            },
+            "preferredExecutionDateTime": {
+                "title": "Preferred date & time",
+                "preferredExecutionDate": "Preferred date",
+                "preferredExecutionTime": "Preferred time"
+            },
+            "issue": {
+                "title": "Issue information",
+                "requestType": "Request type",
+                "issueDescription": "Issue description"
+            },
+            "chat": {
+                "title": "Chat",
+                "redirect": "Open chat",
+                "create": {
+                    "title": "Create chat",
+                    "error": "Failed to create chat"
+                },
+                "load": {
+                    "error": "Failed to load chat"
+                }
+            },
+            "status": {
+                "title": "Status",
+                "requestStatus": "Request status",
+                "resultComment": "Result comment"
+            },
+            "forklift": {
+                "table": {
+                    "header": {
+                        "title": "Trucks"
+                    }
+                }
+            },
+            "component": {
+                "table": {
+                    "header": {
+                        "title": "Attachments"
+                    }
+                }
+            },
+            "history": {
+                "table": {
+                    "header": {
+                        "title": "History"
+                    },
+                    "field": {
+                        "requestType": {
+                            "title": "Request type"
+                        },
+                        "requestStatus": {
+                            "title": "Request status"
+                        },
+                        "createdByContactPerson": {
+                            "title": "Created by"
+                        },
+                        "units": {
+                            "title": "Units"
+                        },
+                        "issueDescription": {
+                            "title": "Issue description"
+                        },
+                        "preferredExecutionDateTime": {
+                            "title": "Preferred date & time"
+                        },
+                        "resultComment": {
+                            "title": "Result comment"
+                        }
+                    }
+                }
+            }
+        },
+        "general": {
+            "root": {
+                "title": "Service request settings",
+                "generalTitle": "Settings",
+                "serviceRequestStatus": {
+                    "title": "Service request statuses",
+                    "addButton": "Add service request status"
+                },
+                "serviceRequestType": {
+                    "title": "Service request types",
+                    "addButton": "Add service request type"
+                }
+            }
+        }
+    },
+
+    "table": {
+        "columns": {
+            "id": "ID",
+            "createdAt": "Created at",
+            "requestType": "Request type",
+            "requestStatus": "Request status",
+            "createdByContactPerson": "Created by",
+            "units": "Units",
+            "issueDescription": "Issue description",
+            "preferredExecutionDateTime": "Preferred date & time",
+            "resultComment": "Result comment"
+        }
+    },
+
+    "filter": {
+        "title": "Filter",
+        "sections": {
+            "requestStatusAndType": "Request status and type",
+            "unit": "Units",
+            "preferredExecutionDateTime": "Preferred date & time"
+        },
+        "fields": {
+            "requestTypes": {
+                "label": "Request types",
+                "placeholder": "Select request types"
+            },
+            "requestStatuses": {
+                "label": "Request statuses",
+                "placeholder": "Select request statuses"
+            },
+            "requestStatusGroups": {
+                "label": "Status groups",
+                "placeholder": "Select status groups"
+            },
+            "forklifts": {
+                "label": "Trucks",
+                "placeholder": "Select trucks"
+            },
+            "forkliftComponents": {
+                "label": "Attachments",
+                "placeholder": "Select attachments"
+            },
+            "locations": {
+                "label": "Locations",
+                "placeholder": "Select locations"
+            },
+            "regions": {
+                "label": "Regions",
+                "placeholder": "Select regions"
+            },
+            "companies": {
+                "label": "Companies",
+                "placeholder": "Select companies"
+            },
+            "preferredExecutionDate": {
+                "label": "Preferred date",
+                "min": {
+                    "placeholder": "From date"
+                },
+                "max": {
+                    "placeholder": "To date"
+                }
+            },
+            "preferredExecutionTime": {
+                "label": "Preferred time",
+                "min": {
+                    "placeholder": "From time"
+                },
+                "max": {
+                    "placeholder": "To time"
+                }
+            }
+        },
+        "actions": {
+            "search": "Search",
+            "reset": "Reset"
+        }
+    },
+
+    "modal": {
+        "create": {
+            "title": "Create service request",
+            "success": "Service request #{{id}} has been created successfully",
+            "error": "Failed to create service request"
+        },
+        "update": {
+            "title": "Update service request",
+            "success": "Service request #{{id}} has been updated successfully",
+            "error": "Failed to update service request"
+        },
+        "close": {
+            "title": "Close service request",
+            "success": "Service request #{{id}} has been closed successfully",
+            "error": "Failed to close service request #{{id}}",
+            "fields": {
+                "requestStatus": {
+                    "label": "Request status",
+                    "placeholder": "Select request status",
+                    "validation": {
+                        "required": "Request status is required"
+                    }
+                },
+                "resultComment": {
+                    "label": "Result comment",
+                    "placeholder": "Enter result comment",
+                    "validation": {
+                        "max": "Comment must be at most {{max}} characters long"
+                    }
+                }
+            },
+            "ok": "Close request"
+        },
+        "emergency": {
+            "title": "Create emergency service request",
+            "success": "Emergency service request #{{id}} has been created successfully",
+            "error": "Failed to create emergency service request",
+            "form": {
+                "title": "Emergency request",
+                "fields": {
+                    "issueDescription": {
+                        "label": "Issue description",
+                        "placeholder": "Describe the issue",
+                        "validation": {
+                            "max": "Description must be at most {{max}} characters long"
+                        }
+                    }
+                }
+            }
+        },
+        "form": {
+            "sections": {
+                "issue": "Issue information",
+                "unit": "Units",
+                "preferredExecutionDateTime": "Preferred date & time"
+            },
+            "fields": {
+                "requestType": {
+                    "label": "Request type",
+                    "placeholder": "Select request type",
+                    "validation": {
+                        "required": "Request type is required"
+                    }
+                },
+                "issueDescription": {
+                    "label": "Issue description",
+                    "placeholder": "Describe the issue",
+                    "validation": {
+                        "max": "Description must be at most {{max}} characters long"
+                    }
+                },
+                "forklifts": {
+                    "label": "Trucks",
+                    "placeholder": "Select trucks"
+                },
+                "forkliftComponents": {
+                    "label": "Attachments",
+                    "placeholder": "Select attachments"
+                },
+                "units": {
+                    "validation": {
+                        "required": "At least one unit (truck or attachment) must be selected"
+                    }
+                },
+                "preferredExecutionDate": {
+                    "label": "Preferred date",
+                    "placeholder": "Select date"
+                },
+                "preferredExecutionTime": {
+                    "label": "Preferred time",
+                    "placeholder": "Select time"
+                }
+            }
+        }
+    }
+}

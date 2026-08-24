@@ -1,5 +1,6 @@
 package ust.servicetool.service.root.domain.unit;
 
+import jakarta.persistence.FetchType;
 import ust.servicetool.common.services.domain.BaseEntity;
 import ust.servicetool.service.root.domain.contract.Contract;
 import ust.servicetool.service.root.domain.general.EquipmentType;
@@ -74,7 +75,7 @@ public class Unit extends BaseEntity {
             inverseJoinColumns = @JoinColumn(name = "location_id")
     )
     private Location location;
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinTable(
             name = "unit_to_contract",
             joinColumns = @JoinColumn(name = "unit_id"),

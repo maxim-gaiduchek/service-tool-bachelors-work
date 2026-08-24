@@ -4,10 +4,11 @@ import ukUAPicker from 'antd/es/date-picker/locale/uk_UA';
 import csCZ from 'antd/locale/cs_CZ';
 import enUS from 'antd/locale/en_US';
 import ukUA from 'antd/locale/uk_UA';
+
 import { Lang } from 'features/lang';
-import cs from 'features/lang/locale/cs.json';
-import en from 'features/lang/locale/en.json';
-import ua from 'features/lang/locale/ua.json';
+import { general as generalCs } from 'features/lang/locale/ns/cs';
+import { general as generalEn } from 'features/lang/locale/ns/en';
+import { general as generalUa } from 'features/lang/locale/ns/ua';
 
 export const antdLocaleMap = {
     EN: enUS,
@@ -23,7 +24,7 @@ export const antdPickerLocaleMap = {
 
 export const i18nLocaleMap = {
     EN: 'en',
-    UA: 'ua',
+    UA: 'uk',
     CZ: 'cs',
 } as const;
 
@@ -34,9 +35,9 @@ export const dayjsLocaleMap = {
 } as const;
 
 export const LANG_LABEL: Partial<Record<Lang, string>> = {
-    EN: en.lang,
-    UA: ua.lang,
-    CZ: cs.lang,
+    EN: generalEn.lang,
+    UA: generalUa.lang,
+    CZ: generalCs.lang,
 };
 
 export const langToCountry: Record<Lang, string> = {

@@ -6,6 +6,7 @@ interface UseElementVisibleInContainerProps {
     rootMargin?: string;
     threshold?: number;
     enabled?: boolean;
+    onVisible?: () => void;
 }
 
 export const useElementVisibleInContainer = ({
@@ -14,6 +15,7 @@ export const useElementVisibleInContainer = ({
     rootMargin = '0px',
     threshold = 0,
     enabled = true,
+    onVisible,
 }: UseElementVisibleInContainerProps): boolean => {
     const [isVisible, setIsVisible] = useState(false);
 
@@ -31,7 +33,13 @@ export const useElementVisibleInContainer = ({
 
         const observer = new IntersectionObserver(
             ([entry]) => {
-                setIsVisible(entry.isIntersecting);
+                const visible = entry.isIntersecting;
+                setIsVisible((prev) => {
+                    if (!prev && visible) {
+                        onVisible?.();
+                    }
+                    return visible;
+                });
             },
             {
                 root: rootRef?.current ?? null,
@@ -39,13 +47,14 @@ export const useElementVisibleInContainer = ({
                 threshold,
             },
         );
+
         observer.observe(target);
 
         return () => {
             observer.disconnect();
             setIsVisible(false);
         };
-    }, [enabled, rootRef, rootMargin, targetRef, threshold]);
+    }, [enabled, rootRef, rootMargin, targetRef, threshold, onVisible]);
 
     return isVisible;
 };

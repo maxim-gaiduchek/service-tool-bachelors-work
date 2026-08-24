@@ -1,4 +1,5 @@
 import { useQuery, type UseQueryResult } from '@tanstack/react-query';
+import { UseEntitiesQueryByIds } from 'features/api';
 import {
     ForkliftDto,
     ForkliftsPageDto,
@@ -27,3 +28,20 @@ export const useForkliftsQuery = (
         queryFn: () => forkliftApi.getAll(params),
         enabled,
     });
+
+export const useForkliftsQueryByIds: UseEntitiesQueryByIds<ForkliftDto> = (
+    ids,
+    enabled,
+) => {
+    const { data: forkliftsPage, isLoading } = useForkliftsQuery(
+        {
+            ids,
+            pageSize: ids.length,
+        },
+        enabled,
+    );
+    return {
+        data: forkliftsPage?.forklifts ?? [],
+        isLoading,
+    };
+};

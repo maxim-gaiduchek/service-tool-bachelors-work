@@ -1,0 +1,230 @@
+{
+    "name_one": "Smlouva",
+    "nameLower_one": "smlouva",
+    "name_other": "Smlouvy",
+    "nameLower_other": "smlouvy",
+
+    "page": {
+        "root": {
+            "title": "Smlouvy",
+            "header": {
+                "title": "Smlouvy",
+                "addButton": "Přidat smlouvu"
+            }
+        },
+        "detail": {
+            "title": "Smlouvy",
+            "header": {
+                "title": "Smlouva #{{id}}",
+                "editButton": "Upravit smlouvu"
+            },
+            "general": {
+                "title": "Obecné informace",
+                "company": "Společnost",
+                "ownershipType": "Typ vlastnictví",
+                "contractStartDate": "Datum začátku smlouvy",
+                "contractEndDate": "Datum ukončení smlouvy",
+                "description": "Popis"
+            },
+            "truck": {
+                "table": {
+                    "header": {
+                        "title": "Technika",
+                        "add": {
+                            "button": "Přidat techniku",
+                            "success": "Technika byla úspěšně přidána ke smlouvě #{{id}}",
+                            "error": "Nepodařilo se přidat techniku ke smlouvě"
+                        }
+                    }
+                }
+            },
+            "attachment": {
+                "table": {
+                    "header": {
+                        "title": "Příslušenství",
+                        "add": {
+                            "button": "Přidat příslušenství",
+                            "success": "Příslušenství bylo úspěšně přidáno ke smlouvě #{{id}}",
+                            "error": "Nepodařilo se přidat příslušenství ke smlouvě"
+                        }
+                    }
+                }
+            },
+            "history": {
+                "table": {
+                    "header": {
+                        "title": "Historie"
+                    },
+                    "field": {
+                        "id": {
+                            "title": "ID"
+                        },
+                        "createdAt": {
+                            "title": "Vytvořeno"
+                        },
+                        "ownershipType": {
+                            "title": "Typ vlastnictví"
+                        },
+                        "contractStartDate": {
+                            "title": "Datum začátku smlouvy"
+                        },
+                        "contractEndDate": {
+                            "title": "Datum ukončení smlouvy"
+                        },
+                        "description": {
+                            "title": "Popis"
+                        },
+                        "company": {
+                            "title": "Společnost"
+                        },
+                        "units": {
+                            "title": "Jednotky zařízení"
+                        }
+                    }
+                }
+            }
+        }
+    },
+
+    "table": {
+        "columns": {
+            "id": "ID",
+            "company": "Společnost",
+            "unit": "Technika",
+            "location": "Lokalita",
+            "region": "Region",
+            "ownershipType": "Typ vlastnictví",
+            "contractStartDate": "Datum začátku",
+            "contractEndDate": "Datum ukončení",
+            "description": "Popis"
+        }
+    },
+
+    "filter": {
+        "title": "Filtr",
+        "sections": {
+            "contact": "Kontaktní informace",
+            "contract": "Informace o smlouvě"
+        },
+        "fields": {
+            "company": {
+                "label": "Společnost",
+                "placeholder": "Vyberte společnosti"
+            },
+            "location": {
+                "label": "Lokalita",
+                "placeholder": "Vyberte lokality"
+            },
+            "region": {
+                "label": "Region",
+                "placeholder": "Vyberte regiony"
+            },
+            "ownershipType": {
+                "label": "Typ vlastnictví",
+                "placeholder": "Vyberte typy vlastnictví"
+            },
+            "contractStartDate": {
+                "label": "Datum začátku",
+                "min": {
+                    "placeholder": "Od data"
+                },
+                "max": {
+                    "placeholder": "Do data"
+                }
+            },
+            "contractEndDate": {
+                "label": "Datum ukončení",
+                "min": {
+                    "placeholder": "Od data"
+                },
+                "max": {
+                    "placeholder": "Do data"
+                }
+            }
+        },
+        "actions": {
+            "search": "Hledat",
+            "reset": "Resetovat"
+        }
+    },
+
+    "modal": {
+        "create": {
+            "title": "Vytvořit smlouvu",
+            "success": "Smlouva #{{id}} byla úspěšně vytvořena",
+            "error": "Nepodařilo se vytvořit smlouvu"
+        },
+        "update": {
+            "title": "Upravit smlouvu",
+            "success": "Smlouva #{{id}} byla úspěšně upravena",
+            "error": "Nepodařilo se upravit smlouvu"
+        },
+        "form": {
+            "fields": {
+                "unit": {
+                    "label": "Technika",
+                    "validation": {
+                        "required": "Technika je povinná"
+                    }
+                },
+                "forklift": {
+                    "placeholder": "Vyberte techniku"
+                },
+                "forkliftComponent": {
+                    "placeholder": "Vyberte příslušenství"
+                },
+                "company": {
+                    "label": "Společnost",
+                    "placeholder": "Vyberte společnost",
+                    "validation": {
+                        "required": "Společnost je povinná"
+                    }
+                },
+                "location": {
+                    "label": "Lokalita",
+                    "placeholder": "Vyberte lokalitu",
+                    "validation": {
+                        "required": "Lokalita je povinná"
+                    }
+                },
+                "ownershipType": {
+                    "label": "Typ vlastnictví",
+                    "placeholder": "Vyberte typ vlastnictví",
+                    "validation": {
+                        "required": "Typ vlastnictví je povinný"
+                    }
+                },
+                "contractStartDate": {
+                    "label": "Datum začátku",
+                    "placeholder": "Vyberte datum začátku",
+                    "validation": {
+                        "required": "Datum začátku je povinné"
+                    }
+                },
+                "contractEndDate": {
+                    "label": "Datum ukončení",
+                    "placeholder": "Vyberte datum ukončení"
+                },
+                "description": {
+                    "label": "Popis",
+                    "placeholder": "Zadejte popis",
+                    "validation": {
+                        "max": "Popis může mít maximálně {{max}} znaků"
+                    }
+                }
+            }
+        }
+    },
+
+    "text": {
+        "link": {
+            "ended": "Ukončeno"
+        }
+    },
+
+    "unitOwnershipType": {
+        "RENTAL": "Pronájem",
+        "SALE": "Prodej",
+        "RENTAL_WITH_BUYOUT": "Pronájem s odkupem"
+    }
+}

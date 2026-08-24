@@ -10,6 +10,10 @@ public interface FileStorageService {
 
     String getLink(String path);
 
+    String getUploadLink(Document document);
+
+    String getUploadLink(String path);
+
     String upload(InputStream in, String contentType, String path);
 
     boolean delete(String path);

@@ -2,18 +2,20 @@ import React, { PropsWithChildren } from 'react';
 
 import { LinkOutlined } from '@ant-design/icons';
 import { Typography } from 'antd';
+import { TextProps } from 'antd/es/typography/Text';
 import { Link, LinkProps } from 'react-router-dom';
 
-interface LinkTextProps extends Pick<LinkProps, 'style' | 'target'> {
+export interface LinkTextProps extends Pick<LinkProps, 'style' | 'target'> {
     deleted?: boolean;
+    type?: TextProps['type'];
 }
 
 export const LinkText: React.FC<
     LinkTextProps & PropsWithChildren & Pick<LinkProps, 'to'>
-> = ({ children, to, deleted = false, style, target }) => (
+> = ({ children, to, deleted = false, style, target, type }) => (
     <Typography.Text
         delete={deleted}
-        type={deleted ? 'danger' : undefined}
+        type={deleted ? 'danger' : type}
         style={{ display: 'inline-flex', alignItems: 'center' }}
     >
         <Link

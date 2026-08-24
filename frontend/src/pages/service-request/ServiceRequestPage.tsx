@@ -2,9 +2,9 @@ import React from 'react';
 
 import { PATHS } from 'app/router';
 import {
+    ServiceRequestComponentsTable,
+    ServiceRequestForkliftsTable,
     ServiceRequestHistoryTable,
-    ServiceRequestServiceRequestComponentsTable,
-    ServiceRequestServiceRequestForkliftsTable,
     useServiceRequestQuery,
 } from 'features/domain/service-request';
 import { useTranslation } from 'react-i18next';
@@ -55,10 +55,10 @@ export const ServiceRequestPage: React.FC = () => {
             />
             <ServiceRequestPageHeader serviceRequest={serviceRequest} />
             <ServiceRequestDetailsContainer serviceRequest={serviceRequest} />
-            <ServiceRequestServiceRequestForkliftsTable
+            <ServiceRequestForkliftsTable
                 serviceRequest={serviceRequest}
             />
-            <ServiceRequestServiceRequestComponentsTable
+            <ServiceRequestComponentsTable
                 serviceRequest={serviceRequest}
             />
             <ServiceRequestHistoryTable serviceRequest={serviceRequest} />

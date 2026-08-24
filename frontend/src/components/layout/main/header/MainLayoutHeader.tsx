@@ -1,11 +1,12 @@
 import React from 'react';
 
 import { Card, Image, Layout, Space } from 'antd';
-import { ThemeSwitch, useAppConfig } from 'features/app';
-import { LanguageSelector } from 'features/lang';
 import { Link } from 'react-router-dom';
 
 import { StretchedFlex } from 'components/containers';
+
+import { ThemeSwitch, useAppConfig } from 'features/app';
+import { LanguageSelector } from 'features/lang';
 
 const { Header } = Layout;
 

@@ -22,7 +22,4 @@ export default defineConfig({
     define: {
         global: 'window',
     },
-    css: {
-        modules: true,
-    },
 });

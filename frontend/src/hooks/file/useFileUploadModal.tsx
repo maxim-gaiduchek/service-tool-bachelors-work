@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 
 import { UploadFile } from 'antd';
 
-import { CustomFileUpload, CustomUploadProps } from 'components/inputs';
+import { CustomFileUploadDragger, CustomUploadProps } from 'components/inputs';
 import { ModalProps, useModal } from 'components/modal';
 
 interface UseFileUploadHookProps {
@@ -29,7 +29,7 @@ export const useFileUploadModal = ({
         onOk: () => handleOk(),
         destroyOnHidden: true,
         children: (
-            <CustomFileUpload
+            <CustomFileUploadDragger
                 onFileCustomChange={({ fileList }) => setFiles(fileList)}
                 {...customUploadProps}
             />

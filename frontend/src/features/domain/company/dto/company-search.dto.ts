@@ -14,7 +14,7 @@ export type CompaniesSortVariant =
 
 export interface CompaniesSearchParams extends BaseSearchParams<CompaniesSortVariant> {
     name?: string;
-    deleted?: boolean;
+    deleted?: boolean | null;
     address?: string;
 }
 

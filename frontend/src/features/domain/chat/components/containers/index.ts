@@ -1,3 +1,4 @@
-export * from './ChatAvatar';
-export * from './ChatTitle';
 export * from './ChatContainer';
+
+export * from './chat-title';
+export * from './chat-avatar';

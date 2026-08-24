@@ -1,7 +1,4 @@
 {
-    "lang": "Čeština",
-    "title": "Service Tool",
-
     "role": {
         "ROLE_ADMIN": "Administrátor",
         "ROLE_SERVICE_COORDINATOR": "Servisní koordinátor",
@@ -23,12 +20,6 @@
     "unitType": {
         "FORKLIFT": "Technika",
         "FORKLIFT_COMPONENT": "Příslušenství"
-    },
-
-    "unitOwnershipType": {
-        "RENTAL": "Pronájem",
-        "SALE": "Prodej",
-        "RENTAL_WITH_BUYOUT": "Pronájem s odkupem"
     },
 
     "statusGroup": {
@@ -65,6 +56,7 @@
         "UPDATE_CONTRACT": "Smlouva aktualizována",
         "DELETE_CONTRACT": "Smlouva smazána",
         "END_CONTRACT": "Smlouva ukončena",
+        "ATTACH_UNITS_TO_CONTRACT": "Jednotky zařízení přidány ke smlouvě",
 
         "CREATE_CONTRACT_FOR_FORKLIFT": "Smlouva vytvořena pro techniku",
         "UPDATE_CONTRACT_FOR_FORKLIFT": "Smlouva aktualizována pro techniku",
@@ -75,6 +67,12 @@
         "UPDATE_CONTRACT_FOR_FORKLIFT_COMPONENT": "Smlouva aktualizována pro příslušenství",
         "DELETE_CONTRACT_FOR_FORKLIFT_COMPONENT": "Smlouva smazána pro příslušenství",
         "END_CONTRACT_FOR_FORKLIFT_COMPONENT": "Smlouva ukončena pro příslušenství",
+
+        "ATTACH_FORKLIFT_TO_CONTRACT": "Technika přidána ke smlouvě",
+        "DETACH_FORKLIFT_FROM_CONTRACT": "Technika odebrána ze smlouvy",
+
+        "ATTACH_FORKLIFT_COMPONENT_TO_CONTRACT": "Příslušenství přidáno ke smlouvě",
+        "DETACH_FORKLIFT_COMPONENT_FROM_CONTRACT": "Příslušenství odebráno ze smlouvy",
 
         "CREATE_SERVICE_REQUEST": "Servisní požadavek vytvořen",
         "CREATE_EMERGENCE_SERVICE_REQUEST": "Nouzový servisní požadavek vytvořen",
@@ -252,46 +250,6 @@
         "update": {
             "success": "Nastavení bylo úspěšně aktualizováno",
             "error": "Nepodařilo se aktualizovat nastavení"
-        }
-    },
-
-    "chat": {
-        "page": {
-            "root": {
-                "title": "Chaty",
-                "list": {
-                    "item": {
-                        "title": {
-                            "request": "Požadavek",
-                            "requestShort": "Požadavek #{{id}}",
-                            "chatType": "Chat {{type}}",
-                            "userWithId": "Uživatel #{{id}}"
-                        },
-                        "lastMessage": {
-                            "noMessages": "Žádné zprávy"
-                        }
-                    },
-                    "noChats": "Žádné chaty"
-                },
-                "message": {
-                    "container": {
-                        "chooseChat": "Vyberte chat pro zahájení komunikace",
-                        "chatCreated": "Vytvořen chat",
-                        "newMessages": "Nové zprávy",
-                        "today": "Dnes",
-                        "yesterday": "Včera",
-                        "item": {
-                            "edited": "upraveno"
-                        }
-                    },
-                    "input": {
-                        "placeholder": "Napište zprávu (Enter pro odeslání, Shift + Enter pro nový řádek)"
-                    }
-                },
-                "errors": {
-                    "connectionFailed": "Nepodařilo se připojit k chatům"
-                }
-            }
         }
     },
 
@@ -683,150 +641,6 @@
         }
     },
 
-    "contract": {
-        "page": {
-            "root": {
-                "header": {
-                    "title": "Smlouvy",
-                    "addButton": "Přidat smlouvu"
-                }
-            },
-            "detail": {
-                "header": {
-                    "title": "Smlouva",
-                    "editButton": "Upravit smlouvu"
-                }
-            }
-        },
-        "table": {
-            "columns": {
-                "id": "ID",
-                "company": "Společnost",
-                "unit": "Technika",
-                "location": "Lokalita",
-                "region": "Region",
-                "ownershipType": "Typ vlastnictví",
-                "contractStartDate": "Datum začátku",
-                "contractEndDate": "Datum ukončení",
-                "description": "Popis"
-            }
-        },
-        "filter": {
-            "title": "Filtr",
-            "sections": {
-                "contact": "Kontaktní informace",
-                "contract": "Informace o smlouvě"
-            },
-            "fields": {
-                "company": {
-                    "label": "Společnost",
-                    "placeholder": "Vyberte společnosti"
-                },
-                "location": {
-                    "label": "Lokalita",
-                    "placeholder": "Vyberte lokality"
-                },
-                "region": {
-                    "label": "Region",
-                    "placeholder": "Vyberte regiony"
-                },
-                "ownershipType": {
-                    "label": "Typ vlastnictví",
-                    "placeholder": "Vyberte typy vlastnictví"
-                },
-                "contractStartDate": {
-                    "label": "Datum začátku",
-                    "min": {
-                        "placeholder": "Od data"
-                    },
-                    "max": {
-                        "placeholder": "Do data"
-                    }
-                },
-                "contractEndDate": {
-                    "label": "Datum ukončení",
-                    "min": {
-                        "placeholder": "Od data"
-                    },
-                    "max": {
-                        "placeholder": "Do data"
-                    }
-                }
-            },
-            "actions": {
-                "search": "Hledat",
-                "reset": "Resetovat"
-            }
-        },
-        "modal": {
-            "create": {
-                "title": "Vytvořit smlouvu",
-                "success": "Smlouva #{{id}} byla úspěšně vytvořena",
-                "error": "Nepodařilo se vytvořit smlouvu"
-            },
-            "update": {
-                "title": "Upravit smlouvu",
-                "success": "Smlouva #{{id}} byla úspěšně upravena",
-                "error": "Nepodařilo se upravit smlouvu"
-            },
-            "form": {
-                "fields": {
-                    "unit": {
-                        "label": "Technika",
-                        "validation": {
-                            "required": "Technika je povinná"
-                        }
-                    },
-                    "forklift": {
-                        "placeholder": "Vyberte techniku"
-                    },
-                    "forkliftComponent": {
-                        "placeholder": "Vyberte příslušenství"
-                    },
-                    "company": {
-                        "label": "Společnost",
-                        "placeholder": "Vyberte společnost",
-                        "validation": {
-                            "required": "Společnost je povinná"
-                        }
-                    },
-                    "location": {
-                        "label": "Lokalita",
-                        "placeholder": "Vyberte lokalitu",
-                        "validation": {
-                            "required": "Lokalita je povinná"
-                        }
-                    },
-                    "ownershipType": {
-                        "label": "Typ vlastnictví",
-                        "placeholder": "Vyberte typ vlastnictví",
-                        "validation": {
-                            "required": "Typ vlastnictví je povinný"
-                        }
-                    },
-                    "contractStartDate": {
-                        "label": "Datum začátku",
-                        "placeholder": "Vyberte datum začátku",
-                        "validation": {
-                            "required": "Datum začátku je povinné"
-                        }
-                    },
-                    "contractEndDate": {
-                        "label": "Datum ukončení",
-                        "placeholder": "Vyberte datum ukončení"
-                    },
-                    "description": {
-                        "label": "Popis",
-                        "placeholder": "Zadejte popis",
-                        "validation": {
-                            "max": "Popis může mít maximálně {{max}} znaků"
-                        }
-                    }
-                }
-            }
-        }
-    },
-
     "worker": {
         "page": {
             "root": {
@@ -1115,6 +929,11 @@
                     "manufacturer": "Výrobce",
                     "equipmentType": "Typ zařízení"
                 },
+                "contract": {
+                    "title": "Informace o smlouvě",
+                    "contract": "Smlouva",
+                    "company": "Společnost"
+                },
                 "attachment": {
                     "table": {
                         "header": {
@@ -1383,6 +1202,15 @@
                     "title": "Detaily příslušenství",
                     "manufacturer": "Výrobce",
                     "equipmentType": "Typ zařízení"
+                },
+                "forklift": {
+                    "title": "Informace o technice",
+                    "forklift": "Technika"
+                },
+                "contract": {
+                    "title": "Informace o smlouvě",
+                    "contract": "Smlouva",
+                    "company": "Společnost"
                 },
                 "history": {
                     "table": {
@@ -2349,8 +2177,6 @@
             }
         }
     },
-
-    "noData": "Žádná data",
 
     "errorHandler": {
         "connectionError": "Chyba připojení"

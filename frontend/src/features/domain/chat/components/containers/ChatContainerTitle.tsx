@@ -1,12 +1,11 @@
 import React from 'react';
 
 import { theme } from 'antd';
-import { ChatDto } from 'features/domain/chat';
+import { ChatDto, ChatTitle } from 'features/domain/chat';
 
 import { StretchedFlex } from 'components/containers';
 
-import { ChatAvatar } from './ChatAvatar';
-import { ChatTitle } from './ChatTitle';
+import { ChatAvatar } from './chat-avatar';
 
 interface ChatContainerTitleProps {
     chat: ChatDto | undefined;

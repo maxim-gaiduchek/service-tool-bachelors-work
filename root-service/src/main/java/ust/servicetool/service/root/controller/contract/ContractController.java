@@ -1,12 +1,5 @@
 package ust.servicetool.service.root.controller.contract;
 
-import ust.servicetool.common.services.validation.group.CreateGroup;
-import ust.servicetool.common.services.validation.group.UpdateGroup;
-import ust.servicetool.service.root.domain.contract.dto.ContractDto;
-import ust.servicetool.service.root.domain.contract.dto.ContractSearchRequestDto;
-import ust.servicetool.service.root.domain.contract.dto.ContractSearchResultDto;
-import ust.servicetool.service.root.domain.contract.mapper.ContractMapper;
-import ust.servicetool.service.root.domain.contract.service.ContractService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -17,6 +10,14 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import ust.servicetool.common.services.validation.group.CreateGroup;
+import ust.servicetool.common.services.validation.group.UpdateGroup;
+import ust.servicetool.service.root.domain.contract.dto.ContractDto;
+import ust.servicetool.service.root.domain.contract.dto.ContractSearchRequestDto;
+import ust.servicetool.service.root.domain.contract.dto.ContractSearchResultDto;
+import ust.servicetool.service.root.domain.contract.mapper.ContractMapper;
+import ust.servicetool.service.root.domain.contract.service.ContractService;
+import ust.servicetool.service.root.domain.contract.validation.group.ContractUpdateUnitsGroup;
 
 @RestController
 @RequestMapping("/companies/contracts")
@@ -48,6 +49,13 @@ public class ContractController {
     public ContractDto update(@PathVariable Long id,
                               @RequestBody @Validated(UpdateGroup.class) ContractDto contractDto) {
         var contract = contractService.update(id, contractDto);
+        return contractMapper.toDto(contract);
+    }
+
+    @PutMapping("/{id}/units")
+    public ContractDto updateUnits(@PathVariable Long id,
+                                   @RequestBody @Validated(ContractUpdateUnitsGroup.class) ContractDto contractDto) {
+        var contract = contractService.updateUnits(id, contractDto);
         return contractMapper.toDto(contract);
     }
 

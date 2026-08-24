@@ -1,2 +1,2 @@
-export * from './ServiceRequestServiceRequestForkliftsTableHeader';
-export * from './ServiceRequestServiceRequestComponentsTableHeader';
+export * from './ServiceRequestForkliftsTableHeader';
+export * from './ServiceRequestComponentsTableHeader';

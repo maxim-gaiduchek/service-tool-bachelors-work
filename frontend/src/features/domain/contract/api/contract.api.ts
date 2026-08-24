@@ -6,6 +6,7 @@ import {
     ContractsSearchParams,
     CreateContractDto,
     UpdateContractDto,
+    UpdateContractUnitsDto,
 } from 'features/domain/contract';
 
 const URL = '/companies/contracts';
@@ -31,6 +32,14 @@ export const contractApi = {
     update: async ({ id, entity }: UpdateEntity<UpdateContractDto>) => {
         const { data } = await rootClient.put<ContractDto>(
             `${URL}/${id}`,
+            entity,
+        );
+        return data;
+    },
+
+    updateUnits: async ({ id, entity }: UpdateEntity<UpdateContractUnitsDto>) => {
+        const { data } = await rootClient.put<ContractDto>(
+            `${URL}/${id}/units`,
             entity,
         );
         return data;

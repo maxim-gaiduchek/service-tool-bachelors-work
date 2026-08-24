@@ -103,7 +103,7 @@ public interface MessageRepository extends JpaRepository<Message, UUID> {
                 join ChatMember cm on cm.chat = m.chat
             where cm.userId = :userId
               and (m.sender is null or m.sender.userId <> :userId)
-              and m.processed = true
+              and m.processed
               and m.deleted = false
               and (
                   cm.lastSeenMessageAt is null
@@ -121,7 +121,7 @@ public interface MessageRepository extends JpaRepository<Message, UUID> {
             where m.chat.id in :chatIds
               and cm.userId = :userId
               and (m.sender is null or m.sender.userId <> :userId)
-              and m.processed = true
+              and m.processed
               and m.deleted = false
               and (
                   cm.lastSeenMessageAt is null

@@ -1,5 +1,6 @@
-import { ChatHistoryType } from 'features/domain/chat';
 import { UUID } from 'node:crypto';
+
+import { ChatHistoryType } from 'features/domain/chat';
 
 export const messageKeysFactory = {
     all: () => ['messages'] as const,

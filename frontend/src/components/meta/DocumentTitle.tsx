@@ -7,7 +7,7 @@ interface DocumentTitle {
 }
 
 export const DocumentTitle: React.FC<DocumentTitle> = ({ path }) => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('general');
     useEffect(() => {
         const fullPath = [...path, t('title')];
         document.title = fullPath.filter(Boolean).join(' | ');

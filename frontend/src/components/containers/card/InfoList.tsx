@@ -16,7 +16,7 @@ export interface InfoListProps {
 
 export const InfoList: React.FC<InfoListProps> = ({
     items,
-    columnGap = 12,
+    columnGap = 20,
     rowGap = 8,
 }) => (
     <div

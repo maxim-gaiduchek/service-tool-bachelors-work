@@ -1,0 +1,145 @@
+{
+    "name_one": "Chat",
+    "name_other": "Chaty",
+    "nameLower_one": "chat",
+    "nameLower_other": "chaty",
+    "nameWithId_one": "Chat #{{id}}",
+    "nameWithId_other": "Chaty #{{id}}",
+    "nameLowerWithId_one": "chat #{{id}}",
+    "nameLowerWithId_other": "chaty #{{id}}",
+    "id": "#{{id}}",
+
+    "type": {
+        "GROUP": {
+            "value": "Skupinový",
+            "name": "Skupinový chat"
+        },
+        "PRIVATE": {
+            "value": "Soukromý",
+            "name": "Soukromý chat"
+        },
+        "SERVICE_REQUEST": {
+            "value": "Servisní požadavek",
+            "name": "Chat servisního požadavku"
+        }
+    },
+
+    "page": {
+        "root": {
+            "title": "Chaty",
+            "list": {
+                "header": {
+                    "search": {
+                        "placeholder": "Vyhledat chaty"
+                    },
+                    "tabs": {
+                        "allChats": {
+                            "label": "Všechny"
+                        },
+                        "privateChats": {
+                            "label": "Soukromé"
+                        },
+                        "groupChats": {
+                            "label": "Skupinové"
+                        },
+                        "serviceRequestChats": {
+                            "label": "Servisní požadavky"
+                        },
+                        "closedChats": {
+                            "label": "Uzavřené"
+                        }
+                    }
+                },
+                "item": {
+                    "title": {
+                        "request": "Požadavek",
+                        "requestShort": "Požadavek #{{id}}",
+                        "chatType": "Chat {{type}}",
+                        "userWithId": "Uživatel #{{id}}"
+                    },
+                    "lastMessage": {
+                        "attachments_one": "{{count}} příloha",
+                        "attachments_few": "{{count}} přílohy",
+                        "attachments_other": "{{count}} příloh",
+                        "noMessages": "Žádné zprávy"
+                    }
+                },
+                "noChats": "Žádné chaty"
+            },
+            "message": {
+                "container": {
+                    "chooseChat": "Vyberte chat pro zahájení komunikace",
+                    "chatCreated": "Vytvořen chat",
+                    "newMessages": "Nové zprávy"
+                },
+                "item": {
+                    "edited": "upraveno",
+                    "editedAt": "Upraveno {{editedAtDate}} v {{editedAtTime}}",
+                    "menu": {
+                        "actions": {
+                            "copy": {
+                                "title": "Kopírovat",
+                                "success": "Zpráva byla zkopírována",
+                                "error": "Zprávu se nepodařilo zkopírovat"
+                            },
+                            "edit": {
+                                "title": "Upravit",
+                                "success": "Zpráva byla upravena",
+                                "error": "Zprávu se nepodařilo upravit"
+                            },
+                            "delete": {
+                                "title": "Smazat",
+                                "confirm": "Smazat zprávu",
+                                "cancel": "Zrušit",
+                                "success": "Zpráva byla smazána",
+                                "error": "Zprávu se nepodařilo smazat"
+                            }
+                        }
+                    }
+                },
+                "input": {
+                    "placeholder": "Napište zprávu (Enter pro odeslání, Shift + Enter pro nový řádek)",
+                    "error": "Zprávu se nepodařilo odeslat",
+                    "attachment": {
+                        "button": {
+                            "dropdown": {
+                                "images": {
+                                    "label": "Přidat obrázky"
+                                },
+                                "files": {
+                                    "label": "Přidat soubory"
+                                }
+                            }
+                        },
+                        "overlay": {
+                            "images": {
+                                "label": "Přetáhněte sem obrázky",
+                                "description_one": "Až {{count}} obrázek",
+                                "description_few": "Až {{count}} obrázky",
+                                "description_many": "Až {{count}} obrázků",
+                                "description_other": "Až {{count}} obrázku"
+                            },
+                            "files": {
+                                "label": "Přetáhněte sem soubory",
+                                "description_one": "Až {{count}} soubor",
+                                "description_few": "Až {{count}} soubory",
+                                "description_many": "Až {{count}} souborů",
+                                "description_other": "Až {{count}} souboru"
+                            }
+                        }
+                    }
+                }
+            },
+            "errors": {
+                "connectionFailed": "Nepodařilo se připojit k chatům"
+            }
+        }
+    },
+
+    "date": {
+        "today": "Dnes",
+        "todayLower": "dnes",
+        "yesterday": "Včera",
+        "yesterdayLower": "včera"
+    }
+}

@@ -8,6 +8,7 @@ import {
     ContractDto,
     CreateContractDto,
     UpdateContractDto,
+    UpdateContractUnitsDto,
 } from 'features/domain/contract';
 import { historyKeysFactory } from 'features/domain/history';
 import { CustomAxiosError } from 'features/errors';
@@ -53,6 +54,20 @@ export const useContractUpdateMutation = (): UseMutationResult<
     const queryClient = useQueryClient();
     return useMutation({
         mutationFn: contractApi.update,
+        onSuccess: (contract) => {
+            updateCache(queryClient, contract);
+        },
+    });
+};
+
+export const useContractUpdateUnitsMutation = (): UseMutationResult<
+    ContractDto,
+    CustomAxiosError,
+    UpdateEntity<UpdateContractUnitsDto>
+> => {
+    const queryClient = useQueryClient();
+    return useMutation({
+        mutationFn: contractApi.updateUnits,
         onSuccess: (contract) => {
             updateCache(queryClient, contract);
         },

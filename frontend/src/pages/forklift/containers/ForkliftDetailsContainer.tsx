@@ -1,6 +1,7 @@
 import React from 'react';
 
 import {
+    ForkliftContractInfoCard,
     ForkliftDetailsCard,
     ForkliftDto,
     ForkliftGeneralInfoCard,
@@ -13,9 +14,9 @@ interface ForkliftDetailsContainerProps {
     forklift: ForkliftDto;
 }
 
-export const ForkliftDetailsContainer: React.FC<ForkliftDetailsContainerProps> = ({
-    forklift,
-}) => (
+export const ForkliftDetailsContainer: React.FC<
+    ForkliftDetailsContainerProps
+> = ({ forklift }) => (
     <GridContainer
         rows={[
             {
@@ -41,6 +42,14 @@ export const ForkliftDetailsContainer: React.FC<ForkliftDetailsContainerProps> =
                                 key: 'location-detail-info',
                                 children: (
                                     <ForkliftLocationDetailsCard
+                                        forklift={forklift}
+                                    />
+                                ),
+                            },
+                            {
+                                key: 'contract-info',
+                                children: (
+                                    <ForkliftContractInfoCard
                                         forklift={forklift}
                                     />
                                 ),

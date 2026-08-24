@@ -1,7 +1,4 @@
 {
-    "lang": "English",
-    "title": "Service Tool",
-
     "role": {
         "ROLE_ADMIN": "Admin",
         "ROLE_SERVICE_COORDINATOR": "Service coordinator",
@@ -23,12 +20,6 @@
     "unitType": {
         "FORKLIFT": "Truck",
         "FORKLIFT_COMPONENT": "Attachment"
-    },
-
-    "unitOwnershipType": {
-        "RENTAL": "Rental",
-        "SALE": "Sale",
-        "RENTAL_WITH_BUYOUT": "Rental with buyout"
     },
 
     "statusGroup": {
@@ -65,6 +56,7 @@
         "UPDATE_CONTRACT": "Contract updated",
         "DELETE_CONTRACT": "Contract deleted",
         "END_CONTRACT": "Contract ended",
+        "ATTACH_UNITS_TO_CONTRACT": "Units added to contract",
 
         "CREATE_CONTRACT_FOR_FORKLIFT": "Contract created for truck",
         "UPDATE_CONTRACT_FOR_FORKLIFT": "Contract updated for truck",
@@ -75,6 +67,12 @@
         "UPDATE_CONTRACT_FOR_FORKLIFT_COMPONENT": "Contract updated for attachment",
         "DELETE_CONTRACT_FOR_FORKLIFT_COMPONENT": "Contract deleted for attachment",
         "END_CONTRACT_FOR_FORKLIFT_COMPONENT": "Contract ended for attachment",
+
+        "ATTACH_FORKLIFT_TO_CONTRACT": "Truck added to contract",
+        "DETACH_FORKLIFT_FROM_CONTRACT": "Truck removed from contract",
+
+        "ATTACH_FORKLIFT_COMPONENT_TO_CONTRACT": "Attachment added to contract",
+        "DETACH_FORKLIFT_COMPONENT_FROM_CONTRACT": "Attachment removed from contract",
 
         "CREATE_SERVICE_REQUEST": "Service request created",
         "CREATE_EMERGENCE_SERVICE_REQUEST": "Emergency service request created",
@@ -251,46 +249,6 @@
         "update": {
             "success": "Settings have been updated successfully",
             "error": "Failed to update settings"
-        }
-    },
-
-    "chat": {
-        "page": {
-            "root": {
-                "title": "Chats",
-                "list": {
-                    "item": {
-                        "title": {
-                            "request": "Request",
-                            "requestShort": "Request #{{id}}",
-                            "chatType": "Chat {{type}}",
-                            "userWithId": "User #{{id}}"
-                        },
-                        "lastMessage": {
-                            "noMessages": "No messages"
-                        }
-                    },
-                    "noChats": "No chats"
-                },
-                "message": {
-                    "container": {
-                        "chooseChat": "Choose a chat to start messaging",
-                        "chatCreated": "Chat created",
-                        "newMessages": "New messages",
-                        "today": "Today",
-                        "yesterday": "Yesterday",
-                        "item": {
-                            "edited": "edited"
-                        }
-                    },
-                    "input": {
-                        "placeholder": "Type a message (Enter to send, Shift + Enter for a new line)"
-                    }
-                },
-                "errors": {
-                    "connectionFailed": "Failed to connect to chats"
-                }
-            }
         }
     },
 
@@ -683,150 +641,6 @@
         }
     },
 
-    "contract": {
-        "page": {
-            "root": {
-                "header": {
-                    "title": "Contracts",
-                    "addButton": "Add contract"
-                }
-            },
-            "detail": {
-                "header": {
-                    "title": "Contract",
-                    "editButton": "Edit contract"
-                }
-            }
-        },
-        "table": {
-            "columns": {
-                "id": "ID",
-                "company": "Company",
-                "unit": "Unit",
-                "location": "Location",
-                "region": "Region",
-                "ownershipType": "Ownership type",
-                "contractStartDate": "Start date",
-                "contractEndDate": "End date",
-                "description": "Description"
-            }
-        },
-        "filter": {
-            "title": "Filter",
-            "sections": {
-                "contact": "Contact information",
-                "contract": "Contract information"
-            },
-            "fields": {
-                "company": {
-                    "label": "Company",
-                    "placeholder": "Select companies"
-                },
-                "location": {
-                    "label": "Location",
-                    "placeholder": "Select locations"
-                },
-                "region": {
-                    "label": "Region",
-                    "placeholder": "Select regions"
-                },
-                "ownershipType": {
-                    "label": "Ownership type",
-                    "placeholder": "Select ownership types"
-                },
-                "contractStartDate": {
-                    "label": "Start date",
-                    "min": {
-                        "placeholder": "From date"
-                    },
-                    "max": {
-                        "placeholder": "To date"
-                    }
-                },
-                "contractEndDate": {
-                    "label": "End date",
-                    "min": {
-                        "placeholder": "From date"
-                    },
-                    "max": {
-                        "placeholder": "To date"
-                    }
-                }
-            },
-            "actions": {
-                "search": "Search",
-                "reset": "Reset"
-            }
-        },
-        "modal": {
-            "create": {
-                "title": "Create contract",
-                "success": "Contract #{{id}} has been created successfully",
-                "error": "Failed to create contract"
-            },
-            "update": {
-                "title": "Update contract",
-                "success": "Contract #{{id}} has been updated successfully",
-                "error": "Failed to update contract"
-            },
-            "form": {
-                "fields": {
-                    "unit": {
-                        "label": "Unit",
-                        "validation": {
-                            "required": "Unit is required"
-                        }
-                    },
-                    "forklift": {
-                        "placeholder": "Select truck"
-                    },
-                    "forkliftComponent": {
-                        "placeholder": "Select attachment"
-                    },
-                    "company": {
-                        "label": "Company",
-                        "placeholder": "Select company",
-                        "validation": {
-                            "required": "Company is required"
-                        }
-                    },
-                    "location": {
-                        "label": "Location",
-                        "placeholder": "Select location",
-                        "validation": {
-                            "required": "Location is required"
-                        }
-                    },
-                    "ownershipType": {
-                        "label": "Ownership type",
-                        "placeholder": "Select ownership type",
-                        "validation": {
-                            "required": "Ownership type is required"
-                        }
-                    },
-                    "contractStartDate": {
-                        "label": "Start date",
-                        "placeholder": "Select start date",
-                        "validation": {
-                            "required": "Start date is required"
-                        }
-                    },
-                    "contractEndDate": {
-                        "label": "End date",
-                        "placeholder": "Select end date"
-                    },
-                    "description": {
-                        "label": "Description",
-                        "placeholder": "Enter description",
-                        "validation": {
-                            "max": "Description must be at most {{max}} characters long"
-                        }
-                    }
-                }
-            }
-        }
-    },
-
     "worker": {
         "page": {
             "root": {
@@ -1115,6 +929,11 @@
                     "manufacturer": "Manufacturer",
                     "equipmentType": "Equipment type"
                 },
+                "contract": {
+                    "title": "Contract information",
+                    "contract": "Contract",
+                    "company": "Company"
+                },
                 "attachment": {
                     "table": {
                         "header": {
@@ -1383,6 +1202,15 @@
                     "title": "Attachment details",
                     "manufacturer": "Manufacturer",
                     "equipmentType": "Equipment type"
+                },
+                "forklift": {
+                    "title": "Truck information",
+                    "forklift": "Truck"
+                },
+                "contract": {
+                    "title": "Contract information",
+                    "contract": "Contract",
+                    "company": "Company"
                 },
                 "history": {
                     "table": {
@@ -2342,8 +2170,6 @@
             }
         }
     },
-
-    "noData": "No data",
 
     "errorHandler": {
         "connectionError": "Connection error"

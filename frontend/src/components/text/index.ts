@@ -6,3 +6,5 @@ export * from './TitleWithIcon';
 export * from './PageHeader';
 export * from './PagePath';
 export * from './NoData';
+export * from './StrongText';
+export * from './Separator';

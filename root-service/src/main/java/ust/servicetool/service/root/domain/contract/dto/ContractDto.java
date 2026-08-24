@@ -1,10 +1,5 @@
 package ust.servicetool.service.root.domain.contract.dto;
 
-import ust.servicetool.common.services.validation.group.CreateGroup;
-import ust.servicetool.common.services.validation.group.IdRequiredGroup;
-import ust.servicetool.common.services.validation.group.UpdateGroup;
-import ust.servicetool.service.root.domain.company.dto.CompanyDto;
-import ust.servicetool.service.root.domain.contract.UnitOwnershipType;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.groups.ConvertGroup;
@@ -13,9 +8,17 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.experimental.SuperBuilder;
+import ust.servicetool.common.services.validation.group.CreateGroup;
+import ust.servicetool.common.services.validation.group.IdRequiredGroup;
+import ust.servicetool.common.services.validation.group.UpdateGroup;
+import ust.servicetool.service.root.domain.company.dto.CompanyDto;
+import ust.servicetool.service.root.domain.contract.UnitOwnershipType;
+import ust.servicetool.service.root.domain.contract.validation.group.ContractUpdateUnitsGroup;
+import ust.servicetool.service.root.domain.unit.dto.UnitBaseInfoDto;
 
 import java.time.LocalDate;
 import java.time.ZonedDateTime;
+import java.util.List;
 
 @NoArgsConstructor
 @AllArgsConstructor
@@ -38,6 +41,9 @@ public class ContractDto {
     @ConvertGroup(from = UpdateGroup.class, to = IdRequiredGroup.class)
     @Valid
     private CompanyDto company;
+    @ConvertGroup(from = ContractUpdateUnitsGroup.class, to = IdRequiredGroup.class)
+    @Valid
+    private List<UnitBaseInfoDto> units; // TODO do something with it
 
     private ZonedDateTime createdAt;
     private ZonedDateTime updatedAt;

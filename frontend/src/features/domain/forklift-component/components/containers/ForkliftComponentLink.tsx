@@ -2,12 +2,12 @@ import React from 'react';
 
 import { PATHS } from 'app/router';
 import { ForkliftComponentDto } from 'features/domain/forklift-component';
-import { UnitDto } from 'features/domain/unit';
+import { UnitBaseInfoDto, UnitDto } from 'features/domain/unit';
 
 import { LinkText } from 'components/text';
 
 interface ForkliftComponentLinkProps {
-    forkliftComponent: ForkliftComponentDto | UnitDto;
+    forkliftComponent: ForkliftComponentDto | UnitDto | UnitBaseInfoDto;
 }
 
 export const ForkliftComponentLink: React.FC<ForkliftComponentLinkProps> = ({

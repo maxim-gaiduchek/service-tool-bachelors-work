@@ -1,0 +1,56 @@
+.wrapper {
+  display: flex;
+  margin-bottom: 8px;
+  padding: 0 10px;
+}
+
+.wrapperCurrent {
+  justify-content: flex-end;
+}
+
+.wrapperOther {
+  justify-content: flex-start;
+}
+
+.bubble {
+  min-width: 10%;
+  max-width: 70%;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: var(--ant-color-bg-base);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 8%);
+}
+
+.bubbleCurrent {
+  background: var(--ant-color-primary);
+}
+
+.sender {
+  margin-bottom: 4px;
+}
+
+.content {
+  display: block;
+  margin-top: 4px;
+  color: var(--ant-color-text);
+  word-break: break-word;
+  white-space: pre-wrap;
+}
+
+.contentCurrent {
+  margin-top: 0;
+  color: #fff;
+}
+
+.metaContainer {
+  margin-top: 4px;
+}
+
+.meta {
+  font-size: 11px;
+  color: var(--ant-color-text-description);
+}
+
+.metaCurrent {
+  color: rgb(255 255 255 / 72%);
+}

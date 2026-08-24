@@ -26,10 +26,10 @@ export const useForkliftHistoryActionConfig = ({
         {
             action: 'UPDATE_FORKLIFT',
         },
-        {
+        /* {
             action: 'ATTACH_COMPONENTS_TO_FORKLIFT',
             // TODO
-        },
+        }, */
         {
             action: 'CREATE_CONTRACT_FOR_FORKLIFT',
             renderDescription: ({ linkedEntityId }) => (
@@ -53,6 +53,26 @@ export const useForkliftHistoryActionConfig = ({
         {
             action: 'END_CONTRACT_FOR_FORKLIFT',
             icon: <StopOutlined />,
+            renderDescription: ({ linkedEntityId }) => (
+                <LinkText
+                    to={PATHS.COMPANIES.CONTRACTS.DETAIL(linkedEntityId!)}
+                >
+                    {t(`${ns}.field.contract.description`)} #{linkedEntityId}
+                </LinkText>
+            ),
+        },
+        {
+            action: 'ATTACH_FORKLIFT_TO_CONTRACT',
+            renderDescription: ({ linkedEntityId }) => (
+                <LinkText
+                    to={PATHS.COMPANIES.CONTRACTS.DETAIL(linkedEntityId!)}
+                >
+                    {t(`${ns}.field.contract.description`)} #{linkedEntityId}
+                </LinkText>
+            ),
+        },
+        {
+            action: 'DETACH_FORKLIFT_FROM_CONTRACT',
             renderDescription: ({ linkedEntityId }) => (
                 <LinkText
                     to={PATHS.COMPANIES.CONTRACTS.DETAIL(linkedEntityId!)}

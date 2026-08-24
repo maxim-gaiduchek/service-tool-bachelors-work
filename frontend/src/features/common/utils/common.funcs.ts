@@ -45,3 +45,8 @@ export const isDeletableBaseInfoWithNamesDto = (
     isNumber(value.id) &&
     isTranslationMap(value.names) &&
     isBoolean(value.deleted);
+
+export const isArrayOf = <T>(
+    value: unknown,
+    guard: (item: unknown) => item is T,
+): value is T[] => Array.isArray(value) && value.every(guard);

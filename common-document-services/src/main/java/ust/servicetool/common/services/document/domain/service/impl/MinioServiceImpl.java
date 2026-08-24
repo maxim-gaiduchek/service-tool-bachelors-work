@@ -1,9 +1,5 @@
 package ust.servicetool.common.services.document.domain.service.impl;
 
-import ust.servicetool.common.services.document.domain.document.Document;
-import ust.servicetool.common.services.document.domain.exception.code.MinioExceptionCode;
-import ust.servicetool.common.services.document.domain.service.FileStorageService;
-import ust.servicetool.common.services.exception.MinioException;
 import io.minio.GetPresignedObjectUrlArgs;
 import io.minio.MinioClient;
 import io.minio.PutObjectArgs;
@@ -14,6 +10,10 @@ import io.minio.http.Method;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
+import ust.servicetool.common.services.document.domain.document.Document;
+import ust.servicetool.common.services.document.domain.exception.code.MinioExceptionCode;
+import ust.servicetool.common.services.document.domain.service.FileStorageService;
+import ust.servicetool.common.services.exception.MinioException;
 
 import java.io.InputStream;
 
@@ -38,6 +38,9 @@ public class MinioServiceImpl implements FileStorageService {
 
     @Override
     public String getLink(Document document) {
+        if (document == null) {
+            return null;
+        }
         return getLink(document.getS3ObjectName());
     }
 
@@ -48,6 +51,30 @@ public class MinioServiceImpl implements FileStorageService {
                     .object(objectName)
                     .bucket(bucketName)
                     .method(Method.GET)
+                    .expiry(DOCUMENT_LINK_EXPIRY)
+                    .build();
+            return minioClient.getPresignedObjectUrl(args)
+                    .replaceFirst(endpoint, url);
+        } catch (Exception e) {
+            throw new MinioException(MinioExceptionCode.FAIL_TO_PRESIGN_LINK_DOCUMENT, e);
+        }
+    }
+
+    @Override
+    public String getUploadLink(Document document) {
+        if (document == null) {
+            return null;
+        }
+        return getUploadLink(document.getS3ObjectName());
+    }
+
+    @Override
+    public String getUploadLink(String objectName) {
+        try {
+            var args = GetPresignedObjectUrlArgs.builder()
+                    .object(objectName)
+                    .bucket(bucketName)
+                    .method(Method.PUT)
                     .expiry(DOCUMENT_LINK_EXPIRY)
                     .build();
             return minioClient.getPresignedObjectUrl(args)

@@ -1,0 +1,14 @@
+.popup {
+  overflow: hidden;
+  background: var(--ant-color-bg-elevated);
+  border-radius: var(--ant-border-radius-lg);
+  box-shadow: var(--ant-box-shadow-secondary);
+}
+
+.editedAt {
+  padding: 5px 16px;
+}
+
+.deleteMenu {
+  color: var(--ant-color-error);
+}

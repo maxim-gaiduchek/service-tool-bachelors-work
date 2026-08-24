@@ -1,4 +1,10 @@
+import { UUID } from 'node:crypto';
+
 import { TranslationMap } from 'features/lang';
+
+export interface UuidDto {
+    id: UUID;
+}
 
 export interface IdDto {
     id: number;

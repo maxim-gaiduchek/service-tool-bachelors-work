@@ -1,0 +1,290 @@
+{
+    "name_one": "Požadavek",
+    "name_other": "Požadavky",
+    "nameLower_one": "požadavek",
+    "nameLower_other": "požadavky",
+    "nameWithId": "Požadavek #{{id}}",
+    "nameLowerWithId": "požadavek #{{id}}",
+    "id": "#{{id}}",
+
+    "page": {
+        "root": {
+            "header": {
+                "title": "Servisní požadavky",
+                "addButton": "Přidat servisní požadavek"
+            }
+        },
+        "detail": {
+            "header": {
+                "title": "Servisní požadavek",
+                "editButton": "Upravit servisní požadavek",
+                "deleteButton": "Smazat servisní požadavek",
+                "closeRequestButton": "Uzavřít servisní požadavek"
+            },
+            "contact": {
+                "title": "Kontaktní informace",
+                "contactPerson": "Kontaktní osoba",
+                "company": "Společnost"
+            },
+            "preferredExecutionDateTime": {
+                "title": "Preferované datum & Čas",
+                "preferredExecutionDate": "Preferované datum",
+                "preferredExecutionTime": "Preferovaný čas"
+            },
+            "issue": {
+                "title": "Informace o problému",
+                "requestType": "Typ požadavku",
+                "issueDescription": "Popis problému"
+            },
+            "chat": {
+                "title": "Chat",
+                "redirect": "Otevřít chat",
+                "create": {
+                    "title": "Vytvořit chat",
+                    "error": "Nepodařilo se vytvořit chat"
+                },
+                "load": {
+                    "error": "Nepodařilo se načíst chat"
+                }
+            },
+            "status": {
+                "title": "Stav",
+                "requestStatus": "Stav požadavku",
+                "resultComment": "Komentář k výsledku"
+            },
+            "forklift": {
+                "table": {
+                    "header": {
+                        "title": "Technika"
+                    }
+                }
+            },
+            "component": {
+                "table": {
+                    "header": {
+                        "title": "Příslušenství"
+                    }
+                }
+            },
+            "history": {
+                "table": {
+                    "header": {
+                        "title": "Historie"
+                    },
+                    "field": {
+                        "requestType": {
+                            "title": "Typ požadavku"
+                        },
+                        "requestStatus": {
+                            "title": "Stav požadavku"
+                        },
+                        "createdByContactPerson": {
+                            "title": "Vytvořil"
+                        },
+                        "units": {
+                            "title": "Technika"
+                        },
+                        "issueDescription": {
+                            "title": "Popis problému"
+                        },
+                        "preferredExecutionDateTime": {
+                            "title": "Preferované datum & Čas"
+                        },
+                        "resultComment": {
+                            "title": "Komentář k výsledku"
+                        }
+                    }
+                }
+            }
+        },
+        "general": {
+            "root": {
+                "title": "Nastavení požadavků",
+                "generalTitle": "Nastavení",
+                "serviceRequestStatus": {
+                    "title": "Stavy servisních požadavků",
+                    "addButton": "Přidat stav servisního požadavku"
+                },
+                "serviceRequestType": {
+                    "title": "Typy servisních požadavků",
+                    "addButton": "Přidat typ servisního požadavku"
+                }
+            }
+        }
+    },
+
+    "table": {
+        "columns": {
+            "id": "ID",
+            "createdAt": "Datum & Čas vytvoření",
+            "requestType": "Typ požadavku",
+            "requestStatus": "Stav požadavku",
+            "createdByContactPerson": "Vytvořil",
+            "units": "Technika",
+            "issueDescription": "Popis problému",
+            "preferredExecutionDateTime": "Preferované datum & Čas",
+            "resultComment": "Komentář k výsledku"
+        }
+    },
+
+    "filter": {
+        "title": "Filtr",
+        "sections": {
+            "requestStatusAndType": "Stav & Typ požadavku",
+            "unit": "Technika",
+            "preferredExecutionDateTime": "Preferované datum & Čas"
+        },
+        "fields": {
+            "requestTypes": {
+                "label": "Typy požadavků",
+                "placeholder": "Vyberte typy požadavků"
+            },
+            "requestStatuses": {
+                "label": "Stavy požadavků",
+                "placeholder": "Vyberte stavy požadavků"
+            },
+            "requestStatusGroups": {
+                "label": "Skupiny stavů",
+                "placeholder": "Vyberte skupiny stavů"
+            },
+            "forklifts": {
+                "label": "Technika",
+                "placeholder": "Vyberte techniku"
+            },
+            "forkliftComponents": {
+                "label": "Příslušenství",
+                "placeholder": "Vyberte příslušenství"
+            },
+            "locations": {
+                "label": "Lokality",
+                "placeholder": "Vyberte lokality"
+            },
+            "regions": {
+                "label": "Regiony",
+                "placeholder": "Vyberte regiony"
+            },
+            "companies": {
+                "label": "Společnosti",
+                "placeholder": "Vyberte společnosti"
+            },
+            "preferredExecutionDate": {
+                "label": "Preferované datum",
+                "min": {
+                    "placeholder": "Od data"
+                },
+                "max": {
+                    "placeholder": "Do data"
+                }
+            },
+            "preferredExecutionTime": {
+                "label": "Preferovaný čas",
+                "min": {
+                    "placeholder": "Od času"
+                },
+                "max": {
+                    "placeholder": "Do času"
+                }
+            }
+        },
+        "actions": {
+            "search": "Hledat",
+            "reset": "Resetovat"
+        }
+    },
+
+    "modal": {
+        "create": {
+            "title": "Vytvořit servisní požadavek",
+            "success": "Servisní požadavek #{{id}} byl úspěšně vytvořen",
+            "error": "Nepodařilo se vytvořit servisní požadavek"
+        },
+        "update": {
+            "title": "Upravit servisní požadavek",
+            "success": "Servisní požadavek #{{id}} byl úspěšně upraven",
+            "error": "Nepodařilo se upravit servisní požadavek"
+        },
+        "close": {
+            "title": "Uzavřít servisní požadavek",
+            "success": "Servisní požadavek #{{id}} byl úspěšně uzavřen",
+            "error": "Nepodařilo se uzavřít servisní požadavek #{{id}}",
+            "fields": {
+                "requestStatus": {
+                    "label": "Stav požadavku",
+                    "placeholder": "Vyberte stav požadavku",
+                    "validation": {
+                        "required": "Stav požadavku je povinný"
+                    }
+                },
+                "resultComment": {
+                    "label": "Komentář k výsledku",
+                    "placeholder": "Zadejte komentář k výsledku",
+                    "validation": {
+                        "max": "Komentář může mít maximálně {{max}} znaků"
+                    }
+                }
+            },
+            "ok": "Uzavřít požadavek"
+        },
+        "emergency": {
+            "title": "Vytvořit nouzový servisní požadavek",
+            "success": "Nouzový servisní požadavek #{{id}} byl úspěšně vytvořen",
+            "error": "Nepodařilo se vytvořit nouzový servisní požadavek",
+            "form": {
+                "title": "Nouzový požadavek",
+                "fields": {
+                    "issueDescription": {
+                        "label": "Popis problému",
+                        "placeholder": "Popište problém",
+                        "validation": {
+                            "max": "Popis může mít maximálně {{max}} znaků"
+                        }
+                    }
+                }
+            }
+        },
+        "form": {
+            "sections": {
+                "issue": "Informace o problému",
+                "unit": "Technika",
+                "preferredExecutionDateTime": "Preferované datum & Čas"
+            },
+            "fields": {
+                "requestType": {
+                    "label": "Typ požadavku",
+                    "placeholder": "Vyberte typ požadavku",
+                    "validation": {
+                        "required": "Typ požadavku je povinný"
+                    }
+                },
+                "issueDescription": {
+                    "label": "Popis problému",
+                    "placeholder": "Popište problém",
+                    "validation": {
+                        "max": "Popis může mít maximálně {{max}} znaků"
+                    }
+                },
+                "forklifts": {
+                    "label": "Technika",
+                    "placeholder": "Vyberte techniku"
+                },
+                "forkliftComponents": {
+                    "label": "Příslušenství",
+                    "placeholder": "Vyberte příslušenství"
+                },
+                "units": {
+                    "validation": {
+                        "required": "Je nutné vybrat alespoň jednu jednotku techniky nebo příslušenství"
+                    }
+                },
+                "preferredExecutionDate": {
+                    "label": "Preferované datum",
+                    "placeholder": "Vyberte datum"
+                },
+                "preferredExecutionTime": {
+                    "label": "Preferovaný čas",
+                    "placeholder": "Vyberte čas"
+                }
+            }
+        }
+    }
+}

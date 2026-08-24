@@ -13,11 +13,12 @@ import org.mapstruct.BeanMapping;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.MappingTarget;
+import ust.servicetool.service.root.domain.unit.mapper.UnitMapper;
 
 import java.util.List;
 
 @Mapper(config = DefaultMapperConfiguration.class,
-        uses = {LocationMapper.class, ContractMapper.class})
+        uses = {LocationMapper.class, ContractMapper.class, UnitMapper.class})
 public interface ForkliftComponentMapper {
 
     ForkliftComponentDto toDto(ForkliftComponent forklift);

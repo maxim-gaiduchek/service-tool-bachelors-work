@@ -1,5 +1,5 @@
 import dayjs from 'dayjs';
-import { Role, ROLES, UserDto } from 'features/domain/user';
+import { Role, ROLES, UserDto, UserName } from 'features/domain/user';
 import { Lang } from 'features/lang';
 
 const NAME_ORDER: Record<
@@ -15,7 +15,7 @@ export const rolesComparator = (a: Role, b: Role): number =>
     ROLES.indexOf(a) - ROLES.indexOf(b);
 
 export const buildUserName = (
-    user: UserDto | undefined,
+    user: UserName | undefined,
     lang: Lang = 'UA',
     withMiddleName = true,
 ): string => {

@@ -11,23 +11,26 @@ const fileTypeMap: Record<string, string> = {
     xlsx: 'Excel',
 };
 
-export const getDocumentType = (document?: DocumentDto): string | null => {
-    if (!document) {
-        return null;
-    }
-    const fileName = document.fileName || document.name;
-    const ext = fileName.split('.').pop()?.toLowerCase();
+export const formatDocumentType = (fileName: string | undefined) => {
+    const ext = fileName?.split('.').pop()?.toLowerCase();
     if (!ext) {
         return null;
     }
     return ext.toUpperCase();
 };
 
-export const getDocumentSize = (document?: DocumentDto): string | null => {
-    if (!document || !document.size) {
+export const getDocumentType = (document?: DocumentDto): string | null => {
+    if (!document) {
         return null;
     }
-    const { size } = document;
+    const fileName = document.fileName || document.name;
+    return formatDocumentType(fileName);
+};
+
+export const formatDocumentSize = (size: number | undefined): string | null => {
+    if (size == null) {
+        return null;
+    }
     if (size < 1024) {
         return `${size} B`;
     }
@@ -38,4 +41,13 @@ export const getDocumentSize = (document?: DocumentDto): string | null => {
         return `${(size / (1024 * 1024)).toFixed(2)} MB`;
     }
     return `${(size / (1024 * 1024 * 1024)).toFixed(2)} GB`;
+};
+
+export const getDocumentSize = (
+    document: DocumentDto | undefined,
+): string | null => {
+    if (!document) {
+        return null;
+    }
+    return formatDocumentSize(document.size);
 };

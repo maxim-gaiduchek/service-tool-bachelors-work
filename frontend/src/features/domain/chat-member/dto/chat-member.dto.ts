@@ -8,3 +8,7 @@ export interface ChatMemberDto {
     lastSeenMessageId?: UUID;
     lastSeenMessageAt?: string;
 }
+
+export interface SendMessageChatMemberDto {
+    user: UserDto;
+}

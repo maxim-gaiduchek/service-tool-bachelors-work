@@ -110,6 +110,13 @@ public class ChatsAccessServiceImpl implements ChatsAccessService {
 
     @Override
     @Transactional
+    public boolean hasAccessToChatByMessage(UUID messageId) {
+        var message = messageService.getByIdOrThrow(messageId);
+        return hasAccessToChat(message.getChat());
+    }
+
+    @Override
+    @Transactional
     public boolean hasAccessToChatByMessage(UUID messageId, Principal principal) {
         var message = messageService.getByIdOrThrow(messageId);
         return hasAccessToChat(message.getChat(), principal);

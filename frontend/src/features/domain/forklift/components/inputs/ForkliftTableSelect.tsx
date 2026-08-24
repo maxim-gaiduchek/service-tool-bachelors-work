@@ -3,7 +3,8 @@ import React from 'react';
 import { TruckOutlined } from '@ant-design/icons';
 import {
     ForkliftDto,
-    useForkliftsQuery,
+    isForkliftDto,
+    useForkliftsQueryByIds,
     useForkliftTableSelectModal,
 } from 'features/domain/forklift';
 
@@ -12,15 +13,8 @@ import {
     EntityTableSelectMultipleProps,
     EntityTableSelectProps,
     EntityTableSelectSingleProps,
-    UseEntitiesQueryByIds,
 } from 'components/inputs';
 import { DeletedStatus } from 'components/text';
-
-const isForkliftDto = (value: unknown): value is ForkliftDto =>
-    typeof value === 'object' &&
-    value !== null &&
-    'id' in value &&
-    'serialNumber' in value;
 
 export type ForkliftTableSelectProps = Omit<
     EntityTableSelectProps<ForkliftDto>,
@@ -30,23 +24,6 @@ export type ForkliftTableSelectProps = Omit<
     | 'useEntitiesQueryByIds'
     | 'prefix'
 >;
-
-const useForkliftEntitiesQueryByIds: UseEntitiesQueryByIds<ForkliftDto> = (
-    ids,
-    enabled,
-) => {
-    const { data: forkliftsPage, isLoading } = useForkliftsQuery(
-        {
-            ids,
-            pageSize: ids.length,
-        },
-        enabled,
-    );
-    return {
-        data: forkliftsPage?.forklifts ?? [],
-        isLoading,
-    };
-};
 
 export const ForkliftTableSelect: React.FC<ForkliftTableSelectProps> = ({
     multiple,
@@ -82,7 +59,7 @@ export const ForkliftTableSelect: React.FC<ForkliftTableSelectProps> = ({
             isEntity={isForkliftDto}
             getEntityLabel={renderLabel}
             useEntityTableSelectModal={useForkliftTableSelectModal}
-            useEntitiesQueryByIds={useForkliftEntitiesQueryByIds}
+            useEntitiesQueryByIds={useForkliftsQueryByIds}
             prefix={<TruckOutlined />}
         />
     );

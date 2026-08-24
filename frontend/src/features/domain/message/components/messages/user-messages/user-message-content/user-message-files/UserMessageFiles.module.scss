@@ -1,0 +1,94 @@
+.container {
+  width: 100%;
+}
+
+.file {
+  min-width: 0;
+  padding: 7px 8px;
+  border-radius: 8px;
+  background: var(--ant-color-fill-quaternary);
+  color: var(--ant-color-text);
+  transition: background-color 0.15s ease;
+}
+
+.file:hover {
+  background: var(--ant-color-fill-tertiary);
+}
+
+.fileCurrent {
+  color: #fff;
+  background: var(--ant-color-primary-hover);
+}
+
+.fileCurrent:hover {
+  background: var(--ant-color-primary-active);
+}
+
+.icon {
+  flex: 0 0 auto;
+  font-size: 20px;
+}
+
+.info {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.name {
+  display: block;
+  min-width: 0;
+  color: inherit;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.infoText {
+  color: inherit !important;
+  font-size: 11px;
+  line-height: 16px;
+}
+
+.file :global(.ant-btn) {
+  flex: 0 0 auto;
+  color: var(--ant-color-text);
+}
+
+.file :global(.ant-btn:hover),
+.file :global(.ant-btn:focus),
+.file :global(.ant-btn:active) {
+  color: var(--ant-color-text) !important;
+  background: var(--ant-color-fill-tertiary);
+}
+
+.file :global(.ant-btn .anticon) {
+  color: var(--ant-color-text);
+}
+
+.file :global(.ant-btn:hover .anticon),
+.file :global(.ant-btn:focus .anticon),
+.file :global(.ant-btn:active .anticon) {
+  color: var(--ant-color-text) !important;
+}
+
+/* Current user's message */
+
+.fileCurrent :global(.ant-btn) {
+  color: #fff !important;
+}
+
+.fileCurrent :global(.ant-btn:hover),
+.fileCurrent :global(.ant-btn:focus),
+.fileCurrent :global(.ant-btn:active) {
+  color: #fff !important;
+  background: var(--ant-color-primary-active);
+}
+
+.fileCurrent :global(.ant-btn .anticon) {
+  color: #fff !important;
+}
+
+.fileCurrent :global(.ant-btn:hover .anticon),
+.fileCurrent :global(.ant-btn:focus .anticon),
+.fileCurrent :global(.ant-btn:active .anticon) {
+  color: #fff !important;
+}

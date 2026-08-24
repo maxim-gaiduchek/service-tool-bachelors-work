@@ -1,7 +1,4 @@
 {
-    "lang": "Українська",
-    "title": "Service Tool",
-
     "role": {
         "ROLE_ADMIN": "Адміністратор",
         "ROLE_SERVICE_COORDINATOR": "Сервісний координатор",
@@ -23,12 +20,6 @@
     "unitType": {
         "FORKLIFT": "Техніка",
         "FORKLIFT_COMPONENT": "Обладнання"
-    },
-
-    "unitOwnershipType": {
-        "RENTAL": "Оренда",
-        "SALE": "Продаж",
-        "RENTAL_WITH_BUYOUT": "Оренда з викупом"
     },
 
     "statusGroup": {
@@ -59,18 +50,29 @@
         "DELETE_FORKLIFT_COMPONENT": "Видалено обладнання",
         "ATTACH_COMPONENT_TO_FORKLIFT": "Додано обладнання до техніки",
         "DETACH_COMPONENT_FROM_FORKLIFT": "Видалено обладнання з техніки",
+
         "CREATE_CONTRACT": "Створено контракт",
         "UPDATE_CONTRACT": "Оновлено контракт",
         "DELETE_CONTRACT": "Видалено контракт",
         "END_CONTRACT": "Завершено контракт",
+        "ATTACH_UNITS_TO_CONTRACT": "Одиниці обладнання додано до контракту",
+
         "CREATE_CONTRACT_FOR_FORKLIFT": "Створено контракт для техніки",
         "UPDATE_CONTRACT_FOR_FORKLIFT": "Оновлено контракт для техніки",
         "DELETE_CONTRACT_FOR_FORKLIFT": "Видалено контракт для техніки",
         "END_CONTRACT_FOR_FORKLIFT": "Завершено контракт для техніки",
+
         "CREATE_CONTRACT_FOR_FORKLIFT_COMPONENT": "Створено контракт для обладнання",
         "UPDATE_CONTRACT_FOR_FORKLIFT_COMPONENT": "Оновлено контракт для обладнання",
         "DELETE_CONTRACT_FOR_FORKLIFT_COMPONENT": "Видалено контракт для обладнання",
         "END_CONTRACT_FOR_FORKLIFT_COMPONENT": "Завершено контракт для обладнання",
+
+        "ATTACH_FORKLIFT_TO_CONTRACT": "Техніку додано до контракту",
+        "DETACH_FORKLIFT_FROM_CONTRACT": "Техніку видалено з контракту",
+
+        "ATTACH_FORKLIFT_COMPONENT_TO_CONTRACT": "Обладнання додано до контракту",
+        "DETACH_FORKLIFT_COMPONENT_FROM_CONTRACT": "Обладнання видалено з контракту",
+
         "CREATE_SERVICE_REQUEST": "Створено сервісну заявку",
         "CREATE_EMERGENCE_SERVICE_REQUEST": "Створено аварійну сервісну заявку",
         "UPDATE_SERVICE_REQUEST": "Оновлено сервісну заявку",
@@ -244,46 +246,6 @@
         "update": {
             "success": "Налаштування успішно оновлено",
             "error": "Не вдалося оновити налаштування"
-        }
-    },
-
-    "chat": {
-        "page": {
-            "root": {
-                "title": "Чати",
-                "list": {
-                    "item": {
-                        "title": {
-                            "request": "Заявка",
-                            "requestShort": "Заявка #{{id}}",
-                            "chatType": "Чат {{type}}",
-                            "userWithId": "Користувач #{{id}}"
-                        },
-                        "lastMessage": {
-                            "noMessages": "Немає повідомлень"
-                        }
-                    },
-                    "noChats": "Немає чатів"
-                },
-                "message": {
-                    "container": {
-                        "chooseChat": "Оберіть чат, щоб почати спілкування",
-                        "chatCreated": "Створено чат",
-                        "newMessages": "Нові повідомлення",
-                        "today": "Сьогодні",
-                        "yesterday": "Вчора",
-                        "item": {
-                            "edited": "змінено"
-                        }
-                    },
-                    "input": {
-                        "placeholder": "Введіть повідомлення (Enter — надіслати, Shift + Enter — новий рядок)"
-                    }
-                },
-                "errors": {
-                    "connectionFailed": "Не вдалося підключитися до чатів"
-                }
-            }
         }
     },
 
@@ -675,150 +637,6 @@
         }
     },
 
-    "contract": {
-        "page": {
-            "root": {
-                "header": {
-                    "title": "Контракти",
-                    "addButton": "Додати контракт"
-                }
-            },
-            "detail": {
-                "header": {
-                    "title": "Контракт",
-                    "editButton": "Редагувати контракт"
-                }
-            }
-        },
-        "table": {
-            "columns": {
-                "id": "ID",
-                "company": "Компанія",
-                "unit": "Техніка",
-                "location": "Локація",
-                "region": "Регіон",
-                "ownershipType": "Тип володіння",
-                "contractStartDate": "Дата початку",
-                "contractEndDate": "Дата завершення",
-                "description": "Опис"
-            }
-        },
-        "filter": {
-            "title": "Фільтр",
-            "sections": {
-                "contact": "Контактна інформація",
-                "contract": "Інформація про контракт"
-            },
-            "fields": {
-                "company": {
-                    "label": "Компанія",
-                    "placeholder": "Оберіть компанії"
-                },
-                "location": {
-                    "label": "Локація",
-                    "placeholder": "Оберіть локації"
-                },
-                "region": {
-                    "label": "Регіон",
-                    "placeholder": "Оберіть регіони"
-                },
-                "ownershipType": {
-                    "label": "Тип володіння",
-                    "placeholder": "Оберіть типи володіння"
-                },
-                "contractStartDate": {
-                    "label": "Дата початку",
-                    "min": {
-                        "placeholder": "Від дати"
-                    },
-                    "max": {
-                        "placeholder": "До дати"
-                    }
-                },
-                "contractEndDate": {
-                    "label": "Дата завершення",
-                    "min": {
-                        "placeholder": "Від дати"
-                    },
-                    "max": {
-                        "placeholder": "До дати"
-                    }
-                }
-            },
-            "actions": {
-                "search": "Пошук",
-                "reset": "Скинути"
-            }
-        },
-        "modal": {
-            "create": {
-                "title": "Створити контракт",
-                "success": "Контракт #{{id}} успішно створено",
-                "error": "Не вдалося створити контракт"
-            },
-            "update": {
-                "title": "Оновити контракт",
-                "success": "Контракт #{{id}} успішно оновлено",
-                "error": "Не вдалося оновити контракт"
-            },
-            "form": {
-                "fields": {
-                    "unit": {
-                        "label": "Техніка",
-                        "validation": {
-                            "required": "Техніка обов’язкова"
-                        }
-                    },
-                    "forklift": {
-                        "placeholder": "Оберіть техніку"
-                    },
-                    "forkliftComponent": {
-                        "placeholder": "Оберіть обладнання"
-                    },
-                    "company": {
-                        "label": "Компанія",
-                        "placeholder": "Оберіть компанію",
-                        "validation": {
-                            "required": "Компанія обов’язкова"
-                        }
-                    },
-                    "location": {
-                        "label": "Локація",
-                        "placeholder": "Оберіть локацію",
-                        "validation": {
-                            "required": "Локація обов’язкова"
-                        }
-                    },
-                    "ownershipType": {
-                        "label": "Тип володіння",
-                        "placeholder": "Оберіть тип володіння",
-                        "validation": {
-                            "required": "Тип володіння обов’язковий"
-                        }
-                    },
-                    "contractStartDate": {
-                        "label": "Дата початку",
-                        "placeholder": "Оберіть дату початку",
-                        "validation": {
-                            "required": "Дата початку обов’язкова"
-                        }
-                    },
-                    "contractEndDate": {
-                        "label": "Дата завершення",
-                        "placeholder": "Оберіть дату завершення"
-                    },
-                    "description": {
-                        "label": "Опис",
-                        "placeholder": "Введіть опис",
-                        "validation": {
-                            "max": "Опис має містити не більше {{max}} символів"
-                        }
-                    }
-                }
-            }
-        }
-    },
-
     "worker": {
         "page": {
             "root": {
@@ -1107,6 +925,11 @@
                     "manufacturer": "Виробник",
                     "equipmentType": "Тип обладнання"
                 },
+                "contract": {
+                    "title": "Контрактна інформація",
+                    "contract": "Контракт",
+                    "company": "Компанія"
+                },
                 "attachment": {
                     "table": {
                         "header": {
@@ -1375,6 +1198,15 @@
                     "title": "Деталі обладнання",
                     "manufacturer": "Виробник",
                     "equipmentType": "Тип обладнання"
+                },
+                "forklift": {
+                    "title": "Інформація про техніку",
+                    "forklift": "Техніка"
+                },
+                "contract": {
+                    "title": "Контрактна інформація",
+                    "contract": "Контракт",
+                    "company": "Компанія"
                 },
                 "history": {
                     "table": {
@@ -2336,8 +2168,6 @@
             }
         }
     },
-
-    "noData": "Немає даних",
 
     "errorHandler": {
         "connectionError": "Помилка з'єднання"

@@ -1,10 +1,14 @@
 package ust.servicetool.service.root.domain.unit.forklift.service.impl;
 
+import lombok.RequiredArgsConstructor;
+import org.apache.commons.collections4.CollectionUtils;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import ust.servicetool.common.services.domain.BaseEntity;
 import ust.servicetool.common.services.exception.EntityNotFoundException;
 import ust.servicetool.common.services.exception.ValidationException;
 import ust.servicetool.service.root.domain.contract.Contract;
-import ust.servicetool.service.root.domain.contract.dto.ContractDto;
+import ust.servicetool.service.root.domain.contract.dto.ContractBaseInfoDto;
 import ust.servicetool.service.root.domain.contract.service.ContractService;
 import ust.servicetool.service.root.domain.exception.mapper.ErrorParamMapper;
 import ust.servicetool.service.root.domain.general.service.EquipmentTypeService;
@@ -29,10 +33,6 @@ import ust.servicetool.service.root.domain.unit.forklift.repository.ForkliftRepo
 import ust.servicetool.service.root.domain.unit.forklift.service.ForkliftService;
 import ust.servicetool.service.root.domain.unit.service.UnitService;
 import ust.servicetool.service.root.domain.user.service.AuthorizedUserService;
-import lombok.RequiredArgsConstructor;
-import org.apache.commons.collections4.CollectionUtils;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -190,7 +190,7 @@ public class ForkliftServiceImpl implements ForkliftService {
         var equipmentType = equipmentTypeService.getByIdOrThrow(forkliftDto.getEquipmentType().getId());
         var location = locationService.getByIdOrThrow(forkliftDto.getLocation().getId());
         var contract = Optional.ofNullable(forkliftDto.getContract())
-                .map(ContractDto::getId)
+                .map(ContractBaseInfoDto::getId)
                 .flatMap(contractService::findById)
                 .orElse(null);
         forklift.setManufacturer(manufacturer);
@@ -248,13 +248,13 @@ public class ForkliftServiceImpl implements ForkliftService {
             historyService.createHistoryForUpdatedLinkedEntity(oldForkliftHistoryDto, newForkliftHistoryDto,
                     oldContract.getId(), HistoryEntityType.CONTRACT,
                     forklift.getId(), HistoryEntityType.FORKLIFT,
-                    HistoryAction.REMOVE_FORKLIFT_FROM_CONTRACT);
+                    HistoryAction.DETACH_FORKLIFT_FROM_CONTRACT);
         }
         if (newContract != null) {
             historyService.createHistoryForUpdatedLinkedEntity(oldForkliftHistoryDto, newForkliftHistoryDto,
                     newContract.getId(), HistoryEntityType.CONTRACT,
                     forklift.getId(), HistoryEntityType.FORKLIFT,
-                    HistoryAction.ADD_FORKLIFT_TO_CONTRACT);
+                    HistoryAction.ATTACH_FORKLIFT_TO_CONTRACT);
         }
     }
 
@@ -266,7 +266,7 @@ public class ForkliftServiceImpl implements ForkliftService {
         historyService.createHistoryForNewLinkedEntity(newForkliftHistoryDto,
                 contract.getId(), HistoryEntityType.CONTRACT,
                 forklift.getId(), HistoryEntityType.FORKLIFT,
-                HistoryAction.ADD_FORKLIFT_TO_CONTRACT);
+                HistoryAction.ATTACH_FORKLIFT_TO_CONTRACT);
     }
 
     private void createRemoveDeletedForkliftFromContractHistory(Forklift forklift, Contract contract,
@@ -278,6 +278,6 @@ public class ForkliftServiceImpl implements ForkliftService {
         historyService.createHistoryForDeletedLinkedEntity(oldForkliftHistoryDto, newForkliftHistoryDto,
                 contract.getId(), HistoryEntityType.CONTRACT,
                 forklift.getId(), HistoryEntityType.FORKLIFT,
-                HistoryAction.REMOVE_FORKLIFT_FROM_CONTRACT);
+                HistoryAction.DETACH_FORKLIFT_FROM_CONTRACT);
     }
 }

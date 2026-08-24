@@ -1,9 +1,12 @@
 package ust.servicetool.service.root.domain.unit.component.service.impl;
 
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import ust.servicetool.common.services.domain.BaseEntity;
 import ust.servicetool.common.services.exception.EntityNotFoundException;
 import ust.servicetool.service.root.domain.contract.Contract;
-import ust.servicetool.service.root.domain.contract.dto.ContractDto;
+import ust.servicetool.service.root.domain.contract.dto.ContractBaseInfoDto;
 import ust.servicetool.service.root.domain.contract.service.ContractService;
 import ust.servicetool.service.root.domain.exception.mapper.ErrorParamMapper;
 import ust.servicetool.service.root.domain.general.service.EquipmentTypeService;
@@ -23,9 +26,6 @@ import ust.servicetool.service.root.domain.unit.component.repository.ForkliftCom
 import ust.servicetool.service.root.domain.unit.component.service.ForkliftComponentService;
 import ust.servicetool.service.root.domain.unit.service.UnitService;
 import ust.servicetool.service.root.domain.user.service.AuthorizedUserService;
-import lombok.RequiredArgsConstructor;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.Objects;
@@ -154,7 +154,7 @@ public class ForkliftComponentServiceImpl implements ForkliftComponentService {
         var equipmentType = equipmentTypeService.getByIdOrThrow(forkliftComponentDto.getEquipmentType().getId());
         var location = locationService.getByIdOrThrow(forkliftComponentDto.getLocation().getId());
         var contract = Optional.ofNullable(forkliftComponentDto.getContract())
-                .map(ContractDto::getId)
+                .map(ContractBaseInfoDto::getId)
                 .flatMap(contractService::findById)
                 .orElse(null);
         forkliftComponent.setManufacturer(manufacturer);
@@ -180,13 +180,13 @@ public class ForkliftComponentServiceImpl implements ForkliftComponentService {
             historyService.createHistoryForUpdatedLinkedEntity(oldForkliftComponentHistoryDto, newForkliftComponentHistoryDto,
                     oldContract.getId(), HistoryEntityType.CONTRACT,
                     forkliftComponent.getId(), HistoryEntityType.FORKLIFT_COMPONENT,
-                    HistoryAction.REMOVE_FORKLIFT_COMPONENT_FROM_CONTRACT);
+                    HistoryAction.DETACH_FORKLIFT_COMPONENT_FROM_CONTRACT);
         }
         if (newContract != null) {
             historyService.createHistoryForUpdatedLinkedEntity(oldForkliftComponentHistoryDto, newForkliftComponentHistoryDto,
                     newContract.getId(), HistoryEntityType.CONTRACT,
                     forkliftComponent.getId(), HistoryEntityType.FORKLIFT_COMPONENT,
-                    HistoryAction.ADD_FORKLIFT_COMPONENT_TO_CONTRACT);
+                    HistoryAction.ATTACH_FORKLIFT_COMPONENT_TO_CONTRACT);
         }
     }
 
@@ -198,7 +198,7 @@ public class ForkliftComponentServiceImpl implements ForkliftComponentService {
         historyService.createHistoryForNewLinkedEntity(newForkliftComponentHistoryDto,
                 contract.getId(), HistoryEntityType.CONTRACT,
                 forkliftComponent.getId(), HistoryEntityType.FORKLIFT_COMPONENT,
-                HistoryAction.ADD_FORKLIFT_COMPONENT_TO_CONTRACT);
+                HistoryAction.ATTACH_FORKLIFT_COMPONENT_TO_CONTRACT);
     }
 
     private void createRemoveDeletedForkliftFromContractHistory(ForkliftComponent forkliftComponent, Contract contract,
@@ -210,6 +210,6 @@ public class ForkliftComponentServiceImpl implements ForkliftComponentService {
         historyService.createHistoryForDeletedLinkedEntity(oldForkliftComponentHistoryDto, newForkliftComponentHistoryDto,
                 contract.getId(), HistoryEntityType.CONTRACT,
                 forkliftComponent.getId(), HistoryEntityType.FORKLIFT_COMPONENT,
-                HistoryAction.REMOVE_FORKLIFT_COMPONENT_FROM_CONTRACT);
+                HistoryAction.DETACH_FORKLIFT_COMPONENT_FROM_CONTRACT);
     }
 }
