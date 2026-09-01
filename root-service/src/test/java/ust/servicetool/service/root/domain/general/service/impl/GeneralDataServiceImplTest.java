@@ -1,5 +1,10 @@
 package ust.servicetool.service.root.domain.general.service.impl;
 
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
 import ust.servicetool.service.root.domain.general.GeneralDataType;
 import ust.servicetool.service.root.domain.general.dto.EquipmentTypeDto;
 import ust.servicetool.service.root.domain.general.dto.ManufacturerDto;
@@ -16,11 +21,6 @@ import ust.servicetool.service.root.domain.general.service.ServiceRequestTypeSer
 import ust.servicetool.service.root.domain.location.dto.RegionDto;
 import ust.servicetool.service.root.domain.location.mapper.RegionMapper;
 import ust.servicetool.service.root.domain.location.service.RegionService;
-import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.InjectMocks;
-import org.mockito.Mock;
-import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.util.List;
 import java.util.Set;

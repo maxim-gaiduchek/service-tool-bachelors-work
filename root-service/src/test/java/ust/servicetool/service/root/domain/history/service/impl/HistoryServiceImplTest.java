@@ -2,6 +2,17 @@ package ust.servicetool.service.root.domain.history.service.impl;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+import lombok.experimental.SuperBuilder;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import ust.servicetool.common.security.domain.Role;
 import ust.servicetool.common.services.exception.EntityNotFoundException;
 import ust.servicetool.common.services.testutils.GenerationUtils;
@@ -20,27 +31,16 @@ import ust.servicetool.service.root.domain.user.Worker;
 import ust.servicetool.service.root.domain.user.repository.UserRepository;
 import ust.servicetool.service.root.domain.user.repository.WorkerRepository;
 import ust.servicetool.service.root.domain.user.service.AuthorizedUserService;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
-import lombok.experimental.SuperBuilder;
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.test.context.bean.override.mockito.MockitoBean;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 
-import static ust.servicetool.service.root.domain.user.datafactory.WorkerTestData.createTestWorker;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.Mockito.reset;
 import static org.mockito.Mockito.when;
+import static ust.servicetool.service.root.domain.user.datafactory.WorkerTestData.createTestWorker;
 
 class HistoryServiceImplTest extends AbstractIntegrationTest {
 

@@ -1,5 +1,11 @@
 package ust.servicetool.service.root.domain.user.service.impl;
 
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
+import org.springframework.transaction.annotation.Transactional;
 import ust.servicetool.common.security.domain.Role;
 import ust.servicetool.common.services.exception.EntityNotFoundException;
 import ust.servicetool.common.services.testutils.GenerationUtils;
@@ -22,26 +28,20 @@ import ust.servicetool.service.root.domain.user.filter.ContactPersonFilter;
 import ust.servicetool.service.root.domain.user.repository.ContactPersonRepository;
 import ust.servicetool.service.root.domain.user.repository.UserRepository;
 import ust.servicetool.service.root.domain.user.service.UserService;
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.test.context.bean.override.mockito.MockitoBean;
-import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
 import java.util.List;
 
-import static ust.servicetool.service.root.domain.company.datafactory.CompanyTestData.createTestCompany;
-import static ust.servicetool.service.root.domain.location.datafactory.LocationTestData.createTestLocation;
-import static ust.servicetool.service.root.domain.location.datafactory.RegionTestData.createTestRegion;
-import static ust.servicetool.service.root.domain.user.datafactory.ContactPersonTestData.createTestContactPerson;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyBoolean;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
+import static ust.servicetool.service.root.domain.company.datafactory.CompanyTestData.createTestCompany;
+import static ust.servicetool.service.root.domain.location.datafactory.LocationTestData.createTestLocation;
+import static ust.servicetool.service.root.domain.location.datafactory.RegionTestData.createTestRegion;
+import static ust.servicetool.service.root.domain.user.datafactory.ContactPersonTestData.createTestContactPerson;
 
 class ContactPersonServiceImplTest extends AbstractIntegrationTest {
 
@@ -87,12 +87,18 @@ class ContactPersonServiceImplTest extends AbstractIntegrationTest {
         var firstRegion = regionRepository.save(createTestRegion(1, false));
         var secondRegion = regionRepository.save(createTestRegion(2, false));
 
-        firstLocation = locationRepository.save(createTestLocation(1, false, firstRegion));
-        secondLocation = locationRepository.save(createTestLocation(2, false, firstRegion));
-        thirdLocation = locationRepository.save(createTestLocation(3, false, secondRegion));
-
         firstCompany = companyRepository.save(createTestCompany(1, false));
         secondCompany = companyRepository.save(createTestCompany(2, false));
+
+        firstLocation = locationRepository.save(
+                createTestLocation(1, false, firstRegion, firstCompany)
+        );
+        secondLocation = locationRepository.save(
+                createTestLocation(2, false, firstRegion, firstCompany)
+        );
+        thirdLocation = locationRepository.save(
+                createTestLocation(3, false, secondRegion, secondCompany)
+        );
 
         firstContactPerson = createTestContactPerson(
                 1,
@@ -126,8 +132,8 @@ class ContactPersonServiceImplTest extends AbstractIntegrationTest {
     @AfterEach
     void tearDown() {
         contactPersonRepository.deleteAll();
-        companyRepository.deleteAll();
         locationRepository.deleteAll();
+        companyRepository.deleteAll();
         regionRepository.deleteAll();
     }
 

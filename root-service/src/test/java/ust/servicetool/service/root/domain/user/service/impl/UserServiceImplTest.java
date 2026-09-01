@@ -1,5 +1,10 @@
 package ust.servicetool.service.root.domain.user.service.impl;
 
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.transaction.annotation.Transactional;
 import ust.servicetool.common.security.domain.Role;
 import ust.servicetool.common.services.exception.EntityNotFoundException;
 import ust.servicetool.common.services.exception.ValidationException;
@@ -12,18 +17,13 @@ import ust.servicetool.service.root.domain.user.repository.ContactPersonReposito
 import ust.servicetool.service.root.domain.user.repository.UserRepository;
 import ust.servicetool.service.root.domain.user.repository.WorkerRepository;
 import ust.servicetool.service.root.domain.user.service.UserService;
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.transaction.annotation.Transactional;
 
 import java.util.EnumSet;
 import java.util.List;
 
-import static ust.servicetool.service.root.domain.user.datafactory.UserTestData.createTestUser;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static ust.servicetool.service.root.domain.user.datafactory.UserTestData.createTestUser;
 
 class UserServiceImplTest extends AbstractIntegrationTest {
 

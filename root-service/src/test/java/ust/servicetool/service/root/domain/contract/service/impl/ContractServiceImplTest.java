@@ -1,5 +1,12 @@
 package ust.servicetool.service.root.domain.contract.service.impl;
 
+import jakarta.persistence.EntityManager;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
+import org.springframework.transaction.annotation.Transactional;
 import ust.servicetool.common.security.domain.Role;
 import ust.servicetool.common.services.exception.EntityNotFoundException;
 import ust.servicetool.common.services.exception.ValidationException;
@@ -34,13 +41,6 @@ import ust.servicetool.service.root.domain.user.repository.ContactPersonReposito
 import ust.servicetool.service.root.domain.user.repository.UserRepository;
 import ust.servicetool.service.root.domain.user.repository.WorkerRepository;
 import ust.servicetool.service.root.domain.user.service.AuthorizedUserService;
-import jakarta.persistence.EntityManager;
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.test.context.bean.override.mockito.MockitoBean;
-import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -48,16 +48,6 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-import static ust.servicetool.service.root.domain.company.datafactory.CompanyTestData.createTestCompany;
-import static ust.servicetool.service.root.domain.contract.datafactory.ContractTestData.createTestContract;
-import static ust.servicetool.service.root.domain.general.datafactory.EquipmentTypeTestData.createTestEquipmentType;
-import static ust.servicetool.service.root.domain.general.datafactory.ManufacturerTestData.createTestManufacturer;
-import static ust.servicetool.service.root.domain.location.datafactory.LocationTestData.createTestLocation;
-import static ust.servicetool.service.root.domain.location.datafactory.RegionTestData.createTestRegion;
-import static ust.servicetool.service.root.domain.unit.component.datafactory.ForkliftComponentTestData.createTestForkliftComponent;
-import static ust.servicetool.service.root.domain.unit.forklift.datafactory.ForkliftTestData.createTestForklift;
-import static ust.servicetool.service.root.domain.user.datafactory.ContactPersonTestData.createTestContactPerson;
-import static ust.servicetool.service.root.domain.user.datafactory.WorkerTestData.createTestWorker;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
@@ -68,6 +58,16 @@ import static org.mockito.Mockito.reset;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
+import static ust.servicetool.service.root.domain.company.datafactory.CompanyTestData.createTestCompany;
+import static ust.servicetool.service.root.domain.contract.datafactory.ContractTestData.createTestContract;
+import static ust.servicetool.service.root.domain.general.datafactory.EquipmentTypeTestData.createTestEquipmentType;
+import static ust.servicetool.service.root.domain.general.datafactory.ManufacturerTestData.createTestManufacturer;
+import static ust.servicetool.service.root.domain.location.datafactory.LocationTestData.createTestLocation;
+import static ust.servicetool.service.root.domain.location.datafactory.RegionTestData.createTestRegion;
+import static ust.servicetool.service.root.domain.unit.component.datafactory.ForkliftComponentTestData.createTestForkliftComponent;
+import static ust.servicetool.service.root.domain.unit.forklift.datafactory.ForkliftTestData.createTestForklift;
+import static ust.servicetool.service.root.domain.user.datafactory.ContactPersonTestData.createTestContactPerson;
+import static ust.servicetool.service.root.domain.user.datafactory.WorkerTestData.createTestWorker;
 
 class ContractServiceImplTest extends AbstractIntegrationTest {
 
@@ -135,17 +135,18 @@ class ContractServiceImplTest extends AbstractIntegrationTest {
         firstCompany = companyRepository.save(createTestCompany(1, false));
         secondCompany = companyRepository.save(createTestCompany(2, false));
 
-        firstLocation = createTestLocation(1, false, firstRegion);
-        firstLocation.setCompany(firstCompany);
-        firstLocation = locationRepository.save(firstLocation);
+        firstLocation = locationRepository.save(
+                createTestLocation(1, false, firstRegion, firstCompany)
+        );
 
-        secondLocation = createTestLocation(2, false, secondRegion);
-        secondLocation.setCompany(secondCompany);
-        secondLocation = locationRepository.save(secondLocation);
+        secondLocation = locationRepository.save(
+                createTestLocation(2, false, secondRegion, secondCompany)
+        );
 
         var forkliftManufacturer = manufacturerRepository.save(
                 createTestManufacturer(1, UnitType.FORKLIFT, false)
         );
+
         var componentManufacturer = manufacturerRepository.save(
                 createTestManufacturer(2, UnitType.FORKLIFT_COMPONENT, false)
         );
@@ -153,21 +154,40 @@ class ContractServiceImplTest extends AbstractIntegrationTest {
         var forkliftEquipmentType = equipmentTypeRepository.save(
                 createTestEquipmentType(1, UnitType.FORKLIFT, false)
         );
+
         var componentEquipmentType = equipmentTypeRepository.save(
                 createTestEquipmentType(2, UnitType.FORKLIFT_COMPONENT, false)
         );
 
-        firstForklift = createTestForklift(1, forkliftManufacturer, forkliftEquipmentType, false);
-        firstForklift.setLocation(firstLocation);
-        firstForklift = forkliftRepository.save(firstForklift);
+        firstForklift = forkliftRepository.save(
+                createTestForklift(
+                        1,
+                        forkliftManufacturer,
+                        forkliftEquipmentType,
+                        firstLocation,
+                        false
+                )
+        );
 
-        secondForklift = createTestForklift(2, forkliftManufacturer, forkliftEquipmentType, false);
-        secondForklift.setLocation(firstLocation);
-        secondForklift = forkliftRepository.save(secondForklift);
+        secondForklift = forkliftRepository.save(
+                createTestForklift(
+                        2,
+                        forkliftManufacturer,
+                        forkliftEquipmentType,
+                        firstLocation,
+                        false
+                )
+        );
 
-        firstForkliftComponent = createTestForkliftComponent(1, componentManufacturer, componentEquipmentType, false);
-        firstForkliftComponent.setLocation(secondLocation);
-        firstForkliftComponent = forkliftComponentRepository.save(firstForkliftComponent);
+        firstForkliftComponent = forkliftComponentRepository.save(
+                createTestForkliftComponent(
+                        1,
+                        componentManufacturer,
+                        componentEquipmentType,
+                        secondLocation,
+                        false
+                )
+        );
 
         firstContract = contractRepository.save(
                 createTestContract(
@@ -195,12 +215,18 @@ class ContractServiceImplTest extends AbstractIntegrationTest {
         firstForkliftComponent.setContract(secondContract);
         firstForkliftComponent = forkliftComponentRepository.save(firstForkliftComponent);
 
-        adminWorker = createTestWorker(1, new ArrayList<>(List.of(firstRegion, secondRegion)));
+        adminWorker = createTestWorker(
+                1,
+                new ArrayList<>(List.of(firstRegion, secondRegion))
+        );
         adminWorker.setRoles(new HashSet<>(Set.of(Role.ROLE_ADMIN)));
         adminWorker.setCurrentRole(Role.ROLE_ADMIN);
         adminWorker = workerRepository.save(adminWorker);
 
-        coordinatorWorker = createTestWorker(2, new ArrayList<>(List.of(firstRegion)));
+        coordinatorWorker = createTestWorker(
+                2,
+                new ArrayList<>(List.of(firstRegion))
+        );
         coordinatorWorker.setRoles(new HashSet<>(Set.of(Role.ROLE_SERVICE_COORDINATOR)));
         coordinatorWorker.setCurrentRole(Role.ROLE_SERVICE_COORDINATOR);
         coordinatorWorker = workerRepository.save(coordinatorWorker);
@@ -236,6 +262,9 @@ class ContractServiceImplTest extends AbstractIntegrationTest {
     private void cleanDatabase() {
         entityManager.createNativeQuery("delete from unit_to_contract").executeUpdate();
         entityManager.createNativeQuery("delete from unit_to_location").executeUpdate();
+
+        entityManager.flush();
+        entityManager.clear();
 
         contractRepository.deleteAll();
         contactPersonRepository.deleteAll();

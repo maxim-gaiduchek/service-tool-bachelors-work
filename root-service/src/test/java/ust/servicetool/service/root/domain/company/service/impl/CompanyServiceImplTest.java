@@ -1,5 +1,11 @@
 package ust.servicetool.service.root.domain.company.service.impl;
 
+import lombok.extern.slf4j.Slf4j;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import ust.servicetool.common.security.domain.Role;
 import ust.servicetool.common.services.exception.EntityNotFoundException;
 import ust.servicetool.common.services.exception.ValidationException;
@@ -11,19 +17,13 @@ import ust.servicetool.service.root.domain.company.filter.CompanyFilter;
 import ust.servicetool.service.root.domain.company.repository.CompanyRepository;
 import ust.servicetool.service.root.domain.user.User;
 import ust.servicetool.service.root.domain.user.service.AuthorizedUserService;
-import lombok.extern.slf4j.Slf4j;
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.test.context.bean.override.mockito.MockitoBean;
 
 import java.util.List;
 
-import static ust.servicetool.service.root.domain.company.datafactory.CompanyTestData.createTestCompany;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.Mockito.when;
+import static ust.servicetool.service.root.domain.company.datafactory.CompanyTestData.createTestCompany;
 
 @Slf4j
 class CompanyServiceImplTest extends AbstractIntegrationTest {

@@ -1,5 +1,12 @@
 package ust.servicetool.service.root.domain.avatar.service.impl;
 
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.mock.web.MockMultipartFile;
 import ust.servicetool.common.services.document.domain.document.Document;
 import ust.servicetool.common.services.document.domain.document.DocumentAccessType;
 import ust.servicetool.common.services.document.domain.document.DocumentType;
@@ -13,13 +20,6 @@ import ust.servicetool.service.root.domain.avatar.mapper.AvatarMapper;
 import ust.servicetool.service.root.domain.avatar.repository.AvatarRepository;
 import ust.servicetool.service.root.domain.user.User;
 import ust.servicetool.service.root.domain.user.service.UserService;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.InjectMocks;
-import org.mockito.Mock;
-import org.mockito.junit.jupiter.MockitoExtension;
-import org.springframework.mock.web.MockMultipartFile;
 
 import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;

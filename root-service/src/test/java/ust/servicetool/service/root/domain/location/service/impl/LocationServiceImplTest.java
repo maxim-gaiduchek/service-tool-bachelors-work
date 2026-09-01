@@ -1,10 +1,18 @@
 package ust.servicetool.service.root.domain.location.service.impl;
 
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import ust.servicetool.common.security.domain.Role;
 import ust.servicetool.common.services.exception.EntityNotFoundException;
 import ust.servicetool.common.services.exception.ValidationException;
 import ust.servicetool.common.services.testutils.GenerationUtils;
 import ust.servicetool.service.root.configuration.AbstractIntegrationTest;
+import ust.servicetool.service.root.domain.company.Company;
+import ust.servicetool.service.root.domain.company.dto.CompanyDto;
+import ust.servicetool.service.root.domain.company.repository.CompanyRepository;
 import ust.servicetool.service.root.domain.location.Location;
 import ust.servicetool.service.root.domain.location.Region;
 import ust.servicetool.service.root.domain.location.dto.LocationDto;
@@ -14,19 +22,15 @@ import ust.servicetool.service.root.domain.location.repository.LocationRepositor
 import ust.servicetool.service.root.domain.location.repository.RegionRepository;
 import ust.servicetool.service.root.domain.user.User;
 import ust.servicetool.service.root.domain.user.service.AuthorizedUserService;
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.test.context.bean.override.mockito.MockitoBean;
 
 import java.util.List;
 
-import static ust.servicetool.service.root.domain.location.datafactory.LocationTestData.createTestLocation;
-import static ust.servicetool.service.root.domain.location.datafactory.RegionTestData.createTestRegion;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.Mockito.when;
+import static ust.servicetool.service.root.domain.company.datafactory.CompanyTestData.createTestCompany;
+import static ust.servicetool.service.root.domain.location.datafactory.LocationTestData.createTestLocation;
+import static ust.servicetool.service.root.domain.location.datafactory.RegionTestData.createTestRegion;
 
 class LocationServiceImplTest extends AbstractIntegrationTest {
 
@@ -37,12 +41,16 @@ class LocationServiceImplTest extends AbstractIntegrationTest {
     private LocationRepository locationRepository;
     @Autowired
     private RegionRepository regionRepository;
-
+    @Autowired
+    private CompanyRepository companyRepository;
     @MockitoBean
     private AuthorizedUserService authorizedUserService;
 
     private Region firstRegion;
     private Region secondRegion;
+
+    private Company firstCompany;
+    private Company secondCompany;
 
     private Location firstLocation;
     private Location secondLocation;
@@ -52,18 +60,29 @@ class LocationServiceImplTest extends AbstractIntegrationTest {
     void setUp() {
         locationRepository.deleteAll();
         regionRepository.deleteAll();
+        companyRepository.deleteAll();
 
         firstRegion = regionRepository.save(createTestRegion(1, false));
         secondRegion = regionRepository.save(createTestRegion(2, false));
 
-        firstLocation = locationRepository.save(createTestLocation(1, false, firstRegion));
-        secondLocation = locationRepository.save(createTestLocation(2, false, secondRegion));
-        deletedLocation = locationRepository.save(createTestLocation(3, true, secondRegion));
+        firstCompany = companyRepository.save(createTestCompany(1, false));
+        secondCompany = companyRepository.save(createTestCompany(2, false));
+
+        firstLocation = locationRepository.save(
+                createTestLocation(1, false, firstRegion, firstCompany)
+        );
+        secondLocation = locationRepository.save(
+                createTestLocation(2, false, secondRegion, secondCompany)
+        );
+        deletedLocation = locationRepository.save(
+                createTestLocation(3, true, secondRegion, secondCompany)
+        );
 
         var authorizedUser = User.builder()
                 .id(1L)
                 .currentRole(Role.ROLE_ADMIN)
                 .build();
+
         when(authorizedUserService.getAuthorizedUser()).thenReturn(authorizedUser);
     }
 
@@ -71,6 +90,7 @@ class LocationServiceImplTest extends AbstractIntegrationTest {
     void tearDown() {
         locationRepository.deleteAll();
         regionRepository.deleteAll();
+        companyRepository.deleteAll();
     }
 
     @Test
@@ -269,12 +289,17 @@ class LocationServiceImplTest extends AbstractIntegrationTest {
 
     @Test
     void findAllByIds_shouldReturnAllFoundLocations() {
-        var result = locationService.findAllByIds(List.of(firstLocation.getId(), secondLocation.getId()));
+        var result = locationService.findAllByIds(
+                List.of(firstLocation.getId(), secondLocation.getId())
+        );
 
         assertThat(result)
                 .hasSize(2)
                 .extracting(Location::getId)
-                .containsExactlyInAnyOrder(firstLocation.getId(), secondLocation.getId());
+                .containsExactlyInAnyOrder(
+                        firstLocation.getId(),
+                        secondLocation.getId()
+                );
     }
 
     @Test
@@ -284,12 +309,14 @@ class LocationServiceImplTest extends AbstractIntegrationTest {
                 secondLocation.getId(),
                 deletedLocation.getId()
         );
+
         var secondNonExistingId = GenerationUtils.generateRandomPositiveLongNotIn(
                 firstLocation.getId(),
                 secondLocation.getId(),
                 deletedLocation.getId(),
                 firstNonExistingId
         );
+
         var ids = List.of(firstNonExistingId, secondNonExistingId);
 
         var result = locationService.findAllByIds(ids);
@@ -300,12 +327,16 @@ class LocationServiceImplTest extends AbstractIntegrationTest {
     @Test
     void getAllByIdsOrThrow_shouldReturnAllLocations_whenAllLocationsExist() {
         var ids = List.of(firstLocation.getId(), secondLocation.getId());
+
         var result = locationService.getAllByIdsOrThrow(ids);
 
         assertThat(result)
                 .hasSize(2)
                 .extracting(Location::getId)
-                .containsExactlyInAnyOrder(firstLocation.getId(), secondLocation.getId());
+                .containsExactlyInAnyOrder(
+                        firstLocation.getId(),
+                        secondLocation.getId()
+                );
     }
 
     @Test
@@ -315,6 +346,7 @@ class LocationServiceImplTest extends AbstractIntegrationTest {
                 secondLocation.getId(),
                 deletedLocation.getId()
         );
+
         var ids = List.of(firstLocation.getId(), nonExistingId);
 
         assertThatThrownBy(() -> locationService.getAllByIdsOrThrow(ids))
@@ -326,12 +358,18 @@ class LocationServiceImplTest extends AbstractIntegrationTest {
         var regionDto = RegionDto.builder()
                 .id(firstRegion.getId())
                 .build();
+
+        var companyDto = CompanyDto.builder()
+                .id(firstCompany.getId())
+                .build();
+
         var locationDto = LocationDto.builder()
                 .name("New location")
                 .description("New description")
                 .address("New address")
                 .deleted(true)
                 .region(regionDto)
+                .company(companyDto)
                 .build();
 
         var created = locationService.create(locationDto);
@@ -341,8 +379,12 @@ class LocationServiceImplTest extends AbstractIntegrationTest {
         assertThat(created.getDescription()).isEqualTo(locationDto.getDescription());
         assertThat(created.getAddress()).isEqualTo(locationDto.getAddress());
         assertThat(created.getDeleted()).isFalse();
+
         assertThat(created.getRegion()).isNotNull();
         assertThat(created.getRegion().getId()).isEqualTo(firstRegion.getId());
+
+        assertThat(created.getCompany()).isNotNull();
+        assertThat(created.getCompany().getId()).isEqualTo(firstCompany.getId());
 
         var persisted = locationRepository.findById(created.getId());
 
@@ -354,8 +396,12 @@ class LocationServiceImplTest extends AbstractIntegrationTest {
                     assertThat(location.getDescription()).isEqualTo(locationDto.getDescription());
                     assertThat(location.getAddress()).isEqualTo(locationDto.getAddress());
                     assertThat(location.getDeleted()).isFalse();
+
                     assertThat(location.getRegion()).isNotNull();
                     assertThat(location.getRegion().getId()).isEqualTo(firstRegion.getId());
+
+                    assertThat(location.getCompany()).isNotNull();
+                    assertThat(location.getCompany().getId()).isEqualTo(firstCompany.getId());
                 });
     }
 
@@ -364,11 +410,17 @@ class LocationServiceImplTest extends AbstractIntegrationTest {
         var regionDto = RegionDto.builder()
                 .id(firstRegion.getId())
                 .build();
+
+        var companyDto = CompanyDto.builder()
+                .id(firstCompany.getId())
+                .build();
+
         var locationDto = LocationDto.builder()
                 .name(firstLocation.getName())
                 .description("Another description")
                 .address("Another address")
                 .region(regionDto)
+                .company(companyDto)
                 .build();
 
         assertThatThrownBy(() -> locationService.create(locationDto))
@@ -381,14 +433,21 @@ class LocationServiceImplTest extends AbstractIntegrationTest {
                 firstRegion.getId(),
                 secondRegion.getId()
         );
+
         var regionDto = RegionDto.builder()
                 .id(nonExistingRegionId)
                 .build();
+
+        var companyDto = CompanyDto.builder()
+                .id(firstCompany.getId())
+                .build();
+
         var locationDto = LocationDto.builder()
                 .name("New location")
                 .description("New description")
                 .address("New address")
                 .region(regionDto)
+                .company(companyDto)
                 .build();
 
         assertThatThrownBy(() -> locationService.create(locationDto))
@@ -398,9 +457,15 @@ class LocationServiceImplTest extends AbstractIntegrationTest {
     @Test
     void update_shouldUpdateLocation_whenDataIsValid() {
         var thirdRegion = regionRepository.save(createTestRegion(4, false));
+
         var regionDto = RegionDto.builder()
                 .id(thirdRegion.getId())
                 .build();
+
+        var companyDto = CompanyDto.builder()
+                .id(secondCompany.getId())
+                .build();
+
         var locationDto = LocationDto.builder()
                 .id(firstLocation.getId())
                 .name("Updated location name")
@@ -408,6 +473,7 @@ class LocationServiceImplTest extends AbstractIntegrationTest {
                 .address("Updated location address")
                 .deleted(true)
                 .region(regionDto)
+                .company(companyDto)
                 .build();
 
         var updated = locationService.update(firstLocation.getId(), locationDto);
@@ -417,8 +483,12 @@ class LocationServiceImplTest extends AbstractIntegrationTest {
         assertThat(updated.getDescription()).isEqualTo(locationDto.getDescription());
         assertThat(updated.getAddress()).isEqualTo(locationDto.getAddress());
         assertThat(updated.getDeleted()).isEqualTo(firstLocation.getDeleted());
+
         assertThat(updated.getRegion()).isNotNull();
         assertThat(updated.getRegion().getId()).isEqualTo(thirdRegion.getId());
+
+        assertThat(updated.getCompany()).isNotNull();
+        assertThat(updated.getCompany().getId()).isEqualTo(secondCompany.getId());
 
         var persisted = locationRepository.findById(firstLocation.getId());
 
@@ -431,8 +501,12 @@ class LocationServiceImplTest extends AbstractIntegrationTest {
                     assertThat(location.getDescription()).isEqualTo(locationDto.getDescription());
                     assertThat(location.getAddress()).isEqualTo(locationDto.getAddress());
                     assertThat(location.getDeleted()).isEqualTo(firstLocation.getDeleted());
+
                     assertThat(location.getRegion()).isNotNull();
                     assertThat(location.getRegion().getId()).isEqualTo(thirdRegion.getId());
+
+                    assertThat(location.getCompany()).isNotNull();
+                    assertThat(location.getCompany().getId()).isEqualTo(secondCompany.getId());
                 });
     }
 
@@ -443,15 +517,22 @@ class LocationServiceImplTest extends AbstractIntegrationTest {
                 secondLocation.getId(),
                 deletedLocation.getId()
         );
+
         var regionDto = RegionDto.builder()
                 .id(firstRegion.getId())
                 .build();
+
+        var companyDto = CompanyDto.builder()
+                .id(firstCompany.getId())
+                .build();
+
         var locationDto = LocationDto.builder()
                 .id(nonExistingLocationId)
                 .name("Updated location name")
                 .description("Updated location description")
                 .address("Updated location address")
                 .region(regionDto)
+                .company(companyDto)
                 .build();
 
         assertThatThrownBy(() -> locationService.update(nonExistingLocationId, locationDto))
@@ -463,13 +544,20 @@ class LocationServiceImplTest extends AbstractIntegrationTest {
         var regionDto = RegionDto.builder()
                 .id(secondRegion.getId())
                 .build();
+
+        var companyDto = CompanyDto.builder()
+                .id(secondCompany.getId())
+                .build();
+
         var locationDto = LocationDto.builder()
                 .id(firstLocation.getId())
                 .name(secondLocation.getName())
                 .description("Updated location description")
                 .address("Updated location address")
                 .region(regionDto)
+                .company(companyDto)
                 .build();
+
         var id = firstLocation.getId();
 
         assertThatThrownBy(() -> locationService.update(id, locationDto))
@@ -482,16 +570,24 @@ class LocationServiceImplTest extends AbstractIntegrationTest {
                 firstRegion.getId(),
                 secondRegion.getId()
         );
+
         var regionDto = RegionDto.builder()
                 .id(nonExistingRegionId)
                 .build();
+
+        var companyDto = CompanyDto.builder()
+                .id(firstCompany.getId())
+                .build();
+
         var locationDto = LocationDto.builder()
                 .id(firstLocation.getId())
                 .name("Updated location name")
                 .description("Updated location description")
                 .address("Updated location address")
                 .region(regionDto)
+                .company(companyDto)
                 .build();
+
         var id = firstLocation.getId();
 
         assertThatThrownBy(() -> locationService.update(id, locationDto))

@@ -1,5 +1,9 @@
 package ust.servicetool.service.root.domain.unit.service.impl;
 
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
 import ust.servicetool.common.services.domain.lang.LanguageCode;
 import ust.servicetool.common.services.exception.EntityNotFoundException;
 import ust.servicetool.common.services.exception.ValidationException;
@@ -10,22 +14,18 @@ import ust.servicetool.service.root.domain.general.Manufacturer;
 import ust.servicetool.service.root.domain.general.repository.EquipmentTypeRepository;
 import ust.servicetool.service.root.domain.general.repository.ManufacturerRepository;
 import ust.servicetool.service.root.domain.unit.Unit;
+import ust.servicetool.service.root.domain.unit.UnitType;
 import ust.servicetool.service.root.domain.unit.repository.UnitRepository;
 import ust.servicetool.service.root.domain.unit.service.UnitService;
-import ust.servicetool.service.root.domain.unit.UnitType;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Disabled;
-import org.junit.jupiter.api.Test;
-import org.springframework.beans.factory.annotation.Autowired;
 
 import java.util.List;
 import java.util.Map;
 
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static ust.servicetool.service.root.domain.general.datafactory.EquipmentTypeTestData.createTestEquipmentType;
 import static ust.servicetool.service.root.domain.general.datafactory.ManufacturerTestData.createTestManufacturer;
 import static ust.servicetool.service.root.domain.unit.datafactory.UnitTestData.createTestUnit;
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 @Disabled
 class UnitServiceImplTest extends AbstractIntegrationTest {

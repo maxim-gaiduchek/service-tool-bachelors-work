@@ -159,11 +159,15 @@ class ServiceRequestServiceImplTest extends AbstractIntegrationTest {
         var firstRegion = regionRepository.save(createTestRegion(1, false));
         var secondRegion = regionRepository.save(createTestRegion(2, false));
 
-        var firstLocation = locationRepository.save(createTestLocation(1, false, firstRegion));
-        var secondLocation = locationRepository.save(createTestLocation(2, false, secondRegion));
-
         var firstCompany = companyRepository.save(createTestCompany(1, false));
         var secondCompany = companyRepository.save(createTestCompany(2, false));
+
+        var firstLocation = locationRepository.save(
+                createTestLocation(1, false, firstRegion, firstCompany)
+        );
+        var secondLocation = locationRepository.save(
+                createTestLocation(2, false, secondRegion, secondCompany)
+        );
 
         var forkliftManufacturer = manufacturerRepository.save(
                 createTestManufacturer(1, UnitType.FORKLIFT, false)
@@ -180,13 +184,33 @@ class ServiceRequestServiceImplTest extends AbstractIntegrationTest {
         );
 
         firstForklift = forkliftRepository.save(
-                createTestForklift(1, forkliftManufacturer, forkliftEquipmentType, false)
+                createTestForklift(
+                        1,
+                        forkliftManufacturer,
+                        forkliftEquipmentType,
+                        firstLocation,
+                        false
+                )
         );
+
         secondForklift = forkliftRepository.save(
-                createTestForklift(2, forkliftManufacturer, forkliftEquipmentType, false)
+                createTestForklift(
+                        2,
+                        forkliftManufacturer,
+                        forkliftEquipmentType,
+                        secondLocation,
+                        false
+                )
         );
+
         firstForkliftComponent = forkliftComponentRepository.save(
-                createTestForkliftComponent(1, componentManufacturer, componentEquipmentType, false)
+                createTestForkliftComponent(
+                        1,
+                        componentManufacturer,
+                        componentEquipmentType,
+                        firstLocation,
+                        false
+                )
         );
 
         firstContactPerson = createTestContactPerson(
@@ -251,6 +275,7 @@ class ServiceRequestServiceImplTest extends AbstractIntegrationTest {
                         firstCompany
                 )
         );
+
         contractRepository.save(
                 createTestContract(
                         2,
@@ -307,8 +332,8 @@ class ServiceRequestServiceImplTest extends AbstractIntegrationTest {
         forkliftComponentRepository.deleteAll();
         manufacturerRepository.deleteAll();
         equipmentTypeRepository.deleteAll();
-        companyRepository.deleteAll();
         locationRepository.deleteAll();
+        companyRepository.deleteAll();
         regionRepository.deleteAll();
     }
 

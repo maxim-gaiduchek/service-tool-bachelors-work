@@ -1,5 +1,9 @@
 package ust.servicetool.service.root.domain.general.service.impl;
 
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
 import ust.servicetool.common.services.domain.lang.LanguageCode;
 import ust.servicetool.common.services.exception.EntityNotFoundException;
 import ust.servicetool.common.services.exception.ValidationException;
@@ -8,18 +12,14 @@ import ust.servicetool.service.root.configuration.AbstractIntegrationTest;
 import ust.servicetool.service.root.domain.general.ServiceRequestType;
 import ust.servicetool.service.root.domain.general.dto.ServiceRequestTypeDto;
 import ust.servicetool.service.root.domain.general.repository.ServiceRequestTypeRepository;
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
-import org.springframework.beans.factory.annotation.Autowired;
 
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 
-import static ust.servicetool.service.root.domain.general.datafactory.ServiceRequestTypeTestData.createTestServiceRequestType;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static ust.servicetool.service.root.domain.general.datafactory.ServiceRequestTypeTestData.createTestServiceRequestType;
 
 class ServiceRequestTypeServiceImplTest extends AbstractIntegrationTest {
 

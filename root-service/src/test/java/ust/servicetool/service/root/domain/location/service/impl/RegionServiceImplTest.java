@@ -1,5 +1,10 @@
 package ust.servicetool.service.root.domain.location.service.impl;
 
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import ust.servicetool.common.security.domain.Role;
 import ust.servicetool.common.services.exception.EntityNotFoundException;
 import ust.servicetool.common.services.exception.ValidationException;
@@ -11,18 +16,13 @@ import ust.servicetool.service.root.domain.location.repository.LocationRepositor
 import ust.servicetool.service.root.domain.location.repository.RegionRepository;
 import ust.servicetool.service.root.domain.user.User;
 import ust.servicetool.service.root.domain.user.service.AuthorizedUserService;
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.test.context.bean.override.mockito.MockitoBean;
 
 import java.util.List;
 
-import static ust.servicetool.service.root.domain.location.datafactory.RegionTestData.createTestRegion;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.Mockito.when;
+import static ust.servicetool.service.root.domain.location.datafactory.RegionTestData.createTestRegion;
 
 class RegionServiceImplTest extends AbstractIntegrationTest {
 

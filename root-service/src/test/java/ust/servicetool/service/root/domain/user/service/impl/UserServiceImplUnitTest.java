@@ -1,16 +1,16 @@
 package ust.servicetool.service.root.domain.user.service.impl;
 
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
 import ust.servicetool.common.security.domain.Role;
 import ust.servicetool.common.services.amqp.domain.security.dto.UserCredentialsDto;
 import ust.servicetool.common.services.exception.ValidationException;
 import ust.servicetool.service.root.domain.user.User;
 import ust.servicetool.service.root.domain.user.mapper.UserMapper;
 import ust.servicetool.service.root.service.SecurityService;
-import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.InjectMocks;
-import org.mockito.Mock;
-import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.util.EnumSet;
 

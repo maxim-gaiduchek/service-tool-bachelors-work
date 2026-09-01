@@ -2,6 +2,7 @@ package ust.servicetool.service.root.domain.unit.forklift.datafactory;
 
 import ust.servicetool.service.root.domain.general.EquipmentType;
 import ust.servicetool.service.root.domain.general.Manufacturer;
+import ust.servicetool.service.root.domain.location.Location;
 import ust.servicetool.service.root.domain.unit.UnitType;
 import ust.servicetool.service.root.domain.unit.forklift.Forklift;
 
@@ -15,7 +16,7 @@ public final class ForkliftTestData {
     }
 
     public static Forklift createTestForklift(int index, Manufacturer manufacturer, EquipmentType equipmentType,
-                                              boolean deleted) {
+                                              Location location, boolean deleted) {
         return Forklift.builder()
                 .serialNumber("FORKLIFT-SERIAL-%d-%d".formatted(new Date().getTime(), index))
                 .model("FORKLIFT-MODEL-" + index)
@@ -25,6 +26,7 @@ public final class ForkliftTestData {
                 .deleted(deleted)
                 .manufacturer(manufacturer)
                 .equipmentType(equipmentType)
+                .location(location)
                 .operatingHours(BigDecimal.valueOf(index).multiply(BigDecimal.valueOf(1000L)))
                 .build();
     }

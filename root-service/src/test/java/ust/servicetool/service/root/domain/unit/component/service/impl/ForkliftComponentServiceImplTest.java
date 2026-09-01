@@ -1,5 +1,11 @@
 package ust.servicetool.service.root.domain.unit.component.service.impl;
 
+import jakarta.persistence.EntityManager;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import ust.servicetool.common.security.domain.Role;
 import ust.servicetool.common.services.exception.EntityNotFoundException;
 import ust.servicetool.common.services.testutils.GenerationUtils;
@@ -16,6 +22,8 @@ import ust.servicetool.service.root.domain.general.repository.ManufacturerReposi
 import ust.servicetool.service.root.domain.history.HistoryAction;
 import ust.servicetool.service.root.domain.history.HistoryEntityType;
 import ust.servicetool.service.root.domain.history.service.HistoryService;
+import ust.servicetool.service.root.domain.location.Location;
+import ust.servicetool.service.root.domain.location.dto.LocationDto;
 import ust.servicetool.service.root.domain.location.repository.LocationRepository;
 import ust.servicetool.service.root.domain.location.repository.RegionRepository;
 import ust.servicetool.service.root.domain.unit.UnitType;
@@ -30,12 +38,6 @@ import ust.servicetool.service.root.domain.user.Worker;
 import ust.servicetool.service.root.domain.user.repository.UserRepository;
 import ust.servicetool.service.root.domain.user.repository.WorkerRepository;
 import ust.servicetool.service.root.domain.user.service.AuthorizedUserService;
-import jakarta.persistence.EntityManager;
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.test.context.bean.override.mockito.MockitoBean;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -43,6 +45,13 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.reset;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
 import static ust.servicetool.service.root.domain.company.datafactory.CompanyTestData.createTestCompany;
 import static ust.servicetool.service.root.domain.contract.datafactory.ContractTestData.createTestContract;
 import static ust.servicetool.service.root.domain.general.datafactory.EquipmentTypeTestData.createTestEquipmentType;
@@ -52,13 +61,6 @@ import static ust.servicetool.service.root.domain.location.datafactory.RegionTes
 import static ust.servicetool.service.root.domain.unit.component.datafactory.ForkliftComponentTestData.createTestForkliftComponent;
 import static ust.servicetool.service.root.domain.unit.forklift.datafactory.ForkliftTestData.createTestForklift;
 import static ust.servicetool.service.root.domain.user.datafactory.WorkerTestData.createTestWorker;
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
-import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.ArgumentMatchers.eq;
-import static org.mockito.Mockito.reset;
-import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.when;
 
 class ForkliftComponentServiceImplTest extends AbstractIntegrationTest {
 
@@ -109,13 +111,16 @@ class ForkliftComponentServiceImplTest extends AbstractIntegrationTest {
 
     private Worker adminWorker;
 
+    private Location firstLocation;
+    private Location secondLocation;
+
     @BeforeEach
     void setUp() {
         contractRepository.deleteAll();
-        companyRepository.deleteAll();
         forkliftComponentRepository.deleteAll();
         forkliftRepository.deleteAll();
         locationRepository.deleteAll();
+        companyRepository.deleteAll();
         workerRepository.deleteAll();
         userRepository.deleteAll();
         equipmentTypeRepository.deleteAll();
@@ -128,10 +133,15 @@ class ForkliftComponentServiceImplTest extends AbstractIntegrationTest {
         var firstRegion = regionRepository.save(createTestRegion(1, false));
         var secondRegion = regionRepository.save(createTestRegion(2, false));
 
-        var firstLocation = locationRepository.save(createTestLocation(1, false, firstRegion));
-        locationRepository.save(createTestLocation(2, false, secondRegion));
-
         var firstCompany = companyRepository.save(createTestCompany(1, false));
+
+        firstLocation = locationRepository.save(
+                createTestLocation(1, false, firstRegion, firstCompany)
+        );
+
+        secondLocation = locationRepository.save(
+                createTestLocation(2, false, secondRegion, firstCompany)
+        );
 
         firstManufacturer = manufacturerRepository.save(
                 createTestManufacturer(1, UnitType.FORKLIFT_COMPONENT, false)
@@ -155,17 +165,43 @@ class ForkliftComponentServiceImplTest extends AbstractIntegrationTest {
         );
 
         firstForklift = forkliftRepository.save(
-                createTestForklift(1, forkliftManufacturer, forkliftEquipmentType, false)
+                createTestForklift(
+                        1,
+                        forkliftManufacturer,
+                        forkliftEquipmentType,
+                        firstLocation,
+                        false
+                )
         );
+
         secondForklift = forkliftRepository.save(
-                createTestForklift(2, forkliftManufacturer, forkliftEquipmentType, false)
+                createTestForklift(
+                        2,
+                        forkliftManufacturer,
+                        forkliftEquipmentType,
+                        secondLocation,
+                        false
+                )
         );
 
         firstForkliftComponent = forkliftComponentRepository.save(
-                createTestForkliftComponent(1, firstManufacturer, firstEquipmentType, false)
+                createTestForkliftComponent(
+                        1,
+                        firstManufacturer,
+                        firstEquipmentType,
+                        firstLocation,
+                        false
+                )
         );
+
         secondForkliftComponent = forkliftComponentRepository.save(
-                createTestForkliftComponent(2, secondManufacturer, secondEquipmentType, false)
+                createTestForkliftComponent(
+                        2,
+                        secondManufacturer,
+                        secondEquipmentType,
+                        secondLocation,
+                        false
+                )
         );
 
         firstForklift.getComponents().clear();
@@ -219,10 +255,10 @@ class ForkliftComponentServiceImplTest extends AbstractIntegrationTest {
         entityManager.clear();
 
         contractRepository.deleteAll();
-        companyRepository.deleteAll();
         forkliftComponentRepository.deleteAll();
         forkliftRepository.deleteAll();
         locationRepository.deleteAll();
+        companyRepository.deleteAll();
         workerRepository.deleteAll();
         userRepository.deleteAll();
         equipmentTypeRepository.deleteAll();
@@ -419,6 +455,7 @@ class ForkliftComponentServiceImplTest extends AbstractIntegrationTest {
                 .description("New component")
                 .manufacturer(ManufacturerDto.builder().id(firstManufacturer.getId()).build())
                 .equipmentType(EquipmentTypeDto.builder().id(firstEquipmentType.getId()).build())
+                .location(LocationDto.builder().id(firstLocation.getId()).build())
                 .build();
 
         var created = forkliftComponentService.create(dto);
@@ -428,6 +465,7 @@ class ForkliftComponentServiceImplTest extends AbstractIntegrationTest {
         assertThat(created.getSerialNumber()).isEqualTo(dto.getSerialNumber());
         assertThat(created.getManufacturer().getId()).isEqualTo(firstManufacturer.getId());
         assertThat(created.getEquipmentType().getId()).isEqualTo(firstEquipmentType.getId());
+        assertThat(created.getLocation().getId()).isEqualTo(firstLocation.getId());
 
         verify(historyService).createHistoryForNewEntity(any(), eq(created.getId()),
                 eq(HistoryEntityType.FORKLIFT_COMPONENT), eq(HistoryAction.CREATE_FORKLIFT_COMPONENT));
@@ -447,6 +485,7 @@ class ForkliftComponentServiceImplTest extends AbstractIntegrationTest {
                 .description("New component")
                 .manufacturer(ManufacturerDto.builder().id(nonExistingManufacturerId).build())
                 .equipmentType(EquipmentTypeDto.builder().id(firstEquipmentType.getId()).build())
+                .location(LocationDto.builder().id(firstLocation.getId()).build())
                 .build();
 
         assertThatThrownBy(() -> forkliftComponentService.create(dto))
@@ -467,6 +506,7 @@ class ForkliftComponentServiceImplTest extends AbstractIntegrationTest {
                 .description("New component")
                 .manufacturer(ManufacturerDto.builder().id(firstManufacturer.getId()).build())
                 .equipmentType(EquipmentTypeDto.builder().id(nonExistingEquipmentTypeId).build())
+                .location(LocationDto.builder().id(firstLocation.getId()).build())
                 .build();
 
         assertThatThrownBy(() -> forkliftComponentService.create(dto))
@@ -476,6 +516,7 @@ class ForkliftComponentServiceImplTest extends AbstractIntegrationTest {
     @Test
     void update_shouldUpdateForkliftComponent_andWriteHistory() {
         var id = firstForkliftComponent.getId();
+
         var dto = ForkliftComponentDto.builder()
                 .id(id)
                 .serialNumber("UPDATED-COMPONENT-1")
@@ -484,6 +525,7 @@ class ForkliftComponentServiceImplTest extends AbstractIntegrationTest {
                 .description("Updated component")
                 .manufacturer(ManufacturerDto.builder().id(secondManufacturer.getId()).build())
                 .equipmentType(EquipmentTypeDto.builder().id(secondEquipmentType.getId()).build())
+                .location(LocationDto.builder().id(secondLocation.getId()).build())
                 .build();
 
         var updated = forkliftComponentService.update(id, dto);
@@ -495,6 +537,7 @@ class ForkliftComponentServiceImplTest extends AbstractIntegrationTest {
         assertThat(updated.getDescription()).isEqualTo(dto.getDescription());
         assertThat(updated.getManufacturer().getId()).isEqualTo(secondManufacturer.getId());
         assertThat(updated.getEquipmentType().getId()).isEqualTo(secondEquipmentType.getId());
+        assertThat(updated.getLocation().getId()).isEqualTo(secondLocation.getId());
 
         verify(historyService).createHistoryForUpdatedEntity(any(), any(), eq(id),
                 eq(HistoryEntityType.FORKLIFT_COMPONENT), eq(HistoryAction.UPDATE_FORKLIFT_COMPONENT));
@@ -506,7 +549,9 @@ class ForkliftComponentServiceImplTest extends AbstractIntegrationTest {
                 firstManufacturer.getId(),
                 secondManufacturer.getId()
         );
+
         var id = firstForkliftComponent.getId();
+
         var dto = ForkliftComponentDto.builder()
                 .id(id)
                 .serialNumber("UPDATED-COMPONENT-1")
@@ -515,6 +560,7 @@ class ForkliftComponentServiceImplTest extends AbstractIntegrationTest {
                 .description("Updated component")
                 .manufacturer(ManufacturerDto.builder().id(nonExistingManufacturerId).build())
                 .equipmentType(EquipmentTypeDto.builder().id(firstEquipmentType.getId()).build())
+                .location(LocationDto.builder().id(firstLocation.getId()).build())
                 .build();
 
         assertThatThrownBy(() -> forkliftComponentService.update(id, dto))
@@ -527,7 +573,9 @@ class ForkliftComponentServiceImplTest extends AbstractIntegrationTest {
                 firstEquipmentType.getId(),
                 secondEquipmentType.getId()
         );
+
         var id = firstForkliftComponent.getId();
+
         var dto = ForkliftComponentDto.builder()
                 .id(id)
                 .serialNumber("UPDATED-COMPONENT-1")
@@ -536,6 +584,7 @@ class ForkliftComponentServiceImplTest extends AbstractIntegrationTest {
                 .description("Updated component")
                 .manufacturer(ManufacturerDto.builder().id(firstManufacturer.getId()).build())
                 .equipmentType(EquipmentTypeDto.builder().id(nonExistingEquipmentTypeId).build())
+                .location(LocationDto.builder().id(firstLocation.getId()).build())
                 .build();
 
         assertThatThrownBy(() -> forkliftComponentService.update(id, dto))
