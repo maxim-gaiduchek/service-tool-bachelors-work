@@ -32,6 +32,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.times;
@@ -161,8 +162,8 @@ class AvatarServiceImplTest {
         when(avatarRepository.findByUserId(userId)).thenReturn(Optional.empty());
         when(avatarMapper.build(user)).thenReturn(avatar);
 
-        when(fileStorageService.upload(any(), anyString(), anyString()))
-                .thenAnswer(invocation -> invocation.getArgument(2));
+        when(fileStorageService.upload(any(), anyString(), eq(DocumentType.IMAGE), anyString()))
+                .thenAnswer(invocation -> invocation.getArgument(3));
 
         when(avatarItemMapper.build(any(Avatar.class), any(AvatarSize.class), any(Document.class)))
                 .thenAnswer(invocation -> AvatarItem.builder()
@@ -211,7 +212,7 @@ class AvatarServiceImplTest {
         assertThat(smallItem.getDocument().getFileName()).isEqualTo("small_avatar.png");
 
         verify(fileStorageService, times(AvatarSize.values().length))
-                .upload(any(), anyString(), anyString());
+                .upload(any(), anyString(), eq(DocumentType.IMAGE), anyString());
         verify(avatarRepository).save(avatar);
     }
 
@@ -238,8 +239,8 @@ class AvatarServiceImplTest {
         when(avatarRepository.findByUserId(userId)).thenReturn(Optional.of(existingAvatar));
         when(avatarMapper.build(user)).thenReturn(newAvatar);
 
-        when(fileStorageService.upload(any(), anyString(), anyString()))
-                .thenAnswer(invocation -> invocation.getArgument(2));
+        when(fileStorageService.upload(any(), anyString(), eq(DocumentType.IMAGE), anyString()))
+                .thenAnswer(invocation -> invocation.getArgument(3));
 
         when(avatarItemMapper.build(any(Avatar.class), any(AvatarSize.class), any(Document.class)))
                 .thenAnswer(invocation -> AvatarItem.builder()

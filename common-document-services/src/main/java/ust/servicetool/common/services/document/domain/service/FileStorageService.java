@@ -1,6 +1,7 @@
 package ust.servicetool.common.services.document.domain.service;
 
 import ust.servicetool.common.services.document.domain.document.Document;
+import ust.servicetool.common.services.document.domain.document.DocumentType;
 
 import java.io.InputStream;
 
@@ -14,7 +15,7 @@ public interface FileStorageService {
 
     String getUploadLink(String path);
 
-    String upload(InputStream in, String contentType, String path);
+    String upload(InputStream in, String contentType, DocumentType documentType, String objectName);
 
     boolean delete(String path);
 }

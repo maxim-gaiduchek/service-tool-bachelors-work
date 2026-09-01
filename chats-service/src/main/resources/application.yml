@@ -18,8 +18,8 @@ server:
   servlet:
     context-path: /chats
 
-queues:
-  rabbit:
+rabbitmq:
+  queues:
     documents:
       minio:
         events: documents.chats-minio-events

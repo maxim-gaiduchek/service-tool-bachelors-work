@@ -14,7 +14,7 @@ public class ChatsRabbitMqListener {
 
     private final ChatService chatService;
 
-    @RabbitListener(queues = "${queues.rabbit.chats.update-service-request-closed}")
+    @RabbitListener(queues = "${rabbitmq.queues.chats.update-service-request-closed}")
     public void handleSendCredentials(ServiceRequestCloseDto serviceRequestCloseDto) {
         log.info("Received service request closed for request.id={}", serviceRequestCloseDto.getServiceRequestId());
         chatService.updateServiceRequestChatClosed(serviceRequestCloseDto.getServiceRequestId(),

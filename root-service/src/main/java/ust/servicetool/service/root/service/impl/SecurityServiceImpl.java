@@ -11,9 +11,9 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 public class SecurityServiceImpl implements SecurityService {
 
-    @Value("${queues.rabbit.security.create-credentials}")
+    @Value("${rabbitmq.queues.security.create-credentials}")
     private String securityCreateCredentialsQueue;
-    @Value("${queues.rabbit.security.update-credentials}")
+    @Value("${rabbitmq.queues.security.update-credentials}")
     private String securityUpdateCredentialsQueue;
 
     private final AmqpService amqpService;

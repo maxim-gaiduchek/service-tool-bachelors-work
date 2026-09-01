@@ -1,5 +1,6 @@
 package ust.servicetool.common.services.amqp.config;
 
+import org.springframework.amqp.core.DirectExchange;
 import org.springframework.amqp.core.Queue;
 import org.springframework.amqp.rabbit.annotation.EnableRabbit;
 import org.springframework.beans.factory.annotation.Value;
@@ -10,48 +11,56 @@ import org.springframework.context.annotation.Configuration;
 @EnableRabbit
 public class RabbitMqConfiguration {
 
-    @Value("${queues.rabbit.security.create-credentials}")
-    private String securityCreateCredentialsQueue;
-    @Value("${queues.rabbit.security.update-credentials}")
-    private String securityUpdateCredentialsQueue;
+    @Value("${rabbitmq.queues.security.create-credentials}")
+    private String securityCreateCredentialsQueueName;
+    @Value("${rabbitmq.queues.security.update-credentials}")
+    private String securityUpdateCredentialsQueueName;
 
-    @Value("${queues.rabbit.chats.update-service-request-closed}")
-    private String chatsServiceRequestClosedQueue;
+    @Value("${rabbitmq.queues.chats.update-service-request-closed}")
+    private String chatsServiceRequestClosedQueueName;
 
-    @Value("${queues.rabbit.notification.send-credentials}")
-    private String notificationCredentialsQueue;
-    @Value("${queues.rabbit.notification.send-auth-link}")
-    private String notificationAuthLinkQueue;
-    @Value("${queues.rabbit.notification.send-new-service-request}")
-    private String notificationNewServiceRequestQueue;
+    @Value("${rabbitmq.queues.notification.send-credentials}")
+    private String notificationCredentialsQueueName;
+    @Value("${rabbitmq.queues.notification.send-auth-link}")
+    private String notificationAuthLinkQueueName;
+    @Value("${rabbitmq.queues.notification.send-new-service-request}")
+    private String notificationNewServiceRequestQueueName;
+
+    @Value("${rabbitmq.exchanges.minio.minio-events}")
+    private String minioEventsExchangeName;
 
     @Bean
     public Queue securityCreateCredentialsQueue() {
-        return new Queue(securityCreateCredentialsQueue, true);
+        return new Queue(securityCreateCredentialsQueueName, true);
     }
 
     @Bean
     public Queue securityUpdateCredentialsQueue() {
-        return new Queue(securityUpdateCredentialsQueue, true);
+        return new Queue(securityUpdateCredentialsQueueName, true);
     }
 
     @Bean
     public Queue chatsServiceRequestClosedQueue() {
-        return new Queue(chatsServiceRequestClosedQueue, true);
+        return new Queue(chatsServiceRequestClosedQueueName, true);
     }
 
     @Bean
     public Queue notificationCredentialsQueue() {
-        return new Queue(notificationCredentialsQueue, true);
+        return new Queue(notificationCredentialsQueueName, true);
     }
 
     @Bean
     public Queue notificationAuthLinkQueue() {
-        return new Queue(notificationAuthLinkQueue, true);
+        return new Queue(notificationAuthLinkQueueName, true);
     }
 
     @Bean
     public Queue notificationNewServiceRequestQueue() {
-        return new Queue(notificationNewServiceRequestQueue, true);
+        return new Queue(notificationNewServiceRequestQueueName, true);
+    }
+
+    @Bean
+    public DirectExchange minioEventsExchange() {
+        return new DirectExchange(minioEventsExchangeName, true, false);
     }
 }

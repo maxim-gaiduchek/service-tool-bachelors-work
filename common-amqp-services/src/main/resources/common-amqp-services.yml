@@ -1,5 +1,5 @@
-queues:
-  rabbit:
+rabbitmq:
+  queues:
     security:
       create-credentials: security.create-credentials
       update-credentials: security.update-credentials
@@ -9,3 +9,9 @@ queues:
       send-credentials: notification.send-credentials
       send-auth-link: notification.send-auth-link
       send-new-service-request: notification.send-new-service-request
+  exchanges:
+    minio:
+      minio-events: minio-events
+  routing-keys:
+    minio:
+      minio-events: documents.minio-events

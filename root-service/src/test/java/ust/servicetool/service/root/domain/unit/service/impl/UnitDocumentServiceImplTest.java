@@ -1,5 +1,11 @@
 package ust.servicetool.service.root.domain.unit.service.impl;
 
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.mock.web.MockMultipartFile;
 import ust.servicetool.common.services.document.domain.document.Document;
 import ust.servicetool.common.services.document.domain.document.DocumentAccessType;
 import ust.servicetool.common.services.document.domain.document.DocumentType;
@@ -16,12 +22,6 @@ import ust.servicetool.service.root.domain.unit.UnitType;
 import ust.servicetool.service.root.domain.unit.dto.UnitDocumentDto;
 import ust.servicetool.service.root.domain.unit.repository.UnitDocumentRepository;
 import ust.servicetool.service.root.domain.unit.service.UnitService;
-import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.InjectMocks;
-import org.mockito.Mock;
-import org.mockito.junit.jupiter.MockitoExtension;
-import org.springframework.mock.web.MockMultipartFile;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -198,7 +198,7 @@ class UnitDocumentServiceImplTest {
         assertThat(mappedEntity.getUnit()).isEqualTo(unit);
         assertThat(unit.getDocuments()).contains(mappedEntity);
 
-        verify(fileStorageService, never()).upload(any(), anyString(), anyString());
+        verify(fileStorageService, never()).upload(any(), anyString(), eq(DocumentType.DOCUMENT), anyString());
     }
 
     @Test
@@ -231,7 +231,8 @@ class UnitDocumentServiceImplTest {
 
         when(unitService.getByIdOrThrow(1L)).thenReturn(unit);
         when(unitDocumentMapper.toEntity(dto)).thenReturn(mappedEntity);
-        when(fileStorageService.upload(any(InputStream.class), eq("application/pdf"), contains("manual.pdf")))
+        when(fileStorageService.upload(any(InputStream.class), eq("application/pdf"), eq(DocumentType.DOCUMENT),
+                contains("manual.pdf")))
                 .thenReturn("stored/object/name/manual.pdf");
         when(unitService.save(unit)).thenAnswer(invocation -> invocation.getArgument(0));
 
@@ -253,7 +254,8 @@ class UnitDocumentServiceImplTest {
         assertThat(document.getAccessType()).isEqualTo(DocumentAccessType.PUBLIC_DOWNLOAD);
         assertThat(document.getDescription()).contains("unit id=1");
 
-        verify(fileStorageService).upload(any(InputStream.class), eq("application/pdf"), contains("manual.pdf"));
+        verify(fileStorageService).upload(any(InputStream.class), eq("application/pdf"),
+                eq(DocumentType.DOCUMENT), contains("manual.pdf"));
     }
 
     @Test

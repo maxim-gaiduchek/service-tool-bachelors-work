@@ -11,7 +11,7 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 public class ChatsServiceImpl implements ChatsService {
 
-    @Value("${queues.rabbit.chats.update-service-request-closed}")
+    @Value("${rabbitmq.queues.chats.update-service-request-closed}")
     private String chatsServiceRequestClosedQueue;
 
     private final AmqpService amqpService;

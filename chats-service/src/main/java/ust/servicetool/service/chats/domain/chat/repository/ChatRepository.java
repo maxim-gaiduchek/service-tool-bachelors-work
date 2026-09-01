@@ -42,10 +42,12 @@ public interface ChatRepository extends JpaRepository<Chat, UUID> {
             set last_message_id = (select m.id
                                    from chats.message m
                                    where m.chat_id = :chatId
-                                     and m.created_at < (select m2.created_at
-                                                         from chats.message m2
-                                                         where m2.id = c.last_message_id)
-                                   order by m.created_at desc
+                                     and m.processed
+                                     and m.processed_at < (select m2.processed_at
+                                                           from chats.message m2
+                                                           where m2.id = :messageId
+                                                             and m2.processed)
+                                   order by m.processed_at desc, m.id desc
                                    limit 1)
             where c.id = :chatId
               and c.last_message_id = :messageId

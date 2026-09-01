@@ -119,7 +119,8 @@ public class UnitDocumentServiceImpl implements UnitDocumentService {
                     GenerationUtils.generateRandomFolderName(), fileName);
             var description = UNIT_DOCUMENT_DESCRIPTION_TEMPLATE.formatted(unitType.getDescriptionName(), unit.getId());
             var size = file.getSize();
-            var objectName = fileStorageService.upload(file.getInputStream(), file.getContentType(), path);
+            var objectName = fileStorageService.upload(file.getInputStream(), file.getContentType(),
+                    DocumentType.DOCUMENT, path);
             return buildDocument(fileName, size, description, objectName);
         } catch (Exception e) {
             log.error("Error occurred while uploading unit document file", e);

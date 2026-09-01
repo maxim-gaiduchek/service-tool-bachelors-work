@@ -18,66 +18,61 @@ public interface MessageRepository extends JpaRepository<Message, UUID> {
             m.id as messageId,
             cm.user_id as userId
         from chats.message m
-        join chats.chat_member cm
-            on cm.chat_id = m.chat_id
-        where m.id in (:messageIds)
+            join chats.chat_member cm
+                on cm.chat_id = m.chat_id
+        where m.processed
+          and m.id in (:messageIds)
           and cm.last_seen_message_at is not null
-          and cm.last_seen_message_at >= m.created_at
+          and m.processed_at <= cm.last_seen_message_at
         """, nativeQuery = true)
     List<MessageSeenByProjection> findSeenByUsers(Collection<UUID> messageIds);
 
     @Query(value = """
             select history.*
-            from (
-                     (
-                         select m.*
-                         from chats.message m
-                                  join chats.chat_member cm
-                                       on cm.chat_id = m.chat_id
-                         where m.processed
-                           and m.deleted = false
-                           and m.chat_id = :chatId
-                           and cm.user_id = :userId
-                           and m.created_at <= coalesce(cm.last_seen_message_at, m.created_at)
-                         order by m.created_at desc
-                         limit :olderMessagesToLoad
-                     )
-                     union all
-                     (
-                         select m.*
-                         from chats.message m
-                                  join chats.chat_member cm
-                                       on cm.chat_id = m.chat_id
-                         where m.processed
-                           and m.deleted = false
-                           and m.chat_id = :chatId
-                           and cm.user_id = :userId
-                           and m.created_at > coalesce(cm.last_seen_message_at, m.created_at)
-                         order by m.created_at
-                         limit :newerMessagesToLoad
-                     )
-                 ) as history
-            order by history.created_at
+            from ((select m.*
+                   from chats.message m
+                            join chats.chat_member cm
+                                 on cm.chat_id = m.chat_id and cm.user_id = :userId
+                   where m.processed
+                     and m.deleted = false
+                     and m.chat_id = :chatId
+                     and cm.last_seen_message_at is not null
+                     and m.processed_at <= cm.last_seen_message_at
+                   order by m.processed_at desc, m.id desc
+                   limit :olderMessagesToLoad)
+                  union all
+                  (select m.*
+                   from chats.message m
+                            join chats.chat_member cm
+                                 on cm.chat_id = m.chat_id and cm.user_id = :userId
+                   where m.processed
+                     and m.deleted = false
+                     and m.chat_id = :chatId
+                     and (
+                       cm.last_seen_message_at is null
+                           or cm.last_seen_message_at < m.processed_at
+                       )
+                   order by m.processed_at, m.id
+                   limit :newerMessagesToLoad)) as history
+            order by history.processed_at, history.id
             """, nativeQuery = true)
     List<Message> findAllLastReadAndFirstUnread(UUID chatId, Long userId, Long olderMessagesToLoad,
                                                 Long newerMessagesToLoad);
 
     @Query(value = """
             select history.*
-            from (
-                     select m.*
-                     from chats.message m
-                              join chats.chat_member cm
-                                   on cm.chat_id = m.chat_id
-                                  and cm.user_id = :userId
-                     where m.processed
-                       and m.deleted = false
-                       and m.chat_id = :chatId
-                       and m.created_at < :offset
-                     order by m.created_at desc, m.id desc
-                     limit :messagesToLoad
-                 ) as history
-            order by history.created_at
+            from (select m.*
+                  from chats.message m
+                           join chats.chat_member cm
+                                on cm.chat_id = m.chat_id
+                                    and cm.user_id = :userId
+                  where m.processed
+                    and m.deleted = false
+                    and m.chat_id = :chatId
+                    and m.processed_at < :offset
+                  order by m.processed_at desc, m.id desc
+                  limit :messagesToLoad) as history
+            order by history.processed_at, history.id
             """, nativeQuery = true)
     List<Message> findAllOlderMessages(UUID chatId, ZonedDateTime offset, Long userId, Long messagesToLoad);
 
@@ -86,13 +81,12 @@ public interface MessageRepository extends JpaRepository<Message, UUID> {
             select m.*
             from chats.message m
                      join chats.chat_member cm
-                          on cm.chat_id = m.chat_id
-                         and cm.user_id = :userId
+                          on cm.chat_id = m.chat_id and cm.user_id = :userId
             where m.processed
               and m.deleted = false
               and m.chat_id = :chatId
-              and m.created_at > :offset
-            order by m.created_at
+              and m.processed_at > :offset
+            order by m.processed_at, m.id
             limit :messagesToLoad
             """, nativeQuery = true)
     List<Message> findAllNewerMessages(UUID chatId, ZonedDateTime offset, Long userId, Long messagesToLoad);
@@ -100,14 +94,13 @@ public interface MessageRepository extends JpaRepository<Message, UUID> {
     @Query("""
             select count(m.id)
             from Message m
-                join ChatMember cm on cm.chat = m.chat
-            where cm.userId = :userId
-              and (m.sender is null or m.sender.userId <> :userId)
+                join ChatMember cm on cm.chat = m.chat and cm.userId = :userId
+            where (m.sender is null or m.sender.userId <> :userId)
               and m.processed
               and m.deleted = false
               and (
                   cm.lastSeenMessageAt is null
-                  or m.createdAt > cm.lastSeenMessageAt
+                  or m.processedAt > cm.lastSeenMessageAt
               )
             """)
     Long countUnreadByUserId(Long userId);
@@ -125,7 +118,7 @@ public interface MessageRepository extends JpaRepository<Message, UUID> {
               and m.deleted = false
               and (
                   cm.lastSeenMessageAt is null
-                  or m.createdAt > cm.lastSeenMessageAt
+                  or m.processedAt > cm.lastSeenMessageAt
               )
             group by m.chat.id
             """)

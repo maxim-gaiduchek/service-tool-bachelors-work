@@ -16,19 +16,19 @@ public class NotificationRabbitMqListener {
 
     private final NotificationService notificationService;
 
-    @RabbitListener(queues = "${queues.rabbit.notification.send-credentials}")
+    @RabbitListener(queues = "${rabbitmq.queues.notification.send-credentials}")
     public void handleSendCredentials(SendCredentialsEmailRequestDto requestDto) {
         log.info("Received credentials email event for {}", requestDto.getTo());
         notificationService.sendCredentials(requestDto);
     }
 
-    @RabbitListener(queues = "${queues.rabbit.notification.send-auth-link}")
+    @RabbitListener(queues = "${rabbitmq.queues.notification.send-auth-link}")
     public void handleSendAuthLink(SendAuthLinkEmailRequestDto requestDto) {
         log.info("Received auth link email event for {}", requestDto.getTo());
         notificationService.sendAuthLink(requestDto);
     }
 
-    @RabbitListener(queues = "${queues.rabbit.notification.send-new-service-request}")
+    @RabbitListener(queues = "${rabbitmq.queues.notification.send-new-service-request}")
     public void handleNewServiceRequest(SendNewServiceRequestEmailRequestDto requestDto) {
         log.info("Received new service request email event for {}", requestDto.getTo());
         notificationService.sendNewServiceRequest(requestDto);

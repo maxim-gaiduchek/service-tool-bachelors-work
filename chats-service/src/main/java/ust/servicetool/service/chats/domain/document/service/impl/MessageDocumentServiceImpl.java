@@ -105,10 +105,10 @@ public class MessageDocumentServiceImpl implements MessageDocumentService {
             var fileName = file.getOriginalFilename();
             var path = MESSAGE_DOCUMENT_PATH_TEMPLATE.formatted(chat.getId(), message.getId(), -1, // special for deprecated documents
                     GenerationUtils.generateRandomFolderName(), fileName);
-            var objectName = fileStorageService.upload(file.getInputStream(), file.getContentType(), path);
+            var type = fetchDocumentType(message);
+            var objectName = fileStorageService.upload(file.getInputStream(), file.getContentType(), type, path);
             var description = MESSAGE_DOCUMENT_DESCRIPTION_TEMPLATE.formatted(message.getId(), chat.getId());
             var size = file.getSize();
-            var type = fetchDocumentType(message);
             var document = buildDocument(fileName, size, description, objectName, type, null, null);
             enrichWithDimensions(document, file);
             return document;

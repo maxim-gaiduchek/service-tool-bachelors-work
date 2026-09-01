@@ -103,7 +103,7 @@ public class AvatarServiceImpl implements AvatarService {
             var fileName = buildFileNamePrefix(avatarSize) + file.getOriginalFilename();
             var path = AVATAR_PATH_TEMPLATE.formatted(userId, getRandomFolderName(), name);
             var stream = ImageUtils.toInputStream(image, type);
-            var objectName = fileStorageService.upload(stream, contentType, path);
+            var objectName = fileStorageService.upload(stream, contentType, DocumentType.IMAGE, path);
             var document = buildDocument(name, fileName, objectName, avatarSize, userId, image);
             return avatarItemMapper.build(avatar, avatarSize, document);
         } catch (Exception e) {

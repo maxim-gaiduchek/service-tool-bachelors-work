@@ -55,7 +55,8 @@ public class MinioEventHandlerImpl implements MinioEventHandler {
     private void handlePutMessageDocument(MinioEventDto event) {
         // TODO check if multiple records do something
         CollectionUtils.emptyIfNull(event.getRecords())
-                .forEach(eventRecord -> messageService.setMessageDocumentProcessedAndSend(event, eventRecord));
+                .forEach(eventRecord -> messageService
+                        .setMessageDocumentProcessedAndSend(event, eventRecord));
     }
 
     @AllArgsConstructor(access = AccessLevel.PRIVATE)
@@ -65,11 +66,7 @@ public class MinioEventHandlerImpl implements MinioEventHandler {
         private final Pattern keyPattern;
         private final Consumer<MinioEventDto> handler;
 
-        static HandlerRule of(
-                String eventNameRegex,
-                String keyRegex,
-                Consumer<MinioEventDto> handler
-        ) {
+        static HandlerRule of(String eventNameRegex, String keyRegex, Consumer<MinioEventDto> handler) {
             return new HandlerRule(
                     eventNameRegex != null ? Pattern.compile(eventNameRegex) : null,
                     keyRegex != null ? Pattern.compile(keyRegex) : null,

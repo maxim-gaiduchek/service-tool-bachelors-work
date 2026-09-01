@@ -7,6 +7,7 @@ import ust.servicetool.common.security.service.SecurityProvider;
 import ust.servicetool.common.services.document.domain.service.FileStorageService;
 import ust.servicetool.common.services.domain.UuidBaseEntity;
 import ust.servicetool.common.services.domain.user.dto.UserBaseInfoCommonDto;
+import ust.servicetool.common.services.utils.DateTimeUtils;
 import ust.servicetool.service.chats.domain.chat.ChatMember;
 import ust.servicetool.service.chats.domain.chat.utils.ChatUtils;
 import ust.servicetool.service.chats.domain.document.MessageDocument;
@@ -181,8 +182,11 @@ public class MessageDtoAssembler {
             var chatMember = ChatUtils.fetchChatMember(chat, userId);
             seenToMessageMap = messages.stream()
                     .collect(Collectors.toMap(UuidBaseEntity::getId,
-                            message -> chatMember.getLastSeenMessageAt() != null &&
-                                       !message.getCreatedAt().isAfter(chatMember.getLastSeenMessageAt())));
+                            message ->
+                                    Objects.equals(message.getSender().getUserId(), userId) ||
+                                    chatMember.getLastSeenMessageAt() != null &&
+                                    message.getProcessedAt() != null &&
+                                    DateTimeUtils.isBeforeOrEqual(message.getProcessedAt(), chatMember.getLastSeenMessageAt())));
             return self();
         }
 

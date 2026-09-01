@@ -12,9 +12,9 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 public class NotificationServiceImpl implements NotificationService {
 
-    @Value("${queues.rabbit.notification.send-credentials}")
+    @Value("${rabbitmq.queues.notification.send-credentials}")
     private String notificationCredentialsQueue;
-    @Value("${queues.rabbit.notification.send-auth-link}")
+    @Value("${rabbitmq.queues.notification.send-auth-link}")
     private String notificationAuthLinkQueue;
 
     private final AmqpService amqpService;

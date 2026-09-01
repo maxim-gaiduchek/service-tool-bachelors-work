@@ -11,11 +11,13 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import ust.servicetool.common.services.document.domain.document.Document;
+import ust.servicetool.common.services.document.domain.document.DocumentType;
 import ust.servicetool.common.services.document.domain.exception.code.MinioExceptionCode;
 import ust.servicetool.common.services.document.domain.service.FileStorageService;
 import ust.servicetool.common.services.exception.MinioException;
 
 import java.io.InputStream;
+import java.util.Map;
 
 @Service
 @RequiredArgsConstructor
@@ -25,7 +27,7 @@ public class MinioServiceImpl implements FileStorageService {
 
     private static final int DOCUMENT_LINK_EXPIRY = 10 * 60; // 10 min
     private static final long OBJECT_SIZE = -1L;
-    private static final long PART_SIZE = 10 * 1024 * 1024L;
+    private static final long PART_SIZE = 10 * 1024 * 1024L; // 2 GiB
 
     @Value("${minio.endpoint}")
     private String endpoint;
@@ -85,13 +87,15 @@ public class MinioServiceImpl implements FileStorageService {
     }
 
     @Override
-    public String upload(InputStream in, String contentType, String objectName) {
+    public String upload(InputStream in, String contentType, DocumentType documentType, String objectName) {
         try {
+            var headers = createCacheControlHeader(documentType);
             var args = PutObjectArgs.builder()
                     .object(objectName)
                     .bucket(bucketName)
                     .stream(in, OBJECT_SIZE, PART_SIZE)
                     .contentType(contentType)
+                    .headers(headers)
                     .build();
             var response = minioClient.putObject(args);
             return response.object();
@@ -122,5 +126,14 @@ public class MinioServiceImpl implements FileStorageService {
         } catch (Exception e) {
             throw new MinioException(MinioExceptionCode.FAIL_TO_DELETE_DOCUMENT, e);
         }
+    }
+
+    private Map<String, String> createCacheControlHeader(DocumentType documentType) {
+        if (!DocumentType.IMAGE.equals(documentType)) {
+            return Map.of();
+        }
+        return Map.of(
+                "Cache-Control", "private, max-age=%d".formatted(DOCUMENT_LINK_EXPIRY)
+        );
     }
 }

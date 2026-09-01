@@ -14,7 +14,7 @@ public class SecurityRabbitMqListener {
 
     private final UserAuthService userAuthService;
 
-    @RabbitListener(queues = "${queues.rabbit.security.create-credentials}")
+    @RabbitListener(queues = "${rabbitmq.queues.security.create-credentials}")
     public void handleCreateCredentials(UserCredentialsDto credentialsDto) {
         log.info("Received user credentials creation");
         try {
@@ -24,7 +24,7 @@ public class SecurityRabbitMqListener {
         }
     }
 
-    @RabbitListener(queues = "${queues.rabbit.security.update-credentials}")
+    @RabbitListener(queues = "${rabbitmq.queues.security.update-credentials}")
     public void handleUpdateCredentials(UserCredentialsDto credentialsDto) {
         log.info("Received user credentials update");
         try {

@@ -117,7 +117,7 @@ public class MessageProducerImpl implements MessageProducer {
 
     private boolean hasChatMemberSeenMessage(ChatMember chatMember, Message message) {
         return chatMember.getLastSeenMessageAt() != null
-               && DateTimeUtils.isBeforeOrEqual(message.getCreatedAt(), chatMember.getLastSeenMessageAt());
+               && DateTimeUtils.isBeforeOrEqual(message.getProcessedAt(), chatMember.getLastSeenMessageAt());
     }
 
     private void sendMessageToUser(MessageDto messageDto, Long userId) {

@@ -167,7 +167,7 @@ public class MessageServiceImpl implements MessageService {
             return updatedMessage;
         }
         enrichChatMemberWithLastReadMessage(updatedMessage, chatMember);
-        enrichChatWithLastReadMessage(updatedMessage, chat);
+        enrichChatWithLastMessage(updatedMessage, chat);
         var savedChat = chatService.save(chat);
         updatedMessage.setChat(savedChat);
         return updatedMessage;
@@ -293,7 +293,7 @@ public class MessageServiceImpl implements MessageService {
         message.getDocuments().addAll(documents);
     }
 
-    private void enrichChatWithLastReadMessage(Message message, Chat chat) {
+    private void enrichChatWithLastMessage(Message message, Chat chat) {
         chat.setLastMessageId(message.getId());
         // TODO check chatMember.getLastSeenMessageAt().isBefore(message.getProcessedAt());
     }
@@ -330,7 +330,7 @@ public class MessageServiceImpl implements MessageService {
         var chat = savedMessage.getChat();
         var chatMember = ChatUtils.fetchChatMember(chat, savedMessage.getSender().getUserId());
         enrichChatMemberWithLastReadMessage(savedMessage, chatMember);
-        enrichChatWithLastReadMessage(savedMessage, chat);
+        enrichChatWithLastMessage(savedMessage, chat);
         var savedChat = chatService.save(chat);
         savedMessage.setChat(savedChat);
         return savedMessage;
