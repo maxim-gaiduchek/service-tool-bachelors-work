@@ -1,47 +1,72 @@
 import { TableColumnsType, TableColumnType } from 'antd';
-import { SortDirection, toAntSortDirectionMap } from 'features/search';
 import { useTranslation } from 'react-i18next';
 
-export interface ColumnConfig<T> extends Omit<TableColumnType<T>, 'title'> {
+import { hasAccess } from 'components/buttons';
+
+import { useUser } from 'features/auth';
+import { SortDirection, toAntSortDirectionMap } from 'features/search';
+
+import { Role } from 'features/domain/user';
+
+export interface ColumnConfig<T, S extends string = string> extends Omit<
+    TableColumnType<T>,
+    'title'
+> {
     title?: string | boolean;
-    sortKey?: string;
+    sortKey?: S;
+    roles?: Role[];
 }
 
-export interface UseTableColumnsParams<T> {
+export interface UseTableColumnsParams<T, S extends string = string> {
     ns: string;
-    sortBy?: string;
+    sortBy?: S;
     sortDirection?: SortDirection;
-    excludeSorter?: string[];
-    columns: ColumnConfig<T>[];
+    excludeSorter?: S[];
+    columns: ColumnConfig<T, S>[];
 }
 
-export function useTableColumns<T>({
+export function useTableColumns<T, S extends string = string>({
     ns,
     sortBy,
-    sortDirection,
+    sortDirection = 'desc',
     excludeSorter = [],
     columns,
-}: UseTableColumnsParams<T>): TableColumnsType<T> {
+}: UseTableColumnsParams<T, S>): TableColumnsType<T> {
     const { t } = useTranslation();
-    return columns.map((column) => {
+    const { user } = useUser();
+    const visibleColumns = columns.filter(({ roles }) =>
+        hasAccess(user, roles),
+    );
+
+    return visibleColumns.map((column) => {
         const key = String(column.key ?? column.dataIndex);
-        const { title, sorter, sortOrder, sortKey } = column;
-        return {
-            ...column,
-            title:
-                title === false
-                    ? undefined
-                    : (title ?? t(`${ns}.columns.${key}`)),
-            sorter: sorter ?? (!!sortKey && !excludeSorter.includes(sortKey)),
-            ...(sortOrder || (sortBy === column.sortKey && sortDirection)
+        const { title, sortKey } = column;
+
+        const isSortable = Boolean(sortKey && !excludeSorter.includes(sortKey));
+
+        const isSorted = Boolean(sortKey && sortBy === sortKey);
+
+        const columnTitle =
+            title === false ? undefined : (title ?? t(`${ns}.columns.${key}`));
+
+        const columnSorter = column.sorter ?? isSortable;
+
+        const columnExtra =
+            column.sortOrder !== undefined || isSorted
                 ? {
                       sortOrder:
-                          sortOrder ??
-                          (sortBy === column.sortKey && sortDirection
+                          column.sortOrder ??
+                          (isSorted
                               ? toAntSortDirectionMap[sortDirection]
                               : undefined),
                   }
-                : {}),
+                : {};
+
+        return {
+            ...column,
+            title: columnTitle,
+            sorter: columnSorter,
+            ...columnExtra,
         };
     });
 }

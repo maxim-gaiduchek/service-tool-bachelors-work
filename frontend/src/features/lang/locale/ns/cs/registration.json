@@ -1,0 +1,49 @@
+{
+    "page": {
+        "userRegistration": {
+            "title": "Vytvoření účtu",
+            "submit": "Vytvořit účet",
+            "success": "Účet byl úspěšně vytvořen",
+            "error": "Účet se nepodařilo vytvořit",
+            "invalidToken": {
+                "title": "Neplatný nebo prošlý odkaz",
+                "description": "Tento registrační odkaz je neplatný nebo prošlý. Požádejte o nový registrační odkaz.",
+                "backToLogin": "Zpět na přihlášení"
+            },
+            "result": {
+                "title": "Účet byl úspěšně vytvořen",
+                "description": "Váš účet byl vytvořen. Nyní se můžete přihlásit pomocí nového hesla.",
+                "backToLogin": "Zpět na přihlášení"
+            },
+            "form": {
+                "fields": {
+                    "login": {
+                        "label": "Přihlašovací jméno",
+                        "placeholder": "Přihlašovací jméno"
+                    },
+                    "password": {
+                        "label": "Heslo",
+                        "placeholder": "Zadejte heslo"
+                    },
+                    "passwordConfirmation": {
+                        "label": "Potvrzení hesla",
+                        "placeholder": "Zadejte heslo znovu"
+                    }
+                },
+                "validation": {
+                    "login": {
+                        "required": "Přihlašovací jméno je povinné"
+                    },
+                    "password": {
+                        "required": "Heslo je povinné",
+                        "min": "Heslo musí mít alespoň {{min}} znaků"
+                    },
+                    "passwordConfirmation": {
+                        "required": "Potvrzení hesla je povinné",
+                        "match": "Hesla se neshodují"
+                    }
+                }
+            }
+        }
+    }
+}

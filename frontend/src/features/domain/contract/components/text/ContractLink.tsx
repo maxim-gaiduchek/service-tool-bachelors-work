@@ -1,30 +1,32 @@
 import React from 'react';
 
 import { PATHS } from 'app/router';
-import dayjs from 'features/dates';
-import { ContractDto } from 'features/domain/contract';
 import { useTranslation } from 'react-i18next';
 
-import { LinkText } from 'components/text';
+import { EntityBadge, EntityBadgeProps } from 'components/text';
 
-export interface ContractLinkProps {
-    contract: ContractDto;
+import { ContractDto, isContractEnded } from 'features/domain/contract';
+
+export interface ContractLinkProps extends Omit<
+    EntityBadgeProps,
+    'to' | 'children'
+> {
+    contract: Pick<ContractDto, 'id' | 'contractEndDate'> &
+        Pick<Partial<ContractDto>, 'contractNumber'>;
 }
 
 export const ContractLink: React.FC<ContractLinkProps> = ({
     contract,
+    ...badgeProps
 }: ContractLinkProps) => {
-    const { id, contractEndDate } = contract;
+    const { id, contractNumber, contractEndDate } = contract;
     const { t } = useTranslation('contract');
 
-    const endDate = dayjs(contractEndDate, 'YYYY-MM-DD');
-    const ended =
-        contractEndDate &&
-        (endDate.isBefore(dayjs(), 'day') || endDate.isSame(dayjs(), 'day'));
+    const ended = isContractEnded({ contractEndDate });
 
     return (
-        <LinkText to={PATHS.COMPANIES.CONTRACTS.DETAIL(id)}>
-            #{id} {ended && `(${t('text.link.ended')})`}
-        </LinkText>
+        <EntityBadge to={PATHS.COMPANIES.CONTRACTS.DETAIL(id)} {...badgeProps}>
+            #{contractNumber} {ended && `(${t('text.link.ended')})`}
+        </EntityBadge>
     );
 };

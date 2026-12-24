@@ -1,45 +1,49 @@
-import React, { PropsWithChildren } from 'react';
+import React from 'react';
 
-import { UUID } from 'node:crypto';
-
-import { StretchedFlex } from 'components/containers';
+import type { UUID } from 'features/common';
 
 import {
-    MessageDateGroup,
+    ChatMessage,
+    ChatMessageActions,
+    getMessageKey,
+    isPersistedMessage,
+    NewChatCreatedMessage,
     UnreadDividerMessage,
     UserMessage,
 } from 'features/domain/message';
 
 import { StickyMessageDate } from './StickyMessageDate';
 
-interface MessageDateBlockProps extends PropsWithChildren {
+interface MessageDateBlockProps {
     date: string;
-    messages?: MessageDateGroup['messages'];
+    messages: ChatMessage[];
     unreadMessageId?: UUID;
-    preChildren?: React.ReactNode;
+    chatCreated?: boolean;
+    readOnly?: boolean;
+    actions: ChatMessageActions;
 }
 
 export const MessageDateBlock: React.FC<MessageDateBlockProps> = ({
     date,
     messages,
     unreadMessageId,
-    preChildren,
-    children,
+    chatCreated = false,
+    readOnly = false,
+    actions,
 }) => (
-    <StretchedFlex vertical byWidth>
+    <section>
         <StickyMessageDate date={date} />
-        {preChildren}
-        {messages?.map((message) => {
-            const messageId = 'id' in message ? message.id : undefined;
-            return (
-                <React.Fragment key={message.temporaryId ?? messageId}>
-                    {unreadMessageId && messageId === unreadMessageId && (
-                        <UnreadDividerMessage />
-                    )}
-                    <UserMessage message={message} />
-                </React.Fragment>
-            );
-        })}
-        {children}
-    </StretchedFlex>
+        {chatCreated && <NewChatCreatedMessage />}
+        {messages.map((message) => (
+            <React.Fragment key={getMessageKey(message)}>
+                {isPersistedMessage(message) &&
+                    message.id === unreadMessageId && <UnreadDividerMessage />}
+                <UserMessage
+                    message={message}
+                    readOnly={readOnly}
+                    actions={actions}
+                />
+            </React.Fragment>
+        ))}
+    </section>
 );

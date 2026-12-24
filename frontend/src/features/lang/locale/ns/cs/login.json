@@ -1,0 +1,35 @@
+{
+    "page": {
+        "title": "Přihlášení",
+        "passwordRecovery": "Zapomněli jste heslo? Obnovte ho zde",
+        "form": {
+            "fields": {
+                "login": {
+                    "label": "Přihlašovací jméno",
+                    "placeholder": "Zadejte přihlašovací jméno"
+                },
+                "password": {
+                    "label": "Heslo",
+                    "placeholder": "Zadejte heslo"
+                }
+            },
+            "validation": {
+                "login": {
+                    "required": "Přihlašovací jméno je povinné",
+                    "min": "Přihlašovací jméno musí obsahovat alespoň 3 znaky",
+                    "max": "Přihlašovací jméno nesmí překročit 255 znaků",
+                    "pattern": "Povolena jsou pouze písmena, čísla a . _ % + - @"
+                },
+                "password": {
+                    "required": "Heslo je povinné",
+                    "min": "Heslo musí mít alespoň 3 znaky"
+                }
+            },
+            "submit": "Přihlásit se"
+        },
+        "errors": {
+            "loginFailedTitle": "Přihlášení se nezdařilo",
+            "loginFailedDescription": "Neplatné přihlašovací údaje nebo došlo k neočekávané chybě. Zkuste to prosím znovu."
+        }
+    }
+}

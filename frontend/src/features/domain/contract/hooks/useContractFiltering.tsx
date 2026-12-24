@@ -1,13 +1,14 @@
 import {
-    ContractsSearchParams,
-    UNIT_OWNERSHIP_TYPES,
-    UnitOwnershipType,
-} from 'features/domain/contract';
-import {
     FilteringConfig,
     useFiltering,
     UseFilteringProps,
 } from 'features/search';
+
+import {
+    ContractsSearchParams,
+    UNIT_OWNERSHIP_TYPES,
+    UnitOwnershipType,
+} from 'features/domain/contract';
 
 export type ContractFilteringConfig = FilteringConfig<ContractsSearchParams>;
 
@@ -27,6 +28,7 @@ export const useContractFiltering = ({
                 createdAtMax: searchParams.get('createdAtMax') ?? undefined,
                 updatedAtMin: searchParams.get('updatedAtMin') ?? undefined,
                 updatedAtMax: searchParams.get('updatedAtMax') ?? undefined,
+                contractNumber: searchParams.get('contractNumber') ?? undefined,
                 contractStartDateMin:
                     searchParams.get('contractStartDateMin') ?? undefined,
                 contractStartDateMax:

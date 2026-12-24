@@ -1,6 +1,5 @@
 package ust.servicetool.common.services.exception.handler;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import ust.servicetool.common.services.domain.error.dto.ErrorDto;
 import ust.servicetool.common.services.domain.error.mapper.ErrorMapper;
 import ust.servicetool.common.services.exception.AuthorizationException;
@@ -14,6 +13,7 @@ import org.springframework.http.MediaType;
 import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.web.AuthenticationEntryPoint;
 import org.springframework.stereotype.Component;
+import tools.jackson.databind.ObjectMapper;
 
 import java.io.IOException;
 
@@ -33,7 +33,7 @@ public class CustomAuthenticationEntryPoint implements AuthenticationEntryPoint 
         if (authException instanceof AuthorizationException exception) {
             errorDto = errorMapper.buildErrorDto(exception.getExceptionCode(), status);
         } else {
-            errorDto = errorMapper.buildErrorDto(AccessExceptionCode.ACCESS_DENIED, status);
+            errorDto = errorMapper.buildErrorDto(AccessExceptionCode.TOKEN_REQUIRED, status);
         }
         response.setStatus(status.value());
         response.setHeader(HttpHeaders.CONTENT_TYPE, MediaType.APPLICATION_JSON_VALUE);

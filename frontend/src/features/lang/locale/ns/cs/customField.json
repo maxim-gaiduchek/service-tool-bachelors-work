@@ -1,0 +1,48 @@
+{
+    "card": {
+        "title": "Doplňující informace",
+        "error": "Nepodařilo se načíst doplňující informace",
+        "editButton": "Upravit doplňující informace",
+        "visibleToClients": "Viditelné pro klienty",
+        "hiddenFromClients": "Skryté před klienty"
+    },
+
+    "modal": {
+        "update": {
+            "title": "Upravit doplňující informace",
+            "success": "Doplňující informace byly úspěšně aktualizovány",
+            "error": "Nepodařilo se aktualizovat doplňující informace"
+        }
+    },
+
+    "history": {
+        "added": "Pole přidáno",
+        "changed": "Pole změněno",
+        "removed": "Pole smazáno",
+        "shownToClients": "Pole „{{name}}“ je nyní viditelné pro klienty",
+        "hiddenFromClients": "Pole „{{name}}“ je nyní skryté před klienty",
+        "reordered": "Pořadí polí změněno"
+    },
+
+    "input": {
+        "addButton": "Přidat pole",
+        "deleteButton": "Smazat pole",
+        "visibleToClients": "Zobrazit klientům",
+        "key": {
+            "label": "Název",
+            "placeholder": "Zadejte název",
+            "validation": {
+                "required": "Název je povinný",
+                "max": "Název nesmí překročit {{max}} znaků"
+            }
+        },
+        "value": {
+            "label": "Hodnota",
+            "placeholder": "Zadejte hodnotu",
+            "validation": {
+                "required": "Hodnota je povinná",
+                "max": "Hodnota nesmí překročit {{max}} znaků"
+            }
+        }
+    }
+}

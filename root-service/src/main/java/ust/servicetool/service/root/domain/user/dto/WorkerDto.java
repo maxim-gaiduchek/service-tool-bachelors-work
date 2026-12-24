@@ -1,14 +1,5 @@
 package ust.servicetool.service.root.domain.user.dto;
 
-import ust.servicetool.service.root.domain.avatar.AvatarSize;
-import ust.servicetool.service.root.domain.location.dto.RegionDto;
-import ust.servicetool.common.security.domain.Role;
-import ust.servicetool.common.services.validation.annotation.Email;
-import ust.servicetool.common.services.validation.annotation.Phone;
-import ust.servicetool.common.services.validation.group.CreateGroup;
-import ust.servicetool.common.services.validation.group.IdRequiredGroup;
-import ust.servicetool.common.services.validation.group.UpdateGroup;
-import ust.servicetool.service.root.domain.user.Sex;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotEmpty;
@@ -19,6 +10,16 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.experimental.SuperBuilder;
+import ust.servicetool.common.security.domain.Role;
+import ust.servicetool.common.security.domain.user.dto.UserCredentialsDto;
+import ust.servicetool.common.services.validation.annotation.Email;
+import ust.servicetool.common.services.validation.annotation.Phone;
+import ust.servicetool.common.services.validation.group.CreateGroup;
+import ust.servicetool.common.services.validation.group.IdRequiredGroup;
+import ust.servicetool.common.services.validation.group.UpdateGroup;
+import ust.servicetool.service.root.domain.avatar.AvatarSize;
+import ust.servicetool.service.root.domain.location.dto.RegionDto;
+import ust.servicetool.service.root.domain.user.Sex;
 
 import java.util.List;
 import java.util.Map;
@@ -54,5 +55,7 @@ public class WorkerDto {
     @Valid
     private List<RegionDto> regions;
     private Map<AvatarSize, String> avatars;
-    private Boolean authEnabled; // TODO check if ok security
+    private Boolean deleted;
+
+    private UserCredentialsDto credentials;
 }

@@ -1,11 +1,12 @@
 import { App } from 'antd';
+import { useTranslation } from 'react-i18next';
+
 import { CompanyDto } from 'features/domain/company';
 import {
     CreateLocationDto,
     useLocationCreateMutation,
 } from 'features/domain/location';
 import { RegionDto } from 'features/domain/region';
-import { useTranslation } from 'react-i18next';
 
 import { useLocationFormModal } from './useLocationFormModal';
 
@@ -19,24 +20,16 @@ export const useLocationCreationModal = ({
     defaultCompany,
 }: UseLocationCreationModalHook = {}) => {
     const { notification } = App.useApp();
-    const { mutateAsync: createLocation, isPending: loading } =
-        useLocationCreateMutation();
 
-    const { t } = useTranslation();
-    const ns = 'location.modal.create';
+    const { t } = useTranslation('location', { keyPrefix: 'modal.create' });
+    const { mutateAsync: createLocation, isPending: loading } =
+        useLocationCreateMutation({ errorTitle: () => t('error') });
 
     const onFinish = async (dto: CreateLocationDto) => {
-        try {
-            const resultDto = await createLocation(dto);
-            notification.success({
-                description: t(`${ns}.success`, { name: resultDto.name }),
-            });
-        } catch (e) {
-            notification.error({
-                description: t(`${ns}.error`),
-            });
-            throw e;
-        }
+        const resultDto = await createLocation(dto);
+        notification.success({
+            description: t('success', { name: resultDto.name }),
+        });
     };
 
     return useLocationFormModal<CreateLocationDto>({
@@ -45,7 +38,7 @@ export const useLocationCreationModal = ({
             company: defaultCompany && { id: defaultCompany.id },
         },
         modalProps: {
-            title: t(`${ns}.title`),
+            title: t('title'),
             confirmLoading: loading,
         },
         formProps: {

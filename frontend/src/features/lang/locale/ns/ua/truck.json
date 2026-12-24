@@ -1,0 +1,292 @@
+{
+    "page": {
+        "root": {
+            "title": "Техніка",
+            "header": {
+                "title": "Техніка",
+                "addButton": "Додати техніку"
+            }
+        },
+
+        "detail": {
+            "title": "Техніка",
+            "notFound": "Техніку не знайдено",
+            "error": "Не вдалося завантажити техніку",
+            "header": {
+                "title": "Техніка",
+                "editButton": "Редагувати техніку",
+                "copyButton": "Копіювати техніку",
+                "createServiceRequestButton": "Створити сервісну заявку",
+                "createEmergenceServiceRequestButton": "Створити аварійну сервісну заявку",
+                "deleteButton": "Видалити техніку"
+            },
+            "general": {
+                "title": "Загальна інформація",
+                "serialNumber": "Серійний номер (номер шасі)",
+                "model": "Модель",
+                "yearOfProduction": "Рік виробництва",
+                "description": "Опис"
+            },
+            "location": {
+                "title": "Інформація про розташування",
+                "location": "Локація",
+                "region": "Регіон",
+                "company": "Компанія",
+                "contract": "Контракт"
+            },
+            "truck": {
+                "title": "Деталі техніки",
+                "operatingHours": "Мотогодини",
+                "manufacturer": "Виробник",
+                "equipmentType": "Тип обладнання"
+            },
+            "contract": {
+                "title": "Інформація про контракт",
+                "contract": "Контракт",
+                "company": "Компанія"
+            },
+            "attachment": {
+                "table": {
+                    "header": {
+                        "title": "Обладнання",
+                        "action": {
+                            "add": {
+                                "button": "Додати обладнання",
+                                "success": "Обладнання успішно додано до техніки {{serialNumber}}",
+                                "error": "Не вдалося додати обладнання до техніки {{serialNumber}}"
+                            }
+                        }
+                    }
+                }
+            },
+            "history": {
+                "table": {
+                    "header": {
+                        "title": "Історія"
+                    },
+                    "field": {
+                        "serialNumber": {
+                            "title": "Серійний номер (номер шасі)"
+                        },
+                        "model": {
+                            "title": "Модель"
+                        },
+                        "yearOfProduction": {
+                            "title": "Рік виробництва"
+                        },
+                        "manufacturer": {
+                            "title": "Виробник"
+                        },
+                        "equipmentType": {
+                            "title": "Тип обладнання"
+                        },
+                        "operatingHours": {
+                            "title": "Мотогодини"
+                        },
+                        "description": {
+                            "title": "Опис"
+                        },
+                        "attachments": {
+                            "title": "Обладнання"
+                        },
+                        "components": {
+                            "title": "Обладнання"
+                        },
+                        "location": {
+                            "title": "Локація",
+                            "description": "Локація"
+                        },
+                        "contract": {
+                            "title": "Контракт",
+                            "description": "Контракт"
+                        },
+                        "serviceRequest": {
+                            "title": "Сервісна заявка",
+                            "description": "Сервісна заявка"
+                        }
+                    }
+                }
+            }
+        }
+    },
+
+    "filter": {
+        "title": "Фільтр",
+        "sections": {
+            "general": "Загальна інформація",
+            "location": "Розташування техніки",
+            "truck": "Деталі техніки"
+        },
+        "fields": {
+            "serialNumber": {
+                "label": "Серійний номер (номер шасі)",
+                "placeholder": "Серійний номер містить"
+            },
+            "model": {
+                "label": "Модель",
+                "placeholder": "Модель містить"
+            },
+            "yearOfProduction": {
+                "label": "Рік виробництва",
+                "min": {
+                    "placeholder": "Від року"
+                },
+                "max": {
+                    "placeholder": "До року"
+                }
+            },
+            "manufacturer": {
+                "label": "Виробник",
+                "placeholder": "Оберіть виробників"
+            },
+            "models": {
+                "label": "Моделі",
+                "placeholder": "Оберіть моделі"
+            },
+            "equipmentType": {
+                "label": "Тип обладнання",
+                "placeholder": "Оберіть типи обладнання"
+            },
+            "operatingHours": {
+                "label": "Мотогодини",
+                "min": {
+                    "placeholder": "Від мотогодин"
+                },
+                "max": {
+                    "placeholder": "До мотогодин"
+                }
+            },
+            "location": {
+                "label": "Локації",
+                "placeholder": "Оберіть локації"
+            },
+            "companies": {
+                "label": "Компанії",
+                "placeholder": "Оберіть компанії"
+            },
+            "regions": {
+                "label": "Регіони",
+                "placeholder": "Оберіть регіони"
+            }
+        },
+        "actions": {
+            "search": "Пошук",
+            "reset": "Скинути"
+        }
+    },
+
+    "table": {
+        "columns": {
+            "serialNumber": "Серійний номер (номер шасі)",
+            "model": "Модель",
+            "yearOfProduction": "Рік виробництва",
+            "manufacturer": "Виробник",
+            "equipmentType": "Тип обладнання",
+            "operatingHours": "Мотогодини",
+            "description": "Опис",
+            "customFields": "Додаткова інформація",
+            "location": "Локація",
+            "company": "Компанія",
+            "region": "Регіон",
+            "contract": "Контракт"
+        }
+    },
+
+    "modal": {
+        "create": {
+            "title": "Створити техніку",
+            "copyTitle": "Копіювати техніку",
+            "success": "Техніку {{serialNumber}} успішно створено",
+            "error": "Не вдалося створити техніку"
+        },
+        "update": {
+            "title": "Редагувати техніку",
+            "success": "Техніку {{serialNumber}} успішно оновлено",
+            "error": "Не вдалося оновити техніку"
+        },
+        "select": {
+            "title": "Обрати техніку",
+            "selectedTableTitle": "Обрана техніка",
+            "searchTableTitle": "Пошук техніки"
+        },
+        "form": {
+            "sections": {
+                "general": "Загальна інформація",
+                "location": "Розташування & Контракт",
+                "truck": "Деталі техніки"
+            },
+            "fields": {
+                "serialNumber": {
+                    "label": "Серійний номер (номер шасі)",
+                    "placeholder": "Введіть серійний номер",
+                    "validation": {
+                        "required": "Серійний номер обов’язковий",
+                        "max": "Серійний номер не може перевищувати {{max}} символів"
+                    }
+                },
+                "model": {
+                    "label": "Модель",
+                    "placeholder": "Оберіть модель",
+                    "validation": {
+                        "required": "Модель обов’язкова"
+                    }
+                },
+                "yearOfProduction": {
+                    "label": "Рік виробництва",
+                    "placeholder": "Введіть рік виробництва",
+                    "validation": {
+                        "required": "Рік виробництва обов’язковий"
+                    }
+                },
+                "manufacturer": {
+                    "label": "Виробник",
+                    "placeholder": "Оберіть виробника",
+                    "validation": {
+                        "required": "Виробник обов’язковий"
+                    }
+                },
+                "equipmentType": {
+                    "label": "Тип обладнання",
+                    "placeholder": "Оберіть тип обладнання",
+                    "validation": {
+                        "required": "Тип обладнання обов’язковий"
+                    }
+                },
+                "operatingHours": {
+                    "label": "Мотогодини",
+                    "placeholder": "Введіть мотогодини",
+                    "validation": {
+                        "required": "Мотогодини обов’язкові"
+                    }
+                },
+                "description": {
+                    "label": "Опис",
+                    "placeholder": "Введіть опис",
+                    "validation": {
+                        "max": "Опис не може перевищувати {{max}} символів"
+                    }
+                },
+                "location": {
+                    "label": "Локація",
+                    "placeholder": "Оберіть локацію",
+                    "validation": {
+                        "required": "Локація обов’язкова"
+                    }
+                },
+                "contract": {
+                    "label": "Контракт",
+                    "placeholder": "Оберіть контракт"
+                }
+            }
+        }
+    },
+
+    "action": {
+        "delete": {
+            "confirmTitle": "Ви дійсно хочете видалити техніку {{serialNumber}}?",
+            "confirmDescription": "Техніку буде позначено як видалену. Усі пов’язані об’єкти залишаться, але техніка буде відображатися як видалена.",
+            "success": "Техніку {{serialNumber}} успішно видалено",
+            "error": "Не вдалося видалити техніку {{serialNumber}}"
+        }
+    }
+}

@@ -2,14 +2,17 @@ import React, { PropsWithChildren } from 'react';
 
 import { DeleteOutlined } from '@ant-design/icons';
 import { App } from 'antd';
+import { useTranslation } from 'react-i18next';
+
+import { ConfirmationButton } from 'components/buttons';
+
+import { ignoreRequestError } from 'features/errors';
+import { fetchTranslationOrFallback, useLanguageConfig } from 'features/lang';
+
 import {
     ServiceRequestTypeDto,
     useServiceRequestTypeDeleteMutation,
 } from 'features/domain/service-request-type';
-import { fetchTranslationOrFallback, useLanguageConfig } from 'features/lang';
-import { useTranslation } from 'react-i18next';
-
-import { ConfirmationButton } from 'components/buttons';
 
 interface ServiceRequestTypeDeleteButtonProps {
     serviceRequestType: ServiceRequestTypeDto;
@@ -18,19 +21,28 @@ interface ServiceRequestTypeDeleteButtonProps {
 export const ServiceRequestTypeDeleteButton: React.FC<
     ServiceRequestTypeDeleteButtonProps & PropsWithChildren
 > = ({ serviceRequestType, children }) => {
-    const { mutateAsync: deleteServiceRequestType } =
-        useServiceRequestTypeDeleteMutation();
     const { notification } = App.useApp();
 
     const { lang } = useLanguageConfig();
-    const { t } = useTranslation();
-    const ns = 'serviceRequestType.action.delete';
+    const { t } = useTranslation('serviceRequestType', {
+        keyPrefix: 'action.delete',
+    });
+    const { mutateAsync: deleteServiceRequestType } =
+        useServiceRequestTypeDeleteMutation({
+            errorTitle: () =>
+                t('error', {
+                    name: fetchTranslationOrFallback(
+                        serviceRequestType.names,
+                        lang,
+                    ),
+                }),
+        });
 
     const onDelete = async () =>
         deleteServiceRequestType({ id: serviceRequestType.id })
             .then(() => {
                 notification.success({
-                    description: t(`${ns}.success`, {
+                    description: t('success', {
                         name: fetchTranslationOrFallback(
                             serviceRequestType.names,
                             lang,
@@ -38,27 +50,19 @@ export const ServiceRequestTypeDeleteButton: React.FC<
                     }),
                 });
             })
-            .catch(() => {
-                notification.error({
-                    description: t(`${ns}.error`, {
-                        name: fetchTranslationOrFallback(
-                            serviceRequestType.names,
-                            lang,
-                        ),
-                    }),
-                });
-            });
+            .catch(ignoreRequestError);
     return (
         <ConfirmationButton
             icon={<DeleteOutlined />}
+            hint="delete"
             danger
-            title={t(`${ns}.confirmTitle`, {
+            title={t('confirmTitle', {
                 name: fetchTranslationOrFallback(
                     serviceRequestType.names,
                     lang,
                 ),
             })}
-            description={t(`${ns}.confirmDescription`)}
+            description={t('confirmDescription')}
             onConfirm={onDelete}
             disabled={
                 serviceRequestType.emergencyFlag || serviceRequestType.deleted

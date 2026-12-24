@@ -1,10 +1,11 @@
 import React, { PropsWithChildren } from 'react';
 
-import { PATHS } from 'app/router';
-import { ServiceRequestDto } from 'features/domain/service-request';
+import { PATHS } from 'app/router/paths';
 import { useTranslation } from 'react-i18next';
 
-import { LinkText, LinkTextProps } from 'components/text';
+import { EntityBadge, EntityBadgeProps } from 'components/text';
+
+import { ServiceRequestDto } from 'features/domain/service-request';
 
 interface ServiceRequestLinkPropsWithRequestDto {
     request: ServiceRequestDto;
@@ -20,7 +21,7 @@ type BaseServiceRequestLinkProps =
 
 type ServiceRequestLinkProps = BaseServiceRequestLinkProps &
     PropsWithChildren &
-    LinkTextProps & {
+    EntityBadgeProps & {
         withPrefix?: boolean;
     };
 
@@ -39,8 +40,8 @@ export const ServiceRequestLink: React.FC<ServiceRequestLinkProps> = ({
         });
 
     return (
-        <LinkText to={PATHS.SERVICE.REQUESTS.DETAIL(requestId)} {...props}>
+        <EntityBadge to={PATHS.SERVICE.REQUESTS.DETAIL(requestId)} {...props}>
             {content}
-        </LinkText>
+        </EntityBadge>
     );
 };

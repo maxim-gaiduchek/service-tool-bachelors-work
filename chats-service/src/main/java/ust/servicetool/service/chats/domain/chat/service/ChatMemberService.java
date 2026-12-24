@@ -2,6 +2,8 @@ package ust.servicetool.service.chats.domain.chat.service;
 
 import ust.servicetool.service.chats.domain.chat.ChatMember;
 
+import java.util.Collection;
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -11,7 +13,11 @@ public interface ChatMemberService {
 
     ChatMember getByIdOrThrow(Long id);
 
+    List<ChatMember> findAllByIds(Collection<Long> ids);
+
+    List<ChatMember> findAllByChatIds(Collection<UUID> chatIds);
+
     ChatMember save(ChatMember chatMember);
 
-    void setLastReadMessageToPreLastRead(UUID chatId, UUID messageId);
+    void setLastSeenMessageToPreviousMessage(UUID chatId, UUID messageId);
 }

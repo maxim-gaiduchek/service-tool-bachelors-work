@@ -1,23 +1,29 @@
 import React from 'react';
 
 import { FireOutlined } from '@ant-design/icons';
-import { theme, Tooltip } from 'antd';
-import { ServiceRequestTypeDto } from 'features/domain/service-request-type';
+import { theme } from 'antd';
+
+import { EntityBadge, EntityBadgeProps } from 'components/text';
+
 import { fetchTranslationOrFallback, useLanguageConfig } from 'features/lang';
 
-import { TextWithIcon } from 'components/text';
+import { ServiceRequestTypeDto } from 'features/domain/service-request-type';
 
-interface ServiceRequestTypeBadgeProps {
-    type?: ServiceRequestTypeDto;
+interface ServiceRequestTypeBadgeProps extends Omit<
+    EntityBadgeProps,
+    'icon' | 'deleted' | 'tooltip' | 'type' | 'children'
+> {
+    type?: Pick<ServiceRequestTypeDto, 'names'> &
+        Partial<Omit<ServiceRequestTypeDto, 'names'>>;
 }
 
 export const ServiceRequestTypeBadge: React.FC<
     ServiceRequestTypeBadgeProps
-> = ({ type }) => {
+> = ({ type, ...badgeProps }) => {
     const { token } = theme.useToken();
     const { lang } = useLanguageConfig();
 
-    const tooltipTitle = type
+    const tooltip = type
         ? fetchTranslationOrFallback(type.descriptions, lang)
         : undefined;
     const content = type?.names
@@ -28,10 +34,13 @@ export const ServiceRequestTypeBadge: React.FC<
     ) : undefined;
 
     return (
-        <Tooltip title={tooltipTitle}>
-            <TextWithIcon icon={icon} delete={type?.deleted}>
-                {content}
-            </TextWithIcon>
-        </Tooltip>
+        <EntityBadge
+            icon={icon}
+            deleted={type?.deleted}
+            tooltip={tooltip}
+            {...badgeProps}
+        >
+            {content}
+        </EntityBadge>
     );
 };

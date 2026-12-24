@@ -1,15 +1,19 @@
 import React from 'react';
 
 import { PATHS } from 'app/router';
-import { useContactPersonQuery } from 'features/domain/contact-person';
-import { buildUserName } from 'features/domain/user';
-import { useLanguageConfig } from 'features/lang';
 import { useTranslation } from 'react-i18next';
 import { Navigate, useParams } from 'react-router-dom';
 
-import { StretchedFlex } from 'components/containers';
 import { ErrorLayout, LoadingLayout } from 'components/layout';
 import { DocumentTitle } from 'components/meta';
+
+import { useLanguageConfig } from 'features/lang';
+
+import {
+    ContactPersonHistoryTable,
+    useContactPersonQuery,
+} from 'features/domain/contact-person';
+import { buildUserName } from 'features/domain/user';
 
 import { ContactPersonDetailsContainer } from './containers';
 import { ContactPersonPageHeader } from './headers';
@@ -28,8 +32,7 @@ export const ContactPersonPage: React.FC = () => {
     } = useContactPersonQuery(contactPersonId);
 
     const { lang } = useLanguageConfig();
-    const { t } = useTranslation();
-    const ns = 'contactPerson.page.detail';
+    const { t } = useTranslation('contactPerson', { keyPrefix: 'page.detail' });
 
     if (!contactPersonId) {
         return <Navigate to={PATHS.COMPANIES.CONTACT_PEOPLE.ROOT} replace />;
@@ -38,18 +41,19 @@ export const ContactPersonPage: React.FC = () => {
         return <LoadingLayout />;
     }
     if (failureReason?.status === 404) {
-        return <ErrorLayout error={404} title={t(`${ns}.notFound`)} />;
+        return <ErrorLayout error={404} title={t('notFound')} />;
     }
     if (!contactPerson || isError) {
-        return <ErrorLayout error={500} title={t(`${ns}.error`)} />;
+        return <ErrorLayout error={500} title={t('error')} />;
     }
     return (
-        <StretchedFlex vertical byWidth gap="large" style={{ padding: 24 }}>
+        <>
             <DocumentTitle
-                path={[buildUserName(contactPerson, lang), t(`${ns}.title`)]}
+                path={[buildUserName(contactPerson, lang), t('title')]}
             />
             <ContactPersonPageHeader contactPerson={contactPerson} />
             <ContactPersonDetailsContainer contactPerson={contactPerson} />
-        </StretchedFlex>
+            <ContactPersonHistoryTable contactPerson={contactPerson} />
+        </>
     );
 };

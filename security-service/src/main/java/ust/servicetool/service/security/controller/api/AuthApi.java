@@ -2,8 +2,8 @@ package ust.servicetool.service.security.controller.api;
 
 import ust.servicetool.common.security.constant.JwtTokensConstants;
 import ust.servicetool.common.services.domain.error.dto.ErrorDto;
-import ust.servicetool.service.security.domain.JwtRequestDto;
-import ust.servicetool.service.security.domain.JwtResponseDto;
+import ust.servicetool.service.security.domain.jwt.dto.JwtRequestDto;
+import ust.servicetool.service.security.domain.jwt.dto.JwtResponseDto;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.ExampleObject;

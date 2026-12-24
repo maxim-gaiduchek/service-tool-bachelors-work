@@ -11,7 +11,7 @@ export const isJsonValue = (value: unknown): value is JsonValue =>
 
 export const isJsonObject = (
     value: unknown,
-): value is { [key: string]: JsonValue } => {
+): value is Record<string, JsonValue> => {
     if (typeof value !== 'object' || value === null || Array.isArray(value)) {
         return false;
     }

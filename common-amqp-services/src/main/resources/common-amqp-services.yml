@@ -1,17 +1,39 @@
+spring:
+  rabbitmq:
+    listener:
+      simple:
+        default-requeue-rejected: false
+        retry:
+          enabled: true
+          max-retries: 2
+          initial-interval: 1s
+          multiplier: 2
+          max-interval: 10s
+
 rabbitmq:
   queues:
+    root:
+      user-auth-update-event: root.user-auth-update-event
     security:
       create-credentials: security.create-credentials
       update-credentials: security.update-credentials
+      user-update-event: security.user-update-event
     chats:
       update-service-request-closed: chats.update-service-request-closed
+      user-update-event: chats.user-update-event
+    dead-letters: dead-letters
     notification:
       send-credentials: notification.send-credentials
-      send-auth-link: notification.send-auth-link
+      send-registration-link: notification.send-registration-link
+      send-password-recovery: notification.send-password-recovery
       send-new-service-request: notification.send-new-service-request
   exchanges:
-    minio:
-      minio-events: minio-events
+    user:
+      events: user.events
+    user-auth:
+      events: user-auth.events
   routing-keys:
-    minio:
-      minio-events: documents.minio-events
+    user:
+      update-events: user.update-events
+    user-auth:
+      update-events: user-auth.update-events

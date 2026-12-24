@@ -14,6 +14,7 @@ interface CollapsableContainerProps extends Omit<
     title?: string;
     extra?: React.ReactNode;
     defaultOpen?: boolean;
+    forceRender?: boolean;
     open?: boolean;
     onOpenChange?: (open: boolean) => void;
 }
@@ -24,6 +25,7 @@ export const CollapsableContainer: React.FC<
     title,
     extra,
     defaultOpen = true,
+    forceRender,
     open,
     onOpenChange,
     children,
@@ -45,6 +47,7 @@ export const CollapsableContainer: React.FC<
                 label: <Typography.Text strong>{title}</Typography.Text>,
                 children,
                 extra,
+                forceRender,
             },
         ]}
         {...collapseProps}

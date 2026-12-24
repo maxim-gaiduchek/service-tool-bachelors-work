@@ -1,8 +1,8 @@
 {
     "name_one": "Контракт",
-    "nameLower_one": "контракт",
+    "name_few": "Контракти",
+    "name_many": "Контрактів",
     "name_other": "Контракти",
-    "nameLower_other": "контракти",
 
     "page": {
         "root": {
@@ -14,14 +14,17 @@
         },
         "detail": {
             "title": "Контракти",
+            "notFound": "Контракт не знайдено",
+            "error": "Не вдалося завантажити контракт",
             "header": {
-                "title": "Контракт #{{id}}",
+                "title": "Контракт #{{contractNumber}}",
                 "editButton": "Редагувати контракт"
             },
             "general": {
                 "title": "Загальна інформація",
+                "contractNumber": "Номер контракту",
                 "company": "Компанія",
-                "ownershipType": "Тип власності",
+                "ownershipType": "Тип володіння",
                 "contractStartDate": "Дата початку контракту",
                 "contractEndDate": "Дата завершення контракту",
                 "description": "Опис"
@@ -32,7 +35,7 @@
                         "title": "Техніка",
                         "add": {
                             "button": "Додати техніку",
-                            "success": "Техніку успішно додано до контракту #{{id}}",
+                            "success": "Техніку успішно додано до контракту #{{contractNumber}}",
                             "error": "Не вдалося додати техніку до контракту"
                         }
                     }
@@ -44,7 +47,7 @@
                         "title": "Обладнання",
                         "add": {
                             "button": "Додати обладнання",
-                            "success": "Обладнання успішно додано до контракту #{{id}}",
+                            "success": "Обладнання успішно додано до контракту #{{contractNumber}}",
                             "error": "Не вдалося додати обладнання до контракту"
                         }
                     }
@@ -62,8 +65,11 @@
                         "createdAt": {
                             "title": "Дата створення"
                         },
+                        "contractNumber": {
+                            "title": "Номер контракту"
+                        },
                         "ownershipType": {
-                            "title": "Тип власності"
+                            "title": "Тип володіння"
                         },
                         "contractStartDate": {
                             "title": "Дата початку контракту"
@@ -78,7 +84,13 @@
                             "title": "Компанія"
                         },
                         "units": {
-                            "title": "Одиниці обладнання"
+                            "title": "Одиниці техніки"
+                        },
+                        "truck": {
+                            "description": "Техніка"
+                        },
+                        "attachment": {
+                            "description": "Обладнання"
                         }
                     }
                 }
@@ -89,8 +101,9 @@
     "table": {
         "columns": {
             "id": "ID",
+            "contractNumber": "Номер контракту",
             "company": "Компанія",
-            "unit": "Техніка",
+            "unit": "Одиниця техніки",
             "location": "Локація",
             "region": "Регіон",
             "ownershipType": "Тип володіння",
@@ -107,6 +120,10 @@
             "contract": "Інформація про контракт"
         },
         "fields": {
+            "contractNumber": {
+                "label": "Номер контракту",
+                "placeholder": "Номер контракту містить"
+            },
             "company": {
                 "label": "Компанія",
                 "placeholder": "Оберіть компанії"
@@ -151,20 +168,25 @@
     "modal": {
         "create": {
             "title": "Створити контракт",
-            "success": "Контракт #{{id}} успішно створено",
+            "success": "Контракт #{{contractNumber}} успішно створено",
             "error": "Не вдалося створити контракт"
         },
         "update": {
-            "title": "Оновити контракт",
-            "success": "Контракт #{{id}} успішно оновлено",
+            "title": "Редагувати контракт",
+            "success": "Контракт #{{contractNumber}} успішно оновлено",
             "error": "Не вдалося оновити контракт"
+        },
+        "select": {
+            "title": "Обрати контракти",
+            "selectedTableTitle": "Обрані контракти",
+            "searchTableTitle": "Пошук контрактів"
         },
         "form": {
             "fields": {
                 "unit": {
-                    "label": "Техніка",
+                    "label": "Одиниця техніки",
                     "validation": {
-                        "required": "Техніка обов’язкова"
+                        "required": "Одиниця техніки обов’язкова"
                     }
                 },
                 "forklift": {
@@ -172,6 +194,14 @@
                 },
                 "forkliftComponent": {
                     "placeholder": "Оберіть обладнання"
+                },
+                "contractNumber": {
+                    "label": "Номер контракту",
+                    "placeholder": "Введіть номер контракту",
+                    "validation": {
+                        "required": "Номер контракту обов’язковий",
+                        "max": "Номер контракту не може перевищувати {{max}} символів"
+                    }
                 },
                 "company": {
                     "label": "Компанія",
@@ -209,7 +239,7 @@
                     "label": "Опис",
                     "placeholder": "Введіть опис",
                     "validation": {
-                        "max": "Опис має містити не більше {{max}} символів"
+                        "max": "Опис не може перевищувати {{max}} символів"
                     }
                 }
             }

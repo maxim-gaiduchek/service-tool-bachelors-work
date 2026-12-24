@@ -1,10 +1,11 @@
+import { JsonValue } from 'features/json';
+
 import {
     HistoryAction,
     HistoryEntityType,
     HistoryOperationType,
 } from 'features/domain/history';
 import { UserDto } from 'features/domain/user';
-import { JsonValue } from 'features/json';
 
 export interface HistoryDto {
     id: number;
@@ -12,7 +13,8 @@ export interface HistoryDto {
     entityType: HistoryEntityType;
     linkedEntityId?: number;
     linkedEntityType?: HistoryEntityType;
-    createdByUser: UserDto;
+    linkedContractNumber?: string;
+    createdByUser?: UserDto | null;
     operationType: HistoryOperationType;
     action: HistoryAction;
     changes?: HistoryChangeItem[];

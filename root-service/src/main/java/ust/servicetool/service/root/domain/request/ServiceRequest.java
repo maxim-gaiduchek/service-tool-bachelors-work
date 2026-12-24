@@ -18,6 +18,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.experimental.FieldNameConstants;
 import lombok.experimental.SuperBuilder;
+import org.hibernate.annotations.BatchSize;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
@@ -51,6 +52,7 @@ public class ServiceRequest extends BaseEntity {
     private ServiceRequestStatus requestStatus;
 
     @ManyToMany
+    @BatchSize(size = 100)
     @JoinTable(
             name = "service_request_to_unit",
             joinColumns = @JoinColumn(name = "service_request_id"),

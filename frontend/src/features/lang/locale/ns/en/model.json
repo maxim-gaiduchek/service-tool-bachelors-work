@@ -1,0 +1,67 @@
+{
+    "table": {
+        "columns": {
+            "name": "Name",
+            "manufacturer": "Manufacturer",
+            "description": "Description"
+        }
+    },
+
+    "input": {
+        "create": "Create model",
+        "createNamed": "Create model “{{name}}”",
+        "new": "new"
+    },
+
+    "modal": {
+        "new": {
+            "title": "New model",
+            "ok": "Add"
+        },
+        "create": {
+            "title": "Create model",
+            "success": "Model {{name}} has been created successfully",
+            "error": "Failed to create model"
+        },
+        "update": {
+            "title": "Edit model",
+            "success": "Model {{name}} has been updated successfully",
+            "error": "Failed to update model"
+        },
+        "form": {
+            "fields": {
+                "manufacturer": {
+                    "label": "Manufacturer",
+                    "placeholder": "Select manufacturer",
+                    "validation": {
+                        "required": "Manufacturer is required"
+                    }
+                },
+                "name": {
+                    "label": "Name",
+                    "placeholder": "Enter model name",
+                    "validation": {
+                        "required": "Name is required",
+                        "max": "Name must be at most {{max}} characters long"
+                    }
+                },
+                "description": {
+                    "label": "Description",
+                    "placeholder": "Enter model description",
+                    "validation": {
+                        "max": "Description must be at most {{max}} characters long"
+                    }
+                }
+            }
+        }
+    },
+
+    "action": {
+        "delete": {
+            "confirmTitle": "Do you really want to delete model {{name}}?",
+            "confirmDescription": "The model will be marked as deleted. All units of this model will remain, but the model will be shown as deleted.",
+            "success": "Model {{name}} has been deleted successfully",
+            "error": "Failed to delete model {{name}}"
+        }
+    }
+}

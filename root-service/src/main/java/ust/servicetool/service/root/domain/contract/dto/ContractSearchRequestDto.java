@@ -18,6 +18,7 @@ import java.util.List;
 @SuperBuilder
 public class ContractSearchRequestDto extends BaseSearchRequestDto {
 
+    private String contractNumber;
     private List<UnitOwnershipType> ownershipTypes;
     private LocalDate contractStartDateMin;
     private LocalDate contractStartDateMax;

@@ -1,0 +1,168 @@
+{
+    "page": {
+        "root": {
+            "title": "Lokality",
+            "header": {
+                "title": "Lokality",
+                "addButton": "Přidat lokalitu"
+            }
+        },
+        "detail": {
+            "history": {
+                "table": {
+                    "header": {
+                        "title": "Historie"
+                    },
+                    "field": {
+                        "name": {
+                            "title": "Název"
+                        },
+                        "description": {
+                            "title": "Popis"
+                        },
+                        "address": {
+                            "title": "Adresa"
+                        },
+                        "deleted": {
+                            "title": "Stav"
+                        },
+                        "region": {
+                            "title": "Region"
+                        },
+                        "company": {
+                            "title": "Společnost"
+                        }
+                    }
+                }
+            },
+            "title": "Lokality",
+            "notFound": "Lokalita nebyla nalezena",
+            "error": "Nepodařilo se načíst lokalitu",
+            "header": {
+                "title": "Lokality",
+                "editButton": "Upravit lokalitu",
+                "deleteButton": "Smazat lokalitu"
+            },
+            "general": {
+                "title": "Obecné informace",
+                "name": "Název",
+                "region": "Region",
+                "company": "Společnost",
+                "address": "Adresa",
+                "description": "Popis",
+                "status": "Stav"
+            },
+            "contactPerson": {
+                "table": {
+                    "header": {
+                        "title": "Kontaktní osoby lokality",
+                        "addButton": "Přidat kontaktní osobu"
+                    }
+                }
+            }
+        }
+    },
+
+    "table": {
+        "columns": {
+            "name": "Název",
+            "region": "Region",
+            "address": "Adresa",
+            "company": "Společnost",
+            "description": "Popis"
+        }
+    },
+
+    "filter": {
+        "title": "Filtr",
+        "fields": {
+            "name": {
+                "label": "Název",
+                "placeholder": "Název lokality obsahuje"
+            },
+            "address": {
+                "label": "Adresa",
+                "placeholder": "Adresa lokality obsahuje"
+            },
+            "regions": {
+                "label": "Regiony",
+                "placeholder": "Vyberte regiony"
+            },
+            "companies": {
+                "label": "Společnosti",
+                "placeholder": "Vyberte společnosti"
+            }
+        },
+        "actions": {
+            "search": "Vyhledat",
+            "reset": "Resetovat"
+        }
+    },
+
+    "modal": {
+        "create": {
+            "title": "Vytvořit lokalitu",
+            "success": "Lokalita {{name}} byla úspěšně vytvořena",
+            "error": "Nepodařilo se vytvořit lokalitu"
+        },
+        "update": {
+            "title": "Upravit lokalitu",
+            "success": "Lokalita {{name}} byla úspěšně aktualizována",
+            "error": "Nepodařilo se aktualizovat lokalitu"
+        },
+        "select": {
+            "title": "Vybrat lokality",
+            "selectedTableTitle": "Vybrané lokality",
+            "searchTableTitle": "Vyhledat lokality"
+        },
+        "form": {
+            "fields": {
+                "name": {
+                    "label": "Název",
+                    "placeholder": "Zadejte název lokality",
+                    "validation": {
+                        "required": "Název je povinný",
+                        "max": "Název nesmí překročit {{max}} znaků"
+                    }
+                },
+                "address": {
+                    "label": "Adresa",
+                    "placeholder": "Zadejte adresu lokality",
+                    "validation": {
+                        "max": "Adresa nesmí překročit {{max}} znaků"
+                    }
+                },
+                "region": {
+                    "label": "Region",
+                    "placeholder": "Vyberte region",
+                    "validation": {
+                        "required": "Region je povinný"
+                    }
+                },
+                "company": {
+                    "label": "Společnost",
+                    "placeholder": "Vyberte společnost",
+                    "validation": {
+                        "required": "Společnost je povinná"
+                    }
+                },
+                "description": {
+                    "label": "Popis",
+                    "placeholder": "Zadejte popis lokality",
+                    "validation": {
+                        "max": "Popis nesmí překročit {{max}} znaků"
+                    }
+                }
+            }
+        }
+    },
+
+    "action": {
+        "delete": {
+            "confirmTitle": "Opravdu chcete smazat lokalitu {{name}}?",
+            "confirmDescription": "Lokalita bude označena jako smazaná. Všechny objekty propojené s touto lokalitou zůstanou, ale lokalita se bude zobrazovat jako smazaná.",
+            "success": "Lokalita {{name}} byla úspěšně smazána",
+            "error": "Nepodařilo se smazat lokalitu {{name}}"
+        }
+    }
+}

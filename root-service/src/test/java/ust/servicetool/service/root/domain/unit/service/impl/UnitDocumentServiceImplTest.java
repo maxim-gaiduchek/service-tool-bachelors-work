@@ -14,12 +14,16 @@ import ust.servicetool.common.services.exception.EntityNotFoundException;
 import ust.servicetool.common.services.exception.FileUploadExceptionException;
 import ust.servicetool.common.services.exception.ValidationException;
 import ust.servicetool.service.root.domain.exception.mapper.ErrorParamMapper;
+import ust.servicetool.service.root.domain.history.HistoryAction;
+import ust.servicetool.service.root.domain.history.HistoryEntityType;
+import ust.servicetool.service.root.domain.history.service.HistoryService;
 import ust.servicetool.service.root.domain.unit.Unit;
 import ust.servicetool.service.root.domain.unit.UnitDocument;
 import ust.servicetool.service.root.domain.unit.UnitDocumentMapper;
 import ust.servicetool.service.root.domain.unit.UnitDocumentType;
 import ust.servicetool.service.root.domain.unit.UnitType;
 import ust.servicetool.service.root.domain.unit.dto.UnitDocumentDto;
+import ust.servicetool.service.root.domain.unit.dto.UnitDocumentHistoryDto;
 import ust.servicetool.service.root.domain.unit.repository.UnitDocumentRepository;
 import ust.servicetool.service.root.domain.unit.service.UnitService;
 
@@ -32,6 +36,7 @@ import java.util.Optional;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyLong;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.contains;
 import static org.mockito.ArgumentMatchers.eq;
@@ -39,6 +44,7 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
@@ -58,6 +64,9 @@ class UnitDocumentServiceImplTest {
 
     @Mock
     private ErrorParamMapper errorParamMapper;
+
+    @Mock
+    private HistoryService historyService;
 
     @InjectMocks
     private UnitDocumentServiceImpl unitDocumentService;
@@ -187,7 +196,7 @@ class UnitDocumentServiceImplTest {
 
         when(unitService.getByIdOrThrow(1L)).thenReturn(unit);
         when(unitDocumentMapper.toEntity(dto)).thenReturn(mappedEntity);
-        when(unitService.save(unit)).thenAnswer(invocation -> invocation.getArgument(0));
+        when(unitDocumentRepository.save(mappedEntity)).thenReturn(mappedEntity);
 
         var result = unitDocumentService.create(1L, null, dto);
 
@@ -198,7 +207,8 @@ class UnitDocumentServiceImplTest {
         assertThat(mappedEntity.getUnit()).isEqualTo(unit);
         assertThat(unit.getDocuments()).contains(mappedEntity);
 
-        verify(fileStorageService, never()).upload(any(), anyString(), eq(DocumentType.DOCUMENT), anyString());
+        verify(fileStorageService, never()).upload(any(), anyLong(), anyString(), eq(DocumentType.FILE), anyString());
+        verifyNoInteractions(historyService);
     }
 
     @Test
@@ -218,7 +228,7 @@ class UnitDocumentServiceImplTest {
 
         var unit = Unit.builder()
                 .id(1L)
-                .type(UnitType.FORKLIFT)
+                .type(UnitType.TRUCK)
                 .documents(new ArrayList<>())
                 .build();
 
@@ -228,13 +238,17 @@ class UnitDocumentServiceImplTest {
                 "application/pdf",
                 "test-content".getBytes()
         );
+        var historyDto = UnitDocumentHistoryDto.builder()
+                .id(100L)
+                .build();
 
         when(unitService.getByIdOrThrow(1L)).thenReturn(unit);
         when(unitDocumentMapper.toEntity(dto)).thenReturn(mappedEntity);
-        when(fileStorageService.upload(any(InputStream.class), eq("application/pdf"), eq(DocumentType.DOCUMENT),
-                contains("manual.pdf")))
+        when(fileStorageService.upload(any(InputStream.class), anyLong(), eq("application/pdf"),
+                eq(DocumentType.FILE), contains("manual.pdf")))
                 .thenReturn("stored/object/name/manual.pdf");
-        when(unitService.save(unit)).thenAnswer(invocation -> invocation.getArgument(0));
+        when(unitDocumentRepository.save(mappedEntity)).thenReturn(mappedEntity);
+        when(unitDocumentMapper.toHistoryDto(mappedEntity)).thenReturn(historyDto);
 
         var result = unitDocumentService.create(1L, file, dto);
 
@@ -250,12 +264,14 @@ class UnitDocumentServiceImplTest {
         assertThat(document.getFileName()).isEqualTo("manual.pdf");
         assertThat(document.getSize()).isEqualTo(file.getSize());
         assertThat(document.getS3ObjectName()).isEqualTo("stored/object/name/manual.pdf");
-        assertThat(document.getDocumentType()).isEqualTo(DocumentType.DOCUMENT);
+        assertThat(document.getDocumentType()).isEqualTo(DocumentType.FILE);
         assertThat(document.getAccessType()).isEqualTo(DocumentAccessType.PUBLIC_DOWNLOAD);
         assertThat(document.getDescription()).contains("unit id=1");
 
-        verify(fileStorageService).upload(any(InputStream.class), eq("application/pdf"),
-                eq(DocumentType.DOCUMENT), contains("manual.pdf"));
+        verify(fileStorageService).upload(any(InputStream.class), anyLong(), eq("application/pdf"),
+                eq(DocumentType.FILE), contains("manual.pdf"));
+        verify(historyService).createHistoryForNewLinkedEntity(historyDto, 1L, HistoryEntityType.TRUCK, 100L,
+                HistoryEntityType.UNIT_DOCUMENT, HistoryAction.CREATE_DOCUMENT_FOR_TRUCK);
     }
 
     @Test
@@ -273,7 +289,7 @@ class UnitDocumentServiceImplTest {
 
         var unit = Unit.builder()
                 .id(1L)
-                .type(UnitType.FORKLIFT)
+                .type(UnitType.TRUCK)
                 .documents(new ArrayList<>())
                 .build();
 
@@ -290,12 +306,20 @@ class UnitDocumentServiceImplTest {
     }
 
     @Test
-    void delete_shouldDeleteUnitDocument_whenExists() {
-        var unitDocument = UnitDocument.builder().id(1L).build();
+    void delete_shouldDeleteUnitDocumentAndWriteHistory_whenExists() {
+        var unit = Unit.builder()
+                .id(10L)
+                .type(UnitType.ATTACHMENT)
+                .build();
+        var unitDocument = UnitDocument.builder().id(1L).unit(unit).build();
+        var historyDto = UnitDocumentHistoryDto.builder().id(1L).build();
         when(unitDocumentRepository.findById(1L)).thenReturn(Optional.of(unitDocument));
+        when(unitDocumentMapper.toHistoryDto(unitDocument)).thenReturn(historyDto);
 
         unitDocumentService.delete(1L);
 
         verify(unitDocumentRepository).delete(unitDocument);
+        verify(historyService).createHistoryForDeletedLinkedEntity(historyDto, 10L, HistoryEntityType.ATTACHMENT, 1L,
+                HistoryEntityType.UNIT_DOCUMENT, HistoryAction.DELETE_DOCUMENT_FOR_ATTACHMENT);
     }
 }

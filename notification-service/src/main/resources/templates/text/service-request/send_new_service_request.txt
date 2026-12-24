@@ -1,0 +1,31 @@
+[# th:if="${emergency}"]ТЕРМІНОВА ЗАЯВКА — потребує негайної реакції
+
+[/]Нова сервісна заявка №[(${serviceRequestId})]
+
+[# th:if="${companyName != null}"]Компанія «[(${companyName})]» створила нову сервісну заявку.[/][# th:unless="${companyName != null}"]У системі створено нову сервісну заявку.[/]
+
+Тип заявки: [(${requestTypeNameUa})]
+[# th:if="${preferredExecutionDate != null}"]Бажана дата виконання: [(${#temporals.format(preferredExecutionDate, 'dd.MM.yyyy')})][(${preferredExecutionTime != null ? ', ' + #temporals.format(preferredExecutionTime, 'HH:mm') : ''})]
+[/][# th:each="unit : ${units}"][(${unit.unitType == 'TRUCK' ? 'Техніка' : 'Обладнання'})]: [(${unit.serialNumber})][(${unit.model != null ? ' · ' + unit.model : ''})][(${unit.locationName != null ? ' · ' + unit.locationName : ''})]
+[/]
+Відкрити заявку: [(${serviceRequestUrl})]
+
+Ви отримали цей лист, тому що є сервісним координатором регіону, до якого належить техніка із заявки.
+
+==========
+
+[# th:if="${emergency}"]EMERGENCY REQUEST — requires immediate attention
+
+[/]New service request #[(${serviceRequestId})]
+
+[# th:if="${companyName != null}"]The company “[(${companyName})]” has created a new service request.[/][# th:unless="${companyName != null}"]A new service request has been created in the system.[/]
+
+Request type: [(${requestTypeNameEn})]
+[# th:if="${preferredExecutionDate != null}"]Preferred execution date: [(${#temporals.format(preferredExecutionDate, 'dd.MM.yyyy')})][(${preferredExecutionTime != null ? ', ' + #temporals.format(preferredExecutionTime, 'HH:mm') : ''})]
+[/][# th:each="unit : ${units}"][(${unit.unitType == 'TRUCK' ? 'Truck' : 'Attachment'})]: [(${unit.serialNumber})][(${unit.model != null ? ' · ' + unit.model : ''})][(${unit.locationName != null ? ' · ' + unit.locationName : ''})]
+[/]
+Open request: [(${serviceRequestUrl})]
+
+You received this email because you are a service coordinator of the region the equipment in this request belongs to.
+
+[# th:insert="~{text/layout/footer}" /]

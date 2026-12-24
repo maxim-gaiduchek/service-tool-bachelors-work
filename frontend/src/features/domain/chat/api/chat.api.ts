@@ -1,5 +1,7 @@
 import { chatsClient } from 'features/api';
-import { ChatDto, CreateServiceRequestChat } from 'features/domain/chat';
+import type { UUID } from 'features/common';
+
+import { ChatDto, CreateChatDto, UpdateChatDto } from 'features/domain/chat';
 
 const URL = '/chats';
 
@@ -18,11 +20,13 @@ export const chatApi = {
         return data;
     },
 
-    createServiceRequestChat: async (dto: CreateServiceRequestChat) => {
-        const { data } = await chatsClient.post<ChatDto>(
-            `${URL}/service-requests`,
-            dto,
-        );
+    create: async (dto: CreateChatDto) => {
+        const { data } = await chatsClient.post<ChatDto>(URL, dto);
+        return data;
+    },
+
+    update: async (id: UUID, dto: UpdateChatDto) => {
+        const { data } = await chatsClient.put<ChatDto>(`${URL}/${id}`, dto);
         return data;
     },
 };

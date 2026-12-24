@@ -4,11 +4,13 @@ import ust.servicetool.service.root.domain.general.GeneralDataType;
 import ust.servicetool.service.root.domain.general.dto.GeneralDataDto;
 import ust.servicetool.service.root.domain.general.mapper.EquipmentTypeMapper;
 import ust.servicetool.service.root.domain.general.mapper.ManufacturerMapper;
+import ust.servicetool.service.root.domain.general.mapper.ModelMapper;
 import ust.servicetool.service.root.domain.general.mapper.ServiceRequestStatusMapper;
 import ust.servicetool.service.root.domain.general.mapper.ServiceRequestTypeMapper;
 import ust.servicetool.service.root.domain.general.service.EquipmentTypeService;
 import ust.servicetool.service.root.domain.general.service.GeneralDataService;
 import ust.servicetool.service.root.domain.general.service.ManufacturerService;
+import ust.servicetool.service.root.domain.general.service.ModelService;
 import ust.servicetool.service.root.domain.general.service.ServiceRequestStatusService;
 import ust.servicetool.service.root.domain.general.service.ServiceRequestTypeService;
 import ust.servicetool.service.root.domain.location.mapper.RegionMapper;
@@ -27,6 +29,8 @@ public class GeneralDataServiceImpl implements GeneralDataService {
     private final RegionMapper regionMapper;
     private final ManufacturerService manufacturerService;
     private final ManufacturerMapper manufacturerMapper;
+    private final ModelService modelService;
+    private final ModelMapper modelMapper;
     private final EquipmentTypeService equipmentTypeService;
     private final EquipmentTypeMapper equipmentTypeMapper;
     private final ServiceRequestTypeService serviceRequestTypeService;
@@ -47,6 +51,11 @@ public class GeneralDataServiceImpl implements GeneralDataService {
             var manufacturers = manufacturerService.findAll();
             var manufacturerDtos = manufacturerMapper.toDtos(manufacturers);
             generalDataDto.setManufacturers(manufacturerDtos);
+        }
+        if (allData || dataTypes.contains(GeneralDataType.MODEL)) {
+            var models = modelService.findAll();
+            var modelDtos = modelMapper.toDtos(models);
+            generalDataDto.setModels(modelDtos);
         }
         if (allData || dataTypes.contains(GeneralDataType.EQUIPMENT_TYPE)) {
             var equipmentTypes = equipmentTypeService.findAll();

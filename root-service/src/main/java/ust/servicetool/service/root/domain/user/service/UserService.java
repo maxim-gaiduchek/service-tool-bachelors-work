@@ -1,6 +1,9 @@
 package ust.servicetool.service.root.domain.user.service;
 
 import ust.servicetool.common.security.domain.Role;
+import ust.servicetool.common.security.domain.user.dto.UserCredentialsDto;
+import ust.servicetool.common.services.amqp.domain.root.dto.UserUpdateDto;
+import ust.servicetool.common.services.amqp.domain.security.dto.UserAuthUpdateDto;
 import ust.servicetool.service.root.domain.user.User;
 import ust.servicetool.service.root.domain.user.dto.UserSettingsDto;
 
@@ -23,9 +26,19 @@ public interface UserService {
 
     User updateSettings(Long id, UserSettingsDto userSettingsDto);
 
-    void createCredentials(User user, boolean authEnabled, String login, String password, Boolean sendMail,
-                           Boolean generatePassword);
+    User updateUserAuthInfo(UserAuthUpdateDto userAuthUpdateDto);
 
-    void updateCredentials(User user, boolean oldAuthEnabled, boolean authEnabled, String login, String password,
-                           Boolean generatePassword);
+    void createCredentials(User user, UserCredentialsDto credentialsDto);
+
+    void updateCredentials(User user, UserCredentialsDto credentialsDto, boolean oldAuthEnabled);
+
+    void publishUserUpdate(User user);
+
+    void publishUserUpdate(UserUpdateDto userUpdateDto);
+
+    void delete(User user);
+
+    void checkIsNotDeleted(User user);
+
+    void checkEmailCanBeChanged(User user, String newEmail);
 }

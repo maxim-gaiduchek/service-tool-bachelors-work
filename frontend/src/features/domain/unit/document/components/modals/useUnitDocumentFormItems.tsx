@@ -1,11 +1,9 @@
-import React from 'react';
-
 import {
     EditOutlined,
     FileOutlined,
     InfoCircleOutlined,
 } from '@ant-design/icons';
-import { Divider, FormInstance, Input } from 'antd';
+import { Divider, FormInstance, Input, UploadFile } from 'antd';
 import { useTranslation } from 'react-i18next';
 
 import { Form, FormProps, NamePath } from 'components/forms';
@@ -22,8 +20,8 @@ export const useUnitDocumentFormItems = <T,>({
 }: UseUnitDocumentFormItemsProps<T>): FormProps<T>['formItemsProps'] => {
     const { t } = useTranslation();
 
-    const linkWatch = Form.useWatch('link', form);
-    const filesWatch = Form.useWatch('files', form);
+    const linkWatch = Form.useWatch<unknown>('link', form);
+    const filesWatch = Form.useWatch<UploadFile[] | undefined>('files', form);
 
     const requireLinkOrFile = async () => {
         const { link, files } = form.getFieldsValue([
@@ -140,6 +138,7 @@ export const useUnitDocumentFormItems = <T,>({
                             },
                             {
                                 type: 'regularItem',
+                                key: 'or-divider',
                                 children: <Divider>{t(`${ns}.or`)}</Divider>,
                             },
                             {
@@ -154,7 +153,9 @@ export const useUnitDocumentFormItems = <T,>({
                                     },
                                 ],
                                 children: (
-                                    <CustomFileUploadDragger disabled={!!linkWatch} />
+                                    <CustomFileUploadDragger
+                                        disabled={!!linkWatch}
+                                    />
                                 ),
                             },
                         ],

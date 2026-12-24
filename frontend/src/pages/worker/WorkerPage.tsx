@@ -1,17 +1,19 @@
+import React from 'react';
+
 import { PATHS } from 'app/router';
-import { buildUserName } from 'features/domain/user';
-import { useWorkerQuery } from 'features/domain/worker';
-import { useLanguageConfig } from 'features/lang';
 import { useTranslation } from 'react-i18next';
 import { Navigate, useParams } from 'react-router-dom';
 
-import { StretchedFlex } from 'components/containers';
 import { ErrorLayout, LoadingLayout } from 'components/layout';
 import { DocumentTitle } from 'components/meta';
+import { WorkerPageHeader } from 'pages/worker/headers';
+
+import { useLanguageConfig } from 'features/lang';
+
+import { buildUserName } from 'features/domain/user';
+import { useWorkerQuery, WorkerHistoryTable } from 'features/domain/worker';
 
 import { WorkerDetailsContainer } from './containers';
-import { WorkerPageHeader } from 'pages/worker/headers';
-import React from 'react';
 
 export const WorkerPage: React.FC = () => {
     const params = useParams<{ workerId?: string }>();
@@ -25,28 +27,26 @@ export const WorkerPage: React.FC = () => {
     } = useWorkerQuery(workerId);
 
     const { lang } = useLanguageConfig();
-    const { t } = useTranslation();
-    const ns = 'worker.page.detail';
+    const { t } = useTranslation('worker', { keyPrefix: 'page.detail' });
 
     if (!workerId) {
-        return <Navigate to={PATHS.SERVICE.WORKERS.ROOT} />;
+        return <Navigate to={PATHS.SERVICE.WORKERS.ROOT} replace />;
     }
     if (isLoading) {
         return <LoadingLayout />;
     }
     if (failureReason?.status === 404) {
-        return <ErrorLayout error={404} title={t(`${ns}.notFound`)} />;
+        return <ErrorLayout error={404} title={t('notFound')} />;
     }
     if (!worker || isError) {
-        return <ErrorLayout error={500} title={t(`${ns}.error`)} />;
+        return <ErrorLayout error={500} title={t('error')} />;
     }
     return (
-        <StretchedFlex vertical byWidth gap="large" style={{ padding: 24 }}>
-            <DocumentTitle
-                path={[buildUserName(worker, lang), t(`${ns}.title`)]}
-            />
+        <>
+            <DocumentTitle path={[buildUserName(worker, lang), t('title')]} />
             <WorkerPageHeader worker={worker} />
             <WorkerDetailsContainer worker={worker} />
-        </StretchedFlex>
+            <WorkerHistoryTable worker={worker} />
+        </>
     );
 };

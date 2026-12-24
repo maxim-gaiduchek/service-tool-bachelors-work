@@ -1,9 +1,10 @@
 package ust.servicetool.service.root.domain.history.service.impl;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import ust.servicetool.common.services.domain.BaseEntity;
 import ust.servicetool.common.services.exception.EntityNotFoundException;
+import ust.servicetool.service.root.domain.contract.Contract;
+import ust.servicetool.service.root.domain.contract.repository.ContractRepository;
+import ust.servicetool.service.root.domain.customfield.service.CustomFieldAccessService;
 import ust.servicetool.service.root.domain.exception.mapper.ErrorParamMapper;
 import ust.servicetool.service.root.domain.history.History;
 import ust.servicetool.service.root.domain.history.HistoryAction;
@@ -11,46 +12,57 @@ import ust.servicetool.service.root.domain.history.HistoryChangeItem;
 import ust.servicetool.service.root.domain.history.HistoryEntityType;
 import ust.servicetool.service.root.domain.history.HistoryOperationType;
 import ust.servicetool.service.root.domain.history.dto.BaseEntityHistoryDto;
+import ust.servicetool.service.root.domain.history.dto.HistoryDto;
 import ust.servicetool.service.root.domain.history.dto.HistorySearchResultDto;
+import ust.servicetool.service.root.domain.history.exception.HistoryException;
 import ust.servicetool.service.root.domain.history.exception.code.HistoryExceptionCode;
 import ust.servicetool.service.root.domain.history.filter.HistoryFilter;
 import ust.servicetool.service.root.domain.history.mapper.HistoryMapper;
 import ust.servicetool.service.root.domain.history.repository.HistoryRepository;
 import ust.servicetool.service.root.domain.history.service.HistoryService;
+import ust.servicetool.service.root.domain.history.service.HistoryVisibilityService;
 import ust.servicetool.service.root.domain.user.service.AuthorizedUserService;
-import ust.servicetool.service.root.utils.SerializationUtils;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.dao.DataAccessException;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Propagation;
+import org.springframework.transaction.annotation.Transactional;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
 
 import java.util.Collection;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
-import java.util.Spliterator;
-import java.util.Spliterators;
+import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 import java.util.stream.Stream;
-import java.util.stream.StreamSupport;
 
 @Slf4j
 @Service
 @RequiredArgsConstructor
+@Transactional(propagation = Propagation.MANDATORY)
 public class HistoryServiceImpl implements HistoryService {
 
     private final HistoryRepository historyRepository;
     private final HistoryMapper historyMapper;
     private final ErrorParamMapper errorParamMapper;
     private final ObjectMapper objectMapper;
-    private final SerializationUtils serializationUtils;
     private final AuthorizedUserService authorizedUserService;
+    private final HistoryVisibilityService historyVisibilityService;
+    private final CustomFieldAccessService customFieldAccessService;
+    private final ContractRepository contractRepository;
 
     @Override
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public Optional<History> findById(Long id) {
         return historyRepository.findById(id);
     }
 
     @Override
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public History getByIdOrThrow(Long id) {
         return findById(id)
                 .orElseThrow(() -> new EntityNotFoundException(HistoryExceptionCode.HISTORY_DOES_NOT_EXIST,
@@ -58,12 +70,34 @@ public class HistoryServiceImpl implements HistoryService {
     }
 
     @Override
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public HistorySearchResultDto findAll(HistoryFilter filter) {
-        var specification = filter.buildSpecification();
+        var role = customFieldAccessService.findCurrentRole().orElse(null);
+        var specification = filter.buildSpecificationWithSort(role);
         var pageable = filter.buildPageable();
         var page = historyRepository.findAll(specification, pageable);
-        return historyMapper.toSearchResultDto(page, pageable.getPageNumber() + 1, page.getTotalPages(),
-                page.getTotalElements());
+        var searchResultDto = historyMapper.toSearchResultDto(page, pageable.getPageNumber() + 1,
+                page.getTotalPages(), page.getTotalElements());
+        searchResultDto.getHistories().forEach(historyDto -> historyDto.setChanges(
+                historyVisibilityService.filterChanges(historyDto.getAction(), historyDto.getChanges(), role)));
+        enrichWithLinkedContractNumbers(searchResultDto.getHistories());
+        return searchResultDto;
+    }
+
+    private void enrichWithLinkedContractNumbers(List<HistoryDto> histories) {
+        var linkedContractHistories = histories.stream()
+                .filter(historyDto -> HistoryEntityType.CONTRACT == historyDto.getLinkedEntityType())
+                .toList();
+        var contractIds = linkedContractHistories.stream()
+                .map(HistoryDto::getLinkedEntityId)
+                .collect(Collectors.toSet());
+        if (contractIds.isEmpty()) {
+            return;
+        }
+        var contractNumbers = contractRepository.findAllById(contractIds).stream()
+                .collect(Collectors.toMap(BaseEntity::getId, Contract::getContractNumber));
+        linkedContractHistories.forEach(historyDto -> historyDto.setLinkedContractNumber(
+                contractNumbers.get(historyDto.getLinkedEntityId())));
     }
 
     @Override
@@ -148,28 +182,36 @@ public class HistoryServiceImpl implements HistoryService {
                                                                   Long linkedEntityId, HistoryEntityType linkedEntityType,
                                                                   HistoryOperationType operationType,
                                                                   HistoryAction action) {
-        try {
-            var changes = generateChanges(oldEntity, newEntity);
-            if (changes.isEmpty()) {
-                log.info("No changes detected between old and new entities. History item will not be saved.");
-                return null;
-            }
-            var createdByUser = authorizedUserService.getAuthorizedUser();
-            var history = historyMapper.buildHistory(entityId, entityType, linkedEntityId, linkedEntityType,
-                    operationType, action, changes, createdByUser);
-            return historyRepository.save(history);
-        } catch (Exception e) {
-            log.error("JSON parsing exception", e);
+        var changes = generateChanges(oldEntity, newEntity);
+        if (changes.isEmpty()) {
+            log.info("No changes detected between old and new entities. History item will not be saved.");
             return null;
+        }
+        var createdByUser = authorizedUserService.findAuthorizedUser().orElse(null);
+        var history = historyMapper.buildHistory(entityId, entityType, linkedEntityId, linkedEntityType,
+                operationType, action, changes, createdByUser);
+        historyVisibilityService.restrictVisibility(history);
+        return save(history);
+    }
+
+    private History save(History history) {
+        try {
+            return historyRepository.save(history);
+        } catch (DataAccessException e) {
+            throw new HistoryException(HistoryExceptionCode.HISTORY_CANNOT_BE_SAVED, e);
         }
     }
 
-    private <T extends BaseEntityHistoryDto> List<HistoryChangeItem> generateChanges(T oldEntity, T newEntity) throws JsonProcessingException {
-        var oldEntityJsonString = serializationUtils.toJson(oldEntity);
-        var changedEntityJsonString = serializationUtils.toJson(newEntity);
-        var oldNode = objectMapper.readTree(oldEntityJsonString);
-        var newNode = objectMapper.readTree(changedEntityJsonString);
-        return compareJsonNodes("", oldNode, newNode);
+    private <T extends BaseEntityHistoryDto> List<HistoryChangeItem> generateChanges(T oldEntity, T newEntity) {
+        return compareJsonNodes("", toJsonNode(oldEntity), toJsonNode(newEntity));
+    }
+
+    private JsonNode toJsonNode(BaseEntityHistoryDto entity) {
+        try {
+            return objectMapper.readTree(objectMapper.writeValueAsString(entity));
+        } catch (JacksonException e) {
+            throw new HistoryException(HistoryExceptionCode.HISTORY_CANNOT_BE_SAVED, e);
+        }
     }
 
     private List<HistoryChangeItem> compareJsonNodes(String field, JsonNode oldNode, JsonNode newNode) {
@@ -186,10 +228,7 @@ public class HistoryServiceImpl implements HistoryService {
     }
 
     private List<HistoryChangeItem> compareObjectNodes(JsonNode oldNode, JsonNode newNode) {
-        var newChanges = StreamSupport.stream(
-                        Spliterators.spliteratorUnknownSize(oldNode.fieldNames(), Spliterator.ORDERED),
-                        false
-                )
+        var newChanges = oldNode.propertyNames().stream()
                 .map(fieldName -> {
                     var oldValue = oldNode.get(fieldName);
                     var newValue = newNode.get(fieldName);
@@ -202,10 +241,7 @@ public class HistoryServiceImpl implements HistoryService {
                     return null;
                 })
                 .toList();
-        var removedChanges = StreamSupport.stream(
-                        Spliterators.spliteratorUnknownSize(newNode.fieldNames(), Spliterator.ORDERED),
-                        false
-                )
+        var removedChanges = newNode.propertyNames().stream()
                 .map(fieldName -> {
                     var oldValue = oldNode.get(fieldName);
                     if (oldValue != null) {

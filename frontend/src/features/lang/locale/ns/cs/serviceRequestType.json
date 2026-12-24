@@ -1,0 +1,67 @@
+{
+    "table": {
+        "columns": {
+            "name": "Název",
+            "statusGroup": "Skupina stavu",
+            "description": "Popis",
+            "emergencyFlag": "Nouzový typ"
+        },
+        "emergencyFlag": {
+            "checkbox": {
+                "hint": "Nastavit tento typ jako výchozí pro nouzové servisní požadavky. Předchozí nouzový typ bude nahrazen.",
+                "success": "Nouzový typ byl změněn na {{name}}",
+                "error": "Nepodařilo se změnit nouzový typ"
+            }
+        }
+    },
+
+    "modal": {
+        "create": {
+            "title": "Vytvořit typ servisního požadavku",
+            "success": "Typ servisního požadavku {{name}} byl úspěšně vytvořen",
+            "error": "Nepodařilo se vytvořit typ servisního požadavku"
+        },
+        "update": {
+            "title": "Upravit typ servisního požadavku",
+            "success": "Typ servisního požadavku {{name}} byl úspěšně aktualizován",
+            "error": "Nepodařilo se aktualizovat typ servisního požadavku"
+        },
+        "form": {
+            "fields": {
+                "names": {
+                    "title": "Název",
+                    "label": "Název",
+                    "placeholder": "Zadejte název typu"
+                },
+                "descriptions": {
+                    "title": "Popis",
+                    "label": "Popis",
+                    "placeholder": "Zadejte popis"
+                },
+                "statusGroup": {
+                    "label": "Skupina stavu",
+                    "placeholder": "Vyberte skupinu stavu",
+                    "validation": {
+                        "required": "Skupina stavu je povinná"
+                    }
+                },
+                "emergencyFlag": {
+                    "label": "Nouzový typ"
+                }
+            },
+            "emergencyFlag": {
+                "placeholder": "Použít jako nouzový typ",
+                "hint": "Nastavit tento typ jako výchozí pro nouzové servisní požadavky. Předchozí nouzový typ bude nahrazen."
+            }
+        }
+    },
+
+    "action": {
+        "delete": {
+            "confirmTitle": "Opravdu chcete smazat typ servisního požadavku {{name}}?",
+            "confirmDescription": "Typ servisního požadavku bude označen jako smazaný. Všechny související objekty zůstanou, ale typ bude zobrazen jako smazaný.",
+            "success": "Typ servisního požadavku {{name}} byl úspěšně smazán",
+            "error": "Nepodařilo se smazat typ servisního požadavku {{name}}"
+        }
+    }
+}

@@ -1,0 +1,148 @@
+{
+    "page": {
+        "root": {
+            "title": "Companies",
+            "header": {
+                "title": "Companies",
+                "addButton": "Add company"
+            }
+        },
+        "detail": {
+            "history": {
+                "table": {
+                    "header": {
+                        "title": "History"
+                    },
+                    "field": {
+                        "name": {
+                            "title": "Name"
+                        },
+                        "description": {
+                            "title": "Description"
+                        },
+                        "address": {
+                            "title": "Address"
+                        },
+                        "registrationNumber": {
+                            "title": "Registration number"
+                        },
+                        "deleted": {
+                            "title": "Status"
+                        }
+                    }
+                }
+            },
+            "title": "Companies",
+            "notFound": "Company not found",
+            "error": "Failed to load company",
+            "header": {
+                "title": "Companies",
+                "editButton": "Edit company",
+                "deleteButton": "Delete company"
+            },
+            "general": {
+                "title": "General information",
+                "name": "Name",
+                "registrationNumber": "Registration number",
+                "address": "Address",
+                "description": "Description",
+                "status": "Status"
+            },
+            "contactPerson": {
+                "table": {
+                    "header": {
+                        "title": "Company's contact people",
+                        "addButton": "Add contact person"
+                    }
+                }
+            }
+        }
+    },
+
+    "table": {
+        "columns": {
+            "name": "Name",
+            "registrationNumber": "Registration number",
+            "address": "Address",
+            "description": "Description"
+        }
+    },
+
+    "filter": {
+        "title": "Filter",
+        "fields": {
+            "name": {
+                "label": "Name",
+                "placeholder": "Company name contains"
+            },
+            "address": {
+                "label": "Address",
+                "placeholder": "Company address contains"
+            },
+            "registrationNumber": {
+                "label": "Registration number",
+                "placeholder": "Company registration number contains"
+            }
+        },
+        "actions": {
+            "search": "Search",
+            "reset": "Reset"
+        }
+    },
+
+    "modal": {
+        "create": {
+            "title": "Create company",
+            "success": "Company {{name}} has been created successfully",
+            "error": "Failed to create company"
+        },
+        "update": {
+            "title": "Edit company",
+            "success": "Company {{name}} has been updated successfully",
+            "error": "Failed to update company"
+        },
+        "form": {
+            "fields": {
+                "name": {
+                    "label": "Name",
+                    "placeholder": "Enter company name",
+                    "validation": {
+                        "required": "Name is required",
+                        "max": "Name must be at most {{max}} characters long"
+                    }
+                },
+                "registrationNumber": {
+                    "label": "Registration number",
+                    "placeholder": "Enter company registration number",
+                    "validation": {
+                        "max": "Registration number must be at most {{max}} characters long"
+                    }
+                },
+                "address": {
+                    "label": "Address",
+                    "placeholder": "Enter company address",
+                    "validation": {
+                        "required": "Address is required",
+                        "max": "Address must be at most {{max}} characters long"
+                    }
+                },
+                "description": {
+                    "label": "Description",
+                    "placeholder": "Enter company description",
+                    "validation": {
+                        "max": "Description must be at most {{max}} characters long"
+                    }
+                }
+            }
+        }
+    },
+
+    "action": {
+        "delete": {
+            "confirmTitle": "Do you really want to delete company {{name}}?",
+            "confirmDescription": "The company will be marked as deleted. All objects linked to this company will remain, but the company will be shown as deleted.",
+            "success": "Company {{name}} has been deleted successfully",
+            "error": "Failed to delete company {{name}}"
+        }
+    }
+}

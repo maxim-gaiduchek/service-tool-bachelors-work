@@ -1,34 +1,123 @@
 .text {
   display: block;
-  margin-top: 4px;
   color: var(--ant-color-text);
-  word-break: break-word;
+  overflow-wrap: anywhere;
   white-space: pre-wrap;
 }
 
-.textCurrent {
-  margin-top: 0;
+.textOwn {
   color: #fff;
 }
 
-.editContainer {
-  position: relative;
+.link {
+  color: var(--ant-color-link);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+
+  &:hover {
+    color: var(--ant-color-link-hover);
+  }
 }
 
-.editInput {
-  padding-right: 72px;
+.textOwn .link {
+  color: inherit;
+
+  &:hover {
+    color: inherit;
+    text-decoration-thickness: 2px;
+  }
+}
+
+.linkIcon {
+  margin-inline-end: 0.25em;
+  font-size: 0.9em;
+}
+
+.editor {
+  --editor-border: var(--ant-color-border);
+  --editor-border-focus: var(--ant-color-primary);
+  --editor-muted: var(--ant-color-text-description);
+
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+
+.editorOwn {
+  --editor-border: rgb(255 255 255 / 40%);
+  --editor-border-focus: #fff;
+  --editor-muted: rgb(255 255 255 / 72%);
+
+  color: #fff;
+}
+
+.editorInput.editorInput {
+  padding: 6px 10px;
+  color: inherit;
+  line-height: 22px;
+  background: rgb(0 0 0 / 12%);
+  border: 1px solid var(--editor-border);
+  border-radius: 8px;
+  box-shadow: none;
   resize: none;
+  transition: border-color var(--ant-motion-duration-mid);
+
+  &::placeholder {
+    color: var(--editor-muted);
+  }
+
+  &:hover {
+    border-color: var(--editor-border-focus);
+  }
+
+  &:focus,
+  &:focus-visible {
+    border-color: var(--editor-border-focus);
+    outline: none;
+    box-shadow: none;
+  }
 }
 
-.actionButtonsContainer {
-  position: absolute;
-  right: 8px;
-  bottom: 0;
+.editorFooter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 8px;
 }
 
-.actionButton,
-.actionButton:hover,
-.actionButton:focus,
-.actionButton:active {
-  background-color: transparent !important;
+.editorHint {
+  font-size: 11px;
+  line-height: 16px;
+  color: var(--editor-muted);
+}
+
+.editorActions {
+  display: flex;
+  gap: 4px;
+  margin-inline-start: auto;
+}
+
+.editorCancel.editorCancel {
+  color: inherit;
+
+  &:hover,
+  &:focus-visible {
+    color: inherit;
+    background: rgb(0 0 0 / 12%);
+  }
+}
+
+.editorOwn .editorSave.editorSave {
+  color: var(--ant-color-primary);
+  background: #fff;
+  border-color: #fff;
+
+  &:hover,
+  &:focus-visible {
+    color: var(--ant-color-primary-hover);
+    background: rgb(255 255 255 / 90%);
+    border-color: transparent;
+  }
 }

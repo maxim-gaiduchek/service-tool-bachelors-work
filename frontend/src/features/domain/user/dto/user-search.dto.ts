@@ -1,15 +1,17 @@
-import { Sex } from 'features/domain/user';
 import {
     BaseSearchParams,
     BaseSortVariant,
     SortVariant,
 } from 'features/search';
 
+import { Sex } from 'features/domain/user';
+
 export type UserSortVariant =
     | 'fullName'
     | 'email'
     | 'phone'
     | 'sex'
+    | 'deleted'
     | BaseSortVariant;
 
 export interface UserSearchParams<
@@ -18,4 +20,5 @@ export interface UserSearchParams<
     sexes?: Sex[];
     email?: string;
     phone?: string;
+    deleted?: boolean;
 }

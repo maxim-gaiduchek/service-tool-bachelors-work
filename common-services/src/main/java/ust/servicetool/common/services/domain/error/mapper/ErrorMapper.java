@@ -13,6 +13,7 @@ import org.mapstruct.Mapping;
 import org.mapstruct.MappingTarget;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
+import org.springframework.validation.BindingResult;
 import org.springframework.validation.FieldError;
 import org.springframework.validation.ObjectError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -49,6 +50,11 @@ public abstract class ErrorMapper {
     public abstract ErrorDto buildErrorDto(MethodArgumentNotValidException exception, ExceptionCode exceptionCode,
                                            HttpStatus httpStatus);
 
+    @Mapping(target = "statusCode", source = "httpStatus")
+    @Mapping(target = "errors", source = "bindingResult")
+    public abstract ErrorDto buildErrorDto(BindingResult bindingResult, ExceptionCode exceptionCode,
+                                           HttpStatus httpStatus);
+
     public abstract ErrorDto buildErrorDto(String code, String description, HttpStatus httpStatus);
 
     protected String fetchStatusCode(HttpStatus httpStatus) {
@@ -70,7 +76,11 @@ public abstract class ErrorMapper {
     }
 
     protected Map<String, List<String>> buildArgumentErrors(MethodArgumentNotValidException exception) {
-        return exception.getBindingResult().getAllErrors().stream()
+        return buildArgumentErrors(exception.getBindingResult());
+    }
+
+    protected Map<String, List<String>> buildArgumentErrors(BindingResult bindingResult) {
+        return bindingResult.getAllErrors().stream()
                 .collect(Collectors.groupingBy(this::fetchErrorObjectName,
                         Collectors.mapping(ObjectError::getDefaultMessage, Collectors.toList())));
     }

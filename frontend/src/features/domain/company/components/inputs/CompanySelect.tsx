@@ -1,13 +1,15 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 
 import { HomeOutlined } from '@ant-design/icons';
 import { Select, SelectProps } from 'antd';
-import { CompanyDto, useCompaniesQuery } from 'features/domain/company';
-import { usePagination } from 'features/search';
 
 import { LoadingLayout } from 'components/layout';
 import { DeletedStatus } from 'components/text';
 import { useDebounce } from 'hooks';
+
+import { usePagination } from 'features/search';
+
+import { CompanyDto, useCompaniesQuery } from 'features/domain/company';
 
 export const CompanySelect: React.FC<SelectProps<number>> = ({
     loading,
@@ -32,6 +34,15 @@ export const CompanySelect: React.FC<SelectProps<number>> = ({
     });
 
     const [items, setItems] = useState<CompanyDto[]>([]);
+    const [syncedPage, setSyncedPage] = useState<typeof companiesPage>();
+    if (companiesPage && companiesPage !== syncedPage) {
+        setSyncedPage(companiesPage);
+        setItems(
+            companiesPage.currentPage === 1
+                ? companiesPage.companies
+                : [...items, ...companiesPage.companies],
+        );
+    }
     const hasNextPage = companiesPage
         ? companiesPage.currentPage < companiesPage.totalPages
         : false;
@@ -44,19 +55,9 @@ export const CompanySelect: React.FC<SelectProps<number>> = ({
         }
     };
 
-    useEffect(() => {
-        if (!companiesPage) {
-            return;
-        }
-        setItems((prev) =>
-            page === 1
-                ? companiesPage.companies
-                : [...prev, ...companiesPage.companies],
-        );
-    }, [companiesPage, page]);
-
     const debouncedSearch = useDebounce((value: string) => {
-        setSearchName(value);
+        setSearchName(value || undefined);
+        setPage(1);
     }, 300);
 
     const companySelectOptions = items.map((company) => ({

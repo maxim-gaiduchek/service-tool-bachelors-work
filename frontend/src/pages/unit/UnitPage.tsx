@@ -1,11 +1,12 @@
 import React from 'react';
 
 import { PATHS } from 'app/router';
-import { useUnitQuery } from 'features/domain/unit';
 import { useTranslation } from 'react-i18next';
 import { Navigate, useParams } from 'react-router-dom';
 
 import { ErrorLayout, LoadingLayout } from 'components/layout';
+
+import { useUnitQuery } from 'features/domain/unit';
 
 export const UnitPage: React.FC = () => {
     const params = useParams<{ unitId: string }>();
@@ -18,23 +19,22 @@ export const UnitPage: React.FC = () => {
         failureReason,
     } = useUnitQuery(unitId);
 
-    const { t } = useTranslation();
-    const ns = 'unit.page.detail';
+    const { t } = useTranslation('unit', { keyPrefix: 'page.detail' });
 
     if (!unitId) {
-        return <Navigate to={PATHS.FORKLIFTS.ROOT} />;
+        return <Navigate to={PATHS.TRUCKS.ROOT} replace />;
     }
     if (loading) {
         return <LoadingLayout />;
     }
     if (failureReason?.status === 404) {
-        return <ErrorLayout error={404} title={t(`${ns}.notFound`)} />;
+        return <ErrorLayout error={404} title={t('notFound')} />;
     }
     if (!unit || isError) {
-        return <ErrorLayout error={500} title={t(`${ns}.error`)} />;
+        return <ErrorLayout error={500} title={t('error')} />;
     }
-    if (unit.type === 'FORKLIFT') {
-        return <Navigate to={PATHS.FORKLIFTS.DETAIL(unit.id)} />;
+    if (unit.type === 'TRUCK') {
+        return <Navigate to={PATHS.TRUCKS.DETAIL(unit.id)} replace />;
     }
-    return <Navigate to={PATHS.FORKLIFTS.ATTACHMENTS.DETAIL(unit.id)} />;
+    return <Navigate to={PATHS.TRUCKS.ATTACHMENTS.DETAIL(unit.id)} replace />;
 };

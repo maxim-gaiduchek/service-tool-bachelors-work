@@ -1,4 +1,8 @@
 import { App } from 'antd';
+import { useTranslation } from 'react-i18next';
+
+import { useLanguageConfig } from 'features/lang';
+
 import { CompanyDto } from 'features/domain/company';
 import {
     CreateContactPersonDto,
@@ -6,8 +10,6 @@ import {
 } from 'features/domain/contact-person';
 import { LocationDto } from 'features/domain/location';
 import { buildUserName } from 'features/domain/user';
-import { useLanguageConfig } from 'features/lang';
-import { useTranslation } from 'react-i18next';
 
 import { useContactPersonFormModal } from './useContactPersonFormModal';
 
@@ -21,27 +23,34 @@ export const useContactPersonCreationModal = ({
     defaultLocations,
 }: UseContactPersonCreationModalProps = {}) => {
     const { notification } = App.useApp();
-    const { mutateAsync: createContactPerson, isPending: loading } =
-        useContactPersonCreateMutation();
 
     const { lang } = useLanguageConfig();
-    const { t } = useTranslation();
-    const ns = 'contactPerson.modal.create';
+    const { t } = useTranslation('contactPerson', {
+        keyPrefix: 'modal.create',
+    });
+    const { mutateAsync: createContactPerson, isPending: loading } =
+        useContactPersonCreateMutation({ errorTitle: () => t('error') });
 
-    const onFinish = async (dto: CreateContactPersonDto) => {
-        try {
-            const resultDto = await createContactPerson(dto);
-            notification.success({
-                description: t(`${ns}.success`, {
-                    fullName: buildUserName(resultDto, lang),
-                }),
-            });
-        } catch (e) {
-            notification.error({
-                description: t(`${ns}.error`),
-            });
-            throw e;
-        }
+    const onFinish = async ({
+        credentials,
+        ...createContactPersonDto
+    }: CreateContactPersonDto) => {
+        const dto = {
+            ...createContactPersonDto,
+            credentials:
+                credentials && credentials.registrationType !== 'NONE'
+                    ? {
+                          ...credentials,
+                          email: createContactPersonDto.email,
+                      }
+                    : undefined,
+        };
+        const resultDto = await createContactPerson(dto);
+        notification.success({
+            description: t('success', {
+                fullName: buildUserName(resultDto, lang),
+            }),
+        });
     };
 
     return useContactPersonFormModal<CreateContactPersonDto>({
@@ -51,9 +60,9 @@ export const useContactPersonCreationModal = ({
             company: defaultCompany,
             locations: defaultLocations,
         },
-        createCredentials: true,
+        credentialsActionType: 'create',
         modalProps: {
-            title: t(`${ns}.title`),
+            title: t('title'),
             confirmLoading: loading,
         },
         formProps: {

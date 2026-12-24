@@ -1,20 +1,44 @@
-import { useQuery, type UseQueryResult } from '@tanstack/react-query';
-import { ChatHistoryType } from 'features/domain/chat';
-import { MessageDto } from 'features/domain/message';
-import { CustomAxiosError } from 'features/errors';
-import { UUID } from 'node:crypto';
+import {
+    useInfiniteQuery,
+    type UseInfiniteQueryResult,
+} from '@tanstack/react-query';
 
-import { messageApi } from './message.api';
+import type { UUID } from 'features/common';
+import { CustomAxiosError } from 'features/errors';
+
+import { ChatHistoryPageParam } from 'features/domain/message';
+
+import { ChatHistoryData } from './message.cache';
+import {
+    CURRENT_CHAT_HISTORY_PARAM,
+    fetchChatHistoryPage,
+} from './message.history';
 import { messageKeysFactory } from './message.keys';
 
 export const useChatHistoryQuery = (
     chatId: UUID,
-    historyType: ChatHistoryType,
-    offset?: string,
-    enabled = true,
-): UseQueryResult<MessageDto[], CustomAxiosError> =>
-    useQuery({
-        queryKey: messageKeysFactory.chatHistory(chatId, historyType, offset),
-        queryFn: () => messageApi.getChatHistory(chatId, historyType, offset),
-        enabled,
+): UseInfiniteQueryResult<ChatHistoryData, CustomAxiosError> =>
+    useInfiniteQuery({
+        queryKey: messageKeysFactory.chatHistory(chatId),
+        placeholderData: undefined,
+        queryFn: ({ pageParam }) => fetchChatHistoryPage(chatId, pageParam),
+        initialPageParam: CURRENT_CHAT_HISTORY_PARAM,
+        getPreviousPageParam: ({
+            hasOlder,
+            olderOffset,
+        }): ChatHistoryPageParam | undefined =>
+            hasOlder && olderOffset
+                ? { historyType: 'OLDER', offset: olderOffset }
+                : undefined,
+        getNextPageParam: ({
+            hasNewer,
+            newerOffset,
+        }): ChatHistoryPageParam | undefined =>
+            hasNewer && newerOffset
+                ? { historyType: 'NEWER', offset: newerOffset }
+                : undefined,
+        staleTime: Infinity,
+        gcTime: 0,
+        refetchOnWindowFocus: false,
+        refetchOnReconnect: false,
     });

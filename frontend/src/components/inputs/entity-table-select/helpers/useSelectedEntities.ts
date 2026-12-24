@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useState } from 'react';
 
 import { IdDto } from 'features/common';
 
@@ -14,12 +14,12 @@ export const useSelectedEntities = <TEntity extends IdDto>(
     values: TEntity[],
 ): UseSelectedEntitiesResult<TEntity> => {
     const [selectedEntities, setSelectedEntities] = useState<TEntity[]>(values);
+    const [syncedValues, setSyncedValues] = useState<TEntity[]>(values);
 
-    useEffect(() => {
-        setSelectedEntities((prev) =>
-            areEntitiesEqual(prev, values) ? prev : values,
-        );
-    }, [values]);
+    if (!areEntitiesEqual(syncedValues, values)) {
+        setSyncedValues(values);
+        setSelectedEntities(values);
+    }
 
     const replaceSelectedEntities = useCallback((entities: TEntity[]) => {
         setSelectedEntities((prev) =>

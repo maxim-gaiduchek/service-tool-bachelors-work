@@ -1,14 +1,15 @@
 import React, { useEffect } from 'react';
 
+import { TableContainer, TableContainerProps } from 'components/tables';
+
+import { PaginationConfig, SortingConfig } from 'features/search';
+
 import {
     ServiceRequestDto,
     ServiceRequestFilteringConfig,
     ServiceRequestsSortVariant,
     useServiceRequestsQuery,
 } from 'features/domain/service-request';
-import { PaginationConfig, SortingConfig } from 'features/search';
-
-import { TableContainer, TableContainerProps } from 'components/tables';
 
 import { useServiceRequestsTableColumns } from './useServiceRequestsTableColumns';
 
@@ -35,37 +36,25 @@ export const ServiceRequestsTable: React.FC<ServiceRequestsTableProps> = ({
     showUnitsSort = true,
     ...tableProps
 }) => {
-    const {
-        data: serviceRequestsPage,
-        isLoading: serviceRequestsLoading,
-        refetch: refetchServiceRequests,
-    } = useServiceRequestsQuery(
-        {
-            ...filteringConfig?.filterParams,
-            page: paginationConfig?.page,
-            pageSize: paginationConfig?.pageSize,
-            sortBy: sortingConfig?.sortBy,
-            sortDirection: sortingConfig?.sortDirection,
-        },
-        enableQuery,
-    );
+    const { data: serviceRequestsPage, isLoading: serviceRequestsLoading } =
+        useServiceRequestsQuery(
+            {
+                ...filteringConfig?.filterParams,
+                page: paginationConfig?.page,
+                pageSize: paginationConfig?.pageSize,
+                sortBy: sortingConfig?.sortBy,
+                sortDirection: sortingConfig?.sortDirection,
+            },
+            enableQuery,
+            'always',
+        );
     const columns = useServiceRequestsTableColumns({
         showActions,
-        excludeSorter: showUnitsSort ? [] : ['units'],
+        excludeSorter: showUnitsSort ? [] : ['unit'],
         sortBy: sortingConfig?.sortBy,
         sortDirection: sortingConfig?.sortDirection,
     });
 
-    useEffect(() => {
-        refetchServiceRequests();
-    }, [
-        refetchServiceRequests,
-        filteringConfig?.filterParams,
-        paginationConfig?.page,
-        paginationConfig?.pageSize,
-        sortingConfig?.sortBy,
-        sortingConfig?.sortDirection,
-    ]);
     useEffect(() => {
         paginationConfig?.setTotalMatches(serviceRequestsPage?.totalMatches);
     }, [serviceRequestsPage?.totalMatches, paginationConfig]);

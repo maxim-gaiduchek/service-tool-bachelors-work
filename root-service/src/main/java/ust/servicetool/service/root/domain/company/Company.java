@@ -29,6 +29,8 @@ public class Company extends BaseEntity {
     private String description;
     @Column(name = "address")
     private String address;
+    @Column(name = "registration_number")
+    private String registrationNumber; // edrpou
     @Column(name = "deleted")
     private Boolean deleted;
 }

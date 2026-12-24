@@ -1,14 +1,17 @@
 import React from 'react';
 
-import { CompanyContactPeopleTableHeader } from './headers';
+import { StretchedFlex } from 'components/containers';
+
 import { usePagination, useSorting } from 'features/search';
+
+import { CompanyDto } from 'features/domain/company';
 import {
     ContactPeopleSortVariant,
     ContactPeopleTable,
     useContactPersonFiltering,
 } from 'features/domain/contact-person';
-import { StretchedFlex } from 'components/containers';
-import { CompanyDto } from 'features/domain/company';
+
+import { CompanyContactPeopleTableHeader } from './headers';
 
 interface CompanyContactPeopleTableProps {
     company: CompanyDto;

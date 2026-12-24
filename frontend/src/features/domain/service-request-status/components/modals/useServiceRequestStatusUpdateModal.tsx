@@ -1,11 +1,13 @@
 import { App } from 'antd';
+import { useTranslation } from 'react-i18next';
+
+import { fetchTranslationOrFallback, useLanguageConfig } from 'features/lang';
+
 import {
     ServiceRequestStatusDto,
     UpdateServiceRequestStatusDto,
     useServiceRequestStatusUpdateMutation,
 } from 'features/domain/service-request-status';
-import { fetchTranslationOrFallback, useLanguageConfig } from 'features/lang';
-import { useTranslation } from 'react-i18next';
 
 import { useServiceRequestStatusFormModal } from './useServiceRequestStatusFormModal';
 
@@ -17,36 +19,30 @@ export const useServiceRequestStatusUpdateModal = ({
     serviceRequestStatus,
 }: UseServiceRequestStatusUpdateModalProps) => {
     const { notification } = App.useApp();
-    const { mutateAsync: updateServiceRequestStatus, isPending: loading } =
-        useServiceRequestStatusUpdateMutation();
 
     const { lang } = useLanguageConfig();
-    const { t } = useTranslation();
-    const ns = 'serviceRequestStatus.modal.update';
+    const { t } = useTranslation('serviceRequestStatus', {
+        keyPrefix: 'modal.update',
+    });
+    const { mutateAsync: updateServiceRequestStatus, isPending: loading } =
+        useServiceRequestStatusUpdateMutation({ errorTitle: () => t('error') });
 
     const onFinish = async (dto: UpdateServiceRequestStatusDto) => {
-        try {
-            const resultDto = await updateServiceRequestStatus({
-                id: serviceRequestStatus.id,
-                entity: dto,
-            });
-            notification.success({
-                description: t(`${ns}.success`, {
-                    name: fetchTranslationOrFallback(resultDto.names, lang),
-                }),
-            });
-        } catch (e) {
-            notification.error({
-                description: t(`${ns}.error`),
-            });
-            throw e;
-        }
+        const resultDto = await updateServiceRequestStatus({
+            id: serviceRequestStatus.id,
+            entity: dto,
+        });
+        notification.success({
+            description: t('success', {
+                name: fetchTranslationOrFallback(resultDto.names, lang),
+            }),
+        });
     };
 
     return useServiceRequestStatusFormModal<UpdateServiceRequestStatusDto>({
         defaultValue: serviceRequestStatus,
         modalProps: {
-            title: t(`${ns}.title`),
+            title: t('title'),
             confirmLoading: loading,
         },
         formProps: {

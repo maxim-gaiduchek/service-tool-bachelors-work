@@ -1,11 +1,12 @@
 import { Dispatch, SetStateAction } from 'react';
 
-import { CompaniesSearchParams } from 'features/domain/company';
 import {
     FilteringConfig,
     useFiltering,
     UseFilteringProps,
 } from 'features/search';
+
+import { CompaniesSearchParams } from 'features/domain/company';
 
 export interface CompaniesFilteringConfig {
     filterParams: CompaniesSearchParams;
@@ -32,7 +33,9 @@ export const useCompaniesFiltering = ({
                 updatedAtMax: searchParams.get('updatedAtMax') ?? undefined,
                 name: searchParams.get('name') ?? undefined,
                 address: searchParams.get('address') ?? undefined,
-                deleted: Boolean(searchParams.get('deleted') ?? undefined),
+                registrationNumber:
+                    searchParams.get('registrationNumber') ?? undefined,
+                deleted: searchParams.get('deleted') === 'true',
             };
         },
     });

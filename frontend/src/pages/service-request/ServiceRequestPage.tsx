@@ -1,18 +1,18 @@
 import React from 'react';
 
 import { PATHS } from 'app/router';
-import {
-    ServiceRequestComponentsTable,
-    ServiceRequestForkliftsTable,
-    ServiceRequestHistoryTable,
-    useServiceRequestQuery,
-} from 'features/domain/service-request';
 import { useTranslation } from 'react-i18next';
 import { Navigate, useParams } from 'react-router-dom';
 
-import { StretchedFlex } from 'components/containers';
 import { ErrorLayout, LoadingLayout } from 'components/layout';
 import { DocumentTitle } from 'components/meta';
+
+import {
+    ServiceRequestAttachmentsTable,
+    ServiceRequestHistoryTable,
+    ServiceRequestTrucksTable,
+    useServiceRequestQuery,
+} from 'features/domain/service-request';
 
 import { ServiceRequestDetailsContainer } from './containers';
 import { ServiceRequestPageHeader } from './headers';
@@ -30,38 +30,35 @@ export const ServiceRequestPage: React.FC = () => {
         failureReason,
     } = useServiceRequestQuery(serviceRequestId);
 
-    const { t } = useTranslation();
-    const ns = 'serviceRequest.page.detail';
+    const { t } = useTranslation('serviceRequest', {
+        keyPrefix: 'page.detail',
+    });
 
     if (!serviceRequestId) {
-        return <Navigate to={PATHS.SERVICE.REQUESTS.ROOT} />;
+        return <Navigate to={PATHS.SERVICE.REQUESTS.ROOT} replace />;
     }
     if (loading) {
         return <LoadingLayout />;
     }
     if (failureReason?.status === 404) {
-        return <ErrorLayout error={404} title={t(`${ns}.notFound`)} />;
+        return <ErrorLayout error={404} title={t('notFound')} />;
     }
     if (!serviceRequest || isError) {
-        return <ErrorLayout error={500} title={t(`${ns}.error`)} />;
+        return <ErrorLayout error={500} title={t('error')} />;
     }
     return (
-        <StretchedFlex vertical byWidth gap="large" style={{ padding: 24 }}>
+        <>
             <DocumentTitle
                 path={[
-                    `${t(`${ns}.header.title`)} #${serviceRequest.id}`,
-                    t(`${ns}.header.title`),
+                    t('header.titleWithId', { id: serviceRequest.id }),
+                    t('header.title'),
                 ]}
             />
             <ServiceRequestPageHeader serviceRequest={serviceRequest} />
             <ServiceRequestDetailsContainer serviceRequest={serviceRequest} />
-            <ServiceRequestForkliftsTable
-                serviceRequest={serviceRequest}
-            />
-            <ServiceRequestComponentsTable
-                serviceRequest={serviceRequest}
-            />
+            <ServiceRequestTrucksTable serviceRequest={serviceRequest} />
+            <ServiceRequestAttachmentsTable serviceRequest={serviceRequest} />
             <ServiceRequestHistoryTable serviceRequest={serviceRequest} />
-        </StretchedFlex>
+        </>
     );
 };

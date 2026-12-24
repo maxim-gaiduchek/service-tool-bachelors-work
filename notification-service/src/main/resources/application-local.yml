@@ -5,23 +5,17 @@ spring:
       - classpath:common-security-local.yml
       - classpath:common-amqp-services-local.yml
 
+  # Mailpit from docker-compose.yml
   mail:
-    host: host
-    port: 465
-    username: username
-    password: password
+    ssl:
+      enabled: false
+    host: localhost
+    port: 1025
+    username: service-tool@localhost
+    password: unused
     properties:
       mail:
         smtp:
-          auth: true
+          auth: false
           ssl:
-            enable: true
-            trust: host
-          starttls:
             enable: false
-          connectiontimeout: 10000
-          timeout: 10000
-          writetimeout: 10000
-
-server:
-  port: 8082

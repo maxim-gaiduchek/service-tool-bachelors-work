@@ -7,17 +7,22 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.mock.web.MockMultipartFile;
+import org.springframework.transaction.support.TransactionSynchronization;
+import org.springframework.transaction.support.TransactionSynchronizationManager;
 import ust.servicetool.common.services.document.domain.document.Document;
 import ust.servicetool.common.services.document.domain.document.DocumentAccessType;
 import ust.servicetool.common.services.document.domain.document.DocumentType;
 import ust.servicetool.common.services.document.domain.service.FileStorageService;
-import ust.servicetool.common.services.exception.AbstractException;
+import ust.servicetool.common.services.exception.FileStorageException;
+import ust.servicetool.common.services.exception.ValidationException;
 import ust.servicetool.service.root.domain.avatar.Avatar;
 import ust.servicetool.service.root.domain.avatar.AvatarItem;
 import ust.servicetool.service.root.domain.avatar.AvatarSize;
+import ust.servicetool.service.root.domain.avatar.exception.code.AvatarExceptionCode;
 import ust.servicetool.service.root.domain.avatar.mapper.AvatarItemMapper;
 import ust.servicetool.service.root.domain.avatar.mapper.AvatarMapper;
 import ust.servicetool.service.root.domain.avatar.repository.AvatarRepository;
+import ust.servicetool.service.root.domain.exception.mapper.ErrorParamMapper;
 import ust.servicetool.service.root.domain.user.User;
 import ust.servicetool.service.root.domain.user.service.UserService;
 
@@ -31,6 +36,7 @@ import java.util.Optional;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyLong;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.mock;
@@ -53,6 +59,8 @@ class AvatarServiceImplTest {
     private FileStorageService fileStorageService;
     @Mock
     private AvatarItemMapper avatarItemMapper;
+    @Mock
+    private ErrorParamMapper errorParamMapper;
 
     @InjectMocks
     private AvatarServiceImpl avatarService;
@@ -162,8 +170,8 @@ class AvatarServiceImplTest {
         when(avatarRepository.findByUserId(userId)).thenReturn(Optional.empty());
         when(avatarMapper.build(user)).thenReturn(avatar);
 
-        when(fileStorageService.upload(any(), anyString(), eq(DocumentType.IMAGE), anyString()))
-                .thenAnswer(invocation -> invocation.getArgument(3));
+        when(fileStorageService.upload(any(), anyLong(), anyString(), eq(DocumentType.IMAGE), anyString()))
+                .thenAnswer(invocation -> invocation.getArgument(4));
 
         when(avatarItemMapper.build(any(Avatar.class), any(AvatarSize.class), any(Document.class)))
                 .thenAnswer(invocation -> AvatarItem.builder()
@@ -212,7 +220,7 @@ class AvatarServiceImplTest {
         assertThat(smallItem.getDocument().getFileName()).isEqualTo("small_avatar.png");
 
         verify(fileStorageService, times(AvatarSize.values().length))
-                .upload(any(), anyString(), eq(DocumentType.IMAGE), anyString());
+                .upload(any(), anyLong(), anyString(), eq(DocumentType.IMAGE), anyString());
         verify(avatarRepository).save(avatar);
     }
 
@@ -239,8 +247,8 @@ class AvatarServiceImplTest {
         when(avatarRepository.findByUserId(userId)).thenReturn(Optional.of(existingAvatar));
         when(avatarMapper.build(user)).thenReturn(newAvatar);
 
-        when(fileStorageService.upload(any(), anyString(), eq(DocumentType.IMAGE), anyString()))
-                .thenAnswer(invocation -> invocation.getArgument(3));
+        when(fileStorageService.upload(any(), anyLong(), anyString(), eq(DocumentType.IMAGE), anyString()))
+                .thenAnswer(invocation -> invocation.getArgument(4));
 
         when(avatarItemMapper.build(any(Avatar.class), any(AvatarSize.class), any(Document.class)))
                 .thenAnswer(invocation -> AvatarItem.builder()
@@ -260,25 +268,99 @@ class AvatarServiceImplTest {
     }
 
     @Test
-    void create_shouldThrowAbstractException_whenFileIsInvalid() {
+    void create_shouldThrowValidationException_whenContentTypeIsNotImage() throws Exception {
+        var file = createImageFile("avatar.txt", "text/plain", 100, 100);
+
+        when(userService.getByIdOrThrow(userId)).thenReturn(user);
+
+        assertThatThrownBy(() -> avatarService.create(userId, file))
+                .isInstanceOf(ValidationException.class)
+                .hasFieldOrPropertyWithValue("exceptionCode", AvatarExceptionCode.INVALID_IMAGE);
+
+        verifyNoInteractions(avatarRepository, fileStorageService);
+    }
+
+    @Test
+    void create_shouldThrowValidationExceptionAndKeepExistingAvatar_whenFileIsNotImage() {
         var file = new MockMultipartFile(
                 "file",
-                "avatar.txt",
-                "text/plain",
+                "avatar.png",
+                "image/png",
                 "not-an-image".getBytes()
         );
+
+        when(userService.getByIdOrThrow(userId)).thenReturn(user);
+
+        assertThatThrownBy(() -> avatarService.create(userId, file))
+                .isInstanceOf(ValidationException.class)
+                .hasFieldOrPropertyWithValue("exceptionCode", AvatarExceptionCode.INVALID_IMAGE);
+
+        verifyNoInteractions(avatarRepository, fileStorageService);
+    }
+
+    @Test
+    void create_shouldPropagateFileStorageException_whenUploadFails() throws Exception {
+        var file = createImageFile("avatar.png", "image/png", 100, 100);
         var avatar = Avatar.builder()
                 .user(user)
                 .items(new ArrayList<>())
                 .build();
+        var uploadException = new FileStorageException(AvatarExceptionCode.IMAGE_UPLOADING_ERROR,
+                new IllegalStateException("S3 is unavailable"));
 
         when(user.getId()).thenReturn(userId);
         when(userService.getByIdOrThrow(userId)).thenReturn(user);
         when(avatarRepository.findByUserId(userId)).thenReturn(Optional.empty());
         when(avatarMapper.build(user)).thenReturn(avatar);
+        when(fileStorageService.upload(any(), anyLong(), anyString(), eq(DocumentType.IMAGE), anyString()))
+                .thenThrow(uploadException);
 
         assertThatThrownBy(() -> avatarService.create(userId, file))
-                .isInstanceOf(AbstractException.class);
+                .isSameAs(uploadException);
+
+        verify(avatarRepository, never()).save(any());
+    }
+
+    @Test
+    void create_shouldThrowValidationException_whenImageResolutionIsTooLarge() throws Exception {
+        var image = new BufferedImage(8_000, 5_001, BufferedImage.TYPE_BYTE_BINARY);
+        var output = new ByteArrayOutputStream();
+        ImageIO.write(image, "png", output);
+        var file = new MockMultipartFile("file", "huge.png", "image/png", output.toByteArray());
+
+        when(userService.getByIdOrThrow(userId)).thenReturn(user);
+
+        assertThatThrownBy(() -> avatarService.create(userId, file))
+                .isInstanceOf(ValidationException.class)
+                .hasFieldOrPropertyWithValue("exceptionCode", AvatarExceptionCode.IMAGE_RESOLUTION_TOO_LARGE);
+
+        verifyNoInteractions(avatarRepository, fileStorageService);
+    }
+
+    @Test
+    void delete_shouldDeleteFilesOnlyAfterCommit_whenTransactionIsActive() {
+        var avatar = Avatar.builder()
+                .items(new ArrayList<>())
+                .build();
+        avatar.getItems().add(AvatarItem.builder()
+                .avatarSize(AvatarSize.ORIGINAL)
+                .document(Document.builder().s3ObjectName("path/original.png").build())
+                .avatar(avatar)
+                .build());
+        when(avatarRepository.findByUserId(userId)).thenReturn(Optional.of(avatar));
+
+        TransactionSynchronizationManager.initSynchronization();
+        try {
+            avatarService.delete(userId);
+
+            verify(avatarRepository).delete(avatar);
+            verify(fileStorageService, never()).delete(anyString());
+
+            TransactionSynchronizationManager.getSynchronizations().forEach(TransactionSynchronization::afterCommit);
+            verify(fileStorageService).delete("path/original.png");
+        } finally {
+            TransactionSynchronizationManager.clearSynchronization();
+        }
     }
 
     @Test

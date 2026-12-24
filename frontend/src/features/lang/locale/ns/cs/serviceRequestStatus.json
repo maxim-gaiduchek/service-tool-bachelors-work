@@ -1,0 +1,91 @@
+{
+    "table": {
+        "columns": {
+            "name": "Název",
+            "statusGroup": "Skupina stavu",
+            "description": "Popis",
+            "defaultFlag": "Výchozí stav",
+            "emergencyFlag": "Nouzový stav"
+        },
+        "defaultFlag": {
+            "checkbox": {
+                "hint": "Nastavit tento stav jako výchozí pro nové servisní požadavky. Předchozí výchozí stav bude nahrazen.",
+                "success": "Výchozí stav byl změněn na {{name}}",
+                "error": "Nepodařilo se změnit výchozí stav"
+            }
+        },
+        "emergencyFlag": {
+            "checkbox": {
+                "hint": "Nastavit tento stav jako výchozí pro nouzové servisní požadavky. Předchozí nouzový stav bude nahrazen.",
+                "success": "Nouzový stav byl změněn na {{name}}",
+                "error": "Nepodařilo se změnit nouzový stav"
+            }
+        }
+    },
+
+    "modal": {
+        "create": {
+            "title": "Vytvořit stav servisního požadavku",
+            "success": "Stav servisního požadavku {{name}} byl úspěšně vytvořen",
+            "error": "Nepodařilo se vytvořit stav servisního požadavku"
+        },
+        "update": {
+            "title": "Upravit stav servisního požadavku",
+            "success": "Stav servisního požadavku {{name}} byl úspěšně aktualizován",
+            "error": "Nepodařilo se aktualizovat stav servisního požadavku"
+        },
+        "form": {
+            "fields": {
+                "names": {
+                    "title": "Název",
+                    "label": "Název",
+                    "placeholder": "Zadejte název stavu"
+                },
+                "descriptions": {
+                    "title": "Popis",
+                    "label": "Popis",
+                    "placeholder": "Zadejte popis"
+                },
+                "statusGroup": {
+                    "label": "Skupina stavu",
+                    "placeholder": "Vyberte skupinu stavu",
+                    "validation": {
+                        "required": "Skupina stavu je povinná"
+                    }
+                },
+                "defaultFlag": {
+                    "label": "Výchozí stav"
+                },
+                "emergencyFlag": {
+                    "label": "Nouzový stav"
+                }
+            },
+            "defaultFlag": {
+                "placeholder": "Použít jako výchozí stav",
+                "hint": "Nastavit tento stav jako výchozí pro nové servisní požadavky. Předchozí výchozí stav bude nahrazen."
+            },
+            "emergencyFlag": {
+                "placeholder": "Použít jako nouzový stav",
+                "hint": "Nastavit tento stav jako výchozí pro nouzové servisní požadavky. Předchozí nouzový stav bude nahrazen."
+            }
+        }
+    },
+
+    "action": {
+        "delete": {
+            "confirmTitle": "Opravdu chcete smazat stav servisního požadavku {{name}}?",
+            "confirmDescription": "Stav servisního požadavku bude označen jako smazaný. Všechny související objekty zůstanou, ale stav bude zobrazen jako smazaný.",
+            "success": "Stav servisního požadavku {{name}} byl úspěšně smazán",
+            "error": "Nepodařilo se smazat stav servisního požadavku {{name}}"
+        }
+    },
+
+    "statusGroup": {
+        "PENDING": "Čeká",
+        "IN_PROGRESS": "Probíhá",
+        "POSTPONED": "Odloženo",
+        "SUCCESSFUL": "Úspěšně dokončeno",
+        "CANCELED": "Zrušeno",
+        "UNDEFINED": "Nedefinováno"
+    }
+}

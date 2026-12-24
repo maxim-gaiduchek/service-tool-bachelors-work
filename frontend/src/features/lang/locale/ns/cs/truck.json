@@ -1,0 +1,292 @@
+{
+    "page": {
+        "root": {
+            "title": "Technika",
+            "header": {
+                "title": "Technika",
+                "addButton": "Přidat techniku"
+            }
+        },
+
+        "detail": {
+            "title": "Technika",
+            "notFound": "Technika nebyla nalezena",
+            "error": "Nepodařilo se načíst techniku",
+            "header": {
+                "title": "Technika",
+                "editButton": "Upravit techniku",
+                "copyButton": "Kopírovat techniku",
+                "createServiceRequestButton": "Vytvořit servisní požadavek",
+                "createEmergenceServiceRequestButton": "Vytvořit nouzový servisní požadavek",
+                "deleteButton": "Smazat techniku"
+            },
+            "general": {
+                "title": "Obecné informace",
+                "serialNumber": "Sériové číslo",
+                "model": "Model",
+                "yearOfProduction": "Rok výroby",
+                "description": "Popis"
+            },
+            "location": {
+                "title": "Informace o umístění",
+                "location": "Lokalita",
+                "region": "Region",
+                "company": "Společnost",
+                "contract": "Smlouva"
+            },
+            "truck": {
+                "title": "Detaily techniky",
+                "operatingHours": "Motohodiny",
+                "manufacturer": "Výrobce",
+                "equipmentType": "Typ zařízení"
+            },
+            "contract": {
+                "title": "Informace o smlouvě",
+                "contract": "Smlouva",
+                "company": "Společnost"
+            },
+            "attachment": {
+                "table": {
+                    "header": {
+                        "title": "Příslušenství",
+                        "action": {
+                            "add": {
+                                "button": "Přidat příslušenství",
+                                "success": "Příslušenství bylo úspěšně přidáno k technice {{serialNumber}}",
+                                "error": "Nepodařilo se přidat příslušenství k technice {{serialNumber}}"
+                            }
+                        }
+                    }
+                }
+            },
+            "history": {
+                "table": {
+                    "header": {
+                        "title": "Historie"
+                    },
+                    "field": {
+                        "serialNumber": {
+                            "title": "Sériové číslo"
+                        },
+                        "model": {
+                            "title": "Model"
+                        },
+                        "yearOfProduction": {
+                            "title": "Rok výroby"
+                        },
+                        "manufacturer": {
+                            "title": "Výrobce"
+                        },
+                        "equipmentType": {
+                            "title": "Typ zařízení"
+                        },
+                        "operatingHours": {
+                            "title": "Motohodiny"
+                        },
+                        "description": {
+                            "title": "Popis"
+                        },
+                        "attachments": {
+                            "title": "Příslušenství"
+                        },
+                        "components": {
+                            "title": "Příslušenství"
+                        },
+                        "location": {
+                            "title": "Lokalita",
+                            "description": "Lokalita"
+                        },
+                        "contract": {
+                            "title": "Smlouva",
+                            "description": "Smlouva"
+                        },
+                        "serviceRequest": {
+                            "title": "Servisní požadavek",
+                            "description": "Servisní požadavek"
+                        }
+                    }
+                }
+            }
+        }
+    },
+
+    "filter": {
+        "title": "Filtr",
+        "sections": {
+            "general": "Obecné informace",
+            "location": "Umístění techniky",
+            "truck": "Detaily techniky"
+        },
+        "fields": {
+            "serialNumber": {
+                "label": "Sériové číslo",
+                "placeholder": "Sériové číslo obsahuje"
+            },
+            "model": {
+                "label": "Model",
+                "placeholder": "Model obsahuje"
+            },
+            "yearOfProduction": {
+                "label": "Rok výroby",
+                "min": {
+                    "placeholder": "Od roku"
+                },
+                "max": {
+                    "placeholder": "Do roku"
+                }
+            },
+            "manufacturer": {
+                "label": "Výrobce",
+                "placeholder": "Vyberte výrobce"
+            },
+            "models": {
+                "label": "Modely",
+                "placeholder": "Vyberte modely"
+            },
+            "equipmentType": {
+                "label": "Typ zařízení",
+                "placeholder": "Vyberte typy zařízení"
+            },
+            "operatingHours": {
+                "label": "Motohodiny",
+                "min": {
+                    "placeholder": "Od motohodin"
+                },
+                "max": {
+                    "placeholder": "Do motohodin"
+                }
+            },
+            "location": {
+                "label": "Lokality",
+                "placeholder": "Vyberte lokality"
+            },
+            "companies": {
+                "label": "Společnosti",
+                "placeholder": "Vyberte společnosti"
+            },
+            "regions": {
+                "label": "Regiony",
+                "placeholder": "Vyberte regiony"
+            }
+        },
+        "actions": {
+            "search": "Vyhledat",
+            "reset": "Resetovat"
+        }
+    },
+
+    "table": {
+        "columns": {
+            "serialNumber": "Sériové číslo",
+            "model": "Model",
+            "yearOfProduction": "Rok výroby",
+            "manufacturer": "Výrobce",
+            "equipmentType": "Typ zařízení",
+            "operatingHours": "Motohodiny",
+            "description": "Popis",
+            "customFields": "Doplňující informace",
+            "location": "Lokalita",
+            "company": "Společnost",
+            "region": "Region",
+            "contract": "Smlouva"
+        }
+    },
+
+    "modal": {
+        "create": {
+            "title": "Vytvořit techniku",
+            "copyTitle": "Kopírovat techniku",
+            "success": "Technika {{serialNumber}} byla úspěšně vytvořena",
+            "error": "Nepodařilo se vytvořit techniku"
+        },
+        "update": {
+            "title": "Upravit techniku",
+            "success": "Technika {{serialNumber}} byla úspěšně aktualizována",
+            "error": "Nepodařilo se aktualizovat techniku"
+        },
+        "select": {
+            "title": "Vybrat techniku",
+            "selectedTableTitle": "Vybraná technika",
+            "searchTableTitle": "Vyhledat techniku"
+        },
+        "form": {
+            "sections": {
+                "general": "Obecné informace",
+                "location": "Umístění & Smlouva",
+                "truck": "Detaily techniky"
+            },
+            "fields": {
+                "serialNumber": {
+                    "label": "Sériové číslo",
+                    "placeholder": "Zadejte sériové číslo",
+                    "validation": {
+                        "required": "Sériové číslo je povinné",
+                        "max": "Sériové číslo nesmí překročit {{max}} znaků"
+                    }
+                },
+                "model": {
+                    "label": "Model",
+                    "placeholder": "Vyberte model",
+                    "validation": {
+                        "required": "Model je povinný"
+                    }
+                },
+                "yearOfProduction": {
+                    "label": "Rok výroby",
+                    "placeholder": "Zadejte rok výroby",
+                    "validation": {
+                        "required": "Rok výroby je povinný"
+                    }
+                },
+                "manufacturer": {
+                    "label": "Výrobce",
+                    "placeholder": "Vyberte výrobce",
+                    "validation": {
+                        "required": "Výrobce je povinný"
+                    }
+                },
+                "equipmentType": {
+                    "label": "Typ zařízení",
+                    "placeholder": "Vyberte typ zařízení",
+                    "validation": {
+                        "required": "Typ zařízení je povinný"
+                    }
+                },
+                "operatingHours": {
+                    "label": "Motohodiny",
+                    "placeholder": "Zadejte motohodiny",
+                    "validation": {
+                        "required": "Motohodiny jsou povinné"
+                    }
+                },
+                "description": {
+                    "label": "Popis",
+                    "placeholder": "Zadejte popis",
+                    "validation": {
+                        "max": "Popis nesmí překročit {{max}} znaků"
+                    }
+                },
+                "location": {
+                    "label": "Lokalita",
+                    "placeholder": "Vyberte lokalitu",
+                    "validation": {
+                        "required": "Lokalita je povinná"
+                    }
+                },
+                "contract": {
+                    "label": "Smlouva",
+                    "placeholder": "Vyberte smlouvu"
+                }
+            }
+        }
+    },
+
+    "action": {
+        "delete": {
+            "confirmTitle": "Opravdu chcete smazat techniku {{serialNumber}}?",
+            "confirmDescription": "Technika bude označena jako smazaná. Všechny související objekty zůstanou, ale technika bude zobrazena jako smazaná.",
+            "success": "Technika {{serialNumber}} byla úspěšně smazána",
+            "error": "Nepodařilo se smazat techniku {{serialNumber}}"
+        }
+    }
+}

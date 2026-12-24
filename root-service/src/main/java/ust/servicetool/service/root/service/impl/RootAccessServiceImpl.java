@@ -4,10 +4,13 @@ import ust.servicetool.common.security.domain.Role;
 import ust.servicetool.common.security.service.AccessService;
 import ust.servicetool.common.security.service.SecurityProvider;
 import ust.servicetool.service.root.domain.company.service.CompanyService;
+import ust.servicetool.service.root.domain.contract.service.ContractService;
 import ust.servicetool.service.root.domain.location.Location;
 import ust.servicetool.service.root.domain.location.Region;
 import ust.servicetool.service.root.domain.location.service.LocationService;
 import ust.servicetool.service.root.domain.location.service.RegionService;
+import ust.servicetool.service.root.domain.request.service.ServiceRequestService;
+import ust.servicetool.service.root.domain.unit.service.UnitDocumentService;
 import ust.servicetool.service.root.domain.unit.service.UnitService;
 import ust.servicetool.service.root.domain.user.ContactPerson;
 import ust.servicetool.service.root.domain.user.User;
@@ -16,10 +19,13 @@ import ust.servicetool.service.root.domain.user.service.UserService;
 import ust.servicetool.service.root.service.RootAccessService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.security.Principal;
+import java.util.Collection;
 import java.util.Objects;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 @Service("accessService")
 @RequiredArgsConstructor
@@ -32,6 +38,9 @@ public class RootAccessServiceImpl implements RootAccessService {
     private final LocationService locationService;
     private final SecurityProvider securityProvider;
     private final UnitService unitService;
+    private final UnitDocumentService unitDocumentService;
+    private final ContractService contractService;
+    private final ServiceRequestService serviceRequestService;
 
     @Override
     public boolean isAuthenticatedUserId(Long userId) {
@@ -80,20 +89,26 @@ public class RootAccessServiceImpl implements RootAccessService {
 
     @Override
     public boolean hasAccessToCompany(Long companyId) {
-        if (isWorker()) {
+        if (hasUnrestrictedAccess()) {
             return true;
         }
         var company = companyService.getByIdOrThrow(companyId);
         var user = fetchUser();
-        if (!(user instanceof ContactPerson contactPerson)) {
-            return false;
+        if (user instanceof Worker worker) {
+            var regionIds = worker.getRegions().stream()
+                    .map(Region::getId)
+                    .collect(Collectors.toSet());
+            return locationService.existsByCompanyIdAndRegionIds(company.getId(), regionIds);
         }
-        return Objects.equals(company.getId(), contactPerson.getCompany().getId());
+        if (user instanceof ContactPerson contactPerson) {
+            return Objects.equals(company.getId(), contactPerson.getCompany().getId());
+        }
+        return false;
     }
 
     @Override
     public boolean hasAccessToRegion(Long regionId) {
-        if (isAdmin()) {
+        if (hasUnrestrictedAccess()) {
             return true;
         }
         var region = regionService.getByIdOrThrow(regionId);
@@ -103,7 +118,7 @@ public class RootAccessServiceImpl implements RootAccessService {
 
     @Override
     public boolean hasAccessToLocation(Long locationId) {
-        if (isAdmin()) {
+        if (hasUnrestrictedAccess()) {
             return true;
         }
         var location = locationService.getByIdOrThrow(locationId);
@@ -113,12 +128,79 @@ public class RootAccessServiceImpl implements RootAccessService {
 
     @Override
     public boolean hasAccessToUnit(Long unitId) {
-        if (isAdmin()) {
+        if (hasUnrestrictedAccess()) {
             return true;
         }
         var unit = unitService.getByIdOrThrow(unitId);
         var user = fetchUser();
         return hasAccessToLocation(unit.getLocation(), user);
+    }
+
+    @Override
+    public boolean hasAccessToUnits(Collection<Long> unitIds) {
+        if (hasUnrestrictedAccess()) {
+            return true;
+        }
+        var units = unitService.getAllByIdsOrThrow(unitIds);
+        var user = fetchUser();
+        return units.stream()
+                .allMatch(unit -> hasAccessToLocation(unit.getLocation(), user));
+    }
+
+    @Override
+    public boolean hasAccessToUnitDocument(Long unitDocumentId) {
+        if (hasUnrestrictedAccess()) {
+            return true;
+        }
+        var unit = unitDocumentService.getByIdOrThrow(unitDocumentId).getUnit();
+        return hasAccessToLocation(unit.getLocation(), fetchUser());
+    }
+
+    @Override
+    public boolean hasAccessToContract(Long contractId) {
+        if (hasUnrestrictedAccess()) {
+            return true;
+        }
+        var companyId = contractService.getByIdOrThrow(contractId).getCompany().getId();
+        var user = fetchUser();
+        if (user instanceof Worker worker) {
+            var regionIds = worker.getRegions().stream()
+                    .map(Region::getId)
+                    .collect(Collectors.toSet());
+            return locationService.existsByCompanyIdAndRegionIds(companyId, regionIds);
+        }
+        if (user instanceof ContactPerson contactPerson) {
+            return contactPerson.getLocations().stream()
+                    .anyMatch(location -> Objects.equals(location.getCompany().getId(), companyId));
+        }
+        return false;
+    }
+
+    @Override
+    public boolean hasAccessToServiceRequest(Long serviceRequestId) {
+        if (hasUnrestrictedAccess()) {
+            return true;
+        }
+        var serviceRequest = serviceRequestService.getByIdOrThrow(serviceRequestId);
+        var user = fetchUser();
+        return serviceRequest.getUnits().stream()
+                .anyMatch(unit -> hasAccessToLocation(unit.getLocation(), user));
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public boolean hasAccessToServiceRequest(Long serviceRequestId, Long userId, Set<Role> roles) {
+        if (hasAnyRole(roles, Role.ROLE_ADMIN, Role.ROLE_SERVICE_MANAGER)) {
+            return true;
+        }
+        var serviceRequest = serviceRequestService.getByIdOrThrow(serviceRequestId);
+        var user = userService.getByIdOrThrow(userId);
+        return serviceRequest.getUnits().stream()
+                .anyMatch(unit -> isLocationInUserScope(unit.getLocation(), user));
+    }
+
+    private boolean hasUnrestrictedAccess() {
+        return hasAnyRole(Role.ROLE_ADMIN, Role.ROLE_SERVICE_MANAGER);
     }
 
     private boolean hasAccessToRegion(Region region, User user) {
@@ -138,9 +220,10 @@ public class RootAccessServiceImpl implements RootAccessService {
     }
 
     private boolean hasAccessToLocation(Location location, User user) {
-        if (isAdmin()) {
-            return true;
-        }
+        return isAdmin() || isLocationInUserScope(location, user);
+    }
+
+    private boolean isLocationInUserScope(Location location, User user) {
         if (user instanceof Worker worker) {
             return worker.getRegions().stream()
                     .anyMatch(workerRegion -> Objects.equals(workerRegion.getId(), location.getRegion().getId()));

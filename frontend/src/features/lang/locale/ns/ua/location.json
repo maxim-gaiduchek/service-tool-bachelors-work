@@ -1,0 +1,168 @@
+{
+    "page": {
+        "root": {
+            "title": "Локації",
+            "header": {
+                "title": "Локації",
+                "addButton": "Додати локацію"
+            }
+        },
+        "detail": {
+            "history": {
+                "table": {
+                    "header": {
+                        "title": "Історія"
+                    },
+                    "field": {
+                        "name": {
+                            "title": "Назва"
+                        },
+                        "description": {
+                            "title": "Опис"
+                        },
+                        "address": {
+                            "title": "Адреса"
+                        },
+                        "deleted": {
+                            "title": "Статус"
+                        },
+                        "region": {
+                            "title": "Регіон"
+                        },
+                        "company": {
+                            "title": "Компанія"
+                        }
+                    }
+                }
+            },
+            "title": "Локації",
+            "notFound": "Локацію не знайдено",
+            "error": "Не вдалося завантажити локацію",
+            "header": {
+                "title": "Локації",
+                "editButton": "Редагувати локацію",
+                "deleteButton": "Видалити локацію"
+            },
+            "general": {
+                "title": "Загальна інформація",
+                "name": "Назва",
+                "region": "Регіон",
+                "company": "Компанія",
+                "address": "Адреса",
+                "description": "Опис",
+                "status": "Статус"
+            },
+            "contactPerson": {
+                "table": {
+                    "header": {
+                        "title": "Контактні особи локації",
+                        "addButton": "Додати контактну особу"
+                    }
+                }
+            }
+        }
+    },
+
+    "table": {
+        "columns": {
+            "name": "Назва",
+            "region": "Регіон",
+            "address": "Адреса",
+            "company": "Компанія",
+            "description": "Опис"
+        }
+    },
+
+    "filter": {
+        "title": "Фільтр",
+        "fields": {
+            "name": {
+                "label": "Назва",
+                "placeholder": "Назва локації містить"
+            },
+            "address": {
+                "label": "Адреса",
+                "placeholder": "Адреса локації містить"
+            },
+            "regions": {
+                "label": "Регіони",
+                "placeholder": "Оберіть регіони"
+            },
+            "companies": {
+                "label": "Компанії",
+                "placeholder": "Оберіть компанії"
+            }
+        },
+        "actions": {
+            "search": "Пошук",
+            "reset": "Скинути"
+        }
+    },
+
+    "modal": {
+        "create": {
+            "title": "Створити локацію",
+            "success": "Локацію {{name}} успішно створено",
+            "error": "Не вдалося створити локацію"
+        },
+        "update": {
+            "title": "Редагувати локацію",
+            "success": "Локацію {{name}} успішно оновлено",
+            "error": "Не вдалося оновити локацію"
+        },
+        "select": {
+            "title": "Обрати локації",
+            "selectedTableTitle": "Обрані локації",
+            "searchTableTitle": "Пошук локацій"
+        },
+        "form": {
+            "fields": {
+                "name": {
+                    "label": "Назва",
+                    "placeholder": "Введіть назву локації",
+                    "validation": {
+                        "required": "Назва обов’язкова",
+                        "max": "Назва не може перевищувати {{max}} символів"
+                    }
+                },
+                "address": {
+                    "label": "Адреса",
+                    "placeholder": "Введіть адресу локації",
+                    "validation": {
+                        "max": "Адреса не може перевищувати {{max}} символів"
+                    }
+                },
+                "region": {
+                    "label": "Регіон",
+                    "placeholder": "Оберіть регіон",
+                    "validation": {
+                        "required": "Регіон обов’язковий"
+                    }
+                },
+                "company": {
+                    "label": "Компанія",
+                    "placeholder": "Оберіть компанію",
+                    "validation": {
+                        "required": "Компанія обов’язкова"
+                    }
+                },
+                "description": {
+                    "label": "Опис",
+                    "placeholder": "Введіть опис локації",
+                    "validation": {
+                        "max": "Опис не може перевищувати {{max}} символів"
+                    }
+                }
+            }
+        }
+    },
+
+    "action": {
+        "delete": {
+            "confirmTitle": "Ви дійсно хочете видалити локацію {{name}}?",
+            "confirmDescription": "Локацію буде позначено як видалену. Усі об’єкти, пов’язані з цією локацією, залишаться, але локація відображатиметься як видалена.",
+            "success": "Локацію {{name}} успішно видалено",
+            "error": "Не вдалося видалити локацію {{name}}"
+        }
+    }
+}

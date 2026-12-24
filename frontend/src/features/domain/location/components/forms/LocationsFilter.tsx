@@ -13,7 +13,7 @@ interface LocationsFilterProps {
 export const LocationsFilter: React.FC<LocationsFilterProps> = ({
     filteringConfig,
 }) => {
-    const ns = 'location.filter';
+    const ns = 'location:filter';
     const formItemsProps = useLocationFilterFormItems({ ns });
     return (
         <EntityFilter

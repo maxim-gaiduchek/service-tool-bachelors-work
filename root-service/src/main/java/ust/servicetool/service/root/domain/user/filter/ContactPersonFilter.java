@@ -1,14 +1,16 @@
 package ust.servicetool.service.root.domain.user.filter;
 
-import ust.servicetool.service.root.domain.user.ContactPerson;
-import ust.servicetool.common.services.domain.BaseEntity;
-import ust.servicetool.common.services.utils.specification.SpecificationBuilder;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.experimental.SuperBuilder;
 import org.springframework.data.jpa.domain.Specification;
+import ust.servicetool.common.services.domain.BaseEntity;
+import ust.servicetool.common.services.utils.specification.SpecificationBuilder;
+import ust.servicetool.service.root.domain.company.Company;
+import ust.servicetool.service.root.domain.location.Location;
+import ust.servicetool.service.root.domain.user.ContactPerson;
 
 import java.util.List;
 
@@ -23,8 +25,9 @@ public class ContactPersonFilter extends UserFilter<ContactPerson> {
     private List<Long> locationIds;
 
     {
-        sortVariants.put("company", List.of("company.name"));
-        sortVariants.put("location", List.of("locations.name"));
+        sortSpecification
+                .on("company", ContactPerson.Fields.company, Company.Fields.name)
+                .on("location", ContactPerson.Fields.locations, Location.Fields.name);
     }
 
     @Override

@@ -43,7 +43,8 @@ public class ChatProducerImpl implements ChatProducer {
     @Override
     @Transactional
     public void sendUpdate(Chat chat) {
-        chat.getMembers().forEach(chatMember -> sendUpdate(chat, chatMember.getUserId()));
+        chatDtoAssembler.toDtosByMembers(chat)
+                .forEach((userId, chatDto) -> sendMessageToUser(chatDto, userId));
     }
 
     @Override

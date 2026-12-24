@@ -1,27 +1,35 @@
 import {
     EllipsisOutlined,
+    LoadingOutlined,
     LogoutOutlined,
     SettingOutlined,
-    UserOutlined,
     UserSwitchOutlined,
 } from '@ant-design/icons';
 import { useQueryClient } from '@tanstack/react-query';
 import { Card, Dropdown, type MenuProps, Tooltip } from 'antd';
+import { getRoleDependentQueryKeys } from 'app/queries';
 import { PATHS } from 'app/router/paths';
-import { useAuthentication, useUser } from 'features/auth';
-import {
-    buildUserName,
-    Role,
-    rolesComparator,
-    UserAvatar,
-    useUserUpdateCurrentRoleMutation,
-    WORKER_ROLES,
-} from 'features/domain/user';
-import { useLanguageConfig } from 'features/lang';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 
-import { LinkIcon, TextWithIcon } from 'components/text';
+import { LinkIcon } from 'components/text';
+
+import { invalidateQueryKeys } from 'features/api';
+import { useAuthentication, useUser } from 'features/auth';
+import { ignoreRequestError } from 'features/errors';
+import { useLanguageConfig } from 'features/lang';
+
+import {
+    buildUserName,
+    buildUserProfilePath,
+    Role,
+    RoleBadge,
+    rolesComparator,
+    UserAvatar,
+    useUserUpdateCurrentRoleMutation,
+} from 'features/domain/user';
+
+import styles from './MainLayoutSiderUserProfileCard.module.scss';
 
 export const MainLayoutSiderUserProfileCard = () => {
     const { user } = useUser();
@@ -31,9 +39,10 @@ export const MainLayoutSiderUserProfileCard = () => {
 
     const queryClient = useQueryClient();
 
-    const { t } = useTranslation();
+    const { t } = useTranslation('layout', {
+        keyPrefix: 'mainLayout.navigationSider.userProfileCard',
+    });
     const { lang } = useLanguageConfig();
-    const ns = 'mainLayout.navigationSider.userProfileCard';
 
     if (!user) {
         return null;
@@ -43,11 +52,15 @@ export const MainLayoutSiderUserProfileCard = () => {
         await logout();
     };
 
-    const onUserRoleChange = async (role: Role) => {
-        await userRoleChangeMutation
+    const onUserRoleChange = (role: Role) =>
+        userRoleChangeMutation
             .mutateAsync({ userId: user.id, role })
-            .then(() => queryClient.clear());
-    };
+            .then(() =>
+                invalidateQueryKeys(queryClient, getRoleDependentQueryKeys()),
+            )
+            .catch(ignoreRequestError);
+
+    const isRoleChanging = userRoleChangeMutation.isPending;
 
     const userRolesExcludeCurrent = user.roles
         .filter((role) => role !== user.currentRole)
@@ -59,14 +72,11 @@ export const MainLayoutSiderUserProfileCard = () => {
                   {
                       key: '0',
                       icon: <UserSwitchOutlined />,
-                      label: t(`${ns}.actions.changeRole`),
+                      label: t('actions.changeRole'),
+                      disabled: isRoleChanging,
                       children: userRolesExcludeCurrent?.map((role, index) => ({
                           key: `0-${index}`,
-                          label: (
-                              <TextWithIcon icon={<UserOutlined />}>
-                                  {t(`role.${role}`)}
-                              </TextWithIcon>
-                          ),
+                          label: <RoleBadge role={role} />,
                           onClick: () => onUserRoleChange(role),
                       })),
                   },
@@ -75,7 +85,7 @@ export const MainLayoutSiderUserProfileCard = () => {
         {
             key: '1',
             icon: <LogoutOutlined />,
-            label: t(`${ns}.actions.logout`),
+            label: t('actions.logout'),
             onClick: onLogoutClick,
         },
     ];
@@ -91,19 +101,11 @@ export const MainLayoutSiderUserProfileCard = () => {
             menu={{ items: userCardMenuActions }}
             trigger={['click']}
         >
-            <EllipsisOutlined />
+            {isRoleChanging ? <LoadingOutlined /> : <EllipsisOutlined />}
         </Dropdown>,
     ];
 
-    let userLinkTo;
-
-    if (WORKER_ROLES.includes(user.currentRole)) {
-        userLinkTo = PATHS.SERVICE.WORKERS.DETAIL(user.id);
-    } else if (user.currentRole === 'ROLE_SERVICE_COORDINATOR') {
-        userLinkTo = PATHS.COMPANIES.CONTACT_PEOPLE.DETAIL(user.id);
-    } else {
-        userLinkTo = PATHS.USERS.DETAIL(user.id);
-    }
+    const userLinkTo = buildUserProfilePath(user.id, [user.currentRole]);
 
     return (
         <Card actions={userCardActions}>
@@ -114,27 +116,14 @@ export const MainLayoutSiderUserProfileCard = () => {
                     </Link>
                 }
                 title={
-                    <Tooltip title={t(`${ns}.tooltip`)}>
-                        <Link
-                            to={userLinkTo}
-                            style={{
-                                display: 'block',
-                                width: '100%',
-                                overflow: 'hidden',
-                                whiteSpace: 'nowrap',
-                                textOverflow: 'ellipsis',
-                                color: 'inherit',
-                                textDecoration: 'none',
-                            }}
-                        >
+                    <Tooltip title={t('tooltip')}>
+                        <Link to={userLinkTo} className={styles.userName}>
                             {buildUserName(user, lang, false)}
                         </Link>
                     </Tooltip>
                 }
                 description={
-                    user?.currentRole
-                        ? t(`role.${user.currentRole}`)
-                        : undefined
+                    user.currentRole && <RoleBadge role={user.currentRole} />
                 }
             />
         </Card>

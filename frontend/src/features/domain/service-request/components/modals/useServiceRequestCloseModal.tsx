@@ -1,13 +1,14 @@
 import { App } from 'antd';
+import { useTranslation } from 'react-i18next';
+
+import { FormProps, useFormModal } from 'components/forms';
+
 import {
     CloseServiceRequestDto,
     ServiceRequestDto,
     useServiceRequestCloseFormItems,
     useServiceRequestCloseMutation,
 } from 'features/domain/service-request';
-import { useTranslation } from 'react-i18next';
-
-import { FormProps, useFormModal } from 'components/forms';
 
 interface UseServiceRequestCloseModalProps {
     serviceRequest: ServiceRequestDto;
@@ -18,31 +19,28 @@ export const useServiceRequestCloseModal = ({
 }: UseServiceRequestCloseModalProps) => {
     const { notification } = App.useApp();
 
-    const { t } = useTranslation();
-    const ns = 'serviceRequest.modal.close';
+    const { t } = useTranslation('serviceRequest', {
+        keyPrefix: 'modal.close',
+    });
 
     const { mutateAsync: closeServiceRequest, isPending: loading } =
-        useServiceRequestCloseMutation();
+        useServiceRequestCloseMutation({
+            errorTitle: () =>
+                t('error', {
+                    id: serviceRequest.id,
+                }),
+        });
 
     const onRequestClose = async (dto: CloseServiceRequestDto) => {
-        try {
-            await closeServiceRequest({
+        await closeServiceRequest({
+            id: serviceRequest.id,
+            entity: dto,
+        });
+        notification.success({
+            description: t('success', {
                 id: serviceRequest.id,
-                entity: dto,
-            });
-            notification.success({
-                description: t(`${ns}.success`, {
-                    id: serviceRequest.id,
-                }),
-            });
-        } catch (e) {
-            notification.error({
-                description: t(`${ns}.error`, {
-                    id: serviceRequest.id,
-                }),
-            });
-            throw e;
-        }
+            }),
+        });
     };
 
     const formItems: FormProps<CloseServiceRequestDto>['formItemsProps'] =
@@ -50,7 +48,7 @@ export const useServiceRequestCloseModal = ({
 
     return useFormModal<CloseServiceRequestDto>({
         modalProps: {
-            title: t(`${ns}.title`),
+            title: t('title'),
             confirmLoading: loading,
         },
         formProps: {

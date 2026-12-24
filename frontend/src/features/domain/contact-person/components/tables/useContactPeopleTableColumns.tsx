@@ -1,21 +1,26 @@
+import { useTableColumns, UseTableColumnsParams } from 'components/tables';
+
 import { CompanyLink } from 'features/domain/company';
 import {
     ContactPersonDto,
     ContactPersonTableColumnsActionButtons,
 } from 'features/domain/contact-person';
 import { LocationsLinksCol } from 'features/domain/location';
-import { UserBadge } from 'features/domain/user';
+import { USER_MANAGEMENT_ROLES, UserBadge } from 'features/domain/user';
 
-import { useTableColumns, UseTableColumnsParams } from 'components/tables';
+interface UseContactPeopleTableColumnsParams extends Pick<
+    UseTableColumnsParams<ContactPersonDto>,
+    'sortBy' | 'sortDirection' | 'excludeSorter'
+> {
+    showActions?: boolean;
+}
 
-export const useContactPeopleTableColumns = (
-    params: Pick<
-        UseTableColumnsParams<ContactPersonDto>,
-        'sortBy' | 'sortDirection' | 'excludeSorter'
-    >,
-) =>
+export const useContactPeopleTableColumns = ({
+    showActions = true,
+    ...params
+}: UseContactPeopleTableColumnsParams) =>
     useTableColumns<ContactPersonDto>({
-        ns: 'contactPerson.table',
+        ns: 'contactPerson:table',
         columns: [
             {
                 key: 'fullName',
@@ -50,17 +55,22 @@ export const useContactPeopleTableColumns = (
                 ),
                 sortKey: 'location',
             },
-            {
-                key: 'actions',
-                title: false,
-                align: 'center',
-                fixed: 'end',
-                render: (contactPerson) => (
-                    <ContactPersonTableColumnsActionButtons
-                        contactPerson={contactPerson}
-                    />
-                ),
-            },
+            ...(showActions
+                ? [
+                      {
+                          key: 'actions',
+                          roles: USER_MANAGEMENT_ROLES,
+                          title: false as const,
+                          align: 'center' as const,
+                          fixed: 'end' as const,
+                          render: (contactPerson: ContactPersonDto) => (
+                              <ContactPersonTableColumnsActionButtons
+                                  contactPerson={contactPerson}
+                              />
+                          ),
+                      },
+                  ]
+                : []),
         ],
         ...params,
     });

@@ -1,34 +1,47 @@
-import { Select, SelectProps, Space } from 'antd';
+import React from 'react';
+
+import { Select, SelectProps } from 'antd';
+
 import {
     APP_LANGS,
     Lang,
-    LANG_LABEL,
-    langToCountry,
+    LangBadge,
+    LangFlag,
     useLanguageConfig,
 } from 'features/lang';
-import ReactCountryFlag from 'react-country-flag';
 
-export const LanguageSelector = () => {
+interface LanguageSelectorProps {
+    showFullLabel?: boolean;
+}
+
+export const LanguageSelector: React.FC<LanguageSelectorProps> = ({
+    showFullLabel = true,
+}) => {
     const { lang, setLanguage } = useLanguageConfig();
+
     const options: SelectProps['options'] = APP_LANGS.map((l) => ({
         value: l,
-        label: (
-            <Space align="center">
-                <ReactCountryFlag
-                    countryCode={langToCountry[l]}
-                    svg
-                    style={{ width: '1.2em', height: '1.2em' }}
-                />
-                {LANG_LABEL[l]}
-            </Space>
-        ),
     }));
+
+    const labelRender: SelectProps['labelRender'] = ({ value }) =>
+        showFullLabel ? (
+            <LangBadge lang={value as Lang} native />
+        ) : (
+            <LangFlag lang={value as Lang} />
+        );
+
+    const optionRender: SelectProps['optionRender'] = ({ value }) => (
+        <LangBadge lang={value as Lang} native />
+    );
+
     return (
         <Select<Lang>
             value={lang}
             onChange={setLanguage}
-            style={{ width: 160 }}
             options={options}
+            labelRender={labelRender}
+            optionRender={optionRender}
+            popupMatchSelectWidth={false}
         />
     );
 };

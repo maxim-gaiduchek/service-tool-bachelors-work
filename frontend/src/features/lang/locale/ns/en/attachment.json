@@ -1,0 +1,260 @@
+{
+    "page": {
+        "root": {
+            "title": "Attachments",
+            "header": {
+                "title": "Attachments",
+                "addButton": "Add attachment"
+            }
+        },
+
+        "detail": {
+            "title": "Attachments",
+            "notFound": "Attachment not found",
+            "error": "Failed to load attachment",
+            "header": {
+                "title": "Attachments",
+                "editButton": "Edit attachment",
+                "copyButton": "Copy attachment",
+                "createServiceRequestButton": "Create service request",
+                "createEmergenceServiceRequestButton": "Create emergency service request",
+                "deleteButton": "Delete attachment"
+            },
+            "general": {
+                "title": "General information",
+                "serialNumber": "Serial number",
+                "model": "Model",
+                "yearOfProduction": "Year of production",
+                "description": "Description"
+            },
+            "location": {
+                "title": "Location information",
+                "location": "Location",
+                "region": "Region",
+                "company": "Company",
+                "contract": "Contract"
+            },
+            "attachment": {
+                "title": "Attachment details",
+                "manufacturer": "Manufacturer",
+                "equipmentType": "Equipment type"
+            },
+            "truck": {
+                "title": "Truck information",
+                "truck": "Truck"
+            },
+            "contract": {
+                "title": "Contract information",
+                "contract": "Contract",
+                "company": "Company"
+            },
+            "history": {
+                "table": {
+                    "header": {
+                        "title": "History"
+                    },
+                    "field": {
+                        "serialNumber": {
+                            "title": "Serial number"
+                        },
+                        "model": {
+                            "title": "Model"
+                        },
+                        "yearOfProduction": {
+                            "title": "Year of production"
+                        },
+                        "manufacturer": {
+                            "title": "Manufacturer"
+                        },
+                        "equipmentType": {
+                            "title": "Equipment type"
+                        },
+                        "description": {
+                            "title": "Description"
+                        },
+                        "truck": {
+                            "title": "Truck",
+                            "description": "Truck"
+                        },
+                        "location": {
+                            "title": "Location",
+                            "description": "Location"
+                        },
+                        "contract": {
+                            "title": "Contract",
+                            "description": "Contract"
+                        },
+                        "serviceRequest": {
+                            "title": "Service request",
+                            "description": "Service request"
+                        }
+                    }
+                }
+            }
+        }
+    },
+
+    "filter": {
+        "title": "Filter",
+        "sections": {
+            "general": "General information",
+            "location": "Attachment location",
+            "attachment": "Attachment details"
+        },
+        "fields": {
+            "serialNumber": {
+                "label": "Serial number",
+                "placeholder": "Serial number contains"
+            },
+            "model": {
+                "label": "Model",
+                "placeholder": "Model contains"
+            },
+            "yearOfProduction": {
+                "label": "Year of production",
+                "min": {
+                    "placeholder": "From year"
+                },
+                "max": {
+                    "placeholder": "To year"
+                }
+            },
+            "manufacturer": {
+                "label": "Manufacturer",
+                "placeholder": "Select manufacturers"
+            },
+            "models": {
+                "label": "Models",
+                "placeholder": "Select models"
+            },
+            "equipmentType": {
+                "label": "Equipment type",
+                "placeholder": "Select equipment types"
+            },
+            "location": {
+                "label": "Locations",
+                "placeholder": "Select locations"
+            },
+            "companies": {
+                "label": "Companies",
+                "placeholder": "Select companies"
+            },
+            "regions": {
+                "label": "Regions",
+                "placeholder": "Select regions"
+            }
+        },
+        "actions": {
+            "search": "Search",
+            "reset": "Reset"
+        }
+    },
+
+    "table": {
+        "columns": {
+            "serialNumber": "Serial number",
+            "model": "Model",
+            "truck": "Truck",
+            "yearOfProduction": "Year of production",
+            "manufacturer": "Manufacturer",
+            "equipmentType": "Equipment type",
+            "description": "Description",
+            "customFields": "Additional information",
+            "location": "Location",
+            "company": "Company",
+            "region": "Region",
+            "contract": "Contract"
+        }
+    },
+
+    "modal": {
+        "create": {
+            "title": "Create attachment",
+            "copyTitle": "Copy attachment",
+            "success": "Attachment {{serialNumber}} has been created successfully",
+            "error": "Failed to create attachment"
+        },
+        "update": {
+            "title": "Edit attachment",
+            "success": "Attachment {{serialNumber}} has been updated successfully",
+            "error": "Failed to update attachment"
+        },
+        "select": {
+            "title": "Select attachments",
+            "selectedTableTitle": "Selected attachments",
+            "searchTableTitle": "Search attachments"
+        },
+        "form": {
+            "sections": {
+                "general": "General information",
+                "location": "Location & Contract",
+                "attachment": "Attachment details"
+            },
+            "fields": {
+                "serialNumber": {
+                    "label": "Serial number",
+                    "placeholder": "Enter serial number",
+                    "validation": {
+                        "required": "Serial number is required",
+                        "max": "Serial number must be at most {{max}} characters long"
+                    }
+                },
+                "model": {
+                    "label": "Model",
+                    "placeholder": "Select model",
+                    "validation": {
+                        "required": "Model is required"
+                    }
+                },
+                "yearOfProduction": {
+                    "label": "Year of production",
+                    "placeholder": "Enter year of production",
+                    "validation": {
+                        "required": "Year of production is required"
+                    }
+                },
+                "manufacturer": {
+                    "label": "Manufacturer",
+                    "placeholder": "Select manufacturer",
+                    "validation": {
+                        "required": "Manufacturer is required"
+                    }
+                },
+                "equipmentType": {
+                    "label": "Equipment type",
+                    "placeholder": "Select equipment type",
+                    "validation": {
+                        "required": "Equipment type is required"
+                    }
+                },
+                "description": {
+                    "label": "Description",
+                    "placeholder": "Enter description",
+                    "validation": {
+                        "max": "Description must be at most {{max}} characters long"
+                    }
+                },
+                "location": {
+                    "label": "Location",
+                    "placeholder": "Select location",
+                    "validation": {
+                        "required": "Location is required"
+                    }
+                },
+                "contract": {
+                    "label": "Contract",
+                    "placeholder": "Select contract"
+                }
+            }
+        }
+    },
+
+    "action": {
+        "delete": {
+            "confirmTitle": "Do you really want to delete attachment {{serialNumber}}?",
+            "confirmDescription": "The attachment will be marked as deleted. All objects linked to this attachment will remain, but the attachment will be shown as deleted.",
+            "success": "Attachment {{serialNumber}} has been deleted successfully",
+            "error": "Failed to delete attachment {{serialNumber}}"
+        }
+    }
+}

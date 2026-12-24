@@ -16,6 +16,7 @@ public final class ContractTestData {
                                               LocalDate contractStartDate, LocalDate contractEndDate,
                                               Company company) {
         return Contract.builder()
+                .contractNumber("TEST-CONTRACT-" + index)
                 .ownershipType(ownershipType)
                 .contractStartDate(contractStartDate)
                 .contractEndDate(contractEndDate)

@@ -2,8 +2,14 @@ package ust.servicetool.service.root.domain.history;
 
 public enum HistoryEntityType {
 
-    FORKLIFT,
-    FORKLIFT_COMPONENT,
+    TRUCK,
+    ATTACHMENT,
     CONTRACT,
     SERVICE_REQUEST,
+    WORKER,
+    CONTACT_PERSON,
+    COMPANY,
+    LOCATION,
+    REGION,
+    UNIT_DOCUMENT,
 }

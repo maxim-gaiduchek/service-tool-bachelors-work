@@ -1,12 +1,14 @@
 import React from 'react';
 
 import { PATHS } from 'app/router';
+
+import { EntityBadge } from 'components/text';
+
 import { RegionDto } from 'features/domain/region';
 
-import { LinkText } from 'components/text';
-
 export interface RegionLinkProps {
-    region: RegionDto;
+    region: Pick<RegionDto, 'id' | 'name'> &
+        Partial<Pick<RegionDto, 'deleted'>>;
 }
 
 export const RegionLink: React.FC<RegionLinkProps> = ({
@@ -14,8 +16,8 @@ export const RegionLink: React.FC<RegionLinkProps> = ({
 }: RegionLinkProps) => {
     const { id, name, deleted } = region;
     return (
-        <LinkText to={PATHS.REGIONS.DETAIL(id)} deleted={deleted}>
+        <EntityBadge to={PATHS.REGIONS.DETAIL(id)} deleted={deleted}>
             {name}
-        </LinkText>
+        </EntityBadge>
     );
 };

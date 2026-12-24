@@ -1,14 +1,15 @@
 import React from 'react';
 
-import { ContractDto } from 'features/domain/contract';
-import {
-    ForkliftComponentsSortVariant,
-    ForkliftComponentsTable,
-    useForkliftComponentFiltering,
-} from 'features/domain/forklift-component';
+import { StretchedFlex } from 'components/containers';
+
 import { useSearch } from 'features/search';
 
-import { StretchedFlex } from 'components/containers';
+import {
+    AttachmentsSortVariant,
+    AttachmentsTable,
+    useAttachmentFiltering,
+} from 'features/domain/attachment';
+import { ContractDto } from 'features/domain/contract';
 
 import { ContractAttachmentsTableHeader } from './headers';
 
@@ -19,13 +20,13 @@ interface ContractAttachmentsTableProps {
 export const ContractAttachmentsTable: React.FC<
     ContractAttachmentsTableProps
 > = ({ contract }) => {
-    const filteringConfig = useForkliftComponentFiltering({
+    const filteringConfig = useAttachmentFiltering({
         params: {
             contractIds: [contract.id],
         },
     });
     const { paginationConfig, sortingConfig } =
-        useSearch<ForkliftComponentsSortVariant>({
+        useSearch<AttachmentsSortVariant>({
             initPageSize: 5,
             initFromSearchParams: false,
             updateSearchParams: false,
@@ -35,7 +36,7 @@ export const ContractAttachmentsTable: React.FC<
     return (
         <StretchedFlex vertical byWidth>
             <ContractAttachmentsTableHeader contract={contract} />
-            <ForkliftComponentsTable
+            <AttachmentsTable
                 filteringConfig={filteringConfig}
                 paginationConfig={paginationConfig}
                 sortingConfig={sortingConfig}

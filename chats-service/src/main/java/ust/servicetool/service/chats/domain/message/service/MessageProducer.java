@@ -6,6 +6,8 @@ import java.util.UUID;
 
 public interface MessageProducer {
 
+    void sendMessage(UUID messageId);
+
     void sendMessage(UUID messageId, UUID temporaryId);
 
     void sendMessage(Message message);

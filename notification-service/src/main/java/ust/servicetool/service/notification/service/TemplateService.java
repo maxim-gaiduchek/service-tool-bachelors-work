@@ -1,9 +1,10 @@
 package ust.servicetool.service.notification.service;
 
+import ust.servicetool.service.notification.domain.EmailContent;
 import ust.servicetool.service.notification.domain.EmailTemplate;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-import org.thymeleaf.TemplateEngine;
+import org.thymeleaf.ITemplateEngine;
 import org.thymeleaf.context.Context;
 
 import java.util.HashMap;
@@ -13,18 +14,19 @@ import java.util.Map;
 @RequiredArgsConstructor
 public class TemplateService {
 
-    private final TemplateEngine templateEngine;
+    private final ITemplateEngine templateEngine;
 
     public TemplateBuilder templateBuilder(EmailTemplate emailTemplate) {
-        return new TemplateBuilder(templateEngine, emailTemplate.getPath());
+        return new TemplateBuilder(templateEngine, emailTemplate);
     }
 
     @RequiredArgsConstructor
     public static class TemplateBuilder {
 
-        private final TemplateEngine templateEngine;
-        private final String path;
+        private final ITemplateEngine templateEngine;
+        private final EmailTemplate emailTemplate;
         private final Map<String, Object> variables = new HashMap<>();
+        private Object[] subjectArgs = new Object[0];
 
         public TemplateBuilder var(String name, Object value) {
             variables.put(name, value);
@@ -36,10 +38,18 @@ public class TemplateService {
             return this;
         }
 
-        public String build() {
+        public TemplateBuilder subjectArgs(Object... args) {
+            subjectArgs = args;
+            return this;
+        }
+
+        public EmailContent build() {
             var context = new Context();
             context.setVariables(variables);
-            return templateEngine.process(path, context);
+            var subject = emailTemplate.getSubject().formatted(subjectArgs);
+            var html = templateEngine.process(emailTemplate.getPath(), context);
+            var text = templateEngine.process(emailTemplate.getTextPath(), context);
+            return new EmailContent(subject, html, text);
         }
     }
 }

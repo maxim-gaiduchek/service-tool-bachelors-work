@@ -1,5 +1,5 @@
 import { EditOutlined } from '@ant-design/icons';
-import { UnitType, UnitTypeSelect } from 'features/domain/unit';
+import { Divider } from 'antd';
 import { useTranslation } from 'react-i18next';
 
 import { FormProps } from 'components/forms';
@@ -7,7 +7,8 @@ import {
     TranslationInputText,
     TranslationInputTextArea,
 } from 'components/inputs';
-import { Divider } from 'antd';
+
+import { UnitType, UnitTypeSelect } from 'features/domain/unit';
 
 interface UseEquipmentTypeFormItemsProps {
     ns: string;
@@ -43,6 +44,7 @@ export const useEquipmentTypeFormItems = <T,>({
                             },
                             {
                                 type: 'regularItem',
+                                key: 'divider',
                                 children: <Divider />,
                             },
                             {

@@ -4,5 +4,7 @@ export const contractKeysFactory = {
     all: () => ['contracts'] as const,
     contracts: (params: ContractsSearchParams | undefined) =>
         [...contractKeysFactory.all(), params] as const,
-    contract: (id: number | undefined) => ['contract', id] as const,
+    details: () => ['contract'] as const,
+    contract: (id: number | undefined) =>
+        [...contractKeysFactory.details(), id] as const,
 };

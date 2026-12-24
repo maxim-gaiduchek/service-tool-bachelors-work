@@ -1,9 +1,10 @@
-import React, { PropsWithChildren } from 'react';
+import React from 'react';
 
-import { Typography } from 'antd';
-import { TextProps } from 'antd/es/typography/Text';
-import { ServiceRequestDto } from 'features/domain/service-request';
 import { useTranslation } from 'react-i18next';
+
+import { EntityBadge, EntityBadgeProps } from 'components/text';
+
+import { ServiceRequestDto } from 'features/domain/service-request';
 
 interface ServiceRequestBadgePropsWithRequestDto {
     request: ServiceRequestDto;
@@ -18,8 +19,7 @@ type BaseServiceRequestBadgeProps =
     | ServiceRequestBadgePropsWithRequestId;
 
 type ServiceRequestBadgeProps = BaseServiceRequestBadgeProps &
-    PropsWithChildren &
-    TextProps & {
+    EntityBadgeProps & {
         withPrefix?: boolean;
     };
 
@@ -39,8 +39,8 @@ export const ServiceRequestBadge: React.FC<ServiceRequestBadgeProps> = ({
             id: requestId,
         });
     } else {
-        content = t('name');
+        content = t('name', { count: 1 });
     }
 
-    return <Typography.Text {...props}>{content}</Typography.Text>;
+    return <EntityBadge {...props}>{content}</EntityBadge>;
 };

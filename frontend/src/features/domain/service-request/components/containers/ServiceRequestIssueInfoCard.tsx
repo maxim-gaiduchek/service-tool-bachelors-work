@@ -5,11 +5,12 @@ import {
     ExclamationCircleOutlined,
     WarningOutlined,
 } from '@ant-design/icons';
-import { ServiceRequestDto } from 'features/domain/service-request';
-import { ServiceRequestTypeBadge } from 'features/domain/service-request-type';
 import { useTranslation } from 'react-i18next';
 
 import { InfoCard, InfoCardProps } from 'components/containers';
+
+import { ServiceRequestDto } from 'features/domain/service-request';
+import { ServiceRequestTypeBadge } from 'features/domain/service-request-type';
 
 interface ServiceRequestIssueInfoCardProps {
     serviceRequest: ServiceRequestDto;
@@ -18,27 +19,28 @@ interface ServiceRequestIssueInfoCardProps {
 export const ServiceRequestIssueInfoCard: React.FC<
     ServiceRequestIssueInfoCardProps
 > = ({ serviceRequest }) => {
-    const { t } = useTranslation();
-    const ns = 'serviceRequest.page.detail.issue';
+    const { t } = useTranslation('serviceRequest', {
+        keyPrefix: 'page.detail.issue',
+    });
 
     const items: InfoCardProps['listItems'] = [
         {
             icon: <AppstoreOutlined />,
-            title: `${t(`${ns}.requestType`)}:`,
+            title: `${t('requestType')}:`,
             value: (
                 <ServiceRequestTypeBadge type={serviceRequest.requestType} />
             ),
         },
         {
             icon: <ExclamationCircleOutlined />,
-            title: `${t(`${ns}.issueDescription`)}:`,
+            title: `${t('issueDescription')}:`,
             value: serviceRequest.issueDescription || '-',
         },
     ];
 
     return (
         <InfoCard
-            title={t(`${ns}.title`)}
+            title={t('title')}
             icon={<WarningOutlined />}
             listItems={items}
         />

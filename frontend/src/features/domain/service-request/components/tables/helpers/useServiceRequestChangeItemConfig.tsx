@@ -1,15 +1,18 @@
-import { isIdDto } from 'features/common';
 import React from 'react';
+
+import { isIdDto } from 'features/common';
+import dayjs from 'features/dates';
+
 import { HistoryTableProps } from 'features/domain/history';
 import { ServiceRequestDto } from 'features/domain/service-request/dto';
-import {
-    ServiceRequestTypeBadge,
-    useServiceRequestTypesQuery,
-} from 'features/domain/service-request-type';
 import {
     ServiceRequestStatusBadge,
     useServiceRequestStatusesQuery,
 } from 'features/domain/service-request-status';
+import {
+    ServiceRequestTypeBadge,
+    useServiceRequestTypesQuery,
+} from 'features/domain/service-request-type';
 
 export const useServiceRequestChangeItemConfig =
     (): HistoryTableProps<ServiceRequestDto>['changeItemConfigs'] => {
@@ -23,6 +26,24 @@ export const useServiceRequestChangeItemConfig =
         );
 
         return [
+            {
+                fieldName: 'preferredExecutionDate',
+                renderValue: (value) => {
+                    if (typeof value !== 'string' || !value) {
+                        return '-';
+                    }
+                    return dayjs(value, 'YYYY-MM-DD').format('L');
+                },
+            },
+            {
+                fieldName: 'preferredExecutionTime',
+                renderValue: (value) => {
+                    if (typeof value !== 'string' || !value) {
+                        return '-';
+                    }
+                    return dayjs(value, ['HH:mm:ss', 'HH:mm']).format('LT');
+                },
+            },
             {
                 fieldName: 'requestType',
                 renderValue: (value) => {

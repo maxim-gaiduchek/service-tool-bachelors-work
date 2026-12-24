@@ -5,12 +5,13 @@ import {
     TeamOutlined,
 } from '@ant-design/icons';
 import { Input } from 'antd';
-import { CompanySelect } from 'features/domain/company';
-import { ContactPeopleSearchParams } from 'features/domain/contact-person';
-import { LocationTableSelect } from 'features/domain/location';
 import { useTranslation } from 'react-i18next';
 
 import { FormProps } from 'components/forms';
+
+import { CompanySelect } from 'features/domain/company';
+import { ContactPeopleSearchParams } from 'features/domain/contact-person';
+import { LocationFilterTableSelect } from 'features/domain/location';
 
 interface UseContactPersonFilterFormItemsProps {
     ns: string;
@@ -78,7 +79,7 @@ export const useContactPersonFilterFormItems = ({
                                 name: 'locationIds',
                                 field: 'locations',
                                 children: (
-                                    <LocationTableSelect
+                                    <LocationFilterTableSelect
                                         multiple
                                         placeholder={t(
                                             `${ns}.fields.locations.placeholder`,

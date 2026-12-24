@@ -1,9 +1,11 @@
 import { useQuery, type UseQueryResult } from '@tanstack/react-query';
+
+import { CustomAxiosError } from 'features/errors';
+
 import {
     ServiceRequestTypeDto,
     ServiceRequestTypesSearchParams,
 } from 'features/domain/service-request-type/dto';
-import { CustomAxiosError } from 'features/errors';
 
 import { serviceRequestTypeApi } from './service-request-type.api';
 import { serviceRequestTypeKeysFactory } from './service-request-type.keys';
@@ -13,6 +15,7 @@ export const useServiceRequestTypeQuery = (
 ): UseQueryResult<ServiceRequestTypeDto, CustomAxiosError> =>
     useQuery({
         queryKey: serviceRequestTypeKeysFactory.requestType(id),
+        placeholderData: undefined,
         queryFn: () => serviceRequestTypeApi.get(id),
     });
 

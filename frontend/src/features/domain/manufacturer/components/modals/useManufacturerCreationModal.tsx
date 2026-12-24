@@ -1,10 +1,11 @@
 import { App } from 'antd';
+import { useTranslation } from 'react-i18next';
+
 import {
     CreateManufacturerDto,
     useManufacturerCreateMutation,
 } from 'features/domain/manufacturer';
 import { UnitType } from 'features/domain/unit';
-import { useTranslation } from 'react-i18next';
 
 import { useManufacturerFormModal } from './useManufacturerFormModal';
 
@@ -16,24 +17,16 @@ export const useManufacturerCreationModal = ({
     defaultUnitType,
 }: UseManufacturerCreationModalHook = {}) => {
     const { notification } = App.useApp();
-    const { mutateAsync: createManufacturer, isPending: loading } =
-        useManufacturerCreateMutation();
 
-    const { t } = useTranslation();
-    const ns = 'manufacturer.modal.create';
+    const { t } = useTranslation('manufacturer', { keyPrefix: 'modal.create' });
+    const { mutateAsync: createManufacturer, isPending: loading } =
+        useManufacturerCreateMutation({ errorTitle: () => t('error') });
 
     const onFinish = async (dto: CreateManufacturerDto) => {
-        try {
-            const resultDto = await createManufacturer(dto);
-            notification.success({
-                description: t(`${ns}.success`, { name: resultDto.name }),
-            });
-        } catch (e) {
-            notification.error({
-                description: t(`${ns}.error`),
-            });
-            throw e;
-        }
+        const resultDto = await createManufacturer(dto);
+        notification.success({
+            description: t('success', { name: resultDto.name }),
+        });
     };
 
     return useManufacturerFormModal<CreateManufacturerDto>({
@@ -41,7 +34,7 @@ export const useManufacturerCreationModal = ({
             unitType: defaultUnitType,
         },
         modalProps: {
-            title: t(`${ns}.title`),
+            title: t('title'),
             confirmLoading: loading,
         },
         formProps: {

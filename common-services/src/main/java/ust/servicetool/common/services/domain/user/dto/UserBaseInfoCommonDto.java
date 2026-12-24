@@ -23,4 +23,5 @@ public class UserBaseInfoCommonDto {
     private String lastName;
     private String middleName;
     private Map<String, String> avatars;
+    private Boolean deleted;
 }

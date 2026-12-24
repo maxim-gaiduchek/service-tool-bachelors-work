@@ -7,6 +7,8 @@ import ust.servicetool.service.root.domain.user.service.AuthorizedUserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.util.Optional;
+
 @Service
 @RequiredArgsConstructor
 public class AuthorizedUserServiceImpl implements AuthorizedUserService {
@@ -18,5 +20,11 @@ public class AuthorizedUserServiceImpl implements AuthorizedUserService {
     public User getAuthorizedUser() {
         var userId = securityProvider.fetchUserId();
         return userService.getByIdOrThrow(userId);
+    }
+
+    @Override
+    public Optional<User> findAuthorizedUser() {
+        return Optional.ofNullable(securityProvider.fetchUserAuth())
+                .map(userAuth -> userService.getByIdOrThrow(userAuth.getUserId()));
     }
 }

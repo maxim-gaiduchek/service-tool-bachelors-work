@@ -18,8 +18,7 @@ import java.util.stream.Collectors;
 @UtilityClass
 public class ImageUtils {
 
-    public <S extends Sizable> Map<S, BufferedImage> resizeImages(InputStream input, S[] sizes) throws IOException {
-        var originalImage = ImageIO.read(input);
+    public <S extends Sizable> Map<S, BufferedImage> resizeImages(BufferedImage originalImage, S[] sizes) {
         var result = Arrays.stream(sizes)
                 .filter(s -> !s.isSizable())
                 .collect(Collectors.toMap(Function.identity(), s -> originalImage));

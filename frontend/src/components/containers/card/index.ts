@@ -1,2 +1,2 @@
-export * from './InfoCard';
-export * from './InfoList';
+export * from './info-card';
+export * from './info-list';

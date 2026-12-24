@@ -1,16 +1,18 @@
 import React from 'react';
 
+import { useTranslation } from 'react-i18next';
+
+import { ScrollableFlex, StretchedFlex } from 'components/containers';
+import { DocumentTitle } from 'components/meta';
+
+import { useSearch } from 'features/search';
+
 import {
     LocationsFilter,
     LocationsSortVariant,
     LocationsTable,
     useLocationFiltering,
 } from 'features/domain/location';
-import { useSearch } from 'features/search';
-import { useTranslation } from 'react-i18next';
-
-import { ScrollableFlex, StretchedFlex } from 'components/containers';
-import { DocumentTitle } from 'components/meta';
 
 import { LocationsPageHeader } from './headers';
 
@@ -22,12 +24,11 @@ export const LocationsPage: React.FC = () => {
         },
     );
 
-    const { t } = useTranslation();
-    const ns = 'location.page.root';
+    const { t } = useTranslation('location', { keyPrefix: 'page.root' });
 
     return (
-        <StretchedFlex vertical byWidth gap="large" style={{ padding: 24 }}>
-            <DocumentTitle path={[t(`${ns}.title`)]} />
+        <StretchedFlex byWidth byHeight vertical>
+            <DocumentTitle path={[t('title')]} />
             <LocationsPageHeader />
             <ScrollableFlex
                 vertical

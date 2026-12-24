@@ -1,14 +1,5 @@
 import { TableProps } from 'antd';
-import { PATHS } from 'app/router';
-import dayjs from 'features/dates';
-import {
-    ServiceRequestDto,
-    ServiceRequestTableColumnsActionButtons,
-} from 'features/domain/service-request';
-import { ServiceRequestStatusBadge } from 'features/domain/service-request-status';
-import { ServiceRequestTypeBadge } from 'features/domain/service-request-type';
-import { UnitsLinksCol } from 'features/domain/unit';
-import { UserBadge } from 'features/domain/user';
+import { PATHS } from 'app/router/paths';
 import { useTranslation } from 'react-i18next';
 
 import {
@@ -16,10 +7,26 @@ import {
     useTableColumns,
     UseTableColumnsParams,
 } from 'components/tables';
-import { LinkText } from 'components/text';
+import { EntityBadge } from 'components/text';
+
+import dayjs from 'features/dates';
+
+import { CustomFieldsCol } from 'features/domain/custom-field';
+import {
+    ServiceRequestDto,
+    ServiceRequestsSortVariant,
+    ServiceRequestTableColumnsActionButtons,
+} from 'features/domain/service-request';
+import { ServiceRequestStatusBadge } from 'features/domain/service-request-status';
+import { ServiceRequestTypeBadge } from 'features/domain/service-request-type';
+import { UnitsLinksCol } from 'features/domain/unit';
+import {
+    SERVICE_REQUEST_PROCESSING_ROLES,
+    UserBadge,
+} from 'features/domain/user';
 
 interface UseServiceRequestsTableColumnsHook extends Pick<
-    UseTableColumnsParams<ServiceRequestDto>,
+    UseTableColumnsParams<ServiceRequestDto, ServiceRequestsSortVariant>,
     'sortBy' | 'sortDirection' | 'excludeSorter'
 > {
     showActions?: boolean;
@@ -30,10 +37,14 @@ export const useServiceRequestsTableColumns = ({
     ...props
 }: UseServiceRequestsTableColumnsHook = {}): TableProps<ServiceRequestDto>['columns'] => {
     const { t } = useTranslation();
-    const ns = 'serviceRequest.table';
+    const ns = 'serviceRequest:table';
 
-    const actionsColumn: ColumnConfig<ServiceRequestDto> = {
+    const actionsColumn: ColumnConfig<
+        ServiceRequestDto,
+        ServiceRequestsSortVariant
+    > = {
         key: 'actions',
+        roles: SERVICE_REQUEST_PROCESSING_ROLES,
         title: false,
         align: 'center',
         fixed: 'end',
@@ -44,7 +55,7 @@ export const useServiceRequestsTableColumns = ({
         ),
     };
 
-    return useTableColumns<ServiceRequestDto>({
+    return useTableColumns<ServiceRequestDto, ServiceRequestsSortVariant>({
         ns,
         columns: [
             {
@@ -53,9 +64,9 @@ export const useServiceRequestsTableColumns = ({
                 minWidth: 70,
                 fixed: 'start',
                 render: (id) => (
-                    <LinkText to={PATHS.SERVICE.REQUESTS.DETAIL(id)}>
+                    <EntityBadge to={PATHS.SERVICE.REQUESTS.DETAIL(id)}>
                         {id}
-                    </LinkText>
+                    </EntityBadge>
                 ),
                 sortKey: 'id',
             },
@@ -79,7 +90,7 @@ export const useServiceRequestsTableColumns = ({
                 render: (requestStatus) => (
                     <ServiceRequestStatusBadge status={requestStatus} />
                 ),
-                sortKey: 'requestType',
+                sortKey: 'requestStatus',
             },
             {
                 key: 'createdByContactPerson',
@@ -126,6 +137,14 @@ export const useServiceRequestsTableColumns = ({
                 key: 'resultComment',
                 dataIndex: 'resultComment',
                 width: 300,
+            },
+            {
+                key: 'customFields',
+                dataIndex: 'customFields',
+                width: 300,
+                render: (customFields) => (
+                    <CustomFieldsCol customFields={customFields} />
+                ),
             },
             ...(showActions ? [actionsColumn] : []),
         ],

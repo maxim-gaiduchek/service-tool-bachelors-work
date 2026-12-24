@@ -1,11 +1,12 @@
 import React, { useEffect } from 'react';
 
-import { UnitDto } from 'features/domain/unit';
-import { useUnitDocumentQuery } from 'features/domain/unit/document';
-import { usePagination } from 'features/search';
-
 import { StretchedFlex } from 'components/containers';
 import { TableContainer } from 'components/tables';
+
+import { usePagination } from 'features/search';
+
+import { UnitDto } from 'features/domain/unit';
+import { useUnitDocumentQuery } from 'features/domain/unit/document';
 
 import { UnitDocumentsTableHeader } from './headers';
 import { useUnitDocumentsTableColumns } from './useUnitDocumentsTableColumns';

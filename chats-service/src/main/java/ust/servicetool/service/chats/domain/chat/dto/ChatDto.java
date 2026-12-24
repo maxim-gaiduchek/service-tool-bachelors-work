@@ -1,15 +1,15 @@
 package ust.servicetool.service.chats.domain.chat.dto;
 
 import ust.servicetool.common.services.domain.request.dto.ServiceRequestCommonDto;
+import ust.servicetool.common.services.validation.group.CreateGroup;
 import ust.servicetool.common.services.validation.group.IdRequiredGroup;
+import ust.servicetool.common.services.validation.group.UpdateGroup;
 import ust.servicetool.service.chats.domain.chat.ChatType;
-import ust.servicetool.service.chats.domain.chat.validation.group.CreateGroupChatGroup;
 import ust.servicetool.service.chats.domain.chat.validation.group.CreateServiceRequestChatGroup;
 import ust.servicetool.service.chats.domain.message.dto.MessageDto;
 import jakarta.validation.Valid;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 import jakarta.validation.groups.ConvertGroup;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -25,19 +25,21 @@ import java.util.UUID;
 @AllArgsConstructor
 @Getter
 @Setter
-@Builder
+@Builder(toBuilder = true)
 public class ChatDto {
 
     @NotNull(message = "Chat's id must not be null", groups = {IdRequiredGroup.class})
     private UUID id;
-    @NotBlank(message = "Chat's title must not be null", groups = {CreateGroupChatGroup.class})
+    @Size(max = 255, message = "Chat's title must not be longer than 255 characters",
+            groups = {CreateGroup.class, UpdateGroup.class})
     private String title;
+    @NotNull(message = "Chat's type must not be null", groups = {CreateGroup.class})
     private ChatType type;
     @NotNull(message = "Chat's service request must not be null", groups = {CreateServiceRequestChatGroup.class})
+    @ConvertGroup(from = CreateGroup.class, to = IdRequiredGroup.class)
     @ConvertGroup(from = CreateServiceRequestChatGroup.class, to = IdRequiredGroup.class)
     @Valid
     private ServiceRequestCommonDto serviceRequest;
-    @NotEmpty(message = "Chat's members must not be empty", groups = {CreateGroupChatGroup.class})
     @Valid
     private List<ChatMemberDto> members;
     private Boolean closed;

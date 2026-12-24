@@ -1,0 +1,168 @@
+{
+    "page": {
+        "root": {
+            "title": "Locations",
+            "header": {
+                "title": "Locations",
+                "addButton": "Add location"
+            }
+        },
+        "detail": {
+            "history": {
+                "table": {
+                    "header": {
+                        "title": "History"
+                    },
+                    "field": {
+                        "name": {
+                            "title": "Name"
+                        },
+                        "description": {
+                            "title": "Description"
+                        },
+                        "address": {
+                            "title": "Address"
+                        },
+                        "deleted": {
+                            "title": "Status"
+                        },
+                        "region": {
+                            "title": "Region"
+                        },
+                        "company": {
+                            "title": "Company"
+                        }
+                    }
+                }
+            },
+            "title": "Locations",
+            "notFound": "Location not found",
+            "error": "Failed to load location",
+            "header": {
+                "title": "Locations",
+                "editButton": "Edit location",
+                "deleteButton": "Delete location"
+            },
+            "general": {
+                "title": "General information",
+                "name": "Name",
+                "company": "Company",
+                "region": "Region",
+                "address": "Address",
+                "description": "Description",
+                "status": "Status"
+            },
+            "contactPerson": {
+                "table": {
+                    "header": {
+                        "title": "Location's contact people",
+                        "addButton": "Add contact person"
+                    }
+                }
+            }
+        }
+    },
+
+    "table": {
+        "columns": {
+            "name": "Name",
+            "region": "Region",
+            "address": "Address",
+            "company": "Company",
+            "description": "Description"
+        }
+    },
+
+    "filter": {
+        "title": "Filter",
+        "fields": {
+            "name": {
+                "label": "Name",
+                "placeholder": "Location name contains"
+            },
+            "address": {
+                "label": "Address",
+                "placeholder": "Location address contains"
+            },
+            "regions": {
+                "label": "Regions",
+                "placeholder": "Select regions"
+            },
+            "companies": {
+                "label": "Companies",
+                "placeholder": "Select companies"
+            }
+        },
+        "actions": {
+            "search": "Search",
+            "reset": "Reset"
+        }
+    },
+
+    "modal": {
+        "create": {
+            "title": "Create location",
+            "success": "Location {{name}} has been created successfully",
+            "error": "Failed to create location"
+        },
+        "update": {
+            "title": "Edit location",
+            "success": "Location {{name}} has been updated successfully",
+            "error": "Failed to update location"
+        },
+        "select": {
+            "title": "Select locations",
+            "selectedTableTitle": "Selected locations",
+            "searchTableTitle": "Search locations"
+        },
+        "form": {
+            "fields": {
+                "name": {
+                    "label": "Name",
+                    "placeholder": "Enter location name",
+                    "validation": {
+                        "required": "Name is required",
+                        "max": "Name must be at most {{max}} characters long"
+                    }
+                },
+                "address": {
+                    "label": "Address",
+                    "placeholder": "Enter location address",
+                    "validation": {
+                        "max": "Address must be at most {{max}} characters long"
+                    }
+                },
+                "region": {
+                    "label": "Region",
+                    "placeholder": "Select region",
+                    "validation": {
+                        "required": "Region is required"
+                    }
+                },
+                "company": {
+                    "label": "Company",
+                    "placeholder": "Select company",
+                    "validation": {
+                        "required": "Company is required"
+                    }
+                },
+                "description": {
+                    "label": "Description",
+                    "placeholder": "Enter location description",
+                    "validation": {
+                        "max": "Description must be at most {{max}} characters long"
+                    }
+                }
+            }
+        }
+    },
+
+    "action": {
+        "delete": {
+            "confirmTitle": "Do you really want to delete location {{name}}?",
+            "confirmDescription": "The location will be marked as deleted. All objects linked to this location will remain, but the location will be shown as deleted.",
+            "success": "Location {{name}} has been deleted successfully",
+            "error": "Failed to delete location {{name}}"
+        }
+    }
+}

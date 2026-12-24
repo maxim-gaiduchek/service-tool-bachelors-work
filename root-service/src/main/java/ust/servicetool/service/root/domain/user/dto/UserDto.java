@@ -27,4 +27,5 @@ public class UserDto {
     private Set<Role> roles;
     private Role currentRole;
     private Map<AvatarSize, String> avatars;
+    private Boolean deleted;
 }

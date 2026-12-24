@@ -14,7 +14,7 @@ export interface FilteringConfig<TSearchParams> {
 }
 
 export const useFiltering = <TSearchParams extends object>({
-    initParams = {} as TSearchParams,
+    initParams,
     params,
     mapper,
 }: UseFilteringProps<TSearchParams> = {}): FilteringConfig<TSearchParams> => {

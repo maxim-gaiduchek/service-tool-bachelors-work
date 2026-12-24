@@ -1,0 +1,35 @@
+.action {
+  &.top {
+    margin-bottom: 4px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid var(--ant-color-split);
+  }
+
+  &.bottom {
+    margin-top: 4px;
+    padding-top: 4px;
+    border-top: 1px solid var(--ant-color-split);
+  }
+
+  .createButton {
+    justify-content: flex-start;
+    height: auto;
+    min-height: var(--ant-control-height);
+    padding: 5px 12px;
+    white-space: normal;
+    text-align: start;
+    overflow-wrap: anywhere;
+  }
+}
+
+.newModelLabel {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  max-width: 100%;
+}
+
+.newModelName {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

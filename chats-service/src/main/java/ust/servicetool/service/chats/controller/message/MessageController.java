@@ -1,5 +1,6 @@
 package ust.servicetool.service.chats.controller.message;
 
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
@@ -17,6 +18,7 @@ import ust.servicetool.common.security.utils.AccessUtils;
 import ust.servicetool.common.services.validation.group.CreateGroup;
 import ust.servicetool.common.services.validation.group.IdRequiredGroup;
 import ust.servicetool.service.chats.domain.chat.service.ChatProducer;
+import ust.servicetool.service.chats.domain.document.dto.CompleteMessageDocumentUploadDto;
 import ust.servicetool.service.chats.domain.message.assembler.MessageDtoAssembler;
 import ust.servicetool.service.chats.domain.message.dto.MessageDto;
 import ust.servicetool.service.chats.domain.message.service.MessageProducer;
@@ -46,8 +48,8 @@ public class MessageController {
             messageProducer.sendMessage(message, messageDto.getTemporaryId());
             chatProducer.sendUpdate(message.getChat());
         }
-        return messageDtoAssembler.messageDtoAssembler(message, true)
-                .withDocuments()
+        return messageDtoAssembler.messageDtoAssembler(message)
+                .withDocumentsAndUploadUrls()
                 .withSeen()
                 .withSeenBy()
                 .withSender()
@@ -55,16 +57,31 @@ public class MessageController {
     }
 
     @PostMapping("/{id}/documents")
-    @PreAuthorize("@accessService.hasAccessToChatByMessage(#id)")
     public MessageDto uploadMessageDocument(@PathVariable UUID id,
                                             @RequestPart("dto") @Validated(TemporaryIdRequired.class) MessageDto messageDto,
                                             @RequestPart("file") MultipartFile file) {
+        var messageToUpload = messageService.getByIdOrThrow(id);
+        AccessUtils.allValidOrThrow(
+                () -> accessService.isAuthenticatedUserId(messageToUpload.getSender().getUserId()),
+                () -> accessService.hasAccessToChat(messageToUpload.getChat())
+        );
         var message = messageService.uploadDocument(id, file);
         if (message.getProcessed()) {
             messageProducer.sendMessage(message, messageDto.getTemporaryId());
             chatProducer.sendUpdate(message.getChat());
         }
         return messageDtoAssembler.toDto(message);
+    }
+
+    @PostMapping("/{messageId}/documents/{documentId}/complete")
+    public void completeMessageDocumentUpload(@PathVariable UUID messageId, @PathVariable Long documentId,
+                                              @RequestBody @Valid CompleteMessageDocumentUploadDto uploadDto) {
+        var message = messageService.getByIdOrThrow(messageId);
+        AccessUtils.allValidOrThrow(
+                () -> accessService.isAuthenticatedUserId(message.getSender().getUserId()),
+                () -> accessService.hasAccessToChat(message.getChat())
+        );
+        messageService.completeDocumentUpload(messageId, documentId, uploadDto.getParts());
     }
 
     @PutMapping("/seen")

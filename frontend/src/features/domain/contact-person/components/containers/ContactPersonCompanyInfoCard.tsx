@@ -6,10 +6,12 @@ import {
     TeamOutlined,
 } from '@ant-design/icons';
 import { useTranslation } from 'react-i18next';
-import { LocationsLinksCol } from 'features/domain/location';
+
 import { InfoCard, InfoCardProps } from 'components/containers';
+
 import { CompanyLink } from 'features/domain/company';
 import { ContactPersonDto } from 'features/domain/contact-person';
+import { LocationLink } from 'features/domain/location';
 
 interface ContactPersonCompanyInfoCardProps {
     contactPerson: ContactPersonDto;
@@ -18,31 +20,28 @@ interface ContactPersonCompanyInfoCardProps {
 export const ContactPersonCompanyInfoCard: React.FC<
     ContactPersonCompanyInfoCardProps
 > = ({ contactPerson }) => {
-    const { t } = useTranslation();
-    const ns = 'contactPerson.page.detail.company';
+    const { t } = useTranslation('contactPerson', {
+        keyPrefix: 'page.detail.company',
+    });
 
     const items: InfoCardProps['listItems'] = [
         {
             icon: <HomeOutlined />,
-            title: `${t(`${ns}.company`)}:`,
+            title: `${t('company')}:`,
             value: <CompanyLink company={contactPerson.company} />,
         },
         {
             icon: <EnvironmentOutlined />,
-            title: `${t(`${ns}.locations`)}:`,
-            value:
-                contactPerson.locations &&
-                contactPerson.locations.length > 0 ? (
-                    <LocationsLinksCol locations={contactPerson.locations} />
-                ) : (
-                    '-'
-                ),
+            title: `${t('locations')}:`,
+            value: (contactPerson.locations ?? []).map((location) => (
+                <LocationLink key={location.id} location={location} />
+            )),
         },
     ];
 
     return (
         <InfoCard
-            title={t(`${ns}.title`)}
+            title={t('title')}
             icon={<TeamOutlined />}
             listItems={items}
         />

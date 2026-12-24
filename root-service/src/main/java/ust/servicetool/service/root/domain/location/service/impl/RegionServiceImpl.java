@@ -4,7 +4,12 @@ import ust.servicetool.common.security.domain.Role;
 import ust.servicetool.common.services.domain.BaseEntity;
 import ust.servicetool.common.services.exception.EntityNotFoundException;
 import ust.servicetool.common.services.exception.ValidationException;
+import ust.servicetool.service.root.domain.customfield.CustomFieldEntityType;
+import ust.servicetool.service.root.domain.customfield.service.CustomFieldUpdateService;
 import ust.servicetool.service.root.domain.exception.mapper.ErrorParamMapper;
+import ust.servicetool.service.root.domain.history.HistoryAction;
+import ust.servicetool.service.root.domain.history.HistoryEntityType;
+import ust.servicetool.service.root.domain.history.service.HistoryService;
 import ust.servicetool.service.root.domain.location.Location;
 import ust.servicetool.service.root.domain.location.Region;
 import ust.servicetool.service.root.domain.location.dto.RegionDto;
@@ -19,7 +24,9 @@ import ust.servicetool.service.root.utils.specification.RootSpecificationBuilder
 import ust.servicetool.service.root.utils.specification.RootSpecificationUserCondition;
 import jakarta.persistence.criteria.Expression;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Collection;
 import java.util.List;
@@ -34,6 +41,8 @@ public class RegionServiceImpl implements RegionService {
     private final RegionMapper regionMapper;
     private final ErrorParamMapper errorParamMapper;
     private final AuthorizedUserService authorizedUserService;
+    private final HistoryService historyService;
+    private final CustomFieldUpdateService customFieldUpdateService;
 
     @Override
     public Optional<Region> findById(Long id) {
@@ -70,7 +79,7 @@ public class RegionServiceImpl implements RegionService {
                 ))
                 .eq(Region.Fields.deleted, false)
                 .build();
-        return regionRepository.findAll(specification);
+        return regionRepository.findAll(specification, Sort.by(Region.Fields.name, BaseEntity.Fields.id));
     }
 
     @Override
@@ -94,11 +103,17 @@ public class RegionServiceImpl implements RegionService {
     }
 
     @Override
+    @Transactional
     public Region create(RegionDto regionDto) {
         checkCreationPossibility(regionDto.getName());
         var region = regionMapper.toEntity(regionDto);
         region.setDeleted(false);
-        return regionRepository.save(region);
+        var savedRegion = regionRepository.save(region);
+        historyService.createHistoryForNewEntity(regionMapper.toHistoryDto(savedRegion), savedRegion.getId(),
+                HistoryEntityType.REGION, HistoryAction.CREATE_REGION);
+        customFieldUpdateService.updateIfSpecified(CustomFieldEntityType.REGION, savedRegion,
+                regionDto.getCustomFields());
+        return savedRegion;
     }
 
     private void checkCreationPossibility(String name) {
@@ -109,11 +124,18 @@ public class RegionServiceImpl implements RegionService {
     }
 
     @Override
+    @Transactional
     public Region update(Long id, RegionDto regionDto) {
         checkUpdatePossibility(regionDto.getName(), id);
         var region = getByIdOrThrow(id);
+        var oldRegionHistoryDto = regionMapper.toHistoryDto(region);
         regionMapper.update(region, regionDto);
-        return regionRepository.save(region);
+        var savedRegion = regionRepository.save(region);
+        historyService.createHistoryForUpdatedEntity(oldRegionHistoryDto, regionMapper.toHistoryDto(savedRegion),
+                savedRegion.getId(), HistoryEntityType.REGION, HistoryAction.UPDATE_REGION);
+        customFieldUpdateService.updateIfSpecified(CustomFieldEntityType.REGION, savedRegion,
+                regionDto.getCustomFields());
+        return savedRegion;
     }
 
     private void checkUpdatePossibility(String name, Long id) {
@@ -124,9 +146,13 @@ public class RegionServiceImpl implements RegionService {
     }
 
     @Override
+    @Transactional
     public void delete(Long id) {
         var region = getByIdOrThrow(id);
+        var oldRegionHistoryDto = regionMapper.toHistoryDto(region);
         region.setDeleted(true);
-        regionRepository.save(region);
+        var savedRegion = regionRepository.save(region);
+        historyService.createHistoryForDeletedEntity(oldRegionHistoryDto, regionMapper.toHistoryDto(savedRegion),
+                savedRegion.getId(), HistoryEntityType.REGION, HistoryAction.DELETE_REGION);
     }
 }

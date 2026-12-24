@@ -1,8 +1,6 @@
 {
     "name_one": "Contract",
-    "nameLower_one": "contract",
     "name_other": "Contracts",
-    "nameLower_other": "contracts",
 
     "page": {
         "root": {
@@ -14,12 +12,15 @@
         },
         "detail": {
             "title": "Contracts",
+            "notFound": "Contract not found",
+            "error": "Failed to load contract",
             "header": {
-                "title": "Contract #{{id}}",
+                "title": "Contract #{{contractNumber}}",
                 "editButton": "Edit contract"
             },
             "general": {
                 "title": "General information",
+                "contractNumber": "Contract number",
                 "company": "Company",
                 "ownershipType": "Ownership type",
                 "contractStartDate": "Contract start date",
@@ -32,7 +33,7 @@
                         "title": "Trucks",
                         "add": {
                             "button": "Add truck",
-                            "success": "Trucks have been successfully added to contract #{{id}}",
+                            "success": "Trucks have been successfully added to contract #{{contractNumber}}",
                             "error": "Failed to add trucks to contract"
                         }
                     }
@@ -44,7 +45,7 @@
                         "title": "Attachments",
                         "add": {
                             "button": "Add attachment",
-                            "success": "Attachments have been successfully added to contract #{{id}}",
+                            "success": "Attachments have been successfully added to contract #{{contractNumber}}",
                             "error": "Failed to add attachments to contract"
                         }
                     }
@@ -61,6 +62,9 @@
                         },
                         "createdAt": {
                             "title": "Created at"
+                        },
+                        "contractNumber": {
+                            "title": "Contract number"
                         },
                         "ownershipType": {
                             "title": "Ownership type"
@@ -79,6 +83,12 @@
                         },
                         "units": {
                             "title": "Units"
+                        },
+                        "truck": {
+                            "description": "Truck"
+                        },
+                        "attachment": {
+                            "description": "Attachment"
                         }
                     }
                 }
@@ -89,6 +99,7 @@
     "table": {
         "columns": {
             "id": "ID",
+            "contractNumber": "Contract number",
             "company": "Company",
             "unit": "Unit",
             "location": "Location",
@@ -107,6 +118,10 @@
             "contract": "Contract information"
         },
         "fields": {
+            "contractNumber": {
+                "label": "Contract number",
+                "placeholder": "Contract number contains"
+            },
             "company": {
                 "label": "Company",
                 "placeholder": "Select companies"
@@ -151,13 +166,18 @@
     "modal": {
         "create": {
             "title": "Create contract",
-            "success": "Contract #{{id}} has been created successfully",
+            "success": "Contract #{{contractNumber}} has been created successfully",
             "error": "Failed to create contract"
         },
         "update": {
-            "title": "Update contract",
-            "success": "Contract #{{id}} has been updated successfully",
+            "title": "Edit contract",
+            "success": "Contract #{{contractNumber}} has been updated successfully",
             "error": "Failed to update contract"
+        },
+        "select": {
+            "title": "Select contracts",
+            "selectedTableTitle": "Selected contracts",
+            "searchTableTitle": "Search contracts"
         },
         "form": {
             "fields": {
@@ -172,6 +192,14 @@
                 },
                 "forkliftComponent": {
                     "placeholder": "Select attachment"
+                },
+                "contractNumber": {
+                    "label": "Contract number",
+                    "placeholder": "Enter contract number",
+                    "validation": {
+                        "required": "Contract number is required",
+                        "max": "Contract number must be at most {{max}} characters long"
+                    }
                 },
                 "company": {
                     "label": "Company",

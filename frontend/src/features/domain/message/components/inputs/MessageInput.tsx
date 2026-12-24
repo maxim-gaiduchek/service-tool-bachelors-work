@@ -1,215 +1,219 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 
 import { SendOutlined } from '@ant-design/icons';
-import type { UploadFile } from 'antd';
-import { Button, Flex, Input, Space, theme } from 'antd';
-import type { UUID } from 'node:crypto';
+import { Button, Input } from 'antd';
 import { useTranslation } from 'react-i18next';
 
 import { useApp } from 'components/antd';
 
 import { useUser } from 'features/auth';
+import type { UUID } from 'features/common';
 import dayjs from 'features/dates';
+import { useErrorHandler } from 'features/errors';
 import { useWebsocket } from 'features/websocket';
 
 import {
     ChatMessage,
     mapMessageDocumentsFilesToSendMessageDocuments,
     mapUploadFilesToMessageDocuments,
+    MAX_MESSAGE_ATTACHMENTS,
     messageApi,
+    MessageDocumentDto,
     MessageDto,
-    MessageType,
     SendMessageDto,
+    uploadMessageDocuments,
+    UseMessageAttachmentsResult,
 } from 'features/domain/message';
 
 import { MessageAttachments } from './message-input-attachments';
 import { MessageAttachmentsOptionsButton } from './message-input-attachments-options-button';
 
+import styles from './MessageInput.module.scss';
+
 interface MessageInputProps {
-    chatId: UUID | undefined;
-    onNewUserMessage?: (message: ChatMessage) => void;
-
-    files: UploadFile[];
-    messageType?: MessageType;
-
-    maxAttachments?: number;
-    onFilesChange: (files: UploadFile[]) => void;
-    onMessageTypeChange: (messageType?: MessageType) => void;
+    chatId: UUID;
+    attachments: UseMessageAttachmentsResult;
+    onSend: (message: ChatMessage) => Promise<void>;
 }
+
+const withLocalDocuments = (
+    savedDocuments: MessageDocumentDto[] | undefined,
+    localDocuments: MessageDocumentDto[],
+) => {
+    const localDocumentsById = new Map(
+        localDocuments.map((document) => [document.temporaryId, document]),
+    );
+    return savedDocuments?.map((document) => {
+        const localDocument =
+            document.temporaryId &&
+            localDocumentsById.get(document.temporaryId);
+        if (!localDocument) {
+            return document;
+        }
+        return {
+            ...document,
+            url: localDocument.url || document.url,
+            posterUrl: localDocument.posterUrl || document.posterUrl,
+            file: localDocument.file,
+            posterFile: localDocument.posterFile,
+        };
+    });
+};
 
 export const MessageInput: React.FC<MessageInputProps> = ({
     chatId,
-    onNewUserMessage,
-    files,
-    messageType,
-    maxAttachments,
-    onFilesChange,
-    onMessageTypeChange,
+    attachments,
+    onSend,
 }) => {
+    const {
+        files,
+        messageType,
+        addFiles,
+        changeFiles,
+        clear: clearFiles,
+    } = attachments;
+    const { t } = useTranslation('chats', {
+        keyPrefix: 'page.root.message.input',
+    });
     const { user } = useUser();
     const { publish } = useWebsocket();
+    const { notification } = useApp();
+    const { processError } = useErrorHandler();
+    const isTouchDevice = useMemo(
+        () => window.matchMedia('(pointer: coarse)').matches,
+        [],
+    );
 
     const [content, setContent] = useState('');
     const [isSending, setIsSending] = useState(false);
 
-    const { t } = useTranslation('chats', {
-        keyPrefix: 'page.root.message.input',
-    });
-    const { notification } = useApp();
+    const trimmedContent = content.trim();
+    const canSend =
+        !!user && !isSending && (!!trimmedContent || files.length > 0);
 
-    const { token } = theme.useToken();
-
-    if (!chatId || !user) {
-        return null;
-    }
-
-    const handleFilesChange = (newFiles: UploadFile[]) => {
-        onFilesChange(newFiles);
-
-        if (newFiles.length === 0) {
-            onMessageTypeChange(undefined);
-        }
+    const clear = () => {
+        setContent('');
+        clearFiles();
     };
 
-    const handleFilesAndTypeChange = (
-        newFiles: UploadFile[],
-        newMessageType: MessageType,
-    ) => {
-        onFilesChange(newFiles);
-        onMessageTypeChange(newMessageType);
+    const sendText = (message: SendMessageDto) => {
+        if (!publish('/app/chats/message.send', message)) {
+            notification.error({
+                key: 'chat-message-not-sent',
+                title: t('notConnected'),
+            });
+            return;
+        }
+        onSend(message);
+        clear();
     };
 
-    const onSend = async () => {
-        if (isSending || (!content.trim() && files.length === 0)) {
-            return;
-        }
-
-        const temporaryId = crypto.randomUUID();
-
-        const message: SendMessageDto = {
-            chat: {
-                id: chatId,
-            },
-            sender: {
-                user,
-            },
-            temporaryId,
-            processedAt: dayjs().toISOString(),
-            processed: false,
-            content: content.trim() || undefined,
-            type: messageType ?? 'TEXT',
-            seenBy: [user.id],
-            seen: true,
-        };
-
-        if (files.length === 0) {
-            publish('/app/chats/message.send', message);
-            onNewUserMessage?.(message);
-
-            setContent('');
-            onFilesChange([]);
-            onMessageTypeChange(undefined);
-
-            return;
-        }
-
+    const sendWithAttachments = async (message: SendMessageDto) => {
         setIsSending(true);
-
         try {
             const documents = await mapUploadFilesToMessageDocuments(
                 files,
-                messageType === 'IMAGE' ? 'IMAGE' : 'DOCUMENT',
+                messageType ?? 'FILE',
             );
-            const documentToTemporaryIdMap = new Map(
-                documents.map((document) => [document.temporaryId, document]),
-            );
-            const sendDocuments =
-                mapMessageDocumentsFilesToSendMessageDocuments(documents);
-
             const savedMessage = await messageApi.save({
                 ...message,
-                documents: sendDocuments,
+                documents:
+                    mapMessageDocumentsFilesToSendMessageDocuments(documents),
             });
-
-            onNewUserMessage?.({
+            const ownMessage: MessageDto = {
                 ...savedMessage,
                 temporaryId: savedMessage.id,
-                documents: savedMessage.documents?.map((document) => ({
-                    ...document,
-                    url: document.temporaryId
-                        ? documentToTemporaryIdMap.get(document.temporaryId)
-                              ?.url
-                        : undefined,
-                    file: document.temporaryId
-                        ? documentToTemporaryIdMap.get(document.temporaryId)
-                              ?.file
-                        : undefined,
-                })),
-                processedAt: dayjs().toISOString(),
-            } as MessageDto);
-
-            setContent('');
-            onFilesChange([]);
-            onMessageTypeChange(undefined);
-        } catch {
-            notification.error({ title: t('error') });
+                processedAt: savedMessage.processedAt ?? message.processedAt,
+                documents: withLocalDocuments(
+                    savedMessage.documents,
+                    documents,
+                ),
+            };
+            await onSend(ownMessage);
+            clear();
+            uploadMessageDocuments(savedMessage.id, ownMessage.documents).catch(
+                () =>
+                    notification.error({
+                        key: `chat-message-upload-${savedMessage.id}`,
+                        title: t('uploadError'),
+                    }),
+            );
+        } catch (error) {
+            processError(error, { title: () => t('error') });
         } finally {
             setIsSending(false);
         }
     };
 
+    const handleSend = () => {
+        if (!canSend || !user) {
+            return;
+        }
+        const message: SendMessageDto = {
+            chat: { id: chatId },
+            sender: { user },
+            temporaryId: crypto.randomUUID(),
+            processedAt: dayjs().toISOString(),
+            processed: false,
+            content: trimmedContent || undefined,
+            type: files.length > 0 ? (messageType ?? 'FILE') : 'TEXT',
+            seenBy: [user.id],
+            seen: true,
+        };
+        if (files.length === 0) {
+            sendText(message);
+        } else {
+            sendWithAttachments(message);
+        }
+    };
+
     return (
-        <Flex vertical>
+        <div className={styles.container}>
             <MessageAttachments
                 files={files}
-                onChange={handleFilesChange}
-                maxAttachments={maxAttachments}
+                messageType={messageType}
+                onChange={changeFiles}
             />
-
-            <Space.Compact
-                style={{
-                    width: '100%',
-                    borderTop: `1px solid ${token.colorBorder}`,
-                }}
-            >
+            <div className={styles.inputRow}>
                 <MessageAttachmentsOptionsButton
-                    files={files}
+                    filesCount={files.length}
                     messageType={messageType}
-                    onChange={handleFilesAndTypeChange}
+                    maxAttachments={MAX_MESSAGE_ATTACHMENTS}
+                    onAdd={addFiles}
                 />
-
                 <Input.TextArea
-                    placeholder={t('placeholder')}
-                    autoSize={{ minRows: 2, maxRows: 6 }}
+                    placeholder={t(
+                        isTouchDevice ? 'placeholderShort' : 'placeholder',
+                    )}
+                    autoSize={{ minRows: 1, maxRows: 6 }}
                     value={content}
                     onChange={(event) => setContent(event.target.value)}
-                    autoFocus
+                    autoFocus={!isTouchDevice}
                     onKeyDown={(event) => {
-                        if (event.key === 'Enter' && !event.shiftKey) {
+                        if (
+                            !isTouchDevice &&
+                            event.key === 'Enter' &&
+                            !event.shiftKey &&
+                            !event.nativeEvent.isComposing
+                        ) {
                             event.preventDefault();
-                            onSend();
+                            handleSend();
                         }
                     }}
-                    style={{
-                        border: 'none',
-                    }}
+                    variant="borderless"
+                    className={styles.textArea}
                 />
-
                 <Button
-                    icon={<SendOutlined />}
-                    onClick={onSend}
                     type="primary"
+                    shape="circle"
+                    icon={<SendOutlined />}
+                    onClick={handleSend}
                     loading={isSending}
-                    disabled={
-                        isSending || (!content.trim() && files.length === 0)
-                    }
-                    style={{
-                        borderRadius: '0 0 16px 0',
-                        border: 'none',
-                        height: '100%',
-                    }}
+                    disabled={!canSend}
+                    aria-label={t('send')}
+                    className={styles.sendButton}
                 />
-            </Space.Compact>
-        </Flex>
+            </div>
+        </div>
     );
 };

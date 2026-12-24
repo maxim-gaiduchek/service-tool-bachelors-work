@@ -1,7 +1,7 @@
 package ust.servicetool.service.root.domain.contract.exception.dto.param;
 
-import ust.servicetool.common.services.domain.dto.BaseInfoDto;
 import ust.servicetool.common.services.domain.error.dto.param.BaseEntityErrorParamDto;
+import ust.servicetool.common.services.domain.error.dto.param.NamedBaseEntityErrorParamDto;
 import ust.servicetool.service.root.domain.contract.UnitOwnershipType;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -18,9 +18,10 @@ import java.time.LocalDate;
 @SuperBuilder
 public class ContractErrorParamDto extends BaseEntityErrorParamDto {
 
+    private String contractNumber;
     private UnitOwnershipType ownershipType;
     private LocalDate contractStartDate;
     private LocalDate contractEndDate;
     private String description;
-    private BaseInfoDto company;
+    private NamedBaseEntityErrorParamDto company;
 }

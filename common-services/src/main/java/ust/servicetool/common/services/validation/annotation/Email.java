@@ -1,7 +1,8 @@
 package ust.servicetool.common.services.validation.annotation;
 
+import jakarta.validation.Constraint;
 import jakarta.validation.Payload;
-import jakarta.validation.constraints.Pattern;
+import ust.servicetool.common.services.validation.validator.EmailValidator;
 
 import java.lang.annotation.Documented;
 import java.lang.annotation.ElementType;
@@ -12,10 +13,10 @@ import java.lang.annotation.Target;
 @Documented
 @Target({ElementType.FIELD, ElementType.PARAMETER})
 @Retention(RetentionPolicy.RUNTIME)
-@Pattern(regexp = "^[A-Za-z0-9+_.-]+@([A-Za-z0-9-]+\\.)+[A-Za-z]{2,}$")
+@Constraint(validatedBy = EmailValidator.class)
 public @interface Email {
 
-    String message() default "Invalid email address";
+    String message() default "Invalid email address pattern";
 
     Class<?>[] groups() default {};
 

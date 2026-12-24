@@ -1,0 +1,109 @@
+{
+    "page": {
+        "title": "Settings",
+        "tabs": {
+            "profile": "Profile",
+            "app": "Site"
+        },
+        "siteSettingsLink": "All site settings"
+    },
+
+    "profile": {
+        "submit": "Save changes",
+        "reset": "Reset changes",
+        "avatar": {
+            "updateButton": "Update avatar",
+            "deleteButton": "Delete avatar",
+            "delete": {
+                "confirm": "Do you really want to delete the avatar?",
+                "confirmDescription": "The avatar will be deleted permanently. This action cannot be undone.",
+                "success": "Avatar deleted successfully",
+                "error": "Cannot delete avatar"
+            }
+        },
+        "form": {
+            "sections": {
+                "general": "General information",
+                "contacts": "Contact information"
+            },
+            "fields": {
+                "firstName": {
+                    "label": "First name",
+                    "placeholder": "Enter first name",
+                    "validation": {
+                        "required": "First name is required",
+                        "max": "First name must be at most {{max}} characters long"
+                    }
+                },
+                "lastName": {
+                    "label": "Last name",
+                    "placeholder": "Enter last name",
+                    "validation": {
+                        "required": "Last name is required",
+                        "max": "Last name must be at most {{max}} characters long"
+                    }
+                },
+                "middleName": {
+                    "label": "Middle name",
+                    "placeholder": "Enter middle name",
+                    "validation": {
+                        "max": "Middle name must be at most {{max}} characters long"
+                    }
+                },
+                "phone": {
+                    "label": "Phone",
+                    "placeholder": "Enter phone number",
+                    "validation": {
+                        "required": "Phone number is required",
+                        "max": "Phone number must be at most {{max}} characters long",
+                        "pattern": "Invalid phone number format"
+                    }
+                },
+                "email": {
+                    "label": "E-mail",
+                    "placeholder": "Enter e-mail address",
+                    "validation": {
+                        "required": "E-mail is required",
+                        "max": "E-mail must be at most {{max}} characters long",
+                        "pattern": "Invalid e-mail format"
+                    }
+                }
+            }
+        },
+        "update": {
+            "success": "Settings have been updated successfully",
+            "error": "Failed to update settings"
+        }
+    },
+
+    "app": {
+        "theme": {
+            "label": "Theme",
+            "description": "Light, dark or the same as in your operating system",
+            "options": {
+                "system": "System",
+                "light": "Light",
+                "dark": "Dark"
+            }
+        },
+        "language": {
+            "label": "Language",
+            "description": "Language of the interface"
+        },
+        "scale": {
+            "label": "Scale",
+            "description": "Size of text and controls",
+            "options": {
+                "small": "Small",
+                "middle": "Standard",
+                "large": "Large"
+            }
+        },
+        "motion": {
+            "label": "Animations",
+            "description": "Turn off to make the interface react without transitions"
+        },
+        "reset": "Reset to defaults",
+        "storedLocally": "These settings are saved only in this browser."
+    }
+}

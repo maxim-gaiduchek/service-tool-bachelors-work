@@ -1,4 +1,4 @@
-import { RefObject, useEffect, useState } from 'react';
+import { RefObject, useEffect, useRef } from 'react';
 
 interface UseElementVisibleInContainerProps {
     targetRef: RefObject<Element | null>;
@@ -16,30 +16,30 @@ export const useElementVisibleInContainer = ({
     threshold = 0,
     enabled = true,
     onVisible,
-}: UseElementVisibleInContainerProps): boolean => {
-    const [isVisible, setIsVisible] = useState(false);
+}: UseElementVisibleInContainerProps): void => {
+    const onVisibleRef = useRef(onVisible);
+
+    useEffect(() => {
+        onVisibleRef.current = onVisible;
+    }, [onVisible]);
 
     useEffect(() => {
         if (!enabled) {
-            setIsVisible(false);
-            return;
+            return undefined;
         }
 
         const target = targetRef.current;
+
         if (!target) {
-            setIsVisible(false);
-            return;
+            return undefined;
         }
 
         const observer = new IntersectionObserver(
             ([entry]) => {
-                const visible = entry.isIntersecting;
-                setIsVisible((prev) => {
-                    if (!prev && visible) {
-                        onVisible?.();
-                    }
-                    return visible;
-                });
+                if (!entry.isIntersecting) {
+                    return;
+                }
+                onVisibleRef.current?.();
             },
             {
                 root: rootRef?.current ?? null,
@@ -52,9 +52,6 @@ export const useElementVisibleInContainer = ({
 
         return () => {
             observer.disconnect();
-            setIsVisible(false);
         };
-    }, [enabled, rootRef, rootMargin, targetRef, threshold, onVisible]);
-
-    return isVisible;
+    }, [enabled, rootRef, rootMargin, targetRef, threshold]);
 };

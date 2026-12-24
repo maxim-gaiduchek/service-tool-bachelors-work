@@ -1,11 +1,5 @@
 package ust.servicetool.common.security.configuration.filter;
 
-import ust.servicetool.common.security.constant.JwtTokensConstants;
-import ust.servicetool.common.security.service.JwtProvider;
-import ust.servicetool.common.security.utils.AuthenticationUtils;
-import ust.servicetool.common.security.utils.JwtUtils;
-import ust.servicetool.common.services.exception.AuthorizationException;
-import ust.servicetool.common.services.exception.handler.CustomAuthenticationEntryPoint;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -18,6 +12,13 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
+import ust.servicetool.common.security.constant.JwtTokensConstants;
+import ust.servicetool.common.security.endpoint.registry.UnsecuredEndpointRegistry;
+import ust.servicetool.common.security.service.JwtProvider;
+import ust.servicetool.common.security.utils.AuthenticationUtils;
+import ust.servicetool.common.security.utils.JwtUtils;
+import ust.servicetool.common.services.exception.AuthorizationException;
+import ust.servicetool.common.services.exception.handler.CustomAuthenticationEntryPoint;
 
 import java.io.IOException;
 
@@ -30,17 +31,14 @@ public class JwtFilter extends OncePerRequestFilter {
 
     private final JwtProvider jwtProvider;
     private final CustomAuthenticationEntryPoint customAuthenticationEntryPoint;
+    private final UnsecuredEndpointRegistry unsecuredEndpointRegistry;
 
     @Override
     public void doFilterInternal(@NonNull HttpServletRequest request,
                                  @NonNull HttpServletResponse response,
                                  @NonNull FilterChain filterChain) throws IOException, ServletException {
-        if (AuthenticationUtils.isAlreadyAuthenticated()) {
-            filterChain.doFilter(request, response);
-            return;
-        }
         var token = getTokenFromRequest(request);
-        if (StringUtils.isEmpty(token)) {
+        if (StringUtils.isBlank(token)) {
             filterChain.doFilter(request, response);
             return;
         }
@@ -53,6 +51,12 @@ public class JwtFilter extends OncePerRequestFilter {
         } catch (AuthorizationException exception) {
             customAuthenticationEntryPoint.commence(request, response, exception);
         }
+    }
+
+    @Override
+    protected boolean shouldNotFilter(HttpServletRequest request) {
+        return unsecuredEndpointRegistry.isEndpointRegistered(request) ||
+               AuthenticationUtils.isAlreadyAuthenticated();
     }
 
     private String getTokenFromRequest(HttpServletRequest request) {

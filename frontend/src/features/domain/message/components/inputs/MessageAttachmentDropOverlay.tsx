@@ -1,68 +1,65 @@
 import React, { PropsWithChildren } from 'react';
 
 import { FileOutlined, PictureOutlined } from '@ant-design/icons';
-import type { UploadFile } from 'antd';
 import { useTranslation } from 'react-i18next';
 
 import { FileDropOverlay } from 'components/inputs';
 
-import { MessageType } from 'features/domain/message';
+import {
+    AttachmentMessageType,
+    MEDIA_ATTACHMENTS_ACCEPT,
+} from 'features/domain/message';
 
 export interface MessageAttachmentDropOverlayProps extends PropsWithChildren {
-    onDrop: (files: UploadFile[], messageType: MessageType) => void;
-    files: UploadFile[];
-    messageType?: MessageType;
-    maxAttachments?: number;
+    onDrop: (files: File[], messageType: AttachmentMessageType) => void;
+    filesCount: number;
+    messageType?: AttachmentMessageType;
+    maxAttachments: number;
+    disabled?: boolean;
 }
 
 export const MessageAttachmentDropOverlay: React.FC<
     MessageAttachmentDropOverlayProps
-> = ({ children, onDrop, files, messageType, maxAttachments }) => {
+> = ({
+    children,
+    onDrop,
+    filesCount,
+    messageType,
+    maxAttachments,
+    disabled = false,
+}) => {
     const { t } = useTranslation('chats', {
         keyPrefix: 'page.root.message.input.attachment.overlay',
     });
 
-    const hasMaxAttachments =
-        !!maxAttachments && files.length >= maxAttachments;
+    const hasMaxAttachments = filesCount >= maxAttachments;
+    const isTypeDisabled = (type: AttachmentMessageType) =>
+        hasMaxAttachments || (messageType !== undefined && messageType !== type);
 
     return (
         <FileDropOverlay
+            disabled={disabled}
             configs={[
                 {
-                    key: 'images',
-                    label: t('images.label'),
-                    description:
-                        maxAttachments &&
-                        t('images.description', {
-                            count: maxAttachments,
-                        }),
+                    key: 'media',
+                    label: t('media.label'),
+                    description: t('media.description', {
+                        count: maxAttachments,
+                    }),
                     icon: <PictureOutlined />,
-                    accept: 'image/*',
-                    multiple: true,
-                    maxCount: maxAttachments,
-                    fileList: files,
-                    disabled:
-                        hasMaxAttachments ||
-                        (messageType !== undefined && messageType !== 'IMAGE'),
-                    onDrop: (newFiles) => onDrop(newFiles, 'IMAGE'),
+                    accept: MEDIA_ATTACHMENTS_ACCEPT,
+                    disabled: isTypeDisabled('MEDIA'),
+                    onDrop: (files) => onDrop(files, 'MEDIA'),
                 },
                 {
                     key: 'files',
                     label: t('files.label'),
-                    description:
-                        maxAttachments &&
-                        t('files.description', {
-                            count: maxAttachments,
-                        }),
+                    description: t('files.description', {
+                        count: maxAttachments,
+                    }),
                     icon: <FileOutlined />,
-                    accept: '*',
-                    multiple: true,
-                    maxCount: maxAttachments,
-                    fileList: files,
-                    disabled:
-                        hasMaxAttachments ||
-                        (messageType !== undefined && messageType !== 'FILE'),
-                    onDrop: (newFiles) => onDrop(newFiles, 'FILE'),
+                    disabled: isTypeDisabled('FILE'),
+                    onDrop: (files) => onDrop(files, 'FILE'),
                 },
             ]}
         >

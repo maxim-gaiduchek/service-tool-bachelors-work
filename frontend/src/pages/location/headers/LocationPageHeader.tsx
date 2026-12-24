@@ -1,16 +1,17 @@
 import React from 'react';
 
 import { EditOutlined } from '@ant-design/icons';
-import { Space } from 'antd';
+import { useTranslation } from 'react-i18next';
+
+import { GuardedButton } from 'components/buttons';
+import { PageHeader } from 'components/text';
+
 import {
     LocationDeleteButton,
     LocationDto,
     useLocationUpdateModal,
 } from 'features/domain/location';
-import { useTranslation } from 'react-i18next';
-
-import { GuardedButton } from 'components/buttons';
-import { PageHeader } from 'components/text';
+import { REFERENCE_DATA_MANAGEMENT_ROLES } from 'features/domain/user';
 
 interface LocationPageHeaderProps {
     location: LocationDto;
@@ -19,8 +20,9 @@ interface LocationPageHeaderProps {
 export const LocationPageHeader: React.FC<LocationPageHeaderProps> = ({
     location,
 }) => {
-    const { t } = useTranslation();
-    const ns = 'location.page.detail.header';
+    const { t } = useTranslation('location', {
+        keyPrefix: 'page.detail.header',
+    });
 
     const { modal: locationUpdateModal, show: showLocationUpdateModal } =
         useLocationUpdateModal({ location });
@@ -32,18 +34,18 @@ export const LocationPageHeader: React.FC<LocationPageHeaderProps> = ({
                 path
                 pathTitle={location.name}
                 extra={
-                    <Space size="middle">
+                    <>
                         <GuardedButton
-                            roles={['ROLE_ADMIN', 'ROLE_SERVICE_MANAGER']}
+                            roles={REFERENCE_DATA_MANAGEMENT_ROLES}
                             icon={<EditOutlined />}
                             onClick={showLocationUpdateModal}
                         >
-                            {t(`${ns}.editButton`)}
+                            {t('editButton')}
                         </GuardedButton>
                         <LocationDeleteButton location={location}>
-                            {t(`${ns}.deleteButton`)}
+                            {t('deleteButton')}
                         </LocationDeleteButton>
-                    </Space>
+                    </>
                 }
             />
             {locationUpdateModal}

@@ -1,21 +1,27 @@
 import React from 'react';
 
-import { EquipmentTypeDto } from 'features/domain/equipment-type';
+import { EntityBadge, EntityBadgeProps } from 'components/text';
+
 import { fetchTranslationOrFallback, useLanguageConfig } from 'features/lang';
 
-import { DeletedStatus } from 'components/text';
+import { EquipmentTypeDto } from 'features/domain/equipment-type';
 
-interface EquipmentTypeBadgeProps {
-    equipmentType: EquipmentTypeDto;
+interface EquipmentTypeBadgeProps extends Omit<
+    EntityBadgeProps,
+    'deleted' | 'children'
+> {
+    equipmentType: Pick<EquipmentTypeDto, 'names'> &
+        Partial<Pick<EquipmentTypeDto, 'deleted'>>;
 }
 
 export const EquipmentTypeBadge: React.FC<EquipmentTypeBadgeProps> = ({
     equipmentType: { names, deleted },
+    ...badgeProps
 }) => {
     const { lang } = useLanguageConfig();
     return (
-        <DeletedStatus deleted={deleted}>
+        <EntityBadge deleted={deleted} {...badgeProps}>
             {fetchTranslationOrFallback(names, lang)}
-        </DeletedStatus>
+        </EntityBadge>
     );
 };

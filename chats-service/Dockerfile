@@ -1,5 +1,19 @@
-FROM eclipse-temurin:21-jre
+# Built by CI from the jar of the module's test job: docker build chats-service (context = this folder).
+# Locally: mvn -pl chats-service -am package -DskipTests && docker build -t chats-service chats-service
+FROM eclipse-temurin:25.0.5.1_2-jre
+
+# curl is needed by the healthchecks in docker-compose.yml; the Temurin 25 JRE image has none.
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends curl \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN groupadd --system app \
+    &&useradd --system --gid app --home-dir /app --shell /usr/sbin/nologin app
+
 WORKDIR /app
-COPY chats-service/target/*.jar app.jar
+COPY target/*.jar app.jar
+
+USER app
 EXPOSE 8081
-ENTRYPOINT ["java", "-jar", "/app/app.jar", "--spring.profiles.active=${SPRING_PROFILES_ACTIVE}"]
+# The profile comes from the SPRING_PROFILES_ACTIVE environment variable (.env on the server).
+ENTRYPOINT ["java", "-jar", "/app/app.jar"]

@@ -1,10 +1,11 @@
 import { App } from 'antd';
+import { useTranslation } from 'react-i18next';
+
 import {
     ManufacturerDto,
     UpdateManufacturerDto,
     useManufacturerUpdateMutation,
 } from 'features/domain/manufacturer';
-import { useTranslation } from 'react-i18next';
 
 import { useManufacturerFormModal } from './useManufacturerFormModal';
 
@@ -16,33 +17,25 @@ export const useManufacturerUpdateModal = ({
     manufacturer,
 }: UseManufacturerUpdateModalProps) => {
     const { notification } = App.useApp();
-    const { mutateAsync: updateManufacturer, isPending: loading } =
-        useManufacturerUpdateMutation();
 
-    const { t } = useTranslation();
-    const ns = 'manufacturer.modal.update';
+    const { t } = useTranslation('manufacturer', { keyPrefix: 'modal.update' });
+    const { mutateAsync: updateManufacturer, isPending: loading } =
+        useManufacturerUpdateMutation({ errorTitle: () => t('error') });
 
     const onFinish = async (dto: UpdateManufacturerDto) => {
-        try {
-            const resultDto = await updateManufacturer({
-                id: manufacturer.id,
-                entity: dto,
-            });
-            notification.success({
-                description: t(`${ns}.success`, { name: resultDto.name }),
-            });
-        } catch (e) {
-            notification.error({
-                description: t(`${ns}.error`),
-            });
-            throw e;
-        }
+        const resultDto = await updateManufacturer({
+            id: manufacturer.id,
+            entity: dto,
+        });
+        notification.success({
+            description: t('success', { name: resultDto.name }),
+        });
     };
 
     return useManufacturerFormModal<UpdateManufacturerDto>({
         defaultValue: manufacturer,
         modalProps: {
-            title: t(`${ns}.title`),
+            title: t('title'),
             confirmLoading: loading,
         },
         formProps: {

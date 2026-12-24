@@ -1,4 +1,5 @@
 export * from './ServiceRequestsTable';
 export * from './ServiceRequestHistoryTable';
-export * from './ServiceRequestForkliftsTable';
-export * from './ServiceRequestComponentsTable';
+export * from './ServiceRequestTrucksTable';
+export * from './ServiceRequestAttachmentsTable';
+export * from './ServiceRequestsTableSection';

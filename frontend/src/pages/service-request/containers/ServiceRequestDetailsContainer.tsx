@@ -1,5 +1,8 @@
 import React from 'react';
 
+import { GridContainer } from 'components/containers';
+
+import { CustomFieldsCard } from 'features/domain/custom-field';
 import {
     ServiceRequestChatInfoCard,
     ServiceRequestContactInfoCard,
@@ -8,8 +11,6 @@ import {
     ServiceRequestPreferredDateTimeCard,
     ServiceRequestStatusInfoCard,
 } from 'features/domain/service-request';
-
-import { GridContainer } from 'components/containers';
 
 interface ServiceRequestDetailsContainerProps {
     serviceRequest: ServiceRequestDto;
@@ -73,6 +74,15 @@ export const ServiceRequestDetailsContainer: React.FC<
                                 children: (
                                     <ServiceRequestStatusInfoCard
                                         serviceRequest={serviceRequest}
+                                    />
+                                ),
+                            },
+                            {
+                                key: 'custom-fields',
+                                children: (
+                                    <CustomFieldsCard
+                                        entityType="SERVICE_REQUEST"
+                                        entityId={serviceRequest.id}
                                     />
                                 ),
                             },

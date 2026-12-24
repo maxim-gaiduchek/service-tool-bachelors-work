@@ -1,11 +1,12 @@
 package ust.servicetool.common.security.domain.user.dto;
 
-import ust.servicetool.common.security.domain.Role;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
+import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import ust.servicetool.common.security.domain.Role;
 
 import java.util.Set;
 
@@ -14,6 +15,7 @@ import java.util.Set;
 @Getter
 @Setter
 @Builder
+@EqualsAndHashCode
 public class UserDto {
 
     private Long id;
@@ -24,4 +26,5 @@ public class UserDto {
     private String phone;
     private Set<Role> roles;
     private Role currentRole;
+    private Boolean deleted;
 }

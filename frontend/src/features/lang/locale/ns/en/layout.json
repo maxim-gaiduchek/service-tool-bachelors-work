@@ -1,0 +1,99 @@
+{
+    "mainLayout": {
+        "navigationSider": {
+            "userProfileCard": {
+                "tooltip": "Go to profile",
+                "actions": {
+                    "changeRole": "Change role",
+                    "logout": "Log out"
+                }
+            },
+            "communications": {
+                "title": "Communications",
+                "chats": "Chats"
+            },
+            "service": {
+                "title": "Service",
+                "requests": "Service requests",
+                "workers": "Service workers"
+            },
+            "trucks": {
+                "title": "Trucks & Attachments",
+                "trucks": "Trucks",
+                "attachments": "Attachments"
+            },
+            "companies": {
+                "title": "Companies & Contacts",
+                "companies": "Companies",
+                "contacts": "Contact people",
+                "contracts": "Contracts"
+            },
+            "regions": {
+                "title": "Regions & Locations",
+                "regions": "Regions",
+                "locations": "Locations"
+            },
+            "settings": {
+                "title": "Settings",
+                "trucks": "Trucks & Attachments",
+                "requests": "Service requests"
+            }
+        }
+    },
+
+    "pagePath": {
+        "back": "Back",
+        "forward": "Forward",
+        "users": {
+            "title": "Users",
+            "settings": {
+                "title": "Settings"
+            }
+        },
+        "communications": {
+            "title": "Communications",
+            "chats": {
+                "title": "Chats"
+            }
+        },
+        "service": {
+            "title": "Service",
+            "requests": {
+                "title": "Service requests"
+            },
+            "workers": {
+                "title": "Service workers"
+            }
+        },
+        "trucks": {
+            "title": "Trucks",
+            "attachments": {
+                "title": "Attachments"
+            }
+        },
+        "companies": {
+            "title": "Companies",
+            "contactPeople": {
+                "title": "Contact people"
+            },
+            "contracts": {
+                "title": "Contracts"
+            }
+        },
+        "regions": {
+            "title": "Regions"
+        },
+        "locations": {
+            "title": "Locations"
+        },
+        "settings": {
+            "title": "Settings",
+            "units": {
+                "title": "Units"
+            },
+            "requests": {
+                "title": "Request settings"
+            }
+        }
+    }
+}

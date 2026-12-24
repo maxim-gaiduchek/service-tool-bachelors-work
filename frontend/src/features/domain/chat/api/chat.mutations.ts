@@ -1,34 +1,48 @@
 import {
+    type MutationMeta,
     useMutation,
     type UseMutationResult,
     useQueryClient,
 } from '@tanstack/react-query';
-import { ChatDto, CreateServiceRequestChat } from 'features/domain/chat';
+
+import { useUser } from 'features/auth';
+import type { UUID } from 'features/common';
 import { CustomAxiosError } from 'features/errors';
 
-import { chatApi } from './chat.api';
-import { chatKeysFactory } from './chat.keys';
+import { ChatDto, CreateChatDto, UpdateChatDto } from 'features/domain/chat';
 
-const updateCache = (
-    queryClient: ReturnType<typeof useQueryClient>,
-    chat: ChatDto,
-) => {
-    queryClient.setQueryData(chatKeysFactory.chat(chat.id), chat);
-    queryClient.invalidateQueries({
-        queryKey: chatKeysFactory.all(),
+import { chatApi } from './chat.api';
+import { upsertUserChat } from './chat.cache';
+
+export const useChatCreateMutation = (
+    meta?: MutationMeta,
+): UseMutationResult<ChatDto, CustomAxiosError, CreateChatDto> => {
+    const queryClient = useQueryClient();
+    const { user } = useUser();
+    return useMutation({
+        meta,
+        mutationFn: chatApi.create,
+        onSuccess: (chat) => {
+            if (user) {
+                upsertUserChat(queryClient, user.id, chat);
+            }
+        },
     });
 };
 
-export const useServiceRequestChatCreateMutation = (): UseMutationResult<
-    ChatDto,
-    CustomAxiosError,
-    CreateServiceRequestChat
-> => {
+export const useChatUpdateMutation = (
+    id: UUID,
+    meta?: MutationMeta,
+): UseMutationResult<ChatDto, CustomAxiosError, UpdateChatDto> => {
     const queryClient = useQueryClient();
+    const { user } = useUser();
     return useMutation({
-        mutationFn: chatApi.createServiceRequestChat,
+        meta,
+        mutationFn: (dto: UpdateChatDto) => chatApi.update(id, dto),
         onSuccess: (chat) => {
-            updateCache(queryClient, chat);
+            if (user) {
+                upsertUserChat(queryClient, user.id, chat);
+            }
         },
     });
 };

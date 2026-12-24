@@ -1,0 +1,94 @@
+{
+    "unitType": {
+        "TRUCK": "Truck",
+        "ATTACHMENT": "Attachment",
+        "FORKLIFT": "Truck",
+        "FORKLIFT_COMPONENT": "Attachment"
+    },
+
+    "page": {
+        "general": {
+            "root": {
+                "title": "Unit settings",
+                "manufacturer": {
+                    "title": "Manufacturers",
+                    "addButton": "Add manufacturer"
+                },
+                "model": {
+                    "title": "Models",
+                    "addButton": "Add model",
+                    "manufacturerFilter": "Filter by manufacturer"
+                },
+                "equipmentType": {
+                    "title": "Equipment types",
+                    "addButton": "Add equipment type"
+                }
+            }
+        },
+        "detail": {
+            "title": "Units",
+            "notFound": "Unit not found",
+            "error": "Failed to load unit",
+            "document": {
+                "modal": {
+                    "create": {
+                        "title": "Add document",
+                        "success": "Document uploaded successfully",
+                        "error": "Failed to upload document"
+                    },
+                    "form": {
+                        "sections": {
+                            "general": "General information",
+                            "document": "Document"
+                        },
+                        "fields": {
+                            "name": {
+                                "label": "Name",
+                                "placeholder": "Enter document name",
+                                "validation": {
+                                    "required": "Name is required",
+                                    "max": "Name must be at most {{max}} characters long"
+                                }
+                            },
+                            "description": {
+                                "label": "Description",
+                                "placeholder": "Enter description",
+                                "validation": {
+                                    "max": "Description must be at most {{max}} characters long"
+                                }
+                            },
+                            "link": {
+                                "label": "Link",
+                                "placeholder": "Enter document link"
+                            }
+                        },
+                        "validation": {
+                            "linkOrFileRequired": "Provide either a link or upload a file"
+                        },
+                        "or": "Or"
+                    }
+                },
+                "table": {
+                    "header": {
+                        "title": "Documents",
+                        "addButton": "Add document"
+                    },
+                    "columns": {
+                        "name": "Name",
+                        "description": "Description",
+                        "type": "Type",
+                        "size": "Size"
+                    }
+                },
+                "action": {
+                    "delete": {
+                        "confirmTitle": "Do you really want to delete document {{name}}?",
+                        "confirmDescription": "The document will be deleted. This action cannot be undone.",
+                        "success": "Document {{name}} has been deleted successfully",
+                        "error": "Failed to delete document {{name}}"
+                    }
+                }
+            }
+        }
+    }
+}

@@ -4,15 +4,18 @@ import {
     CalendarOutlined,
     FileTextOutlined,
     InfoCircleOutlined,
+    NumberOutlined,
     ShopOutlined,
     TagsOutlined,
 } from '@ant-design/icons';
-import dayjs from 'features/dates';
-import { CompanyLink } from 'features/domain/company';
-import { ContractDto, UnitOwnershipTypeBadge } from 'features/domain/contract';
 import { useTranslation } from 'react-i18next';
 
 import { InfoCard, InfoCardProps } from 'components/containers';
+
+import dayjs from 'features/dates';
+
+import { CompanyLink } from 'features/domain/company';
+import { ContractDto, UnitOwnershipTypeBadge } from 'features/domain/contract';
 
 interface ContractGeneralInfoCardProps {
     contract: ContractDto;
@@ -22,6 +25,7 @@ export const ContractGeneralInfoCard: React.FC<
     ContractGeneralInfoCardProps
 > = ({
     contract: {
+        contractNumber,
         company,
         ownershipType,
         contractStartDate,
@@ -34,6 +38,11 @@ export const ContractGeneralInfoCard: React.FC<
     });
 
     const items: InfoCardProps['listItems'] = [
+        {
+            icon: <NumberOutlined />,
+            title: `${t('contractNumber')}:`,
+            value: contractNumber,
+        },
         {
             icon: <ShopOutlined />,
             title: `${t('company')}:`,

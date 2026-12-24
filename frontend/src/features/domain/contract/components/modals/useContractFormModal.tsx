@@ -1,9 +1,13 @@
-import { useContractFormItems } from 'features/domain/contract';
+import { FormProps } from 'components/forms';
 
-import { FormProps, useFormModal, UseFormModalProps } from 'components/forms';
+import { useContractFormItems } from 'features/domain/contract';
+import {
+    CustomFieldsFormModalProps,
+    useCustomFieldsFormModal,
+} from 'features/domain/custom-field';
 
 export const useContractFormModal = <T,>(
-    formModalProps: UseFormModalProps<T>,
+    formModalProps: CustomFieldsFormModalProps<T>,
 ) => {
     const ns = 'contract:modal.form';
 
@@ -12,8 +16,9 @@ export const useContractFormModal = <T,>(
             ns,
         });
 
-    return useFormModal<T>({
+    return useCustomFieldsFormModal<T>({
         ...formModalProps,
+        entityType: 'CONTRACT',
         formProps: {
             layout: 'vertical',
             ...formModalProps.formProps,

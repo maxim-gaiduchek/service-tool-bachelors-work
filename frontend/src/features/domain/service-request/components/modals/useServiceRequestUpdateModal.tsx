@@ -1,11 +1,12 @@
 import { App } from 'antd';
+import { useTranslation } from 'react-i18next';
+
 import {
     ServiceRequestDto,
     UpdateServiceRequestDto,
     useServiceRequestUpdateMutation,
 } from 'features/domain/service-request';
 import { UnitBaseInfoDto, UnitDto } from 'features/domain/unit';
-import { useTranslation } from 'react-i18next';
 
 import { useServiceRequestFormModal } from './useServiceRequestFormModal';
 
@@ -24,36 +25,31 @@ export const useServiceRequestUpdateModal = ({
     serviceRequest,
 }: UseServiceRequestUpdateModalHook) => {
     const { notification } = App.useApp();
-    const { mutateAsync: updateServiceRequest, isPending: loading } =
-        useServiceRequestUpdateMutation();
 
-    const { t } = useTranslation();
-    const ns = 'serviceRequest.modal.update';
+    const { t } = useTranslation('serviceRequest', {
+        keyPrefix: 'modal.update',
+    });
+    const { mutateAsync: updateServiceRequest, isPending: loading } =
+        useServiceRequestUpdateMutation({ errorTitle: () => t('error') });
 
     const onFinish = async ({ units, ...dto }: UpdateServiceRequestFormDto) => {
-        try {
-            const resultDto = await updateServiceRequest({
-                id: serviceRequest.id,
-                entity: {
-                    ...dto,
-                    units: units.map(({ id }) => ({ id })),
-                },
-            });
-            notification.success({
-                description: t(`${ns}.success`, { id: resultDto.id }),
-            });
-        } catch (e) {
-            notification.error({
-                description: t(`${ns}.error`),
-            });
-            throw e;
-        }
+        const resultDto = await updateServiceRequest({
+            id: serviceRequest.id,
+            entity: {
+                ...dto,
+                units: units.map(({ id }) => ({ id })),
+            },
+        });
+        notification.success({
+            description: t('success', { id: resultDto.id }),
+        });
     };
 
     return useServiceRequestFormModal<UpdateServiceRequestFormDto>({
+        entityId: serviceRequest.id,
         defaultValue: serviceRequest,
         modalProps: {
-            title: t(`${ns}.title`),
+            title: t('title'),
             confirmLoading: loading,
         },
         formProps: {

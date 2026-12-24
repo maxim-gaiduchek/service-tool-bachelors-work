@@ -1,10 +1,7 @@
 {
     "name_one": "Request",
     "name_other": "Requests",
-    "nameLower_one": "request",
-    "nameLower_other": "requests",
     "nameWithId": "Request #{{id}}",
-    "nameLowerWithId": "request #{{id}}",
     "id": "#{{id}}",
 
     "page": {
@@ -15,8 +12,11 @@
             }
         },
         "detail": {
+            "notFound": "Service request not found",
+            "error": "Failed to load service request",
             "header": {
                 "title": "Service request",
+                "titleWithId": "Service request #{{id}}",
                 "editButton": "Edit service request",
                 "deleteButton": "Delete service request",
                 "closeRequestButton": "Close service request"
@@ -27,7 +27,7 @@
                 "company": "Company"
             },
             "preferredExecutionDateTime": {
-                "title": "Preferred date & time",
+                "title": "Preferred date and time",
                 "preferredExecutionDate": "Preferred date",
                 "preferredExecutionTime": "Preferred time"
             },
@@ -44,22 +44,27 @@
                     "error": "Failed to create chat"
                 },
                 "load": {
-                    "error": "Failed to load chat"
+                    "error": "Failed to load chat",
+                    "forbidden": "You are not a member of this chat"
                 }
             },
             "status": {
                 "title": "Status",
                 "requestStatus": "Request status",
-                "resultComment": "Result comment"
+                "resultComment": "Result comment",
+                "updateStatus": {
+                    "success": "Request status has been updated successfully",
+                    "error": "Failed to update request status"
+                }
             },
-            "forklift": {
+            "truck": {
                 "table": {
                     "header": {
                         "title": "Trucks"
                     }
                 }
             },
-            "component": {
+            "attachment": {
                 "table": {
                     "header": {
                         "title": "Attachments"
@@ -87,8 +92,11 @@
                         "issueDescription": {
                             "title": "Issue description"
                         },
-                        "preferredExecutionDateTime": {
-                            "title": "Preferred date & time"
+                        "preferredExecutionDate": {
+                            "title": "Preferred date"
+                        },
+                        "preferredExecutionTime": {
+                            "title": "Preferred time"
                         },
                         "resultComment": {
                             "title": "Result comment"
@@ -100,7 +108,6 @@
         "general": {
             "root": {
                 "title": "Service request settings",
-                "generalTitle": "Settings",
                 "serviceRequestStatus": {
                     "title": "Service request statuses",
                     "addButton": "Add service request status"
@@ -122,8 +129,9 @@
             "createdByContactPerson": "Created by",
             "units": "Units",
             "issueDescription": "Issue description",
-            "preferredExecutionDateTime": "Preferred date & time",
-            "resultComment": "Result comment"
+            "preferredExecutionDateTime": "Preferred date and time",
+            "resultComment": "Result comment",
+            "customFields": "Additional information"
         }
     },
 
@@ -132,7 +140,7 @@
         "sections": {
             "requestStatusAndType": "Request status and type",
             "unit": "Units",
-            "preferredExecutionDateTime": "Preferred date & time"
+            "preferredExecutionDateTime": "Preferred date and time"
         },
         "fields": {
             "requestTypes": {
@@ -147,11 +155,11 @@
                 "label": "Status groups",
                 "placeholder": "Select status groups"
             },
-            "forklifts": {
+            "trucks": {
                 "label": "Trucks",
                 "placeholder": "Select trucks"
             },
-            "forkliftComponents": {
+            "attachments": {
                 "label": "Attachments",
                 "placeholder": "Select attachments"
             },
@@ -193,13 +201,18 @@
     },
 
     "modal": {
+        "select": {
+            "title": "Select a service request",
+            "selectedTableTitle": "Selected service requests",
+            "searchTableTitle": "Search service requests"
+        },
         "create": {
             "title": "Create service request",
             "success": "Service request #{{id}} has been created successfully",
             "error": "Failed to create service request"
         },
         "update": {
-            "title": "Update service request",
+            "title": "Edit service request",
             "success": "Service request #{{id}} has been updated successfully",
             "error": "Failed to update service request"
         },
@@ -246,7 +259,7 @@
             "sections": {
                 "issue": "Issue information",
                 "unit": "Units",
-                "preferredExecutionDateTime": "Preferred date & time"
+                "preferredExecutionDateTime": "Preferred date and time"
             },
             "fields": {
                 "requestType": {
@@ -263,11 +276,11 @@
                         "max": "Description must be at most {{max}} characters long"
                     }
                 },
-                "forklifts": {
+                "trucks": {
                     "label": "Trucks",
                     "placeholder": "Select trucks"
                 },
-                "forkliftComponents": {
+                "attachments": {
                     "label": "Attachments",
                     "placeholder": "Select attachments"
                 },

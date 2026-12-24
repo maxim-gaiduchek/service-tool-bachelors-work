@@ -1,10 +1,11 @@
 import React, { useEffect, useRef } from 'react';
 
 import { PATHS } from 'app/router';
-import { useAuthentication } from 'features/auth';
 import { Navigate } from 'react-router-dom';
 
 import { LoadingLayout } from 'components/layout';
+
+import { useAuthentication } from 'features/auth';
 
 export const LogoutPage: React.FC = () => {
     const { authenticated, isInitLoading, logout } = useAuthentication();
@@ -16,8 +17,7 @@ export const LogoutPage: React.FC = () => {
             return;
         }
         logoutStartedRef.current = true;
-        void logout().catch(() => {
-        });
+        logout().catch(() => undefined);
     }, [authenticated, isInitLoading, logout]);
 
     if (isInitLoading) {

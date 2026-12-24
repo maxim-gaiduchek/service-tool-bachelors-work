@@ -1,0 +1,25 @@
+.container {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  padding: 12px 16px;
+}
+
+.divider {
+  margin: 0;
+}
+
+.text {
+  display: inline-block;
+  max-width: min(100%, 420px);
+  padding: 6px 12px;
+
+  font-weight: var(--ant-font-weight-strong);
+  color: var(--ant-color-text);
+  text-align: center;
+  white-space: normal;
+  background: var(--ant-color-bg-container);
+  border: 1px solid var(--ant-color-border-secondary);
+  border-radius: 999px;
+  box-shadow: var(--ant-box-shadow-tertiary);
+}

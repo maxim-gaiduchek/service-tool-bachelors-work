@@ -14,7 +14,7 @@ public class GenerationUtils {
             'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z',
             'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z'
     };
-    private final int USER_PASSWORD_LENGTH = 8;
+    private final int USER_PASSWORD_LENGTH = 12;
 
     public long generateRandomNumber(int numberOfDigits) {
         if (numberOfDigits <= 0 || numberOfDigits > 18) {

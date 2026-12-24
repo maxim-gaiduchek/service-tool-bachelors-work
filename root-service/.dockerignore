@@ -1,0 +1,4 @@
+# Only the service jar goes into the image (see Dockerfile).
+*
+!target/*.jar
+target/*-tests.jar

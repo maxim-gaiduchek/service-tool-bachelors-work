@@ -1,9 +1,10 @@
 import React, { PropsWithChildren, useMemo } from 'react';
 
-import { UserDto, useUserQuery } from 'features/domain/user';
+import { createContext } from 'utils/create-context';
+
 import { CustomAxiosError } from 'features/errors';
 
-import { createContext } from 'utils/create-context';
+import { UserDto, useUserQuery } from 'features/domain/user';
 
 interface UserProviderProps {
     userId: number | undefined;
@@ -44,12 +45,10 @@ export const UserProvider: React.FC<PropsWithChildren & UserProviderProps> = ({
             };
         }
 
-        const loading = isPending || isFetching;
-
         return {
             user,
-            isLoading: loading,
-            initLoading: !user && loading,
+            isLoading: isPending,
+            initLoading: !user && (isPending || isFetching),
             isError: !user && isError,
             failureReason: failureReason ?? null,
         };

@@ -36,6 +36,7 @@ public class UnitDocumentController {
 
     @PostMapping(value = "/{unitId}/documents", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     @RolesAllowed({"ADMIN", "SERVICE_COORDINATOR"})
+    @PreAuthorize("@accessService.hasAccessToUnit(#unitId)")
     public UnitDocumentDto create(@PathVariable Long unitId,
                                   @RequestPart(value = "file", required = false) MultipartFile file,
                                   @RequestPart("dto") @Validated(CreateGroup.class) UnitDocumentDto unitDocumentDto) {
@@ -45,6 +46,7 @@ public class UnitDocumentController {
 
     @DeleteMapping("/documents/{id}")
     @RolesAllowed({"ADMIN", "SERVICE_COORDINATOR"})
+    @PreAuthorize("@accessService.hasAccessToUnitDocument(#id)")
     public void delete(@PathVariable Long id) {
         unitDocumentService.delete(id);
     }

@@ -1,0 +1,107 @@
+{
+    "role": {
+        "ROLE_ADMIN": "Administrator",
+        "ROLE_SERVICE_COORDINATOR": "Service coordinator",
+        "ROLE_SERVICE_MANAGER": "Service manager",
+        "ROLE_COMPANY_CONTACT_PERSON": "Company contact person"
+    },
+
+    "sex": {
+        "MALE": "Male",
+        "FEMALE": "Female",
+        "UNDEFINED": "Not specified"
+    },
+
+    "page": {
+        "detail": {
+            "notFound": "User not found",
+            "error": "Failed to load user",
+            "contacts": {
+                "title": "Contact information",
+                "email": "E-mail",
+                "phone": "Phone",
+                "status": "Status"
+            }
+        }
+    },
+
+    "modal": {
+        "delete": {
+            "ok": "Delete",
+            "nameHint": "To confirm, enter the user's full name (first name, last name, middle name):",
+            "namePlaceholder": "Enter full name",
+            "nameMismatch": "The entered name does not match the user's full name"
+        },
+        "credentials": {
+            "create": {
+                "title": "User credentials",
+
+                "option": {
+                    "NONE": "No access",
+                    "USER_REGISTRATION": "User self-registration",
+                    "AUTHORITY_REGISTRATION": "Registration by administrator"
+                },
+
+                "byUser": {
+                    "form": {
+                        "fields": {
+                            "login": {
+                                "label": "Login",
+                                "placeholder": "Enter login"
+                            }
+                        },
+                        "validation": {
+                            "login": {
+                                "required": "Login is required",
+                                "min": "Login must contain at least {{min}} characters",
+                                "max": "Login must contain at most {{max}} characters",
+                                "pattern": "Login can contain only letters, numbers and the following characters: . _ % + - @"
+                            }
+                        }
+                    }
+                },
+
+                "byAuthority": {
+                    "form": {
+                        "fields": {
+                            "generatePassword": {
+                                "label": "Generate strong password automatically"
+                            },
+                            "login": {
+                                "label": "Login",
+                                "placeholder": "Enter login"
+                            },
+                            "password": {
+                                "label": "Password",
+                                "placeholder": "Enter password"
+                            }
+                        },
+                        "validation": {
+                            "login": {
+                                "required": "Login is required",
+                                "min": "Login must contain at least {{min}} characters",
+                                "max": "Login must contain at most {{max}} characters",
+                                "pattern": "Login can contain only letters, numbers and the following characters: . _ % + - @"
+                            },
+                            "password": {
+                                "required": "Password is required",
+                                "min": "Password must contain at least {{min}} characters"
+                            }
+                        }
+                    }
+                }
+            },
+            "update": {
+                "title": "User credentials",
+                "hint": "Credentials will be updated only if login, password, or password generation is changed.",
+                "form": {
+                    "fields": {
+                        "authEnabled": {
+                            "label": "Enable authentication"
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

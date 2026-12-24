@@ -1,12 +1,18 @@
-import { EnvironmentOutlined, InfoCircleOutlined } from '@ant-design/icons';
+import {
+    EnvironmentOutlined,
+    InfoCircleOutlined,
+    NumberOutlined,
+} from '@ant-design/icons';
+import { Input } from 'antd';
+import { useTranslation } from 'react-i18next';
+
+import { FormProps } from 'components/forms';
+
 import { CompanySelect } from 'features/domain/company';
 import {
     ContractsSearchParams,
     UnitOwnershipTypeSelect,
 } from 'features/domain/contract';
-import { useTranslation } from 'react-i18next';
-
-import { FormProps } from 'components/forms';
 
 interface UseContractFilterFormItemsProps {
     ns: string;
@@ -26,6 +32,38 @@ export const useContractFilterFormItems = ({
                 cols: [
                     {
                         span: 12,
+                        section: 'contract',
+                        icon: <InfoCircleOutlined />,
+                        items: [
+                            {
+                                field: 'contractNumber',
+                                name: 'contractNumber',
+                                children: (
+                                    <Input
+                                        prefix={<NumberOutlined />}
+                                        placeholder={t(
+                                            'fields.contractNumber.placeholder',
+                                        )}
+                                        type="text"
+                                    />
+                                ),
+                            },
+                            {
+                                field: 'ownershipType',
+                                name: 'ownershipTypes',
+                                children: (
+                                    <UnitOwnershipTypeSelect
+                                        mode="multiple"
+                                        placeholder={t(
+                                            'fields.ownershipType.placeholder',
+                                        )}
+                                    />
+                                ),
+                            },
+                        ],
+                    },
+                    {
+                        span: 12,
                         section: 'contact',
                         icon: <EnvironmentOutlined />,
                         items: [
@@ -37,25 +75,6 @@ export const useContractFilterFormItems = ({
                                         mode="multiple"
                                         placeholder={t(
                                             'fields.company.placeholder',
-                                        )}
-                                    />
-                                ),
-                            },
-                        ],
-                    },
-                    {
-                        span: 12,
-                        section: 'contract',
-                        icon: <InfoCircleOutlined />,
-                        items: [
-                            {
-                                field: 'ownershipType',
-                                name: 'ownershipTypes',
-                                children: (
-                                    <UnitOwnershipTypeSelect
-                                        mode="multiple"
-                                        placeholder={t(
-                                            'fields.ownershipType.placeholder',
                                         )}
                                     />
                                 ),

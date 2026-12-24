@@ -8,9 +8,13 @@ import React, {
 } from 'react';
 
 import { useQueryClient } from '@tanstack/react-query';
+
+import { createContext } from 'utils/create-context';
+
 import { setUpAccessToken, setUpTokenType } from 'features/api';
 import {
     setRefreshFunction,
+    setTokenStatus,
     TokenType,
     useLoginMutation,
     useLogoutMutation,
@@ -18,8 +22,6 @@ import {
     useRefreshMutation,
     UserProvider,
 } from 'features/auth';
-
-import { createContext } from 'utils/create-context';
 
 interface UseAuthenticationResult {
     tokenType?: TokenType;
@@ -57,35 +59,39 @@ export const AuthenticationProvider: React.FC<PropsWithChildren> = ({
     const [session, setSession] = useState<AuthSessionState>(emptySession);
     const [initLoading, setInitLoading] = useState(true);
 
-    const loginMutation = useLoginMutation();
-    const logoutMutation = useLogoutMutation();
-    const refreshMutation = useRefreshMutation();
+    const { mutateAsync: loginAsync } = useLoginMutation();
+    const { mutateAsync: logoutAsync } = useLogoutMutation();
+    const { mutateAsync: refreshAsync } = useRefreshMutation();
 
     const queryClient = useQueryClient();
 
     const authOperationIdRef = useRef(0);
     const mountedRef = useRef(true);
+    const refreshOperationRef = useRef<Promise<void> | null>(null);
 
     const applySessionIfLatest = useCallback(
         (operationId: number, nextSession: AuthSessionState) => {
-            if (!mountedRef.current) {
+            if (
+                !mountedRef.current ||
+                authOperationIdRef.current !== operationId
+            ) {
                 return;
             }
-            if (authOperationIdRef.current !== operationId) {
-                return;
-            }
+            setUpTokenType(nextSession.tokenType);
+            setUpAccessToken(nextSession.accessToken);
+            setTokenStatus('valid');
             setSession(nextSession);
         },
         [],
     );
 
     const clearSessionIfLatest = useCallback((operationId: number) => {
-        if (!mountedRef.current) {
+        if (!mountedRef.current || authOperationIdRef.current !== operationId) {
             return;
         }
-        if (authOperationIdRef.current !== operationId) {
-            return;
-        }
+        setUpTokenType(undefined);
+        setUpAccessToken(undefined);
+        setTokenStatus('invalid');
         setSession(emptySession);
     }, []);
 
@@ -94,7 +100,7 @@ export const AuthenticationProvider: React.FC<PropsWithChildren> = ({
             const operationId = authOperationIdRef.current + 1;
             authOperationIdRef.current += 1;
             try {
-                const tokensDto = await loginMutation.mutateAsync(credentials);
+                const tokensDto = await loginAsync(credentials);
                 queryClient.clear();
                 applySessionIfLatest(operationId, {
                     tokenType: tokensDto.type,
@@ -106,40 +112,54 @@ export const AuthenticationProvider: React.FC<PropsWithChildren> = ({
                 throw error;
             }
         },
-        [
-            loginMutation,
-            queryClient,
-            applySessionIfLatest,
-            clearSessionIfLatest,
-        ],
+        [loginAsync, queryClient, applySessionIfLatest, clearSessionIfLatest],
     );
 
     const logout = useCallback(async () => {
         const operationId = authOperationIdRef.current + 1;
         authOperationIdRef.current += 1;
         try {
-            await logoutMutation.mutateAsync();
+            await logoutAsync();
         } finally {
             clearSessionIfLatest(operationId);
             queryClient.clear();
         }
-    }, [logoutMutation, clearSessionIfLatest, queryClient]);
+    }, [logoutAsync, clearSessionIfLatest, queryClient]);
 
-    const refresh = useCallback(async () => {
+    const refresh = useCallback((): Promise<void> => {
+        if (refreshOperationRef.current) {
+            return refreshOperationRef.current;
+        }
         const operationId = authOperationIdRef.current + 1;
         authOperationIdRef.current += 1;
-        try {
-            const tokensDto = await refreshMutation.mutateAsync();
-            applySessionIfLatest(operationId, {
-                tokenType: tokensDto.type,
-                accessToken: tokensDto.accessToken,
-                userId: tokensDto.userId,
-            });
-        } catch (error) {
-            clearSessionIfLatest(operationId);
-            throw error;
-        }
-    }, [refreshMutation, applySessionIfLatest, clearSessionIfLatest]);
+        const operation = (async () => {
+            try {
+                const tokensDto = await refreshAsync();
+                applySessionIfLatest(operationId, {
+                    tokenType: tokensDto.type,
+                    accessToken: tokensDto.accessToken,
+                    userId: tokensDto.userId,
+                });
+            } catch (error) {
+                clearSessionIfLatest(operationId);
+                throw error;
+            }
+        })();
+        refreshOperationRef.current = operation;
+        operation.then(
+            () => {
+                if (refreshOperationRef.current === operation) {
+                    refreshOperationRef.current = null;
+                }
+            },
+            () => {
+                if (refreshOperationRef.current === operation) {
+                    refreshOperationRef.current = null;
+                }
+            },
+        );
+        return operation;
+    }, [refreshAsync, applySessionIfLatest, clearSessionIfLatest]);
 
     const value = useMemo<UseAuthenticationResult>(
         () => ({
@@ -173,20 +193,14 @@ export const AuthenticationProvider: React.FC<PropsWithChildren> = ({
     }, []);
 
     useEffect(() => {
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-        void refresh()
+        refresh()
             .catch(() => undefined)
             .finally(() => {
                 if (mountedRef.current) {
                     setInitLoading(false);
                 }
             });
-    }, []);
-
-    useEffect(() => {
-        setUpTokenType(session.tokenType);
-        setUpAccessToken(session.accessToken);
-    }, [session.tokenType, session.accessToken]);
+    }, [refresh]);
 
     useEffect(() => {
         setRefreshFunction(refresh);

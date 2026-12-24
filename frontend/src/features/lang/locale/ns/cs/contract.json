@@ -1,8 +1,7 @@
 {
     "name_one": "Smlouva",
-    "nameLower_one": "smlouva",
+    "name_few": "Smlouvy",
     "name_other": "Smlouvy",
-    "nameLower_other": "smlouvy",
 
     "page": {
         "root": {
@@ -14,12 +13,15 @@
         },
         "detail": {
             "title": "Smlouvy",
+            "notFound": "Smlouva nebyla nalezena",
+            "error": "Nepodařilo se načíst smlouvu",
             "header": {
-                "title": "Smlouva #{{id}}",
+                "title": "Smlouva #{{contractNumber}}",
                 "editButton": "Upravit smlouvu"
             },
             "general": {
                 "title": "Obecné informace",
+                "contractNumber": "Číslo smlouvy",
                 "company": "Společnost",
                 "ownershipType": "Typ vlastnictví",
                 "contractStartDate": "Datum začátku smlouvy",
@@ -32,7 +34,7 @@
                         "title": "Technika",
                         "add": {
                             "button": "Přidat techniku",
-                            "success": "Technika byla úspěšně přidána ke smlouvě #{{id}}",
+                            "success": "Technika byla úspěšně přidána ke smlouvě #{{contractNumber}}",
                             "error": "Nepodařilo se přidat techniku ke smlouvě"
                         }
                     }
@@ -44,7 +46,7 @@
                         "title": "Příslušenství",
                         "add": {
                             "button": "Přidat příslušenství",
-                            "success": "Příslušenství bylo úspěšně přidáno ke smlouvě #{{id}}",
+                            "success": "Příslušenství bylo úspěšně přidáno ke smlouvě #{{contractNumber}}",
                             "error": "Nepodařilo se přidat příslušenství ke smlouvě"
                         }
                     }
@@ -65,6 +67,9 @@
                         "ownershipType": {
                             "title": "Typ vlastnictví"
                         },
+                        "contractNumber": {
+                            "title": "Číslo smlouvy"
+                        },
                         "contractStartDate": {
                             "title": "Datum začátku smlouvy"
                         },
@@ -78,7 +83,13 @@
                             "title": "Společnost"
                         },
                         "units": {
-                            "title": "Jednotky zařízení"
+                            "title": "Jednotky"
+                        },
+                        "truck": {
+                            "description": "Technika"
+                        },
+                        "attachment": {
+                            "description": "Příslušenství"
                         }
                     }
                 }
@@ -89,8 +100,9 @@
     "table": {
         "columns": {
             "id": "ID",
+            "contractNumber": "Číslo smlouvy",
             "company": "Společnost",
-            "unit": "Technika",
+            "unit": "Jednotka",
             "location": "Lokalita",
             "region": "Region",
             "ownershipType": "Typ vlastnictví",
@@ -107,6 +119,10 @@
             "contract": "Informace o smlouvě"
         },
         "fields": {
+            "contractNumber": {
+                "label": "Číslo smlouvy",
+                "placeholder": "Číslo smlouvy obsahuje"
+            },
             "company": {
                 "label": "Společnost",
                 "placeholder": "Vyberte společnosti"
@@ -143,7 +159,7 @@
             }
         },
         "actions": {
-            "search": "Hledat",
+            "search": "Vyhledat",
             "reset": "Resetovat"
         }
     },
@@ -151,20 +167,25 @@
     "modal": {
         "create": {
             "title": "Vytvořit smlouvu",
-            "success": "Smlouva #{{id}} byla úspěšně vytvořena",
+            "success": "Smlouva #{{contractNumber}} byla úspěšně vytvořena",
             "error": "Nepodařilo se vytvořit smlouvu"
         },
         "update": {
             "title": "Upravit smlouvu",
-            "success": "Smlouva #{{id}} byla úspěšně upravena",
-            "error": "Nepodařilo se upravit smlouvu"
+            "success": "Smlouva #{{contractNumber}} byla úspěšně aktualizována",
+            "error": "Nepodařilo se aktualizovat smlouvu"
+        },
+        "select": {
+            "title": "Vyberte smlouvy",
+            "selectedTableTitle": "Vybrané smlouvy",
+            "searchTableTitle": "Vyhledat smlouvy"
         },
         "form": {
             "fields": {
                 "unit": {
-                    "label": "Technika",
+                    "label": "Jednotka",
                     "validation": {
-                        "required": "Technika je povinná"
+                        "required": "Jednotka je povinná"
                     }
                 },
                 "forklift": {
@@ -172,6 +193,14 @@
                 },
                 "forkliftComponent": {
                     "placeholder": "Vyberte příslušenství"
+                },
+                "contractNumber": {
+                    "label": "Číslo smlouvy",
+                    "placeholder": "Zadejte číslo smlouvy",
+                    "validation": {
+                        "required": "Číslo smlouvy je povinné",
+                        "max": "Číslo smlouvy nesmí překročit {{max}} znaků"
+                    }
                 },
                 "company": {
                     "label": "Společnost",
@@ -209,7 +238,7 @@
                     "label": "Popis",
                     "placeholder": "Zadejte popis",
                     "validation": {
-                        "max": "Popis může mít maximálně {{max}} znaků"
+                        "max": "Popis nesmí překročit {{max}} znaků"
                     }
                 }
             }

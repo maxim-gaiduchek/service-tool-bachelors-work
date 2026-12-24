@@ -18,7 +18,7 @@ import { DeletedStatus } from 'components/text';
 export const useServiceRequestStatusesTableColumns = () => {
     const { lang } = useLanguageConfig();
     return useTableColumns<ServiceRequestStatusDto>({
-        ns: 'serviceRequestStatus.table',
+        ns: 'serviceRequestStatus:table',
         columns: [
             {
                 key: 'name',

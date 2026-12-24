@@ -1,0 +1,99 @@
+{
+    "mainLayout": {
+        "navigationSider": {
+            "userProfileCard": {
+                "tooltip": "Přejít na profil",
+                "actions": {
+                    "changeRole": "Změnit roli",
+                    "logout": "Odhlásit se"
+                }
+            },
+            "communications": {
+                "title": "Komunikace",
+                "chats": "Chaty"
+            },
+            "service": {
+                "title": "Servis",
+                "requests": "Servisní požadavky",
+                "workers": "Servisní pracovníci"
+            },
+            "trucks": {
+                "title": "Technika & Příslušenství",
+                "trucks": "Technika",
+                "attachments": "Příslušenství"
+            },
+            "companies": {
+                "title": "Společnosti & Kontakty",
+                "companies": "Společnosti",
+                "contacts": "Kontaktní osoby",
+                "contracts": "Smlouvy"
+            },
+            "regions": {
+                "title": "Regiony & Lokality",
+                "regions": "Regiony",
+                "locations": "Lokality"
+            },
+            "settings": {
+                "title": "Nastavení",
+                "trucks": "Technika & Příslušenství",
+                "requests": "Servisní požadavky"
+            }
+        }
+    },
+
+    "pagePath": {
+        "back": "Zpět",
+        "forward": "Vpřed",
+        "users": {
+            "title": "Uživatelé",
+            "settings": {
+                "title": "Nastavení"
+            }
+        },
+        "communications": {
+            "title": "Komunikace",
+            "chats": {
+                "title": "Chaty"
+            }
+        },
+        "service": {
+            "title": "Servis",
+            "requests": {
+                "title": "Servisní požadavky"
+            },
+            "workers": {
+                "title": "Servisní pracovníci"
+            }
+        },
+        "trucks": {
+            "title": "Technika",
+            "attachments": {
+                "title": "Příslušenství"
+            }
+        },
+        "companies": {
+            "title": "Společnosti",
+            "contactPeople": {
+                "title": "Kontaktní osoby"
+            },
+            "contracts": {
+                "title": "Smlouvy"
+            }
+        },
+        "regions": {
+            "title": "Regiony"
+        },
+        "locations": {
+            "title": "Lokality"
+        },
+        "settings": {
+            "title": "Nastavení",
+            "units": {
+                "title": "Jednotky"
+            },
+            "requests": {
+                "title": "Nastavení požadavků"
+            }
+        }
+    }
+}

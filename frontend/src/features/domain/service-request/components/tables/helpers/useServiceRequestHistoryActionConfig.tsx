@@ -1,14 +1,18 @@
+import React from 'react';
+
 import {
     FileDoneOutlined,
     FireOutlined,
     PlusOutlined,
 } from '@ant-design/icons';
-import { ServiceRequestDto } from 'features/domain/service-request';
+
+import { useCustomFieldsHistoryActionConfig } from 'features/domain/custom-field';
 import { HistoryTableProps } from 'features/domain/history';
-import React from 'react';
+import { ServiceRequestDto } from 'features/domain/service-request';
 
 export const useServiceRequestHistoryActionConfig =
     (): HistoryTableProps<ServiceRequestDto>['actionConfigs'] => {
+        const customFieldsActionConfig = useCustomFieldsHistoryActionConfig();
         return [
             {
                 action: 'CREATE_SERVICE_REQUEST',
@@ -28,5 +32,6 @@ export const useServiceRequestHistoryActionConfig =
                 action: 'CLOSE_SERVICE_REQUEST',
                 icon: <FileDoneOutlined />,
             },
+            customFieldsActionConfig,
         ];
     };

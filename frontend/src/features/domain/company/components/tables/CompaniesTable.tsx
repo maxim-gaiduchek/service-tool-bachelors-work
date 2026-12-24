@@ -1,13 +1,14 @@
 import React, { useEffect } from 'react';
 
+import { TableContainer } from 'components/tables';
+
+import { PaginationConfig, SortingConfig } from 'features/search';
+
 import {
     CompaniesFilteringConfig,
     CompaniesSortVariant,
     useCompaniesQuery,
 } from 'features/domain/company';
-import { PaginationConfig, SortingConfig } from 'features/search';
-
-import { TableContainer } from 'components/tables';
 
 import { useCompaniesTableColumns } from './useCompaniesTableColumns';
 
@@ -22,32 +23,23 @@ export const CompaniesTable: React.FC<CompaniesTableProps> = ({
     paginationConfig,
     sortingConfig,
 }) => {
-    const {
-        data: companiesPage,
-        isLoading: companiesLoading,
-        refetch: refetchCompanies,
-    } = useCompaniesQuery({
-        ...filteringConfig?.filterParams,
-        page: paginationConfig?.page,
-        pageSize: paginationConfig?.pageSize,
-        sortBy: sortingConfig?.sortBy,
-        sortDirection: sortingConfig?.sortDirection,
-    });
+    const { data: companiesPage, isLoading: companiesLoading } =
+        useCompaniesQuery(
+            {
+                ...filteringConfig?.filterParams,
+                page: paginationConfig?.page,
+                pageSize: paginationConfig?.pageSize,
+                sortBy: sortingConfig?.sortBy,
+                sortDirection: sortingConfig?.sortDirection,
+            },
+            true,
+            'always',
+        );
     const columns = useCompaniesTableColumns({
         sortBy: sortingConfig?.sortBy,
         sortDirection: sortingConfig?.sortDirection,
     });
 
-    useEffect(() => {
-        refetchCompanies();
-    }, [
-        refetchCompanies,
-        filteringConfig?.filterParams,
-        paginationConfig?.page,
-        paginationConfig?.pageSize,
-        sortingConfig?.sortBy,
-        sortingConfig?.sortDirection,
-    ]);
     useEffect(() => {
         paginationConfig?.setTotalMatches(companiesPage?.totalMatches);
     }, [companiesPage?.totalMatches, paginationConfig]);

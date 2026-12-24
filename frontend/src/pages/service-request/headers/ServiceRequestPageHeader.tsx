@@ -1,17 +1,18 @@
 import React from 'react';
 
 import { EditOutlined, FileDoneOutlined } from '@ant-design/icons';
-import { Space } from 'antd';
+import { useTranslation } from 'react-i18next';
+
+import { GuardedButton } from 'components/buttons';
+import { PageHeader } from 'components/text';
+
 import {
     ServiceRequestDto,
     useServiceRequestCloseModal,
     useServiceRequestUpdateModal,
 } from 'features/domain/service-request';
 import { CLOSED_SERVICE_REQUEST_STATUS_GROUPS } from 'features/domain/service-request-status';
-import { useTranslation } from 'react-i18next';
-
-import { GuardedButton } from 'components/buttons';
-import { PageHeader } from 'components/text';
+import { SERVICE_REQUEST_PROCESSING_ROLES } from 'features/domain/user';
 
 interface ServiceRequestPageHeaderProps {
     serviceRequest: ServiceRequestDto;
@@ -20,8 +21,9 @@ interface ServiceRequestPageHeaderProps {
 export const ServiceRequestPageHeader: React.FC<
     ServiceRequestPageHeaderProps
 > = ({ serviceRequest }) => {
-    const { t } = useTranslation();
-    const ns = 'serviceRequest.page.detail.header';
+    const { t } = useTranslation('serviceRequest', {
+        keyPrefix: 'page.detail.header',
+    });
 
     const {
         modal: serviceRequestUpdateModal,
@@ -36,20 +38,20 @@ export const ServiceRequestPageHeader: React.FC<
     return (
         <>
             <PageHeader
-                title={`${t(`${ns}.title`)} #${serviceRequest.id}`}
+                title={t('titleWithId', { id: serviceRequest.id })}
                 path
-                pathTitle={`${t(`${ns}.title`)} #${serviceRequest.id}`}
+                pathTitle={t('titleWithId', { id: serviceRequest.id })}
                 extra={
-                    <Space size="middle">
+                    <>
                         <GuardedButton
-                            roles={['ROLE_ADMIN', 'ROLE_SERVICE_COORDINATOR']}
+                            roles={SERVICE_REQUEST_PROCESSING_ROLES}
                             icon={<EditOutlined />}
                             onClick={showServiceRequestUpdateModal}
                         >
-                            {t(`${ns}.editButton`)}
+                            {t('editButton')}
                         </GuardedButton>
                         <GuardedButton
-                            roles={['ROLE_ADMIN', 'ROLE_SERVICE_COORDINATOR']}
+                            roles={SERVICE_REQUEST_PROCESSING_ROLES}
                             type="primary"
                             icon={<FileDoneOutlined />}
                             onClick={showServiceRequestCloseModal}
@@ -57,9 +59,9 @@ export const ServiceRequestPageHeader: React.FC<
                                 serviceRequest.requestStatus.statusGroup,
                             )}
                         >
-                            {t(`${ns}.closeRequestButton`)}
+                            {t('closeRequestButton')}
                         </GuardedButton>
-                    </Space>
+                    </>
                 }
             />
             {serviceRequestUpdateModal}

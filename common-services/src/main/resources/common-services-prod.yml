@@ -15,8 +15,20 @@ spring:
       hibernate:
         format_sql: false
 
+server:
+  request:
+    header:
+      forwarded:
+        strategy: web-server
+
 feign:
   root:
     url: http://root-service:8080/root
   security:
     url: http://security-service:8090/security
+
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false

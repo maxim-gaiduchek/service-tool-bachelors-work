@@ -1,10 +1,12 @@
 import React from 'react';
 
 import { EditOutlined } from '@ant-design/icons';
-import { Space } from 'antd';
-import { LocationDto, useLocationUpdateModal } from 'features/domain/location';
 
 import { GuardedButton } from 'components/buttons';
+import { TableActions } from 'components/tables';
+
+import { LocationDto, useLocationUpdateModal } from 'features/domain/location';
+import { REFERENCE_DATA_MANAGEMENT_ROLES } from 'features/domain/user';
 
 import { LocationDeleteButton } from './LocationDeleteButton';
 
@@ -19,14 +21,15 @@ export const LocationTableColumnsActionButtons: React.FC<
         useLocationUpdateModal({ location });
 
     return (
-        <Space style={{ margin: 10 }}>
+        <TableActions>
             <GuardedButton
-                roles={['ROLE_ADMIN', 'ROLE_SERVICE_MANAGER']}
+                hint="edit"
+                roles={REFERENCE_DATA_MANAGEMENT_ROLES}
                 icon={<EditOutlined />}
                 onClick={showLocationUpdateModal}
             />
             <LocationDeleteButton location={location} />
             {locationUpdateModal}
-        </Space>
+        </TableActions>
     );
 };

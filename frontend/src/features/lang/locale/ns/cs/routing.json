@@ -1,0 +1,13 @@
+{
+    "router": {
+        "pageNotFound": "Stránka nenalezena"
+    },
+
+    "routing": {
+        "errors": {
+            "userLoadFailed": "Nepodařilo se načíst uživatele",
+            "pageNotFound": "Stránka nenalezena",
+            "renderFailed": "Stránku se nepodařilo zobrazit"
+        }
+    }
+}

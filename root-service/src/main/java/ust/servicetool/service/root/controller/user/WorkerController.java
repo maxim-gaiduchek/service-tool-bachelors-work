@@ -41,4 +41,9 @@ public class WorkerController implements WorkerApi {
         var worker = workerService.update(id, workerDto);
         return workerMapper.toDtoWithAuthEnabled(worker);
     }
+
+    @Override
+    public void delete(Long id) {
+        workerService.delete(id);
+    }
 }

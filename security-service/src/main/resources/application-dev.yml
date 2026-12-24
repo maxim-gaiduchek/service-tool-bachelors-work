@@ -1,0 +1,6 @@
+spring:
+  config:
+    import:
+      - classpath:common-services-dev.yml
+      - classpath:common-security-dev.yml
+      - classpath:common-amqp-services-dev.yml

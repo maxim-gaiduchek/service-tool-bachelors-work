@@ -1,0 +1,8 @@
+# Build context of the backend services: Maven sources only.
+*
+!pom.xml
+!common-*
+!*-service
+**/target
+**/.env*
+**/certs

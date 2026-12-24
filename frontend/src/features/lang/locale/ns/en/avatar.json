@@ -1,0 +1,7 @@
+{
+    "upload": {
+        "title": "Upload avatar image",
+        "success": "Avatar uploaded successfully",
+        "error": "Cannot upload avatar image"
+    }
+}

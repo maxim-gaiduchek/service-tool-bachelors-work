@@ -1,12 +1,13 @@
 import React from 'react';
 
 import { EditOutlined } from '@ant-design/icons';
-import { Space } from 'antd';
-import { ContractDto, useContractUpdateModal } from 'features/domain/contract';
 import { useTranslation } from 'react-i18next';
 
 import { GuardedButton } from 'components/buttons';
 import { PageHeader } from 'components/text';
+
+import { ContractDto, useContractUpdateModal } from 'features/domain/contract';
+import { COMPANY_MANAGEMENT_ROLES } from 'features/domain/user';
 
 interface ContractPageHeaderProps {
     contract: ContractDto;
@@ -23,22 +24,24 @@ export const ContractPageHeader: React.FC<ContractPageHeaderProps> = ({
         useContractUpdateModal({ contract });
 
     return (
-        <PageHeader
-            title={t('title', { id: contract.id })}
-            path
-            pathTitle={t('title', { id: contract.id })}
-            extra={
-                <Space size="middle">
+        <>
+            <PageHeader
+                title={t('title', { contractNumber: contract.contractNumber })}
+                path
+                pathTitle={t('title', {
+                    contractNumber: contract.contractNumber,
+                })}
+                extra={
                     <GuardedButton
-                        roles={['ROLE_ADMIN', 'ROLE_SERVICE_MANAGER']}
+                        roles={COMPANY_MANAGEMENT_ROLES}
                         icon={<EditOutlined />}
                         onClick={showContractUpdateModal}
                     >
                         {t('editButton')}
                     </GuardedButton>
-                    {contractUpdateModal}
-                </Space>
-            }
-        />
+                }
+            />
+            {contractUpdateModal}
+        </>
     );
 };

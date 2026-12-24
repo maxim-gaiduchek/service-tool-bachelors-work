@@ -1,14 +1,14 @@
 package ust.servicetool.service.root.configuration;
 
-import ust.servicetool.common.services.document.domain.service.FileStorageService;
-import io.minio.MinioClient;
-import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.ContextConfiguration;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.transaction.annotation.Transactional;
 import org.testcontainers.junit.jupiter.Testcontainers;
+import ust.servicetool.common.services.amqp.service.AmqpService;
+import ust.servicetool.common.services.document.domain.service.FileStorageService;
 
 /**
  * Base class for integration tests that need a database
@@ -24,7 +24,6 @@ public abstract class AbstractIntegrationTest {
 
     @MockitoBean
     private FileStorageService fileStorageService;
-
     @MockitoBean
-    private MinioClient minioClient;
+    private AmqpService amqpService;
 }

@@ -1,7 +1,10 @@
 import React from 'react';
 
 import { EditOutlined } from '@ant-design/icons';
-import { Button, Space } from 'antd';
+
+import { GuardedButton } from 'components/buttons';
+import { TableActions } from 'components/tables';
+
 import {
     EquipmentTypeDeleteButton,
     EquipmentTypeDto,
@@ -21,13 +24,14 @@ export const EquipmentTypeTableColumnsActionButtons: React.FC<
     } = useEquipmentTypeUpdateModal({ equipmentType });
 
     return (
-        <Space>
-            <Button
+        <TableActions>
+            <GuardedButton
+                hint="edit"
                 icon={<EditOutlined />}
                 onClick={showEquipmentTypeUpdateModal}
             />
             <EquipmentTypeDeleteButton equipmentType={equipmentType} />
             {equipmentTypeUpdateModal}
-        </Space>
+        </TableActions>
     );
 };

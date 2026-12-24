@@ -53,7 +53,7 @@ public class EquipmentTypeServiceImpl implements EquipmentTypeService {
         if (filter == null) {
             return findAll();
         }
-        var specification = filter.buildSpecification();
+        var specification = filter.buildSpecificationWithSort();
         return equipmentTypeRepository.findAll(specification);
     }
 

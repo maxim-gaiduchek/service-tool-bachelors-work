@@ -1,0 +1,109 @@
+{
+    "page": {
+        "title": "Nastavení",
+        "tabs": {
+            "profile": "Profil",
+            "app": "Web"
+        },
+        "siteSettingsLink": "Všechna nastavení webu"
+    },
+
+    "profile": {
+        "submit": "Uložit změny",
+        "reset": "Obnovit změny",
+        "avatar": {
+            "updateButton": "Aktualizovat avatar",
+            "deleteButton": "Smazat avatar",
+            "delete": {
+                "confirm": "Opravdu chcete smazat avatar?",
+                "confirmDescription": "Avatar bude trvale smazán. Tuto akci nelze vrátit zpět.",
+                "success": "Avatar byl úspěšně smazán",
+                "error": "Nepodařilo se smazat avatar"
+            }
+        },
+        "form": {
+            "sections": {
+                "general": "Obecné informace",
+                "contacts": "Kontaktní informace"
+            },
+            "fields": {
+                "firstName": {
+                    "label": "Jméno",
+                    "placeholder": "Zadejte jméno",
+                    "validation": {
+                        "required": "Jméno je povinné",
+                        "max": "Jméno nesmí překročit {{max}} znaků"
+                    }
+                },
+                "lastName": {
+                    "label": "Příjmení",
+                    "placeholder": "Zadejte příjmení",
+                    "validation": {
+                        "required": "Příjmení je povinné",
+                        "max": "Příjmení nesmí překročit {{max}} znaků"
+                    }
+                },
+                "middleName": {
+                    "label": "Prostřední jméno",
+                    "placeholder": "Zadejte prostřední jméno",
+                    "validation": {
+                        "max": "Prostřední jméno nesmí překročit {{max}} znaků"
+                    }
+                },
+                "phone": {
+                    "label": "Telefon",
+                    "placeholder": "Zadejte telefonní číslo",
+                    "validation": {
+                        "required": "Telefonní číslo je povinné",
+                        "max": "Telefonní číslo nesmí překročit {{max}} znaků",
+                        "pattern": "Neplatný formát telefonního čísla"
+                    }
+                },
+                "email": {
+                    "label": "E-mail",
+                    "placeholder": "Zadejte e-mailovou adresu",
+                    "validation": {
+                        "required": "E-mail je povinný",
+                        "max": "E-mail nesmí překročit {{max}} znaků",
+                        "pattern": "Neplatný formát e-mailu"
+                    }
+                }
+            }
+        },
+        "update": {
+            "success": "Nastavení bylo úspěšně aktualizováno",
+            "error": "Nepodařilo se aktualizovat nastavení"
+        }
+    },
+
+    "app": {
+        "theme": {
+            "label": "Motiv",
+            "description": "Světlý, tmavý nebo podle operačního systému",
+            "options": {
+                "system": "Podle systému",
+                "light": "Světlý",
+                "dark": "Tmavý"
+            }
+        },
+        "language": {
+            "label": "Jazyk",
+            "description": "Jazyk rozhraní"
+        },
+        "scale": {
+            "label": "Měřítko",
+            "description": "Velikost textu a ovládacích prvků",
+            "options": {
+                "small": "Malé",
+                "middle": "Standardní",
+                "large": "Velké"
+            }
+        },
+        "motion": {
+            "label": "Animace",
+            "description": "Vypněte, aby rozhraní reagovalo bez přechodů"
+        },
+        "reset": "Obnovit výchozí",
+        "storedLocally": "Tato nastavení se ukládají pouze v tomto prohlížeči."
+    }
+}

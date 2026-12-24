@@ -1,11 +1,9 @@
 import React from 'react';
 
-import { UserOutlined, UserSwitchOutlined } from '@ant-design/icons';
+import { UserSwitchOutlined } from '@ant-design/icons';
 import { Select, SelectProps } from 'antd';
-import { Role, ROLES, rolesComparator } from 'features/domain/user';
-import { useTranslation } from 'react-i18next';
 
-import { TextWithIcon } from 'components/text';
+import { Role, RoleBadge, ROLES, rolesComparator } from 'features/domain/user';
 
 interface RoleSelectProps extends SelectProps<Role> {
     rolesOptions?: Role[];
@@ -15,17 +13,11 @@ export const RoleSelect: React.FC<RoleSelectProps> = ({
     rolesOptions = [...ROLES],
     ...selectProps
 }) => {
-    const { t } = useTranslation();
-
     const roleSelectOptions = rolesOptions
         .toSorted(rolesComparator)
         .map((role) => ({
             value: role,
-            label: (
-                <TextWithIcon icon={<UserOutlined />}>
-                    {t(`role.${role}`)}
-                </TextWithIcon>
-            ),
+            label: <RoleBadge role={role} />,
         }));
 
     return (

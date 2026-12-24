@@ -9,4 +9,8 @@ import org.springframework.data.jpa.repository.JpaRepository;
 public interface ContractRepository extends JpaRepository<Contract, Long> {
 
     Page<Contract> findAll(Specification<Contract> specification, Pageable pageable);
+
+    boolean existsByContractNumber(String contractNumber);
+
+    boolean existsByContractNumberAndIdNot(String contractNumber, Long id);
 }

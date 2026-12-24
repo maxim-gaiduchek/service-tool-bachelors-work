@@ -1,19 +1,29 @@
-import { RegionsTable } from 'features/domain/region';
+import React from 'react';
+
 import { useTranslation } from 'react-i18next';
 
-import { StretchedFlex } from 'components/containers';
+import { ScrollableFlex, StretchedFlex } from 'components/containers';
 import { DocumentTitle } from 'components/meta';
+
+import { RegionsTable } from 'features/domain/region';
 
 import { RegionsPageHeader } from './headers';
 
 export const RegionsPage = () => {
-    const { t } = useTranslation();
-    const ns = 'region.page.root';
+    const { t } = useTranslation('region', { keyPrefix: 'page.root' });
     return (
-        <StretchedFlex vertical byWidth gap="large" style={{ padding: 24 }}>
-            <DocumentTitle path={[t(`${ns}.title`)]} />
+        <StretchedFlex byWidth byHeight vertical>
+            <DocumentTitle path={[t('title')]} />
             <RegionsPageHeader />
-            <RegionsTable />
+            <ScrollableFlex
+                vertical
+                style={{
+                    height: '100%',
+                }}
+                gap="large"
+            >
+                <RegionsTable />
+            </ScrollableFlex>
         </StretchedFlex>
     );
 };

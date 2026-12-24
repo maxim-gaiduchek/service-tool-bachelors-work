@@ -12,11 +12,10 @@ interface DeletedStatusProps {
 export const DeletedStatus: React.FC<
     DeletedStatusProps & PropsWithChildren
 > = ({ deleted = true, type, children }) => {
-    const { t } = useTranslation();
-    const ns = 'deletedStatus';
+    const { t } = useTranslation('common', { keyPrefix: 'deletedStatus' });
     return (
         <Typography.Text delete={deleted} type={deleted ? 'danger' : type}>
-            {children ?? (deleted ? t(`${ns}.deleted`) : t(`${ns}.active`))}
+            {children ?? (deleted ? t('deleted') : t('active'))}
         </Typography.Text>
     );
 };

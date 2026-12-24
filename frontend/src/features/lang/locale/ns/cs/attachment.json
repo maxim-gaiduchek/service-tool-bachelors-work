@@ -1,0 +1,260 @@
+{
+    "page": {
+        "root": {
+            "title": "Příslušenství",
+            "header": {
+                "title": "Příslušenství",
+                "addButton": "Přidat příslušenství"
+            }
+        },
+
+        "detail": {
+            "title": "Příslušenství",
+            "notFound": "Příslušenství nebylo nalezeno",
+            "error": "Nepodařilo se načíst příslušenství",
+            "header": {
+                "title": "Příslušenství",
+                "editButton": "Upravit příslušenství",
+                "copyButton": "Kopírovat příslušenství",
+                "createServiceRequestButton": "Vytvořit servisní požadavek",
+                "createEmergenceServiceRequestButton": "Vytvořit nouzový servisní požadavek",
+                "deleteButton": "Smazat příslušenství"
+            },
+            "general": {
+                "title": "Obecné informace",
+                "serialNumber": "Sériové číslo",
+                "model": "Model",
+                "yearOfProduction": "Rok výroby",
+                "description": "Popis"
+            },
+            "location": {
+                "title": "Informace o umístění",
+                "location": "Lokalita",
+                "region": "Region",
+                "company": "Společnost",
+                "contract": "Smlouva"
+            },
+            "attachment": {
+                "title": "Detaily příslušenství",
+                "manufacturer": "Výrobce",
+                "equipmentType": "Typ zařízení"
+            },
+            "truck": {
+                "title": "Informace o technice",
+                "truck": "Technika"
+            },
+            "contract": {
+                "title": "Informace o smlouvě",
+                "contract": "Smlouva",
+                "company": "Společnost"
+            },
+            "history": {
+                "table": {
+                    "header": {
+                        "title": "Historie"
+                    },
+                    "field": {
+                        "serialNumber": {
+                            "title": "Sériové číslo"
+                        },
+                        "model": {
+                            "title": "Model"
+                        },
+                        "yearOfProduction": {
+                            "title": "Rok výroby"
+                        },
+                        "manufacturer": {
+                            "title": "Výrobce"
+                        },
+                        "equipmentType": {
+                            "title": "Typ zařízení"
+                        },
+                        "description": {
+                            "title": "Popis"
+                        },
+                        "truck": {
+                            "title": "Technika",
+                            "description": "Technika"
+                        },
+                        "location": {
+                            "title": "Lokalita",
+                            "description": "Lokalita"
+                        },
+                        "contract": {
+                            "title": "Smlouva",
+                            "description": "Smlouva"
+                        },
+                        "serviceRequest": {
+                            "title": "Servisní požadavek",
+                            "description": "Servisní požadavek"
+                        }
+                    }
+                }
+            }
+        }
+    },
+
+    "filter": {
+        "title": "Filtr",
+        "sections": {
+            "general": "Obecné informace",
+            "location": "Umístění příslušenství",
+            "attachment": "Detaily příslušenství"
+        },
+        "fields": {
+            "serialNumber": {
+                "label": "Sériové číslo",
+                "placeholder": "Sériové číslo obsahuje"
+            },
+            "model": {
+                "label": "Model",
+                "placeholder": "Model obsahuje"
+            },
+            "yearOfProduction": {
+                "label": "Rok výroby",
+                "min": {
+                    "placeholder": "Od roku"
+                },
+                "max": {
+                    "placeholder": "Do roku"
+                }
+            },
+            "manufacturer": {
+                "label": "Výrobce",
+                "placeholder": "Vyberte výrobce"
+            },
+            "models": {
+                "label": "Modely",
+                "placeholder": "Vyberte modely"
+            },
+            "equipmentType": {
+                "label": "Typ zařízení",
+                "placeholder": "Vyberte typy zařízení"
+            },
+            "location": {
+                "label": "Lokality",
+                "placeholder": "Vyberte lokality"
+            },
+            "companies": {
+                "label": "Společnosti",
+                "placeholder": "Vyberte společnosti"
+            },
+            "regions": {
+                "label": "Regiony",
+                "placeholder": "Vyberte regiony"
+            }
+        },
+        "actions": {
+            "search": "Vyhledat",
+            "reset": "Resetovat"
+        }
+    },
+
+    "table": {
+        "columns": {
+            "serialNumber": "Sériové číslo",
+            "model": "Model",
+            "truck": "Technika",
+            "yearOfProduction": "Rok výroby",
+            "manufacturer": "Výrobce",
+            "equipmentType": "Typ zařízení",
+            "description": "Popis",
+            "customFields": "Doplňující informace",
+            "location": "Lokalita",
+            "company": "Společnost",
+            "region": "Region",
+            "contract": "Smlouva"
+        }
+    },
+
+    "modal": {
+        "create": {
+            "title": "Vytvořit příslušenství",
+            "copyTitle": "Kopírovat příslušenství",
+            "success": "Příslušenství {{serialNumber}} bylo úspěšně vytvořeno",
+            "error": "Nepodařilo se vytvořit příslušenství"
+        },
+        "update": {
+            "title": "Upravit příslušenství",
+            "success": "Příslušenství {{serialNumber}} bylo úspěšně aktualizováno",
+            "error": "Nepodařilo se aktualizovat příslušenství"
+        },
+        "select": {
+            "title": "Vybrat příslušenství",
+            "selectedTableTitle": "Vybrané příslušenství",
+            "searchTableTitle": "Vyhledat příslušenství"
+        },
+        "form": {
+            "sections": {
+                "general": "Obecné informace",
+                "location": "Umístění & Smlouva",
+                "attachment": "Detaily příslušenství"
+            },
+            "fields": {
+                "serialNumber": {
+                    "label": "Sériové číslo",
+                    "placeholder": "Zadejte sériové číslo",
+                    "validation": {
+                        "required": "Sériové číslo je povinné",
+                        "max": "Sériové číslo nesmí překročit {{max}} znaků"
+                    }
+                },
+                "model": {
+                    "label": "Model",
+                    "placeholder": "Vyberte model",
+                    "validation": {
+                        "required": "Model je povinný"
+                    }
+                },
+                "yearOfProduction": {
+                    "label": "Rok výroby",
+                    "placeholder": "Zadejte rok výroby",
+                    "validation": {
+                        "required": "Rok výroby je povinný"
+                    }
+                },
+                "manufacturer": {
+                    "label": "Výrobce",
+                    "placeholder": "Vyberte výrobce",
+                    "validation": {
+                        "required": "Výrobce je povinný"
+                    }
+                },
+                "equipmentType": {
+                    "label": "Typ zařízení",
+                    "placeholder": "Vyberte typ zařízení",
+                    "validation": {
+                        "required": "Typ zařízení je povinný"
+                    }
+                },
+                "description": {
+                    "label": "Popis",
+                    "placeholder": "Zadejte popis",
+                    "validation": {
+                        "max": "Popis nesmí překročit {{max}} znaků"
+                    }
+                },
+                "location": {
+                    "label": "Lokalita",
+                    "placeholder": "Vyberte lokalitu",
+                    "validation": {
+                        "required": "Lokalita je povinná"
+                    }
+                },
+                "contract": {
+                    "label": "Smlouva",
+                    "placeholder": "Vyberte smlouvu"
+                }
+            }
+        }
+    },
+
+    "action": {
+        "delete": {
+            "confirmTitle": "Opravdu chcete smazat příslušenství {{serialNumber}}?",
+            "confirmDescription": "Příslušenství bude označeno jako smazané. Všechny související objekty zůstanou, ale příslušenství bude zobrazeno jako smazané.",
+            "success": "Příslušenství {{serialNumber}} bylo úspěšně smazáno",
+            "error": "Nepodařilo se smazat příslušenství {{serialNumber}}"
+        }
+    }
+}

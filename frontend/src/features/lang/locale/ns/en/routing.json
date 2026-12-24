@@ -1,0 +1,13 @@
+{
+    "router": {
+        "pageNotFound": "Page not found"
+    },
+
+    "routing": {
+        "errors": {
+            "userLoadFailed": "Failed to load user",
+            "pageNotFound": "Page not found",
+            "renderFailed": "Failed to display the page"
+        }
+    }
+}

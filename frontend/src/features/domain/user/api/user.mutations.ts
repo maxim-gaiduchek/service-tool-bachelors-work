@@ -1,10 +1,15 @@
 import {
+    type MutationMeta,
     useMutation,
     type UseMutationResult,
     useQueryClient,
 } from '@tanstack/react-query';
+
 import { UpdateEntity } from 'features/common';
+import { CustomAxiosError } from 'features/errors';
+
 import { contactPersonKeysFactory } from 'features/domain/contact-person';
+import { historyKeysFactory } from 'features/domain/history';
 import {
     userApi,
     UserDto,
@@ -13,15 +18,13 @@ import {
     UserSettingsDto,
 } from 'features/domain/user';
 import { workerKeysFactory } from 'features/domain/worker';
-import { CustomAxiosError } from 'features/errors';
 
-export const useUserUpdateCurrentRoleMutation = (): UseMutationResult<
-    UserDto,
-    CustomAxiosError,
-    UserRoleChangeDto
-> => {
+export const useUserUpdateCurrentRoleMutation = (
+    meta?: MutationMeta,
+): UseMutationResult<UserDto, CustomAxiosError, UserRoleChangeDto> => {
     const queryClient = useQueryClient();
     return useMutation({
+        meta,
         mutationFn: userApi.updateCurrentRole,
         onSuccess: (updatedUser) => {
             queryClient.setQueryData(
@@ -32,13 +35,16 @@ export const useUserUpdateCurrentRoleMutation = (): UseMutationResult<
     });
 };
 
-export const useUserSettingsMutation = (): UseMutationResult<
+export const useUserSettingsMutation = (
+    meta?: MutationMeta,
+): UseMutationResult<
     UserDto,
     CustomAxiosError,
     UpdateEntity<UserSettingsDto>
 > => {
     const queryClient = useQueryClient();
     return useMutation({
+        meta,
         mutationFn: userApi.updateSettings,
         onSuccess: (updatedUser) => {
             queryClient.setQueryData(
@@ -58,6 +64,9 @@ export const useUserSettingsMutation = (): UseMutationResult<
             });
             queryClient.invalidateQueries({
                 queryKey: contactPersonKeysFactory.all(),
+            });
+            queryClient.invalidateQueries({
+                queryKey: historyKeysFactory.all(),
             });
         },
     });

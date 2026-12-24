@@ -1,19 +1,5 @@
 package ust.servicetool.service.root.domain.request.filter;
 
-import ust.servicetool.common.security.domain.Role;
-import ust.servicetool.common.services.domain.BaseEntity;
-import ust.servicetool.common.services.domain.search.filter.GeneralFilter;
-import ust.servicetool.common.services.utils.specification.SpecificationBuilder;
-import ust.servicetool.service.root.domain.general.ServiceRequestStatus;
-import ust.servicetool.service.root.domain.general.ServiceRequestStatusGroup;
-import ust.servicetool.service.root.domain.location.Location;
-import ust.servicetool.service.root.domain.location.Region;
-import ust.servicetool.service.root.domain.request.ServiceRequest;
-import ust.servicetool.service.root.domain.unit.Unit;
-import ust.servicetool.service.root.domain.user.ContactPerson;
-import ust.servicetool.service.root.domain.user.Worker;
-import ust.servicetool.service.root.utils.specification.RootSpecificationBuilder;
-import ust.servicetool.service.root.utils.specification.RootSpecificationUserCondition;
 import jakarta.persistence.criteria.Expression;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -21,18 +7,35 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.experimental.SuperBuilder;
 import org.springframework.data.jpa.domain.Specification;
+import ust.servicetool.common.security.domain.Role;
+import ust.servicetool.common.services.domain.BaseEntity;
+import ust.servicetool.common.services.utils.specification.EntityFieldPath;
+import ust.servicetool.common.services.utils.specification.SpecificationBuilder;
+import ust.servicetool.service.root.domain.general.ServiceRequestStatus;
+import ust.servicetool.service.root.domain.general.ServiceRequestStatusGroup;
+import ust.servicetool.service.root.domain.general.ServiceRequestType;
+import ust.servicetool.service.root.domain.location.Location;
+import ust.servicetool.service.root.domain.location.Region;
+import ust.servicetool.service.root.domain.request.ServiceRequest;
+import ust.servicetool.service.root.domain.unit.Unit;
+import ust.servicetool.service.root.domain.user.ContactPerson;
+import ust.servicetool.service.root.domain.user.User;
+import ust.servicetool.service.root.domain.user.Worker;
+import ust.servicetool.service.root.filter.GeneralSecurityFilter;
+import ust.servicetool.service.root.utils.specification.RootSpecificationBuilder;
+import ust.servicetool.service.root.utils.specification.RootSpecificationUserCondition;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.Collection;
 import java.util.List;
 
-@AllArgsConstructor
 @NoArgsConstructor
+@AllArgsConstructor
 @Getter
 @Setter
 @SuperBuilder
-public class ServiceRequestFilter extends GeneralFilter<ServiceRequest> {
+public class ServiceRequestFilter extends GeneralSecurityFilter<ServiceRequest> {
 
     private LocalDate preferredExecutionDateMin;
     private LocalDate preferredExecutionDateMax;
@@ -48,14 +51,21 @@ public class ServiceRequestFilter extends GeneralFilter<ServiceRequest> {
     private List<Long> createdByContactPersonIds;
 
     {
-        sortVariants.put("preferredExecutionDateTime", List.of(ServiceRequest.Fields.preferredExecutionDate,
-                ServiceRequest.Fields.preferredExecutionTime));
-        sortVariants.put("requestType", List.of("requestType.names"));
-        sortVariants.put("requestStatus", List.of("requestStatus.names"));
-        sortVariants.put("requestStatusGroups", List.of("requestStatus.statusGroup"));
-        sortVariants.put("unit", List.of("units.serialNumber"));
-        sortVariants.put("createdByContactPerson", List.of("createdByContactPerson.lastName",
-                "createdByContactPerson.firstName", "createdByContactPerson.middleName"));
+        sortSpecification
+                .on("preferredExecutionDateTime", List.of(
+                        EntityFieldPath.buildJoinAndGet(ServiceRequest.Fields.preferredExecutionDate),
+                        EntityFieldPath.buildJoinAndGet(ServiceRequest.Fields.preferredExecutionTime)
+                ))
+                .onJsonb("requestType", ServiceRequest.Fields.requestType, ServiceRequestType.Fields.names)
+                .onJsonb("requestStatus", ServiceRequest.Fields.requestStatus, ServiceRequestStatus.Fields.names)
+                .on("requestStatusGroup", ServiceRequest.Fields.requestStatus, ServiceRequestStatus.Fields.statusGroup)
+                .on("unit", ServiceRequest.Fields.units, Unit.Fields.serialNumber)
+                .on("createdByContactPerson", List.of(
+                        EntityFieldPath.buildJoinAndGet(ServiceRequest.Fields.createdByContactPerson, User.Fields.lastName),
+                        EntityFieldPath.buildJoinAndGet(ServiceRequest.Fields.createdByContactPerson, User.Fields.firstName),
+                        EntityFieldPath.buildJoinAndGet(ServiceRequest.Fields.createdByContactPerson, User.Fields.middleName),
+                        EntityFieldPath.buildJoinAndGet(BaseEntity.Fields.createdAt)
+                ));
     }
 
     @Override
@@ -84,7 +94,7 @@ public class ServiceRequestFilter extends GeneralFilter<ServiceRequest> {
         var generalSpecification = buildSpecification();
         return RootSpecificationBuilder.<ServiceRequest>where()
                 .applyUserFilters(userId, userRole, List.of(
-                        RootSpecificationUserCondition.unrestrictedOnRoles(Role.ROLE_ADMIN),
+                        RootSpecificationUserCondition.unrestrictedOnRoles(Role.ROLE_ADMIN, Role.ROLE_SERVICE_MANAGER),
                         RootSpecificationUserCondition.onHasRole(
                                 Role.ROLE_SERVICE_COORDINATOR,
                                 (workerRoot, serviceRequestRoot, query, builder) -> {

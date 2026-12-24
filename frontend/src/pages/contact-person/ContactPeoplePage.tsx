@@ -1,14 +1,16 @@
+import { useTranslation } from 'react-i18next';
+
+import { ScrollableFlex, StretchedFlex } from 'components/containers';
+import { DocumentTitle } from 'components/meta';
+
+import { useSearch } from 'features/search';
+
 import {
     ContactPeopleFilter,
     ContactPeopleSortVariant,
     ContactPeopleTable,
     useContactPersonFiltering,
 } from 'features/domain/contact-person';
-import { useSearch } from 'features/search';
-import { useTranslation } from 'react-i18next';
-
-import { ScrollableFlex, StretchedFlex } from 'components/containers';
-import { DocumentTitle } from 'components/meta';
 
 import { ContactPeoplePageHeader } from './headers';
 
@@ -19,12 +21,11 @@ export const ContactPeoplePage = () => {
             filteringConfig,
         });
 
-    const { t } = useTranslation();
-    const ns = 'contactPerson.page.root';
+    const { t } = useTranslation('contactPerson', { keyPrefix: 'page.root' });
 
     return (
-        <StretchedFlex vertical byWidth gap="large" style={{ padding: 24 }}>
-            <DocumentTitle path={[t(`${ns}.title`)]} />
+        <StretchedFlex byWidth byHeight vertical>
+            <DocumentTitle path={[t('title')]} />
             <ContactPeoplePageHeader />
             <ScrollableFlex
                 vertical

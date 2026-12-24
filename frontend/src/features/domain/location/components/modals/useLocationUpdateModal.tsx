@@ -1,10 +1,11 @@
 import { App } from 'antd';
+import { useTranslation } from 'react-i18next';
+
 import {
     LocationDto,
     UpdateLocationDto,
     useLocationUpdateMutation,
 } from 'features/domain/location';
-import { useTranslation } from 'react-i18next';
 
 import { useLocationFormModal } from './useLocationFormModal';
 
@@ -16,33 +17,26 @@ export const useLocationUpdateModal = ({
     location,
 }: UseLocationUpdateModalHook) => {
     const { notification } = App.useApp();
-    const { mutateAsync: updateLocation, isPending: loading } =
-        useLocationUpdateMutation();
 
-    const { t } = useTranslation();
-    const ns = 'location.modal.update';
+    const { t } = useTranslation('location', { keyPrefix: 'modal.update' });
+    const { mutateAsync: updateLocation, isPending: loading } =
+        useLocationUpdateMutation({ errorTitle: () => t('error') });
 
     const onFinish = async (dto: UpdateLocationDto) => {
-        try {
-            const resultDto = await updateLocation({
-                id: location.id,
-                entity: dto,
-            });
-            notification.success({
-                description: t(`${ns}.success`, { name: resultDto.name }),
-            });
-        } catch (e) {
-            notification.error({
-                description: t(`${ns}.error`),
-            });
-            throw e;
-        }
+        const resultDto = await updateLocation({
+            id: location.id,
+            entity: dto,
+        });
+        notification.success({
+            description: t('success', { name: resultDto.name }),
+        });
     };
 
     return useLocationFormModal<UpdateLocationDto>({
-        defaultValue: location,
+        entityId: location.id,
+        defaultValue: { ...location, company: location.company ?? undefined },
         modalProps: {
-            title: t(`${ns}.title`),
+            title: t('title'),
             confirmLoading: loading,
         },
         formProps: {

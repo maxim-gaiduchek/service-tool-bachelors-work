@@ -1,4 +1,4 @@
-import { securityClient } from 'features/api';
+import { csrfClient, securityClient } from 'features/api';
 import { JwtTokensDto, UserCredentialsDto } from 'features/auth';
 
 export const authApi = {
@@ -7,7 +7,6 @@ export const authApi = {
             '/auth/login',
             credentials,
         );
-
         return data;
     },
 
@@ -16,9 +15,18 @@ export const authApi = {
     },
 
     refresh: async () => {
-        const { data } =
-            await securityClient.get<JwtTokensDto>('/auth/refresh');
+        const { data } = await securityClient.post<JwtTokensDto>(
+            '/auth/refresh',
+            undefined,
+            {
+                skipTokenRefresh: true,
+            },
+        );
+        return data;
+    },
 
+    csrf: async () => {
+        const { data } = await csrfClient.get<string>('/auth/csrf');
         return data;
     },
 };

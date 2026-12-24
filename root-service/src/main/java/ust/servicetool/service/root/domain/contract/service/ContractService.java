@@ -1,6 +1,7 @@
 package ust.servicetool.service.root.domain.contract.service;
 
 import ust.servicetool.service.root.domain.contract.Contract;
+import ust.servicetool.service.root.domain.unit.Unit;
 import ust.servicetool.service.root.domain.contract.dto.ContractDto;
 import ust.servicetool.service.root.domain.contract.dto.ContractSearchResultDto;
 import ust.servicetool.service.root.domain.contract.filter.ContractFilter;
@@ -22,4 +23,6 @@ public interface ContractService {
     Contract updateUnits(Long id, ContractDto contractDto);
 
     Contract endContract(Long id);
+
+    void checkUnitCanBeAttached(Contract contract, Unit unit);
 }

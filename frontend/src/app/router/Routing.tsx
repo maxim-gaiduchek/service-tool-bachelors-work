@@ -2,43 +2,86 @@ import { useTranslation } from 'react-i18next';
 import { Route, Routes } from 'react-router-dom';
 
 import { MainLayout } from 'components/layout';
-import {
-    CompaniesPage,
-    CompanyPage,
-    ContactPeoplePage,
-    ContactPersonPage,
-    ContractPage,
-    ContractsPage,
-    ForkliftComponentPage,
-    ForkliftComponentsPage,
-    ForkliftPage,
-    ForkliftsPage,
-    LocationPage,
-    LocationsPage,
-    LoginPage,
-    LogoutPage,
-    MainPage,
-    RegionPage,
-    RegionsPage,
-    SecuredErrorPage,
-    ServiceRequestGeneralDataPage,
-    ServiceRequestPage,
-    ServiceRequestsPage,
-    UnitGeneralDataPage,
-    UnitPage,
-    UnitsPage,
-    UserPage,
-    UserSettingsPage,
-    WorkerPage,
-    WorkersPage,
-} from 'pages';
-import { ChatsPage } from 'pages/chats';
+import { SecuredErrorPage } from 'pages/error';
 
+import {
+    REFERENCE_DATA_MANAGEMENT_ROLES,
+    WORKER_ROLES,
+} from 'features/domain/user';
+
+import { lazyPage } from './lazy-page';
 import { ProtectedRoute } from './ProtectedRoute';
 
+const AttachmentPage = lazyPage(
+    () => import('pages/attachment'),
+    'AttachmentPage',
+);
+const AttachmentsPage = lazyPage(
+    () => import('pages/attachment'),
+    'AttachmentsPage',
+);
+const ChatsPage = lazyPage(() => import('pages/chats'), 'ChatsPage');
+const CompaniesPage = lazyPage(() => import('pages/company'), 'CompaniesPage');
+const CompanyPage = lazyPage(() => import('pages/company'), 'CompanyPage');
+const ContactPeoplePage = lazyPage(
+    () => import('pages/contact-person'),
+    'ContactPeoplePage',
+);
+const ContactPersonPage = lazyPage(
+    () => import('pages/contact-person'),
+    'ContactPersonPage',
+);
+const ContractPage = lazyPage(() => import('pages/contract'), 'ContractPage');
+const ContractsPage = lazyPage(() => import('pages/contract'), 'ContractsPage');
+const ServiceRequestGeneralDataPage = lazyPage(
+    () => import('pages/general-data'),
+    'ServiceRequestGeneralDataPage',
+);
+const UnitGeneralDataPage = lazyPage(
+    () => import('pages/general-data'),
+    'UnitGeneralDataPage',
+);
+const LocationPage = lazyPage(() => import('pages/location'), 'LocationPage');
+const LocationsPage = lazyPage(() => import('pages/location'), 'LocationsPage');
+const LoginPage = lazyPage(() => import('pages/login'), 'LoginPage');
+const LogoutPage = lazyPage(() => import('pages/logout'), 'LogoutPage');
+const MainPage = lazyPage(() => import('pages/main'), 'MainPage');
+const PasswordRecoveryRequestPage = lazyPage(
+    () => import('pages/password-recovery'),
+    'PasswordRecoveryRequestPage',
+);
+const PasswordRecoveryResetPage = lazyPage(
+    () => import('pages/password-recovery'),
+    'PasswordRecoveryResetPage',
+);
+const RegionPage = lazyPage(() => import('pages/region'), 'RegionPage');
+const RegionsPage = lazyPage(() => import('pages/region'), 'RegionsPage');
+const UserRegistrationPage = lazyPage(
+    () => import('pages/registration'),
+    'UserRegistrationPage',
+);
+const ServiceRequestPage = lazyPage(
+    () => import('pages/service-request'),
+    'ServiceRequestPage',
+);
+const ServiceRequestsPage = lazyPage(
+    () => import('pages/service-request'),
+    'ServiceRequestsPage',
+);
+const TruckPage = lazyPage(() => import('pages/truck'), 'TruckPage');
+const TrucksPage = lazyPage(() => import('pages/truck'), 'TrucksPage');
+const UnitPage = lazyPage(() => import('pages/unit'), 'UnitPage');
+const UnitsPage = lazyPage(() => import('pages/unit'), 'UnitsPage');
+const UserPage = lazyPage(() => import('pages/user'), 'UserPage');
+const UserSettingsPage = lazyPage(
+    () => import('pages/user'),
+    'UserSettingsPage',
+);
+const WorkerPage = lazyPage(() => import('pages/worker'), 'WorkerPage');
+const WorkersPage = lazyPage(() => import('pages/worker'), 'WorkersPage');
+
 export const Routing = () => {
-    const { t } = useTranslation();
-    const ns = 'router';
+    const { t } = useTranslation('routing', { keyPrefix: 'router' });
     return (
         <Routes>
             <Route
@@ -46,21 +89,34 @@ export const Routing = () => {
                 element={<h1>Hey There!!! The App is Healthy</h1>}
             />
 
-            <Route element={<MainLayout showNavbar={false} />}>
+            <Route element={<MainLayout showNavbar={false} imageBg />}>
                 <Route path="login" element={<LoginPage />} />
+
+                <Route path="password-recovery">
+                    <Route index element={<PasswordRecoveryRequestPage />} />
+                    <Route
+                        path="reset"
+                        element={<PasswordRecoveryResetPage />}
+                    />
+                </Route>
+
+                <Route path="registration" element={<UserRegistrationPage />} />
+            </Route>
+
+            <Route element={<MainLayout showNavbar={false} />}>
                 <Route path="logout" element={<LogoutPage />} />
             </Route>
 
             <Route element={<ProtectedRoute />}>
-                <Route index element={<MainPage />} />
-
                 <Route element={<MainLayout />}>
+                    <Route index element={<MainPage />} />
+
                     <Route
                         path="*"
                         element={
                             <SecuredErrorPage
                                 error="404"
-                                title={t(`${ns}.pageNotFound`)}
+                                title={t('pageNotFound')}
                             />
                         }
                     />
@@ -95,11 +151,7 @@ export const Routing = () => {
                             <Route
                                 element={
                                     <ProtectedRoute
-                                        allowedRoles={[
-                                            'ROLE_ADMIN',
-                                            'ROLE_SERVICE_MANAGER',
-                                            'ROLE_SERVICE_COORDINATOR',
-                                        ]}
+                                        allowedRoles={WORKER_ROLES}
                                     />
                                 }
                             >
@@ -111,13 +163,7 @@ export const Routing = () => {
                     <Route path="companies">
                         <Route
                             element={
-                                <ProtectedRoute
-                                    allowedRoles={[
-                                        'ROLE_ADMIN',
-                                        'ROLE_SERVICE_MANAGER',
-                                        'ROLE_SERVICE_COORDINATOR',
-                                    ]}
-                                />
+                                <ProtectedRoute allowedRoles={WORKER_ROLES} />
                             }
                         >
                             <Route index element={<CompaniesPage />} />
@@ -129,11 +175,7 @@ export const Routing = () => {
                             <Route
                                 element={
                                     <ProtectedRoute
-                                        allowedRoles={[
-                                            'ROLE_ADMIN',
-                                            'ROLE_SERVICE_MANAGER',
-                                            'ROLE_SERVICE_COORDINATOR',
-                                        ]}
+                                        allowedRoles={WORKER_ROLES}
                                     />
                                 }
                             >
@@ -159,15 +201,15 @@ export const Routing = () => {
                         <Route path=":unitId" element={<UnitPage />} />
                     </Route>
 
-                    <Route path="forklifts">
-                        <Route index element={<ForkliftsPage />} />
-                        <Route path=":forkliftId" element={<ForkliftPage />} />
+                    <Route path="trucks">
+                        <Route index element={<TrucksPage />} />
+                        <Route path=":truckId" element={<TruckPage />} />
 
                         <Route path="attachments">
-                            <Route index element={<ForkliftComponentsPage />} />
+                            <Route index element={<AttachmentsPage />} />
                             <Route
-                                path=":forkliftComponentId"
-                                element={<ForkliftComponentPage />}
+                                path=":attachmentId"
+                                element={<AttachmentPage />}
                             />
                         </Route>
                     </Route>
@@ -175,13 +217,7 @@ export const Routing = () => {
                     <Route path="regions">
                         <Route
                             element={
-                                <ProtectedRoute
-                                    allowedRoles={[
-                                        'ROLE_ADMIN',
-                                        'ROLE_SERVICE_COORDINATOR',
-                                        'ROLE_SERVICE_MANAGER',
-                                    ]}
-                                />
+                                <ProtectedRoute allowedRoles={WORKER_ROLES} />
                             }
                         >
                             <Route index element={<RegionsPage />} />
@@ -193,13 +229,7 @@ export const Routing = () => {
                     <Route path="locations">
                         <Route
                             element={
-                                <ProtectedRoute
-                                    allowedRoles={[
-                                        'ROLE_ADMIN',
-                                        'ROLE_SERVICE_COORDINATOR',
-                                        'ROLE_SERVICE_MANAGER',
-                                    ]}
-                                />
+                                <ProtectedRoute allowedRoles={WORKER_ROLES} />
                             }
                         >
                             <Route index element={<LocationsPage />} />
@@ -211,7 +241,9 @@ export const Routing = () => {
                     <Route
                         path="settings"
                         element={
-                            <ProtectedRoute allowedRoles={['ROLE_ADMIN']} />
+                            <ProtectedRoute
+                                allowedRoles={REFERENCE_DATA_MANAGEMENT_ROLES}
+                            />
                         }
                     >
                         <Route path="units" element={<UnitGeneralDataPage />} />

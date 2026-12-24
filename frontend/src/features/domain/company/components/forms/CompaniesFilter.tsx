@@ -2,8 +2,9 @@ import React from 'react';
 
 import { EntityFilter } from 'components/forms';
 
-import { useCompanyFilterFormItems } from './useCompanyFilterFormItems';
 import { CompaniesFilteringConfig } from 'features/domain/company';
+
+import { useCompanyFilterFormItems } from './useCompanyFilterFormItems';
 
 interface CompaniesFilterProps {
     filteringConfig?: CompaniesFilteringConfig;
@@ -12,7 +13,7 @@ interface CompaniesFilterProps {
 export const CompaniesFilter: React.FC<CompaniesFilterProps> = ({
     filteringConfig,
 }) => {
-    const ns = 'company.filter';
+    const ns = 'company:filter';
     const companyFilterFormItems = useCompanyFilterFormItems({ ns });
     return (
         <EntityFilter

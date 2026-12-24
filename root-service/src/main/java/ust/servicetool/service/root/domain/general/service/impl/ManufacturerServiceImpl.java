@@ -50,7 +50,7 @@ public class ManufacturerServiceImpl implements ManufacturerService {
         if (filter == null) {
             return findAll();
         }
-        var specification = filter.buildSpecification();
+        var specification = filter.buildSpecificationWithSort();
         return manufacturerRepository.findAll(specification);
     }
 

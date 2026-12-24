@@ -1,0 +1,48 @@
+.content {
+  --table-sticky-inset: 24px;
+
+  padding: var(--table-sticky-inset) 24px;
+  overflow: hidden auto;
+  isolation: isolate;
+
+  > * + * {
+    margin-top: 24px;
+  }
+
+  // antd sets sticky `top` / `bottom` inline, hence `!important`
+  :global(.ant-table-sticky-holder) {
+    top: calc(-1 * var(--table-sticky-inset)) !important;
+  }
+
+  :global(.ant-table-sticky-scroll) {
+    bottom: calc(-1 * var(--table-sticky-inset)) !important;
+  }
+}
+
+.imageBg {
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.light {
+  background-image: url('/assets/bg-image-light.png');
+}
+
+.dark {
+  background-image: url('/assets/bg-image-dark.png');
+}
+
+@media (max-width: 1199px) {
+  .content > * + * {
+    margin-top: 16px;
+  }
+}
+
+@media (max-width: 767px) {
+  .content {
+    --table-sticky-inset: 16px;
+
+    padding: var(--table-sticky-inset) 12px;
+  }
+}

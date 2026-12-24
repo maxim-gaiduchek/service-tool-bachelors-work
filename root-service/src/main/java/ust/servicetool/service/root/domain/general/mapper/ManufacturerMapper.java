@@ -19,6 +19,10 @@ public interface ManufacturerMapper {
 
     List<ManufacturerDto> toDtos(List<Manufacturer> manufacturers);
 
+    @Mapping(target = "id", ignore = true)
+    @Mapping(target = "createdAt", ignore = true)
+    @Mapping(target = "updatedAt", ignore = true)
+    @Mapping(target = "deleted", ignore = true)
     Manufacturer toEntity(ManufacturerDto manufacturerDto);
 
     @BeanMapping(ignoreByDefault = true)

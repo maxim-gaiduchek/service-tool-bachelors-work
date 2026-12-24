@@ -16,4 +16,10 @@ public final class CompanyTestData {
                 .deleted(deleted)
                 .build();
     }
+
+    public static Company createTestCompany(int index, String registrationNumber, boolean deleted) {
+        var company = createTestCompany(index, deleted);
+        company.setRegistrationNumber(registrationNumber);
+        return company;
+    }
 }

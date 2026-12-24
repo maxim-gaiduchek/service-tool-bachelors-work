@@ -1,0 +1,42 @@
+.path {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.arrows {
+  display: flex;
+  flex: none;
+  gap: 2px;
+}
+
+.divider {
+  margin-inline: 4px;
+}
+
+.breadcrumb {
+  min-width: 0;
+}
+
+@media (max-width: 767px) {
+  .path {
+    align-items: flex-start;
+  }
+
+  .arrows {
+    gap: 4px;
+    margin-block: -9px;
+    margin-inline-start: -12px;
+  }
+
+  .arrows .arrow:global(.ant-btn) {
+    width: 40px;
+    height: 40px;
+    font-size: 16px;
+  }
+
+  .divider {
+    margin-block-start: 5px;
+    margin-inline: 0 4px;
+  }
+}

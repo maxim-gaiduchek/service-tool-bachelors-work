@@ -1,0 +1,91 @@
+{
+    "table": {
+        "columns": {
+            "name": "Name",
+            "statusGroup": "Status group",
+            "description": "Description",
+            "defaultFlag": "Default status",
+            "emergencyFlag": "Emergency status"
+        },
+        "defaultFlag": {
+            "checkbox": {
+                "hint": "Set this status as default for new service requests. The previously selected default status will be replaced.",
+                "success": "Default status has been updated to {{name}}",
+                "error": "Failed to update default status"
+            }
+        },
+        "emergencyFlag": {
+            "checkbox": {
+                "hint": "Set this status as default for emergency service requests. The previously selected emergency status will be replaced.",
+                "success": "Emergency status has been updated to {{name}}",
+                "error": "Failed to update emergency status"
+            }
+        }
+    },
+
+    "modal": {
+        "create": {
+            "title": "Create service request status",
+            "success": "Service request status {{name}} has been created successfully",
+            "error": "Failed to create service request status"
+        },
+        "update": {
+            "title": "Edit service request status",
+            "success": "Service request status {{name}} has been updated successfully",
+            "error": "Failed to update service request status"
+        },
+        "form": {
+            "fields": {
+                "names": {
+                    "title": "Name",
+                    "label": "Name",
+                    "placeholder": "Enter status name"
+                },
+                "descriptions": {
+                    "title": "Description",
+                    "label": "Description",
+                    "placeholder": "Enter description"
+                },
+                "statusGroup": {
+                    "label": "Status group",
+                    "placeholder": "Select status group",
+                    "validation": {
+                        "required": "Status group is required"
+                    }
+                },
+                "defaultFlag": {
+                    "label": "Default status"
+                },
+                "emergencyFlag": {
+                    "label": "Emergency status"
+                }
+            },
+            "defaultFlag": {
+                "placeholder": "Use as default status",
+                "hint": "Set this status as default for new service requests. The previously selected default status will be replaced."
+            },
+            "emergencyFlag": {
+                "placeholder": "Use as emergency status",
+                "hint": "Set this status as default for emergency service requests. The previously selected emergency status will be replaced."
+            }
+        }
+    },
+
+    "action": {
+        "delete": {
+            "confirmTitle": "Do you really want to delete service request status {{name}}?",
+            "confirmDescription": "The service request status will be marked as deleted. All objects linked to this status will remain, but the status will be shown as deleted.",
+            "success": "Service request status {{name}} has been deleted successfully",
+            "error": "Failed to delete service request status {{name}}"
+        }
+    },
+
+    "statusGroup": {
+        "PENDING": "Pending",
+        "IN_PROGRESS": "In progress",
+        "POSTPONED": "Postponed",
+        "SUCCESSFUL": "Successful",
+        "CANCELED": "Canceled",
+        "UNDEFINED": "Undefined"
+    }
+}

@@ -9,7 +9,7 @@ import { useContactPersonFilterFormItems } from './useContactPersonFilterFormIte
 export const ContactPeopleFilter: React.FC<
     Omit<EntityFilterProps<ContactPeopleSearchParams>, 'formItemsProps' | 'ns'>
 > = ({ filteringConfig }) => {
-    const ns = 'contactPerson.filter';
+    const ns = 'contactPerson:filter';
     const contactPersonFilterFormItems = useContactPersonFilterFormItems({
         ns,
     });

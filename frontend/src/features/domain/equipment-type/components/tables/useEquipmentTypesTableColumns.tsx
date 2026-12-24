@@ -19,9 +19,9 @@ export const useEquipmentTypesTableColumns = ({
     showUnitType = false,
 }: UseEquipmentTypesTableColumnsHook = {}): TableProps<EquipmentTypeDto>['columns'] => {
     const { lang } = useLanguageConfig();
-    const { t } = useTranslation();
+    const { t } = useTranslation('unit');
     return useTableColumns<EquipmentTypeDto>({
-        ns: 'equipmentType.table',
+        ns: 'equipmentType:table',
         columns: [
             {
                 key: 'name',

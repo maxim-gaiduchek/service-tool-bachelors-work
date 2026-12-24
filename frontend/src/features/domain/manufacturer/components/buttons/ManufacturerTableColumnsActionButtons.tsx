@@ -1,7 +1,10 @@
 import React from 'react';
 
 import { EditOutlined } from '@ant-design/icons';
-import { Button, Space } from 'antd';
+
+import { GuardedButton } from 'components/buttons';
+import { TableActions } from 'components/tables';
+
 import {
     ManufacturerDto,
     useManufacturerUpdateModal,
@@ -22,13 +25,14 @@ export const ManufacturerTableColumnsActionButtons: React.FC<
     } = useManufacturerUpdateModal({ manufacturer });
 
     return (
-        <Space>
-            <Button
+        <TableActions>
+            <GuardedButton
+                hint="edit"
                 icon={<EditOutlined />}
                 onClick={showManufacturerUpdateModal}
             />
             <ManufacturerDeleteButton manufacturer={manufacturer} />
             {manufacturerUpdateModal}
-        </Space>
+        </TableActions>
     );
 };

@@ -1,5 +1,6 @@
 package ust.servicetool.service.chats.domain.request.service.impl;
 
+import ust.servicetool.common.security.domain.Role;
 import ust.servicetool.common.services.domain.request.dto.ServiceRequestCommonDto;
 import ust.servicetool.common.services.domain.request.dto.ServiceRequestUsersDto;
 import ust.servicetool.service.chats.client.RootClient;
@@ -8,6 +9,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Set;
 
 @Service
 @RequiredArgsConstructor
@@ -28,5 +30,10 @@ public class ServiceRequestServiceImpl implements ServiceRequestService {
     @Override
     public ServiceRequestUsersDto getAllUsersRelatedToServiceRequest(Long id) {
         return rootClient.getAllUsersRelatedToServiceRequest(id);
+    }
+
+    @Override
+    public boolean hasAccessToServiceRequest(Long id, Long userId, Set<Role> roles) {
+        return rootClient.hasAccessToServiceRequest(id, userId, roles);
     }
 }

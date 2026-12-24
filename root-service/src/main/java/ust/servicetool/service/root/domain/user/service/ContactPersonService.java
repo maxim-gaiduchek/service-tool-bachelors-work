@@ -19,4 +19,6 @@ public interface ContactPersonService {
     ContactPerson create(CreateContactPersonDto contactPersonDto);
 
     ContactPerson update(Long id, UpdateContactPersonDto contactPersonDto);
+
+    void delete(Long id);
 }

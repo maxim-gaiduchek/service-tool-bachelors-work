@@ -1,10 +1,7 @@
 {
     "name_one": "Chat",
     "name_other": "Chats",
-    "nameLower_one": "chat",
-    "nameLower_other": "chats",
     "nameWithId": "Chat #{{id}}",
-    "nameLowerWithId": "chat #{{id}}",
     "id": "#{{id}}",
 
     "type": {
@@ -12,9 +9,9 @@
             "value": "Group",
             "name": "Group chat"
         },
-        "PRIVATE": {
-            "value": "Private",
-            "name": "Private chat"
+        "PERSONAL": {
+            "value": "Personal",
+            "name": "Personal chat"
         },
         "SERVICE_REQUEST": {
             "value": "Service request",
@@ -27,38 +24,26 @@
             "title": "Chats",
             "list": {
                 "header": {
+                    "actions": "Chat actions",
+                    "create": "New chat",
                     "search": {
                         "placeholder": "Search chats"
                     },
                     "tabs": {
-                        "allChats": {
-                            "label": "All"
-                        },
-                        "privateChats": {
-                            "label": "Private"
-                        },
-                        "groupChats": {
-                            "label": "Group"
-                        },
-                        "serviceRequestChats": {
-                            "label": "Service requests"
-                        },
-                        "closedChats": {
-                            "label": "Closed"
-                        }
+                        "ALL": "All",
+                        "SERVICE_REQUEST": "Service requests",
+                        "GROUP": "Group",
+                        "PERSONAL": "Personal",
+                        "CLOSED": "Closed"
                     }
                 },
                 "item": {
-                    "title": {
-                        "request": "Request",
-                        "requestShort": "Request #{{id}}",
-                        "chatType": "Chat {{type}}",
-                        "userWithId": "User #{{id}}"
-                    },
                     "lastMessage": {
                         "attachments_one": "{{count}} attachment",
                         "attachments_other": "{{count}} attachments",
-                        "noMessages": "No messages"
+                        "noMessages": "No messages",
+                        "you": "You",
+                        "sender": "{{name}}:"
                     }
                 },
                 "noChats": "No chats"
@@ -67,12 +52,14 @@
                 "container": {
                     "chooseChat": "Choose a chat to start messaging",
                     "chatCreated": "Chat created",
-                    "newMessages": "New messages"
+                    "newMessages": "New messages",
+                    "scrollToBottom": "Scroll to latest messages"
                 },
                 "item": {
                     "edited": "edited",
                     "editedAt": "Edited {{editedAtDate}} at {{editedAtTime}}",
                     "menu": {
+                        "more": "Message actions",
                         "actions": {
                             "copy": {
                                 "title": "Copy",
@@ -80,28 +67,53 @@
                                 "error": "Failed to copy message"
                             },
                             "edit": {
-                                "title": "Edit",
-                                "success": "Message edited",
-                                "error": "Failed to edit message"
+                                "title": "Edit"
                             },
                             "delete": {
                                 "title": "Delete",
-                                "confirm": "Delete message",
-                                "cancel": "Cancel",
-                                "success": "Message deleted",
-                                "error": "Failed to delete message"
+                                "confirmTitle": "Delete this message?",
+                                "confirmDescription": "The message will be deleted for all chat members.",
+                                "confirm": "Delete",
+                                "cancel": "Cancel"
                             }
                         }
+                    },
+                    "edit": {
+                        "save": "Save",
+                        "cancel": "Cancel",
+                        "hint": "Esc — cancel · Enter — save"
+                    },
+                    "files": {
+                        "download": "Download file",
+                        "downloadError": "Failed to open the file. Try again"
+                    },
+                    "media": {
+                        "play": "Play video “{{name}}”",
+                        "unsupported": "This video cannot be played in the browser",
+                        "download": "Download video"
                     }
                 },
                 "input": {
                     "placeholder": "Type a message (Enter to send, Shift + Enter for a new line)",
+                    "placeholderShort": "Enter a message",
+                    "send": "Send",
                     "error": "Failed to send message",
+                    "notConnected": "No connection to chats. The message was not sent",
+                    "uploadError": "Failed to upload attachments",
+                    "retryUpload": "Retry upload",
+                    "closed": "The chat is closed. Sending messages is no longer possible",
                     "attachment": {
+                        "emptyFiles": "Empty files cannot be attached: {{names}}",
+                        "unsupportedFiles": "Only photos and videos can be added here: {{names}}",
+                        "tooLargeMedia": "Files are too large (photos up to {{imageSize}}, videos up to {{videoSize}}): {{names}}",
+                        "tooLargeFiles": "Files are too large (up to {{fileSize}}): {{names}}",
+                        "limit_one": "Only {{count}} attachment can be added to a message",
+                        "limit_other": "Only {{count}} attachments can be added to a message",
                         "button": {
+                            "label": "Add attachments",
                             "dropdown": {
-                                "images": {
-                                    "label": "Add images"
+                                "media": {
+                                    "label": "Add photos and videos"
                                 },
                                 "files": {
                                     "label": "Add files"
@@ -109,10 +121,10 @@
                             }
                         },
                         "overlay": {
-                            "images": {
-                                "label": "Drop images here",
-                                "description_one": "Up to {{count}} image",
-                                "description_other": "Up to {{count}} images"
+                            "media": {
+                                "label": "Drop photos and videos here",
+                                "description_one": "Up to {{count}} photo or video",
+                                "description_other": "Up to {{count}} photos and videos"
                             },
                             "files": {
                                 "label": "Drop files here",
@@ -134,5 +146,90 @@
         "todayLower": "today",
         "yesterday": "Yesterday",
         "yesterdayLower": "yesterday"
+    },
+
+    "personalChat": {
+        "open": "Open chat",
+        "create": {
+            "title": "Start chat",
+            "error": "Failed to create the chat"
+        }
+    },
+
+    "modal": {
+        "create": {
+            "title": "New chat",
+            "success": "Chat created",
+            "error": "Failed to create the chat"
+        },
+        "update": {
+            "title": "Edit chat",
+            "success": "Chat updated",
+            "error": "Failed to update the chat"
+        },
+        "form": {
+            "fields": {
+                "type": {
+                    "label": "Chat type"
+                },
+                "title": {
+                    "label": "Title",
+                    "placeholder": "Enter the chat title",
+                    "validation": {
+                        "required": "Title is required",
+                        "max": "Title must not exceed {{max}} characters"
+                    }
+                },
+                "serviceRequestId": {
+                    "label": "Service request",
+                    "placeholder": "Select a service request",
+                    "validation": {
+                        "required": "Service request is required"
+                    }
+                },
+                "members": {
+                    "label": "Members",
+                    "placeholder": "Select members",
+                    "validation": {
+                        "required": "Select at least one member"
+                    }
+                },
+                "member": {
+                    "label": "Interlocutor",
+                    "placeholder": "Select a user",
+                    "validation": {
+                        "required": "Select a user"
+                    }
+                }
+            }
+        },
+        "info": {
+            "title": "Chat information",
+            "edit": "Edit",
+            "close": "Close",
+            "you": "you",
+            "fields": {
+                "type": "Type",
+                "title": "Title",
+                "serviceRequest": "Service request",
+                "status": "Status",
+                "createdAt": "Created",
+                "members_one": "{{count}} member",
+                "members_other": "{{count}} members"
+            },
+            "status": {
+                "open": "Open",
+                "closed": "Closed"
+            }
+        },
+        "selectMembers": {
+            "titleSingle": "Select a user",
+            "titleMultiple": "Select members",
+            "selected": "Selected users",
+            "search": "Search users",
+            "empty": "No users selected",
+            "workers": "Workers",
+            "contactPeople": "Contact people"
+        }
     }
 }

@@ -1,0 +1,9 @@
+.button.button {
+  flex: 0 0 auto;
+  color: var(--ant-color-text-secondary);
+
+  &:hover,
+  &:focus-visible {
+    color: var(--ant-color-primary);
+  }
+}

@@ -27,5 +27,8 @@ public class ServiceRequestSearchRequestDto extends BaseSearchRequestDto {
     private List<Long> requestStatusIds;
     private List<ServiceRequestStatusGroup> requestStatusGroups;
     private List<Long> unitIds;
+    private List<Long> locationIds;
+    private List<Long> regionIds;
+    private List<Long> companyIds;
     private List<Long> createdByContactPersonIds;
 }

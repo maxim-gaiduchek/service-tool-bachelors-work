@@ -1,15 +1,16 @@
 package ust.servicetool.service.root.domain.user.filter;
 
-import ust.servicetool.service.root.domain.user.Sex;
-import ust.servicetool.service.root.domain.user.User;
-import ust.servicetool.common.services.domain.search.filter.GeneralFilter;
-import ust.servicetool.common.services.utils.specification.SpecificationBuilder;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.experimental.SuperBuilder;
 import org.springframework.data.jpa.domain.Specification;
+import ust.servicetool.common.services.domain.search.filter.GeneralFilter;
+import ust.servicetool.common.services.utils.specification.EntityFieldPath;
+import ust.servicetool.common.services.utils.specification.SpecificationBuilder;
+import ust.servicetool.service.root.domain.user.Sex;
+import ust.servicetool.service.root.domain.user.User;
 
 import java.util.List;
 
@@ -23,12 +24,19 @@ public class UserFilter<T extends User> extends GeneralFilter<T> {
     protected List<Sex> sexes;
     protected String email;
     protected String phone;
+    protected Boolean deleted;
 
     {
-        sortVariants.put("fullName", List.of(User.Fields.lastName, User.Fields.firstName, User.Fields.middleName));
-        sortVariants.put("sex", List.of(User.Fields.sex));
-        sortVariants.put("email", List.of(User.Fields.email));
-        sortVariants.put("phone", List.of(User.Fields.phone));
+        sortSpecification
+                .on("fullName", List.of(
+                        EntityFieldPath.buildJoinAndGet(User.Fields.lastName),
+                        EntityFieldPath.buildJoinAndGet(User.Fields.firstName),
+                        EntityFieldPath.buildJoinAndGet(User.Fields.middleName)
+                ))
+                .on("sex", User.Fields.sex)
+                .on("email", User.Fields.email)
+                .on("phone", User.Fields.phone)
+                .on("deleted", User.Fields.deleted);
     }
 
     @Override
@@ -39,6 +47,7 @@ public class UserFilter<T extends User> extends GeneralFilter<T> {
                 .in(User.Fields.sex, sexes)
                 .likeIgnoreCase(User.Fields.email, email)
                 .likeIgnoreCase(User.Fields.phone, phone)
+                .eq(User.Fields.deleted, deleted)
                 .build()
                 .and(generalSpecification);
     }

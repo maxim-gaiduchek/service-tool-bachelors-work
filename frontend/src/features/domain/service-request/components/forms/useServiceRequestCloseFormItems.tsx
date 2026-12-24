@@ -1,17 +1,18 @@
 import { Input } from 'antd';
+import { useTranslation } from 'react-i18next';
+
+import { FormProps } from 'components/forms';
+
 import {
     CLOSED_SERVICE_REQUEST_STATUS_GROUPS,
     ServiceRequestStatusSelect,
 } from 'features/domain/service-request-status';
-import { useTranslation } from 'react-i18next';
-
-import { FormProps } from 'components/forms';
 
 export const useServiceRequestCloseFormItems = <
     T,
 >(): FormProps<T>['formItemsProps'] => {
     const { t } = useTranslation();
-    const ns = 'serviceRequest.modal.close';
+    const ns = 'serviceRequest:modal.close';
     return {
         ns,
         rows: [

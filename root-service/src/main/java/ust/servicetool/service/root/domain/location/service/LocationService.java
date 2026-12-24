@@ -5,6 +5,7 @@ import ust.servicetool.service.root.domain.location.dto.LocationDto;
 import ust.servicetool.service.root.domain.location.dto.LocationSearchResultDto;
 import ust.servicetool.service.root.domain.location.filter.LocationFilter;
 
+import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 
@@ -19,6 +20,8 @@ public interface LocationService {
     List<Location> findAllByIds(Iterable<Long> ids);
 
     List<Location> getAllByIdsOrThrow(Iterable<Long> ids);
+
+    boolean existsByCompanyIdAndRegionIds(Long companyId, Collection<Long> regionIds);
 
     Location create(LocationDto locationDto);
 

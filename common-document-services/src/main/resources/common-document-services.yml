@@ -1,3 +1,11 @@
-minio:
-  client:
-    region: eu-central-1
+aws:
+  region: ${AWS_REGION:eu-central-1}
+  # Empty = real AWS; set it to use an S3 / SQS emulator (LocalStack).
+  endpoint-override: ${AWS_ENDPOINT_OVERRIDE:}
+  credentials:
+    access-key: ${AWS_ACCESS_KEY_ID}
+    secret-key: ${AWS_SECRET_ACCESS_KEY}
+  s3:
+    public-endpoint: ${AWS_S3_ENDPOINT:}
+    bucket:
+      name: ${AWS_S3_BUCKET}

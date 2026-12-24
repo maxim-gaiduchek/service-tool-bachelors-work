@@ -1,0 +1,94 @@
+{
+    "unitType": {
+        "TRUCK": "Technika",
+        "ATTACHMENT": "Příslušenství",
+        "FORKLIFT": "Technika",
+        "FORKLIFT_COMPONENT": "Příslušenství"
+    },
+
+    "page": {
+        "general": {
+            "root": {
+                "title": "Nastavení jednotek",
+                "manufacturer": {
+                    "title": "Výrobci",
+                    "addButton": "Přidat výrobce"
+                },
+                "model": {
+                    "title": "Modely",
+                    "addButton": "Přidat model",
+                    "manufacturerFilter": "Filtrovat podle výrobce"
+                },
+                "equipmentType": {
+                    "title": "Typy zařízení",
+                    "addButton": "Přidat typ zařízení"
+                }
+            }
+        },
+        "detail": {
+            "title": "Jednotky",
+            "notFound": "Jednotka nebyla nalezena",
+            "error": "Nepodařilo se načíst jednotku",
+            "document": {
+                "modal": {
+                    "create": {
+                        "title": "Přidat dokument",
+                        "success": "Dokument byl úspěšně nahrán",
+                        "error": "Nepodařilo se nahrát dokument"
+                    },
+                    "form": {
+                        "sections": {
+                            "general": "Obecné informace",
+                            "document": "Dokument"
+                        },
+                        "fields": {
+                            "name": {
+                                "label": "Název",
+                                "placeholder": "Zadejte název dokumentu",
+                                "validation": {
+                                    "required": "Název je povinný",
+                                    "max": "Název nesmí překročit {{max}} znaků"
+                                }
+                            },
+                            "description": {
+                                "label": "Popis",
+                                "placeholder": "Zadejte popis",
+                                "validation": {
+                                    "max": "Popis nesmí překročit {{max}} znaků"
+                                }
+                            },
+                            "link": {
+                                "label": "Odkaz",
+                                "placeholder": "Zadejte odkaz na dokument"
+                            }
+                        },
+                        "validation": {
+                            "linkOrFileRequired": "Zadejte odkaz nebo nahrajte soubor"
+                        },
+                        "or": "Nebo"
+                    }
+                },
+                "table": {
+                    "header": {
+                        "title": "Dokumenty",
+                        "addButton": "Přidat dokument"
+                    },
+                    "columns": {
+                        "name": "Název",
+                        "description": "Popis",
+                        "type": "Typ",
+                        "size": "Velikost"
+                    }
+                },
+                "action": {
+                    "delete": {
+                        "confirmTitle": "Opravdu chcete smazat dokument {{name}}?",
+                        "confirmDescription": "Dokument bude smazán. Tuto akci nelze vrátit zpět.",
+                        "success": "Dokument {{name}} byl úspěšně smazán",
+                        "error": "Nepodařilo se smazat dokument {{name}}"
+                    }
+                }
+            }
+        }
+    }
+}

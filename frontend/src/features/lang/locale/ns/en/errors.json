@@ -1,0 +1,176 @@
+{
+    "API-ERR-001": "An unexpected error occurred",
+    "API-VLD-001": "Some fields are filled in incorrectly",
+
+    "API-VLD-002": "The request data could not be read",
+    "API-VLD-003": "Parameter “{{name}}” has an invalid value",
+    "API-VLD-004": "Required parameter “{{name}}” is missing",
+
+    "API-REQ-001": "The {{method}} method is not supported for this request",
+    "API-REQ-002": "Content type {{contentType}} is not supported",
+    "API-REQ-003": "The requested response format is not supported",
+    "API-REQ-004": "The requested resource does not exist",
+    "API-REQ-005": "The request took too long to process. Please try again",
+    "API-REQ-006": "The file is too large. The maximum size is {{max}}",
+
+    "API-DB-001": "The data conflicts with existing records. Check the entered values",
+    "API-DB-002": "The data was changed by someone else. Reload the page and try again",
+    "API-DB-003": "A related object does not exist",
+
+    "API-SRV-001": "One of the system services returned an unexpected response",
+    "API-SRV-002": "An internal request between system services was rejected",
+    "API-SRV-003": "One of the system services is temporarily unavailable. Please try again later",
+
+    "NTFC-EMAIL-001": "Failed to send the e-mail",
+    "NTFC-EMAIL-002": "The e-mail request is invalid",
+
+    "SEC-AUTH-001": "The session is invalid. Please sign in again",
+    "SEC-AUTH-002": "The session has expired. Please sign in again",
+    "SEC-AUTH-003": "Please sign in to continue",
+    "SEC-AUTH-004": "You do not have access to this resource",
+    "SEC-AUTH-005": "The request is not authorized",
+    "SEC-AUTH-006": "Invalid login or password",
+    "SEC-AUTH-007": "The security token is outdated. Reload the page and try again",
+
+    "SEC-PWRC-001": "The password recovery link is invalid or has expired",
+    "SEC-UREG-001": "The registration link is invalid or has expired",
+
+    "SEC-USAU-001": "Credentials of the user with ID #{{id}} do not exist",
+    "SEC-USAU-002": "Login or password is empty",
+    "SEC-USAU-003": "This login is already taken",
+    "SEC-USAU-004": "This e-mail is already in use",
+    "SEC-USAU-005": "User with login {{login}} does not exist",
+    "SEC-USAU-006": "User with e-mail {{email}} does not exist",
+    "SEC-USAU-007": "It is not specified whether authentication is enabled",
+
+    "ROOT-USER-001": "User with ID #{{id}} does not exist",
+    "ROOT-USER-002": "User with ID #{{id}} and role <role/> does not exist",
+    "ROOT-USER-003": "<user/> cannot switch to role <role/> because this role has not been granted",
+    "ROOT-USER-004": "Login or password is empty",
+    "ROOT-USER-005": "<user/> has been deleted, the action is not possible",
+    "ROOT-USER-006": "You cannot delete yourself",
+
+    "ROOT-WORK-001": "Worker with ID #{{id}} does not exist",
+    "ROOT-WORK-002": "A worker cannot be granted the non-worker role <role/>",
+    "ROOT-WORK-003": "A worker must have at least one role",
+
+    "ROOT-CTPS-001": "Contact person with ID #{{id}} does not exist",
+
+    "ROOT-AVT-001": "Failed to upload the avatar image",
+    "ROOT-AVT-002": "The file is not a supported image",
+    "ROOT-AVT-003": "The image resolution is too large (at most 40 megapixels)",
+
+    "ROOT-COM-001": "Company with ID #{{id}} does not exist",
+    "ROOT-COM-002": "Company with name “{{name}}” already exists",
+    "ROOT-COM-003": "Company with registration number {{p0}} already exists",
+
+    "ROOT-REG-001": "Region with ID #{{id}} does not exist",
+    "ROOT-REG-002": "Region with name “{{name}}” already exists",
+
+    "ROOT-LOC-001": "Location with ID #{{id}} does not exist",
+    "ROOT-LOC-002": "Location with name “{{name}}” already exists in region <region/> of company <company/>",
+    "ROOT-LOC-003": "Location <location/> does not belong to company <company/>",
+
+    "ROOT-CNTR-001": "Contract with ID #{{id}} does not exist",
+    "ROOT-CNTR-002": "The contract end date ({{endDate}}) cannot be earlier than the start date ({{startDate}})",
+    "ROOT-CNTR-003": "Contract <contract/> has already ended on {{date}}",
+    "ROOT-CNTR-004": "Unit <unit/> is already attached to contract <contract/>",
+    "ROOT-CNTR-005": "Unit <unit/> cannot be attached to a contract because of its type",
+    "ROOT-CNTR-006": "Contract with number {{p0}} already exists",
+    "ROOT-CNTR-007": "Unit <unit/> is located at another company than contract <contract/>",
+
+    "ROOT-UNIT-001": "Unit with ID #{{id}} does not exist",
+    "ROOT-UNIT-002": "Unit with serial number {{serialNumber}} already exists",
+
+    "ROOT-TRCK-001": "Truck with ID #{{id}} does not exist",
+    "ROOT-TRCK-002": "Attachment <attachment/> is already attached to truck <truck/>",
+
+    "ROOT-TCAT-001": "Attachment with ID #{{id}} does not exist",
+
+    "ROOT-UNDC-001": "Unit document with ID #{{id}} does not exist",
+    "ROOT-UNDC-002": "Upload a file or specify a link",
+    "ROOT-UNDC-003": "Failed to upload the document file",
+
+    "ROOT-S3-001": "Failed to load the document",
+    "ROOT-S3-002": "Failed to delete the document",
+    "ROOT-S3-003": "Failed to upload the document",
+    "ROOT-S3-004": "Failed to start uploading the document in parts",
+    "ROOT-S3-005": "Failed to finish uploading the document in parts",
+    "ROOT-S3-006": "Failed to cancel uploading the document in parts",
+
+    "ROOT-EQTP-001": "Equipment type with ID #{{id}} does not exist",
+    "ROOT-EQTP-002": "Equipment type with name “{{name}}” (<language/>) already exists",
+
+    "ROOT-MNFC-001": "Manufacturer with ID #{{id}} does not exist",
+    "ROOT-MNFC-002": "Manufacturer with name “{{name}}” already exists for unit type <unitType/>",
+    "ROOT-MODL-001": "Model with ID #{{id}} does not exist",
+    "ROOT-MODL-002": "Model with name “{{name}}” already exists for manufacturer <manufacturer/>",
+    "ROOT-MODL-003": "Model <model/> cannot be used for unit type <unitType/>",
+    "ROOT-MODL-004": "Model <model/> cannot be moved to manufacturer <manufacturer/> of another unit type",
+
+    "ROOT-SREQ-001": "Service request with ID #{{id}} does not exist",
+    "ROOT-SREQ-002": "To close <request/>, the status group must be <statusGroupSuccess/> or <statusGroupCanceled/>, but the current status is <currentStatus/> with status group <currentStatusGroup/>.",
+    "ROOT-SREQ-003": "Service request cannot be created for unit <unit/> with type <type/>",
+
+    "ROOT-SRS-001": "Service request status with ID #{{id}} does not exist",
+    "ROOT-SRS-002": "Service request status with name “{{name}}” (<language/>) already exists",
+    "ROOT-SRS-003": "Only a status of group <pendingGroup/> can be the default or emergency status",
+    "ROOT-SRS-004": "The default status cannot be unset; set another status as default instead",
+    "ROOT-SRS-005": "The emergency status cannot be unset; set another status as emergency instead",
+    "ROOT-SRS-006": "Status <status/> cannot be deleted because it is the default or emergency status",
+
+    "ROOT-SRT-001": "Service request type with ID #{{id}} does not exist",
+    "ROOT-SRT-002": "Service request type with name “{{name}}” (<language/>) already exists",
+    "ROOT-SRT-003": "The emergency type cannot be unset; set another type as emergency instead",
+    "ROOT-SRT-004": "Type <type/> cannot be deleted because it is the emergency type",
+
+    "ROOT-HIST-001": "History record with ID #{{id}} does not exist",
+    "ROOT-HIST-002": "The change history could not be saved, so the action was cancelled. Please try again",
+
+    "ROOT-CSTF-001": "Field with ID #{{id}} does not exist",
+    "ROOT-CSTF-002": "Field with ID #{{id}} is specified more than once",
+    "ROOT-CSTF-003": "The field must be visible to your current role <role/>",
+    "ROOT-CSTF-004": "Additional information cannot be changed without a current role",
+
+    "CHAT-CHAT-001": "Chat with ID #{{id}} does not exist",
+    "CHAT-CHAT-002": "A chat for <request/> already exists",
+    "CHAT-CHAT-003": "A chat for <request/> does not exist",
+    "CHAT-CHAT-004": "This chat is closed",
+    "CHAT-CHAT-005": "A personal chat must have exactly one other member",
+    "CHAT-CHAT-006": "A chat of type “{{type}}” cannot have a title",
+    "CHAT-CHAT-007": "Members cannot be added to a chat of type “{{type}}”",
+    "CHAT-CHAT-008": "The group chat title must not be empty",
+    "CHAT-CHAT-009": "A group chat must have at least one member besides you",
+    "CHAT-CHAT-010": "A service request must be selected for a chat of type “{{type}}”",
+    "CHAT-CHM-001": "Chat member with ID #{{id}} does not exist",
+    "CHAT-CHM-002": "User with ID #{{id}} does not exist",
+    "CHAT-CHM-003": "User with ID #{{id}} has been deleted and cannot be added to the chat",
+    "CHAT-MSG-001": "Message with ID #{{id}} does not exist",
+    "CHAT-MSG-002": "The message cannot be empty",
+    "CHAT-MSG-003": "Message with ID #{{id}} has not been processed yet",
+    "CHAT-MSG-004": "Failed to load the chat history: the position in the history is missing",
+    "CHAT-MSDC-001": "Failed to upload the message file",
+    "CHAT-MSDC-002": "A message can contain at most {{p0}} attachments",
+    "CHAT-MSDC-003": "File “{{p0}}” exceeds the maximum size of {{p1}} bytes",
+    "CHAT-MSDC-004": "File “{{p0}}” has an unsupported format ({{p1}})",
+    "CHAT-MSDC-005": "File with ID #{{p0}} does not exist in message with ID #{{p1}}",
+    "CHAT-MSDC-006": "File with ID #{{p0}} is not uploaded in parts",
+    "CHAT-MSDC-007": "File with ID #{{p0}} has already been uploaded",
+
+    "errorHandler": {
+        "connectionError": "Connection error",
+        "unknown": "Something went wrong. Please try again",
+        "invalidField": "Invalid value",
+        "alreadyExists": "Already exists",
+        "status": {
+            "400": "The request contains invalid data",
+            "403": "You do not have access to this action",
+            "404": "The requested object was not found",
+            "409": "The action cannot be performed in the current state of the object",
+            "500": "An unexpected server error occurred",
+            "502": "The server is temporarily unavailable",
+            "503": "The server is temporarily unavailable",
+            "504": "The server is temporarily unavailable"
+        }
+    }
+}

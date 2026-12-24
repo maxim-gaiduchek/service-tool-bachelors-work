@@ -1,25 +1,16 @@
+import { useUser } from 'features/auth';
+import { WebsocketUpdateHandler } from 'features/websocket';
+
 import { ChatDto } from 'features/domain/chat';
 
-import {
-    useWebsocketSubscription,
-    UseWebsocketSubscriptionHook,
-} from './useWebsocketSubscription';
+import { useWebsocketSubscription } from './useWebsocketSubscription';
 
-interface UseChatsSubscriptionHook extends Omit<
-    UseWebsocketSubscriptionHook<ChatDto>,
-    'destination'
-> {
-    userId: number;
-}
-
-export const useChatsSubscription = ({
-    key,
-    onUpdate,
-    userId,
-}: UseChatsSubscriptionHook): void => {
-    useWebsocketSubscription({
-        destination: `/users/${userId}/chats`,
-        key,
+export const useChatsSubscription = (
+    onUpdate: WebsocketUpdateHandler<ChatDto>,
+): void => {
+    const { user } = useUser();
+    useWebsocketSubscription(
+        user ? `/users/${user.id}/chats` : undefined,
         onUpdate,
-    });
+    );
 };

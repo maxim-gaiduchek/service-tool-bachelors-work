@@ -4,7 +4,12 @@ import ust.servicetool.common.services.domain.BaseEntity;
 import ust.servicetool.common.services.exception.EntityNotFoundException;
 import ust.servicetool.common.services.exception.ValidationException;
 import ust.servicetool.service.root.domain.company.service.CompanyService;
+import ust.servicetool.service.root.domain.customfield.CustomFieldEntityType;
+import ust.servicetool.service.root.domain.customfield.service.CustomFieldUpdateService;
 import ust.servicetool.service.root.domain.exception.mapper.ErrorParamMapper;
+import ust.servicetool.service.root.domain.history.HistoryAction;
+import ust.servicetool.service.root.domain.history.HistoryEntityType;
+import ust.servicetool.service.root.domain.history.service.HistoryService;
 import ust.servicetool.service.root.domain.location.Location;
 import ust.servicetool.service.root.domain.location.dto.LocationDto;
 import ust.servicetool.service.root.domain.location.dto.LocationSearchResultDto;
@@ -17,7 +22,9 @@ import ust.servicetool.service.root.domain.location.service.RegionService;
 import ust.servicetool.service.root.domain.user.service.AuthorizedUserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
+import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
@@ -32,6 +39,8 @@ public class LocationServiceImpl implements LocationService {
     private final ErrorParamMapper errorParamMapper;
     private final AuthorizedUserService authorizedUserService;
     private final CompanyService companyService;
+    private final HistoryService historyService;
+    private final CustomFieldUpdateService customFieldUpdateService;
 
     @Override
     public Optional<Location> findById(Long id) {
@@ -48,7 +57,7 @@ public class LocationServiceImpl implements LocationService {
     @Override
     public LocationSearchResultDto findAll(LocationFilter filter) {
         var user = authorizedUserService.getAuthorizedUser();
-        var specification = filter.buildSpecification(user.getId(), user.getCurrentRole());
+        var specification = filter.buildSpecificationWithSort(user.getId(), user.getCurrentRole());
         var pageable = filter.buildPageable();
         var page = locationRepository.findAll(specification, pageable);
         return locationMapper.toSearchResultDto(page, pageable.getPageNumber() + 1, page.getTotalPages(),
@@ -76,30 +85,55 @@ public class LocationServiceImpl implements LocationService {
     }
 
     @Override
+    public boolean existsByCompanyIdAndRegionIds(Long companyId, Collection<Long> regionIds) {
+        if (regionIds.isEmpty()) {
+            return false;
+        }
+        return locationRepository.existsByCompanyIdAndRegionIdIn(companyId, regionIds);
+    }
+
+    @Override
+    @Transactional
     public Location create(LocationDto locationDto) {
         checkCreationPossibility(locationDto.getName(), locationDto.getRegion().getId(),
                 locationDto.getCompany().getId());
         var location = locationMapper.toEntity(locationDto);
         enrichWithModels(location, locationDto);
         location.setDeleted(false);
-        return locationRepository.save(location);
+        var savedLocation = locationRepository.save(location);
+        historyService.createHistoryForNewEntity(locationMapper.toHistoryDto(savedLocation), savedLocation.getId(),
+                HistoryEntityType.LOCATION, HistoryAction.CREATE_LOCATION);
+        customFieldUpdateService.updateIfSpecified(CustomFieldEntityType.LOCATION, savedLocation,
+                locationDto.getCustomFields());
+        return savedLocation;
     }
 
     @Override
+    @Transactional
     public Location update(Long id, LocationDto locationDto) {
         checkUpdatePossibility(locationDto.getName(), locationDto.getRegion().getId(),
                 locationDto.getCompany().getId(), id);
         var location = getByIdOrThrow(id);
+        var oldLocationHistoryDto = locationMapper.toHistoryDto(location);
         locationMapper.update(location, locationDto);
         enrichWithModels(location, locationDto);
-        return locationRepository.save(location);
+        var savedLocation = locationRepository.save(location);
+        historyService.createHistoryForUpdatedEntity(oldLocationHistoryDto, locationMapper.toHistoryDto(savedLocation),
+                savedLocation.getId(), HistoryEntityType.LOCATION, HistoryAction.UPDATE_LOCATION);
+        customFieldUpdateService.updateIfSpecified(CustomFieldEntityType.LOCATION, savedLocation,
+                locationDto.getCustomFields());
+        return savedLocation;
     }
 
     @Override
+    @Transactional
     public void delete(Long id) {
         var location = getByIdOrThrow(id);
+        var oldLocationHistoryDto = locationMapper.toHistoryDto(location);
         location.setDeleted(true);
-        locationRepository.save(location);
+        var savedLocation = locationRepository.save(location);
+        historyService.createHistoryForDeletedEntity(oldLocationHistoryDto, locationMapper.toHistoryDto(savedLocation),
+                savedLocation.getId(), HistoryEntityType.LOCATION, HistoryAction.DELETE_LOCATION);
     }
 
     private void checkCreationPossibility(String name, Long regionId, Long companyId) {

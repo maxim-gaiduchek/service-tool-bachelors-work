@@ -15,3 +15,8 @@ export type ServiceRequestStatusGroupWithUndefined =
 
 export const CLOSED_SERVICE_REQUEST_STATUS_GROUPS: ServiceRequestStatusGroup[] =
     ['SUCCESSFUL', 'CANCELED'] as const;
+
+export const OPEN_SERVICE_REQUEST_STATUS_GROUPS: ServiceRequestStatusGroup[] =
+    SERVICE_REQUEST_STATUS_GROUPS.filter(
+        (group) => !CLOSED_SERVICE_REQUEST_STATUS_GROUPS.includes(group),
+    );

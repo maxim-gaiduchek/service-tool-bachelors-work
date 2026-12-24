@@ -41,4 +41,9 @@ public class ContactPersonController implements ContactPersonApi {
         var contactPerson = contactPersonService.update(id, contactPersonDto);
         return contactPersonMapper.toDtoWithAuthEnabled(contactPerson);
     }
+
+    @Override
+    public void delete(Long id) {
+        contactPersonService.delete(id);
+    }
 }

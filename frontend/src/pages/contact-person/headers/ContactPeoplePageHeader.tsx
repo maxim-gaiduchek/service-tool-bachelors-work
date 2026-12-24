@@ -1,16 +1,18 @@
 import React from 'react';
 
 import { PlusOutlined } from '@ant-design/icons';
-import { Space } from 'antd';
-import { useContactPersonCreationModal } from 'features/domain/contact-person';
 import { useTranslation } from 'react-i18next';
 
 import { GuardedButton } from 'components/buttons';
 import { PageHeader } from 'components/text';
 
+import { useContactPersonCreationModal } from 'features/domain/contact-person';
+import { USER_MANAGEMENT_ROLES } from 'features/domain/user';
+
 export const ContactPeoplePageHeader: React.FC = () => {
-    const { t } = useTranslation();
-    const ns = 'contactPerson.page.root.header';
+    const { t } = useTranslation('contactPerson', {
+        keyPrefix: 'page.root.header',
+    });
 
     const {
         modal: companyCreationModal,
@@ -20,19 +22,17 @@ export const ContactPeoplePageHeader: React.FC = () => {
     return (
         <>
             <PageHeader
-                title={t(`${ns}.title`)}
+                title={t('title')}
                 path
                 extra={
-                    <Space size="middle">
-                        <GuardedButton
-                            roles={['ROLE_ADMIN', 'ROLE_SERVICE_MANAGER']}
+                    <GuardedButton
+                            roles={USER_MANAGEMENT_ROLES}
                             type="primary"
                             icon={<PlusOutlined />}
                             onClick={showContactPersonCreationModal}
                         >
-                            {t(`${ns}.addButton`)}
+                            {t('addButton')}
                         </GuardedButton>
-                    </Space>
                 }
             />
             {companyCreationModal}

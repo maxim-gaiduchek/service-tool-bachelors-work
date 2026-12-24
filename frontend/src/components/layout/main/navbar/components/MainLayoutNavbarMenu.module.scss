@@ -1,0 +1,16 @@
+.menu:global(.ant-menu) {
+  border: none;
+
+  :global(.ant-menu-item),
+  :global(.ant-menu-submenu-title) {
+    height: auto;
+    min-height: var(--ant-menu-item-height);
+    padding-block: 9px;
+    line-height: 22px;
+  }
+
+  :global(.ant-menu-title-content) {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}

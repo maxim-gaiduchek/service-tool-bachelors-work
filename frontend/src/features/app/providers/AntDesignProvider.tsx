@@ -1,16 +1,35 @@
-import React, {Dispatch, type PropsWithChildren, SetStateAction, useEffect, useMemo, useState,} from 'react';
+import React, {
+    type PropsWithChildren,
+    useCallback,
+    useEffect,
+    useMemo,
+    useState,
+    useSyncExternalStore,
+} from 'react';
 
-import {ConfigProvider, theme, type ThemeConfig} from 'antd';
-import {AppTheme, LS_THEME} from 'features/app';
-import {antdLocaleMap, useLanguageConfig} from 'features/lang';
+import { ConfigProvider } from 'antd';
 
-import {createContext} from 'utils/create-context';
+import { createContext } from 'utils/create-context';
+
+import {
+    AppTheme,
+    AppUiSettings,
+    DEFAULT_APP_UI_SETTINGS,
+} from 'features/app/types';
+import {
+    buildThemeConfig,
+    getSystemTheme,
+    readAppUiSettings,
+    storeAppUiSettings,
+    subscribeSystemTheme,
+} from 'features/app/utils';
+import { antdLocaleMap, useLanguageConfig } from 'features/lang';
 
 interface AppConfigValue {
-    themeConfig: ThemeConfig;
-    setThemeConfig: Dispatch<SetStateAction<ThemeConfig>>;
+    uiSettings: AppUiSettings;
+    updateUiSettings: (settings: Partial<AppUiSettings>) => void;
+    resetUiSettings: () => void;
     appTheme: AppTheme;
-    setAppTheme: Dispatch<SetStateAction<AppTheme>>;
 }
 
 const [useAppConfig, AppConfigProvider] = createContext<AppConfigValue>({
@@ -22,41 +41,51 @@ export const AntDesignProvider: React.FC<PropsWithChildren> = ({
 }) => {
     const { lang } = useLanguageConfig();
 
-    const [appTheme, setAppTheme] = useState<AppTheme>(
-        (localStorage.getItem(LS_THEME) as AppTheme | undefined) ?? 'light',
+    const [uiSettings, setUiSettings] =
+        useState<AppUiSettings>(readAppUiSettings);
+
+    const updateUiSettings = useCallback(
+        (settings: Partial<AppUiSettings>) =>
+            setUiSettings((prev) => ({ ...prev, ...settings })),
+        [],
     );
 
-    const [themeConfig, setThemeConfig] = useState<ThemeConfig>({
-        algorithm:
-            appTheme === 'light' ? theme.defaultAlgorithm : theme.darkAlgorithm,
-    });
-
-    const appConfig = useMemo<AppConfigValue>(
-        () => ({
-            themeConfig,
-            setThemeConfig,
-            appTheme,
-            setAppTheme,
-        }),
-        [appTheme, themeConfig],
+    const resetUiSettings = useCallback(
+        () => setUiSettings(DEFAULT_APP_UI_SETTINGS),
+        [],
     );
 
     useEffect(() => {
-        setThemeConfig((prevState) => ({
-            ...prevState,
-            algorithm:
-                appTheme === 'light'
-                    ? theme.defaultAlgorithm
-                    : theme.darkAlgorithm,
-        }));
-        localStorage.setItem(LS_THEME, appTheme);
-    }, [appTheme]);
+        storeAppUiSettings(uiSettings);
+    }, [uiSettings]);
+
+    const systemTheme = useSyncExternalStore(
+        subscribeSystemTheme,
+        getSystemTheme,
+    );
+    const appTheme: AppTheme =
+        uiSettings.theme === 'system' ? systemTheme : uiSettings.theme;
+
+    const themeConfig = useMemo(
+        () => buildThemeConfig(uiSettings, appTheme),
+        [appTheme, uiSettings],
+    );
+
+    const appConfig = useMemo<AppConfigValue>(
+        () => ({
+            uiSettings,
+            updateUiSettings,
+            resetUiSettings,
+            appTheme,
+        }),
+        [appTheme, resetUiSettings, uiSettings, updateUiSettings],
+    );
 
     return (
         <AppConfigProvider value={appConfig}>
             <ConfigProvider
-                theme={appConfig.themeConfig}
-                componentSize="middle"
+                theme={themeConfig}
+                componentSize={uiSettings.scale}
                 locale={antdLocaleMap[lang]}
             >
                 {children}

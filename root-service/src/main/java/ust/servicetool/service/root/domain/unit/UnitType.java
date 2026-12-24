@@ -2,12 +2,12 @@ package ust.servicetool.service.root.domain.unit;
 
 public enum UnitType {
 
-    FORKLIFT,
-    FORKLIFT_COMPONENT,
+    TRUCK,
+    ATTACHMENT,
     ;
 
-    public static final String FORKLIFT_TYPE = "FORKLIFT";
-    public static final String FORKLIFT_COMPONENT_TYPE = "FORKLIFT_COMPONENT";
+    public static final String TRUCK_TYPE = "TRUCK";
+    public static final String ATTACHMENT_TYPE = "ATTACHMENT";
 
     public String getDocumentFolderName() {
         return name().toLowerCase();

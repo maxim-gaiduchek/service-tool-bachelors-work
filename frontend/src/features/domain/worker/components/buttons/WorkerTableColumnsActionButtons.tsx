@@ -1,10 +1,12 @@
 import React from 'react';
 
 import { EditOutlined } from '@ant-design/icons';
-import { Space } from 'antd';
-import { useWorkerUpdateModal, WorkerDto } from 'features/domain/worker';
 
 import { GuardedButton } from 'components/buttons';
+import { TableActions } from 'components/tables';
+
+import { getWorkerManagementRoles } from 'features/domain/user';
+import { useWorkerUpdateModal, WorkerDto } from 'features/domain/worker';
 
 interface WorkerTableColumnsActionButtonsProps {
     worker: WorkerDto;
@@ -17,13 +19,15 @@ export const WorkerTableColumnsActionButtons: React.FC<
         useWorkerUpdateModal({ worker });
 
     return (
-        <Space style={{ margin: 10 }}>
+        <TableActions>
             <GuardedButton
-                roles={['ROLE_ADMIN']}
+                hint="edit"
+                roles={getWorkerManagementRoles(worker.roles)}
                 icon={<EditOutlined />}
                 onClick={showWorkerUpdateModal}
+                disabled={worker.deleted}
             />
             {workerUpdateModal}
-        </Space>
+        </TableActions>
     );
 };

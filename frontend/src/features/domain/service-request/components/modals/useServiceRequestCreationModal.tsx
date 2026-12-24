@@ -1,10 +1,11 @@
 import { App } from 'antd';
+import { useTranslation } from 'react-i18next';
+
 import {
     CreateServiceRequestDto,
     useServiceRequestCreateMutation,
 } from 'features/domain/service-request';
 import { UnitDto } from 'features/domain/unit';
-import { useTranslation } from 'react-i18next';
 
 import { useServiceRequestFormModal } from './useServiceRequestFormModal';
 
@@ -23,27 +24,21 @@ export const useServiceRequestCreationModal = ({
     defaultUnits,
 }: UseServiceRequestCreationModalHook = {}) => {
     const { notification } = App.useApp();
-    const { mutateAsync: createServiceRequest, isPending: loading } =
-        useServiceRequestCreateMutation();
 
-    const { t } = useTranslation();
-    const ns = 'serviceRequest.modal.create';
+    const { t } = useTranslation('serviceRequest', {
+        keyPrefix: 'modal.create',
+    });
+    const { mutateAsync: createServiceRequest, isPending: loading } =
+        useServiceRequestCreateMutation({ errorTitle: () => t('error') });
 
     const onFinish = async ({ units, ...dto }: CreateServiceRequestFormDto) => {
-        try {
-            const resultDto = await createServiceRequest({
-                ...dto,
-                units: units.map(({ id }) => ({ id })),
-            });
-            notification.success({
-                description: t(`${ns}.success`, { id: resultDto.id }),
-            });
-        } catch (e) {
-            notification.error({
-                description: t(`${ns}.error`),
-            });
-            throw e;
-        }
+        const resultDto = await createServiceRequest({
+            ...dto,
+            units: units.map(({ id }) => ({ id })),
+        });
+        notification.success({
+            description: t('success', { id: resultDto.id }),
+        });
     };
 
     return useServiceRequestFormModal<CreateServiceRequestFormDto>({
@@ -51,7 +46,7 @@ export const useServiceRequestCreationModal = ({
             units: defaultUnits,
         },
         modalProps: {
-            title: t(`${ns}.title`),
+            title: t('title'),
             confirmLoading: loading,
         },
         formProps: {

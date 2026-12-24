@@ -1,6 +1,8 @@
 import React, { PropsWithChildren, ReactNode, useState } from 'react';
 
-import { Button, ButtonProps, Popconfirm } from 'antd';
+import { Popconfirm } from 'antd';
+
+import { GuardedButton, GuardedButtonProps } from './GuardedButton';
 
 interface ConfirmationButtonProps {
     title: ReactNode;
@@ -9,11 +11,12 @@ interface ConfirmationButtonProps {
 }
 
 export const ConfirmationButton: React.FC<
-    ConfirmationButtonProps & ButtonProps & PropsWithChildren
-> = (props) => {
+    ConfirmationButtonProps &
+        Omit<GuardedButtonProps, 'title'> &
+        PropsWithChildren
+> = ({ children, title, description, onConfirm, ...buttonProps }) => {
     const [open, setOpen] = useState(false);
     const [confirmLoading, setConfirmLoading] = useState(false);
-    const { children, title, description, onConfirm, ...buttonProps } = props;
 
     const showPopconfirm = () => {
         setOpen(true);
@@ -39,9 +42,9 @@ export const ConfirmationButton: React.FC<
             okButtonProps={{ loading: confirmLoading }}
             onOpenChange={(o) => !confirmLoading && setOpen(o)}
         >
-            <Button {...buttonProps} onClick={showPopconfirm}>
+            <GuardedButton {...buttonProps} onClick={showPopconfirm}>
                 {children}
-            </Button>
+            </GuardedButton>
         </Popconfirm>
     );
 };

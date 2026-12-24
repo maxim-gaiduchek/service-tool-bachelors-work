@@ -1,0 +1,10 @@
+aws:
+  region: ${AWS_REGION:eu-central-1}
+  # Empty = real AWS; set it to use an S3 / SQS emulator (LocalStack).
+  endpoint-override: ${AWS_ENDPOINT_OVERRIDE:}
+  credentials:
+    access-key: ${AWS_ACCESS_KEY_ID}
+    secret-key: ${AWS_SECRET_ACCESS_KEY}
+  sqs:
+    s3-events-queue-url: ${AWS_SQS_S3_QUEUE_URL}
+    s3-events-consumer-enabled: ${AWS_SQS_S3_EVENTS_CONSUMER_ENABLED:true}

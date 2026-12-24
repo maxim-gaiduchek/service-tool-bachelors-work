@@ -1,5 +1,6 @@
+import type { UUID } from 'features/common';
+
 import { UserDto } from 'features/domain/user';
-import { UUID } from 'node:crypto';
 
 export interface ChatMemberDto {
     id: number;

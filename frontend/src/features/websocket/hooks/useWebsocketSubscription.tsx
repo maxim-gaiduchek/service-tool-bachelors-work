@@ -2,20 +2,13 @@ import { useEffect, useRef } from 'react';
 
 import { useWebsocket, WebsocketUpdateHandler } from 'features/websocket';
 
-export interface UseWebsocketSubscriptionHook<TMessage = unknown> {
-    destination: string | undefined;
-    key: string;
-    onUpdate: WebsocketUpdateHandler<TMessage>;
-}
-
-export const useWebsocketSubscription = <TMessage = unknown,>({
-    destination,
-    key,
-    onUpdate,
-}: UseWebsocketSubscriptionHook<TMessage>): void => {
+export const useWebsocketSubscription = <TMessage = unknown,>(
+    destination: string | undefined,
+    onUpdate: WebsocketUpdateHandler<TMessage>,
+): void => {
     const { addListener } = useWebsocket();
 
-    const onUpdateRef = useRef<WebsocketUpdateHandler<TMessage>>(onUpdate);
+    const onUpdateRef = useRef(onUpdate);
 
     useEffect(() => {
         onUpdateRef.current = onUpdate;
@@ -23,17 +16,10 @@ export const useWebsocketSubscription = <TMessage = unknown,>({
 
     useEffect(() => {
         if (!destination) {
-            return;
+            return undefined;
         }
-        const removeListener = addListener(destination, key, ((
-            message,
-            rawMessage,
-        ) => {
-            onUpdateRef.current(message as TMessage, rawMessage);
-        }) as WebsocketUpdateHandler);
-
-        return () => {
-            removeListener();
-        };
-    }, [destination, key, addListener]);
+        return addListener(destination, (message, rawMessage) =>
+            onUpdateRef.current(message as TMessage, rawMessage),
+        );
+    }, [destination, addListener]);
 };

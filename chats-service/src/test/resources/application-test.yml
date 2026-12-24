@@ -1,0 +1,31 @@
+spring:
+  config:
+    import:
+      - classpath:common-services-test.yml
+      - classpath:common-security-test.yml
+      - classpath:common-document-services-test.yml
+
+  rabbitmq:
+    listener:
+      simple:
+        auto-startup: false
+
+  jpa:
+    properties:
+      hibernate:
+        generate_statistics: true
+
+logging:
+  level:
+    org.hibernate.engine.internal.StatisticalLoggingSessionEventListener: WARN
+
+aws:
+  region: eu-central-1
+  credentials:
+    access-key: test
+    secret-key: test
+  s3:
+    bucket:
+      name: test-bucket
+  sqs:
+    s3-events-queue-url: http://localhost/test-queue

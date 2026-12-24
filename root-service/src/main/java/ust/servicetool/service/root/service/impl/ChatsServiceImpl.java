@@ -22,6 +22,6 @@ public class ChatsServiceImpl implements ChatsService {
                 .serviceRequestId(serviceRequestId)
                 .closed(closed)
                 .build();
-        amqpService.register(chatsServiceRequestClosedQueue, serviceRequestClosedDto);
+        amqpService.sendAfterCommit(chatsServiceRequestClosedQueue, serviceRequestClosedDto);
     }
 }

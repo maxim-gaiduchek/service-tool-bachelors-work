@@ -9,6 +9,7 @@ import lombok.RequiredArgsConstructor;
 public enum EmailExceptionCode implements ExceptionCode {
 
     EMAIL_SENDING_ERROR("NTFC-EMAIL-001", "Error sending email"),
+    EMAIL_REQUEST_IS_INVALID("NTFC-EMAIL-002", "Email request is invalid"),
     ;
 
     private final String code;

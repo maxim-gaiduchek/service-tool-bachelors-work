@@ -2,40 +2,55 @@ import React, { useEffect, useMemo, useState } from 'react';
 
 import { EnvironmentOutlined, SearchOutlined } from '@ant-design/icons';
 import { Table, TableProps } from 'antd';
+import { useTranslation } from 'react-i18next';
+
+import { StretchedFlex } from 'components/containers';
+import {
+    areEntitiesEqual,
+    UseEntityTableSelectModalProps,
+    UseEntityTableSelectModalResult,
+} from 'components/inputs';
+import { useModal } from 'components/modal';
+import { SectionHeader } from 'components/text';
+
+import { usePagination, useSorting } from 'features/search';
+
 import {
     LocationDto,
     LocationsFilter,
+    LocationsFixedSearchParams,
     LocationsSortVariant,
     LocationsTable,
     useLocationFiltering,
     useLocationsQuery,
 } from 'features/domain/location';
-import { usePagination, useSorting } from 'features/search';
-import { useTranslation } from 'react-i18next';
-
-import { StretchedFlex } from 'components/containers';
-import {
-    UseEntityTableSelectModalProps,
-    UseEntityTableSelectModalResult,
-} from 'components/inputs';
-import { useModal } from 'components/modal';
-import { TitleWithIcon } from 'components/text';
 
 export const useLocationTableSelectModal = ({
     values = [],
     onSelect,
     multiple = true,
-}: UseEntityTableSelectModalProps<LocationDto>): UseEntityTableSelectModalResult => {
+    searchParams,
+}: UseEntityTableSelectModalProps<
+    LocationDto,
+    LocationsFixedSearchParams
+>): UseEntityTableSelectModalResult => {
     const [selectedLocations, setSelectedLocations] =
         useState<LocationDto[]>(values);
+    const [syncedValues, setSyncedValues] = useState(values);
 
-    const filteringConfig = useLocationFiltering();
+    if (!areEntitiesEqual(syncedValues, values)) {
+        setSyncedValues(values);
+        setSelectedLocations(values);
+    }
+
+    const filteringConfig = useLocationFiltering({ initParams: {} });
     const paginationConfig = usePagination();
     const sortingConfig = useSorting<LocationsSortVariant>();
 
     const { data: locationsPage, isLoading: locationsLoading } =
         useLocationsQuery({
             ...filteringConfig?.filterParams,
+            ...searchParams,
             page: paginationConfig?.page,
             pageSize: paginationConfig?.pageSize,
             sortBy: sortingConfig?.sortBy,
@@ -43,15 +58,10 @@ export const useLocationTableSelectModal = ({
         });
 
     useEffect(() => {
-        setSelectedLocations(values);
-    }, [values]);
-
-    useEffect(() => {
         paginationConfig?.setTotalMatches(locationsPage?.totalMatches);
     }, [locationsPage?.totalMatches, paginationConfig]);
 
-    const { t } = useTranslation();
-    const ns = 'location.modal.select';
+    const { t } = useTranslation('location', { keyPrefix: 'modal.select' });
 
     const visibleSearchLocations = useMemo(
         () => locationsPage?.locations ?? [],
@@ -147,18 +157,20 @@ export const useLocationTableSelectModal = ({
 
     const children = (
         <StretchedFlex byWidth vertical gap="large">
-            <TitleWithIcon icon={<EnvironmentOutlined />} level={4}>
-                {t(`${ns}.selectedTableTitle`)}
-            </TitleWithIcon>
+            <SectionHeader
+                title={t('selectedTableTitle')}
+                icon={<EnvironmentOutlined />}
+            />
             <LocationsTable
                 data={selectedLocations}
                 rowSelection={rowSelection}
                 enableQuery={false}
                 showActions={false}
             />
-            <TitleWithIcon icon={<SearchOutlined />} level={4}>
-                {t(`${ns}.searchTableTitle`)}
-            </TitleWithIcon>
+            <SectionHeader
+                title={t('searchTableTitle')}
+                icon={<SearchOutlined />}
+            />
             <LocationsFilter filteringConfig={filteringConfig} />
             <LocationsTable
                 data={locationsPage?.locations}
@@ -174,7 +186,7 @@ export const useLocationTableSelectModal = ({
     );
 
     return useModal({
-        title: t(`${ns}.title`),
+        title: t('title'),
         style: {
             minWidth: '80vw',
         },

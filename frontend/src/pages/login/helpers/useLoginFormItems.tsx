@@ -1,9 +1,10 @@
 import { SignatureOutlined, UserOutlined } from '@ant-design/icons';
 import { Input } from 'antd';
-import { UserCredentialsDto } from 'features/auth';
 import { useTranslation } from 'react-i18next';
 
 import { FormProps } from 'components/forms';
+
+import { UserCredentialsDto } from 'features/auth';
 
 interface UseLoginFormItemsProps {
     ns: string;
@@ -30,24 +31,6 @@ export const useLoginFormItems = ({
                                             `${ns}.validation.login.required`,
                                         ),
                                     },
-                                    {
-                                        min: 3,
-                                        message: t(
-                                            `${ns}.validation.login.min`,
-                                        ),
-                                    },
-                                    {
-                                        max: 255,
-                                        message: t(
-                                            `${ns}.validation.login.max`,
-                                        ),
-                                    },
-                                    {
-                                        pattern: /^[a-zA-Z0-9._%+\-@]{0,254}$/,
-                                        message: t(
-                                            `${ns}.validation.login.pattern`,
-                                        ),
-                                    },
                                 ],
                                 children: (
                                     <Input
@@ -67,12 +50,6 @@ export const useLoginFormItems = ({
                                         required: true,
                                         message: t(
                                             `${ns}.validation.password.required`,
-                                        ),
-                                    },
-                                    {
-                                        min: 3,
-                                        message: t(
-                                            `${ns}.validation.password.min`,
                                         ),
                                     },
                                 ],

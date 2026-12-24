@@ -21,7 +21,7 @@ export const ManufacturerSelect: React.FC<
     const { data: manufacturers, isLoading: loading } = useManufacturersQuery({
         unitTypes,
     });
-    const { t } = useTranslation();
+    const { t } = useTranslation('unit');
 
     const manufacturerUnitTypes = manufacturers
         ?.map((manufacturer) => manufacturer.unitType)

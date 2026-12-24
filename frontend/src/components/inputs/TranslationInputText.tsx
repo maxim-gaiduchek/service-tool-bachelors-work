@@ -1,8 +1,11 @@
 import React from 'react';
 
 import { Alert, Form, Input, Space, Typography } from 'antd';
-import { APP_LANGS, Lang, LANG_LABEL } from 'features/lang';
 import { useTranslation } from 'react-i18next';
+
+import { APP_LANGS, Lang, LangBadge } from 'features/lang';
+
+import styles from './TranslationInput.module.scss';
 
 interface TranslationInputTextProps {
     name: string;
@@ -26,6 +29,9 @@ export const TranslationInputText: React.FC<TranslationInputTextProps> = ({
     showFallbackWarning = true,
 }) => {
     const { t } = useTranslation();
+    const { t: tCommon } = useTranslation('common', {
+        keyPrefix: 'input.translation.text.warning',
+    });
     return (
         <Space vertical size="middle" style={{ width: '100%' }}>
             {label && <Typography.Text strong>{label}</Typography.Text>}
@@ -33,17 +39,23 @@ export const TranslationInputText: React.FC<TranslationInputTextProps> = ({
                 <Alert
                     type="warning"
                     showIcon
-                    title={t('input.translation.text.warning.title')}
-                    description={t(
-                        'input.translation.text.warning.description',
-                    )}
+                    title={tCommon('title')}
+                    description={tCommon('description')}
                 />
             )}
             <Space vertical size="middle" style={{ width: '100%' }}>
                 {APP_LANGS.map((lang) => (
                     <Form.Item
                         key={`translation-input-${lang}`}
-                        label={`${t(`${ns}.fields.${fieldKey}.label`)} (${lang})`}
+                        label={
+                            <span>
+                                {t(`${ns}.fields.${fieldKey}.label`)}
+                                <LangBadge
+                                    lang={lang}
+                                    className={styles.langBadge}
+                                />
+                            </span>
+                        }
                         name={[name, lang]}
                         rules={[
                             ...(requiredLanguages.includes(lang)
@@ -71,9 +83,6 @@ export const TranslationInputText: React.FC<TranslationInputTextProps> = ({
                             prefix={prefix}
                             placeholder={t(
                                 `${ns}.fields.${fieldKey}.placeholder`,
-                                {
-                                    lang: LANG_LABEL[lang],
-                                },
                             )}
                             type="text"
                             showCount

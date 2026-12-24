@@ -1,13 +1,15 @@
 import React from 'react';
 
 import { EditOutlined } from '@ant-design/icons';
-import { Space } from 'antd';
+
+import { GuardedButton } from 'components/buttons';
+import { TableActions } from 'components/tables';
+
 import {
     ContactPersonDto,
     useContactPersonUpdateModal,
 } from 'features/domain/contact-person';
-
-import { GuardedButton } from 'components/buttons';
+import { USER_MANAGEMENT_ROLES } from 'features/domain/user';
 
 interface ContactPersonTableColumnsActionButtonsProps {
     contactPerson: ContactPersonDto;
@@ -22,13 +24,15 @@ export const ContactPersonTableColumnsActionButtons: React.FC<
     } = useContactPersonUpdateModal({ contactPerson });
 
     return (
-        <Space style={{ margin: 10 }}>
+        <TableActions>
             <GuardedButton
-                roles={['ROLE_ADMIN', 'ROLE_SERVICE_MANAGER']}
+                hint="edit"
+                roles={USER_MANAGEMENT_ROLES}
                 icon={<EditOutlined />}
                 onClick={showContactPersonUpdateModal}
+                disabled={contactPerson.deleted}
             />
             {contactPersonUpdateModal}
-        </Space>
+        </TableActions>
     );
 };

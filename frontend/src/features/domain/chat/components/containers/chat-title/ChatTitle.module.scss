@@ -1,0 +1,13 @@
+.fullInfo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 8px;
+  row-gap: 2px;
+  min-width: 0;
+}
+
+.separator {
+  color: var(--ant-color-text-quaternary);
+  user-select: none;
+}

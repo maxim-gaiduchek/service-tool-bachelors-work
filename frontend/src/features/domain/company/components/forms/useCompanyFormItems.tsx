@@ -1,4 +1,8 @@
-import { EditOutlined, EnvironmentOutlined } from '@ant-design/icons';
+import {
+    EditOutlined,
+    EnvironmentOutlined,
+    FormOutlined,
+} from '@ant-design/icons';
 import { Input } from 'antd';
 import { useTranslation } from 'react-i18next';
 
@@ -79,6 +83,31 @@ export const useCompanyFormItems = <T,>({
                                         type="text"
                                         showCount
                                         maxLength={1023}
+                                    />
+                                ),
+                            },
+                            {
+                                field: 'registrationNumber',
+                                rules: [
+                                    {
+                                        max: 255,
+                                        message: t(
+                                            `${ns}.fields.registrationNumber.validation.max`,
+                                            {
+                                                max: 255,
+                                            },
+                                        ),
+                                    },
+                                ],
+                                children: (
+                                    <Input
+                                        prefix={<FormOutlined />}
+                                        placeholder={t(
+                                            `${ns}.fields.registrationNumber.placeholder`,
+                                        )}
+                                        type="text"
+                                        showCount
+                                        maxLength={255}
                                     />
                                 ),
                             },

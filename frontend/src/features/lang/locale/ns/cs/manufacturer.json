@@ -1,0 +1,57 @@
+{
+    "table": {
+        "columns": {
+            "name": "Název",
+            "unitType": "Typ jednotky",
+            "description": "Popis"
+        }
+    },
+
+    "modal": {
+        "create": {
+            "title": "Vytvořit výrobce",
+            "success": "Výrobce {{name}} byl úspěšně vytvořen",
+            "error": "Nepodařilo se vytvořit výrobce"
+        },
+        "update": {
+            "title": "Upravit výrobce",
+            "success": "Výrobce {{name}} byl úspěšně aktualizován",
+            "error": "Nepodařilo se aktualizovat výrobce"
+        },
+        "form": {
+            "fields": {
+                "name": {
+                    "label": "Název",
+                    "placeholder": "Zadejte název výrobce",
+                    "validation": {
+                        "required": "Název je povinný",
+                        "max": "Název nesmí překročit {{max}} znaků"
+                    }
+                },
+                "unitType": {
+                    "label": "Typ jednotky",
+                    "placeholder": "Vyberte typ jednotky",
+                    "validation": {
+                        "required": "Typ jednotky je povinný"
+                    }
+                },
+                "description": {
+                    "label": "Popis",
+                    "placeholder": "Zadejte popis výrobce",
+                    "validation": {
+                        "max": "Popis nesmí překročit {{max}} znaků"
+                    }
+                }
+            }
+        }
+    },
+
+    "action": {
+        "delete": {
+            "confirmTitle": "Opravdu chcete smazat výrobce {{name}}?",
+            "confirmDescription": "Výrobce bude označen jako smazaný. Všechny objekty propojené s tímto výrobcem zůstanou, ale výrobce se bude zobrazovat jako smazaný.",
+            "success": "Výrobce {{name}} byl úspěšně smazán",
+            "error": "Nepodařilo se smazat výrobce {{name}}"
+        }
+    }
+}

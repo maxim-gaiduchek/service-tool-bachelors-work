@@ -3,11 +3,15 @@ import React, { PropsWithChildren } from 'react';
 import { DeleteOutlined } from '@ant-design/icons';
 import { App } from 'antd';
 import { PATHS } from 'app/router';
-import { CompanyDto, useCompanyDeleteMutation } from 'features/domain/company';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 
 import { GuardedConfirmationButton } from 'components/buttons';
+
+import { ignoreRequestError } from 'features/errors';
+
+import { CompanyDto, useCompanyDeleteMutation } from 'features/domain/company';
+import { COMPANY_MANAGEMENT_ROLES } from 'features/domain/user';
 
 interface CompanyDeleteButtonProps {
     company: CompanyDto;
@@ -16,37 +20,35 @@ interface CompanyDeleteButtonProps {
 export const CompanyDeleteButton: React.FC<
     CompanyDeleteButtonProps & PropsWithChildren
 > = ({ company, children }) => {
-    const { mutateAsync: deleteCompany } = useCompanyDeleteMutation();
     const { notification } = App.useApp();
     const navigate = useNavigate();
 
-    const { t } = useTranslation();
-    const ns = 'company.action.delete';
+    const { t } = useTranslation('company', { keyPrefix: 'action.delete' });
+    const { mutateAsync: deleteCompany } = useCompanyDeleteMutation({
+        errorTitle: () => t('error', { name: company.name }),
+    });
 
     const onDelete = async () =>
         deleteCompany({ id: company.id })
             .then(() => {
                 notification.success({
-                    description: t(`${ns}.success`, {
+                    description: t('success', {
                         name: company.name,
                     }),
                 });
             })
             .then(() => {
-                navigate(PATHS.COMPANIES.ROOT);
+                navigate(PATHS.COMPANIES.ROOT, { replace: true });
             })
-            .catch(() => {
-                notification.error({
-                    description: t(`${ns}.error`, { name: company.name }),
-                });
-            });
+            .catch(ignoreRequestError);
     return (
         <GuardedConfirmationButton
-            roles={['ROLE_ADMIN', 'ROLE_SERVICE_MANAGER']}
+            roles={COMPANY_MANAGEMENT_ROLES}
             icon={<DeleteOutlined />}
+            hint="delete"
             danger
-            title={t(`${ns}.confirmTitle`, { name: company.name })}
-            description={t(`${ns}.confirmDescription`)}
+            title={t('confirmTitle', { name: company.name })}
+            description={t('confirmDescription')}
             onConfirm={onDelete}
             disabled={company.deleted}
         >

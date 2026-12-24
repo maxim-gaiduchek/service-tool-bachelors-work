@@ -1,0 +1,9 @@
+spring:
+  rabbitmq:
+    listener:
+      simple:
+        retry:
+          max-retries: 5
+          initial-interval: 5s
+          multiplier: 3
+          max-interval: 2m

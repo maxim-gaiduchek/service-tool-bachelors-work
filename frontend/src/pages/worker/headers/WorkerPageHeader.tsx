@@ -1,14 +1,20 @@
 import React from 'react';
 
-import { EditOutlined } from '@ant-design/icons';
-import { Space } from 'antd';
-import { buildUserName } from 'features/domain/user';
-import { useWorkerUpdateModal, WorkerDto } from 'features/domain/worker';
-import { useLanguageConfig } from 'features/lang';
+import { DeleteOutlined, EditOutlined } from '@ant-design/icons';
 import { useTranslation } from 'react-i18next';
 
 import { GuardedButton } from 'components/buttons';
 import { PageHeader } from 'components/text';
+
+import { useUser } from 'features/auth';
+import { useLanguageConfig } from 'features/lang';
+
+import { buildUserName, getWorkerManagementRoles } from 'features/domain/user';
+import {
+    useWorkerDeleteModal,
+    useWorkerUpdateModal,
+    WorkerDto,
+} from 'features/domain/worker';
 
 interface WorkerPageHeaderProps {
     worker: WorkerDto;
@@ -17,12 +23,17 @@ interface WorkerPageHeaderProps {
 export const WorkerPageHeader: React.FC<WorkerPageHeaderProps> = ({
     worker,
 }) => {
+    const { user } = useUser();
     const { lang } = useLanguageConfig();
-    const { t } = useTranslation();
-    const ns = 'worker.page.detail.header';
+    const { t } = useTranslation('worker', { keyPrefix: 'page.detail.header' });
 
     const { modal: workerUpdateModal, show: showWorkerUpdateModal } =
         useWorkerUpdateModal({ worker });
+    const { modal: workerDeleteModal, show: showWorkerDeleteModal } =
+        useWorkerDeleteModal({ worker });
+
+    const self = user?.id === worker.id;
+    const managementRoles = getWorkerManagementRoles(worker.roles);
 
     return (
         <>
@@ -31,18 +42,31 @@ export const WorkerPageHeader: React.FC<WorkerPageHeaderProps> = ({
                 path
                 pathTitle={buildUserName(worker, lang)}
                 extra={
-                    <Space size="middle">
+                    <>
                         <GuardedButton
-                            roles={['ROLE_ADMIN']}
+                            roles={managementRoles}
                             icon={<EditOutlined />}
                             onClick={showWorkerUpdateModal}
+                            disabled={worker.deleted}
                         >
-                            {t(`${ns}.editButton`)}
+                            {t('editButton')}
                         </GuardedButton>
-                    </Space>
+                        {!self && (
+                            <GuardedButton
+                                roles={managementRoles}
+                                icon={<DeleteOutlined />}
+                                danger
+                                onClick={showWorkerDeleteModal}
+                                disabled={worker.deleted}
+                            >
+                                {t('deleteButton')}
+                            </GuardedButton>
+                        )}
+                    </>
                 }
             />
             {workerUpdateModal}
+            {workerDeleteModal}
         </>
     );
 };

@@ -3,6 +3,7 @@ jwt:
     access: ${JWT_SECRET_ACCESS}
     refresh: ${JWT_SECRET_REFRESH}
   cookie:
+    secure: true
     age:
       access: ${JWT_COOKIE_AGE_ACCESS}
       refresh: ${JWT_COOKIE_AGE_REFRESH}

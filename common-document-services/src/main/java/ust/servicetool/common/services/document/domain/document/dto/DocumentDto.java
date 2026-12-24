@@ -27,5 +27,7 @@ public class DocumentDto {
     private String s3ObjectName;
     private Integer width;
     private Integer height;
+    private String contentType;
+    private Double duration;
     private ZonedDateTime createdAt;
 }

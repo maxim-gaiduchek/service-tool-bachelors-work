@@ -1,0 +1,99 @@
+{
+    "mainLayout": {
+        "navigationSider": {
+            "userProfileCard": {
+                "tooltip": "Перейти до профілю",
+                "actions": {
+                    "changeRole": "Змінити роль",
+                    "logout": "Вийти"
+                }
+            },
+            "communications": {
+                "title": "Комунікації",
+                "chats": "Чати"
+            },
+            "service": {
+                "title": "Сервіс",
+                "requests": "Сервісні заявки",
+                "workers": "Сервісні працівники"
+            },
+            "trucks": {
+                "title": "Техніка & Обладнання",
+                "trucks": "Техніка",
+                "attachments": "Обладнання"
+            },
+            "companies": {
+                "title": "Компанії & Контактні особи",
+                "companies": "Компанії",
+                "contacts": "Контактні особи",
+                "contracts": "Контракти"
+            },
+            "regions": {
+                "title": "Регіони & Локації",
+                "regions": "Регіони",
+                "locations": "Локації"
+            },
+            "settings": {
+                "title": "Налаштування",
+                "trucks": "Техніка & Обладнання",
+                "requests": "Сервісні заявки"
+            }
+        }
+    },
+
+    "pagePath": {
+        "back": "Назад",
+        "forward": "Вперед",
+        "users": {
+            "title": "Користувачі",
+            "settings": {
+                "title": "Налаштування"
+            }
+        },
+        "communications": {
+            "title": "Комунікації",
+            "chats": {
+                "title": "Чати"
+            }
+        },
+        "service": {
+            "title": "Сервіс",
+            "requests": {
+                "title": "Сервісні заявки"
+            },
+            "workers": {
+                "title": "Сервісні працівники"
+            }
+        },
+        "trucks": {
+            "title": "Техніка",
+            "attachments": {
+                "title": "Обладнання"
+            }
+        },
+        "companies": {
+            "title": "Компанії",
+            "contactPeople": {
+                "title": "Контактні особи"
+            },
+            "contracts": {
+                "title": "Контракти"
+            }
+        },
+        "regions": {
+            "title": "Регіони"
+        },
+        "locations": {
+            "title": "Локації"
+        },
+        "settings": {
+            "title": "Налаштування",
+            "units": {
+                "title": "Одиниці техніки"
+            },
+            "requests": {
+                "title": "Налаштування заявок"
+            }
+        }
+    }
+}

@@ -1,0 +1,215 @@
+{
+    "page": {
+        "root": {
+            "title": "Kontaktní osoby",
+            "header": {
+                "title": "Kontaktní osoby",
+                "addButton": "Přidat kontaktní osobu"
+            }
+        },
+        "detail": {
+            "history": {
+                "table": {
+                    "header": {
+                        "title": "Historie"
+                    },
+                    "field": {
+                        "firstName": {
+                            "title": "Jméno"
+                        },
+                        "lastName": {
+                            "title": "Příjmení"
+                        },
+                        "middleName": {
+                            "title": "Prostřední jméno"
+                        },
+                        "sex": {
+                            "title": "Pohlaví"
+                        },
+                        "email": {
+                            "title": "E-mail"
+                        },
+                        "phone": {
+                            "title": "Telefon"
+                        },
+                        "authEnabled": {
+                            "title": "Přístup do systému"
+                        },
+                        "deleted": {
+                            "title": "Stav"
+                        },
+                        "company": {
+                            "title": "Společnost"
+                        },
+                        "locations": {
+                            "title": "Lokace"
+                        }
+                    }
+                }
+            },
+            "serviceRequests": {
+                "title": "Servisní požadavky vytvořené kontaktní osobou"
+            },
+            "title": "Kontaktní osoby",
+            "notFound": "Kontaktní osoba nebyla nalezena",
+            "error": "Nepodařilo se načíst kontaktní osobu",
+            "header": {
+                "title": "Kontaktní osoby",
+                "editButton": "Upravit kontaktní osobu",
+                "deleteButton": "Smazat kontaktní osobu"
+            },
+            "general": {
+                "title": "Obecné informace",
+                "fullName": "Jméno",
+                "sex": "Pohlaví",
+                "email": "E-mail",
+                "phone": "Telefon"
+            },
+            "company": {
+                "title": "Informace o společnosti",
+                "company": "Společnost",
+                "locations": "Lokality"
+            }
+        }
+    },
+
+    "table": {
+        "columns": {
+            "fullName": "Jméno",
+            "email": "E-mail",
+            "phone": "Telefon",
+            "sex": "Pohlaví",
+            "company": "Společnost",
+            "locations": "Lokality"
+        }
+    },
+
+    "filter": {
+        "title": "Filtr",
+        "sections": {
+            "general": "Obecné informace",
+            "contact": "Kontaktní informace",
+            "work": "Informace o společnosti"
+        },
+        "fields": {
+            "fullName": {
+                "label": "Jméno",
+                "placeholder": "Jméno kontaktní osoby obsahuje"
+            },
+            "sex": {
+                "label": "Pohlaví",
+                "placeholder": "Vyberte pohlaví"
+            },
+            "email": {
+                "label": "E-mail",
+                "placeholder": "E-mail kontaktní osoby obsahuje"
+            },
+            "phone": {
+                "label": "Telefon",
+                "placeholder": "Telefon kontaktní osoby obsahuje"
+            },
+            "company": {
+                "label": "Společnosti",
+                "placeholder": "Vyberte společnosti"
+            },
+            "locations": {
+                "label": "Lokality",
+                "placeholder": "Vyberte lokality"
+            }
+        },
+        "actions": {
+            "search": "Vyhledat",
+            "reset": "Resetovat"
+        }
+    },
+
+    "modal": {
+        "create": {
+            "title": "Vytvořit kontaktní osobu",
+            "success": "Kontaktní osoba {{fullName}} byla úspěšně vytvořena",
+            "error": "Nepodařilo se vytvořit kontaktní osobu"
+        },
+        "update": {
+            "title": "Upravit kontaktní osobu",
+            "success": "Kontaktní osoba {{fullName}} byla úspěšně aktualizována",
+            "error": "Nepodařilo se aktualizovat kontaktní osobu"
+        },
+        "form": {
+            "sections": {
+                "general": "Obecné informace",
+                "contact": "Kontaktní informace",
+                "work": "Informace o společnosti"
+            },
+            "fields": {
+                "firstName": {
+                    "label": "Jméno",
+                    "placeholder": "Zadejte jméno",
+                    "validation": {
+                        "required": "Jméno je povinné",
+                        "max": "Jméno nesmí překročit {{max}} znaků"
+                    }
+                },
+                "lastName": {
+                    "label": "Příjmení",
+                    "placeholder": "Zadejte příjmení",
+                    "validation": {
+                        "required": "Příjmení je povinné",
+                        "max": "Příjmení nesmí překročit {{max}} znaků"
+                    }
+                },
+                "middleName": {
+                    "label": "Prostřední jméno",
+                    "placeholder": "Zadejte prostřední jméno",
+                    "validation": {
+                        "max": "Prostřední jméno nesmí překročit {{max}} znaků"
+                    }
+                },
+                "sex": {
+                    "label": "Pohlaví",
+                    "placeholder": "Vyberte pohlaví",
+                    "validation": {
+                        "required": "Pohlaví je povinné"
+                    }
+                },
+                "email": {
+                    "label": "E-mail",
+                    "placeholder": "Zadejte e-mailovou adresu",
+                    "validation": {
+                        "required": "E-mail je povinný",
+                        "max": "E-mail nesmí překročit {{max}} znaků",
+                        "pattern": "Neplatný formát e-mailu"
+                    }
+                },
+                "phone": {
+                    "label": "Telefon",
+                    "placeholder": "Zadejte telefonní číslo",
+                    "validation": {
+                        "required": "Telefonní číslo je povinné",
+                        "max": "Telefonní číslo nesmí překročit {{max}} znaků",
+                        "pattern": "Neplatný formát telefonního čísla"
+                    }
+                },
+                "company": {
+                    "label": "Společnost",
+                    "placeholder": "Vyberte společnost",
+                    "validation": {
+                        "required": "Společnost je povinná"
+                    }
+                },
+                "locations": {
+                    "label": "Lokality",
+                    "placeholder": "Vyberte lokality"
+                }
+            }
+        }
+    },
+
+    "action": {
+        "delete": {
+            "confirmTitle": "Opravdu chcete smazat kontaktní osobu {{fullName}}?",
+            "confirmDescription": "Kontaktní osoba bude označena jako smazaná. Všechny objekty propojené s touto kontaktní osobou zůstanou, ale kontaktní osoba se bude zobrazovat jako smazaná.",
+            "success": "Kontaktní osoba {{fullName}} byla úspěšně smazána",
+            "error": "Nepodařilo se smazat kontaktní osobu {{fullName}}"
+        }
+    }
+}

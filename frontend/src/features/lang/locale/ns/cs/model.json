@@ -1,0 +1,67 @@
+{
+    "table": {
+        "columns": {
+            "name": "Název",
+            "manufacturer": "Výrobce",
+            "description": "Popis"
+        }
+    },
+
+    "input": {
+        "create": "Vytvořit model",
+        "createNamed": "Vytvořit model „{{name}}“",
+        "new": "nový"
+    },
+
+    "modal": {
+        "new": {
+            "title": "Nový model",
+            "ok": "Přidat"
+        },
+        "create": {
+            "title": "Vytvořit model",
+            "success": "Model {{name}} byl úspěšně vytvořen",
+            "error": "Nepodařilo se vytvořit model"
+        },
+        "update": {
+            "title": "Upravit model",
+            "success": "Model {{name}} byl úspěšně aktualizován",
+            "error": "Nepodařilo se aktualizovat model"
+        },
+        "form": {
+            "fields": {
+                "manufacturer": {
+                    "label": "Výrobce",
+                    "placeholder": "Vyberte výrobce",
+                    "validation": {
+                        "required": "Výrobce je povinný"
+                    }
+                },
+                "name": {
+                    "label": "Název",
+                    "placeholder": "Zadejte název modelu",
+                    "validation": {
+                        "required": "Název je povinný",
+                        "max": "Název nesmí překročit {{max}} znaků"
+                    }
+                },
+                "description": {
+                    "label": "Popis",
+                    "placeholder": "Zadejte popis modelu",
+                    "validation": {
+                        "max": "Popis nesmí překročit {{max}} znaků"
+                    }
+                }
+            }
+        }
+    },
+
+    "action": {
+        "delete": {
+            "confirmTitle": "Opravdu chcete smazat model {{name}}?",
+            "confirmDescription": "Model bude označen jako smazaný. Všechny jednotky tohoto modelu zůstanou, ale model se bude zobrazovat jako smazaný.",
+            "success": "Model {{name}} byl úspěšně smazán",
+            "error": "Nepodařilo se smazat model {{name}}"
+        }
+    }
+}

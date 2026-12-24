@@ -8,5 +8,5 @@ export interface LocationDto {
     address?: string;
     deleted: boolean;
     region: RegionDto;
-    company: CompanyDto;
+    company: CompanyDto | null;
 }

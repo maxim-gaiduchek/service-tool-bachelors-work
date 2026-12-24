@@ -20,4 +20,5 @@ public class ServiceRequestUsersDto {
     private ServiceRequestCommonDto serviceRequest;
     private ContactPersonCommonDto createdByContactPerson;
     private List<UserBaseInfoCommonDto> serviceCoordinators;
+    private boolean closed;
 }

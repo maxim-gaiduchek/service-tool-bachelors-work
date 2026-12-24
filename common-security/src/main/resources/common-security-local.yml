@@ -3,8 +3,9 @@ jwt:
     access: u+qI0v1Km/0y+4Qv0i0qfS+o2H7R+V1J3ZbZ3l7sKJ8=
     refresh: b9xAqvR6W4g7ZLx7k6fP0Lx3a7E8D+uH1mJ9Yk5lM2Q=
   cookie:
+    secure: false
     age:
-      access: 3600
+      access: 900
       refresh: 86400
 
 service:

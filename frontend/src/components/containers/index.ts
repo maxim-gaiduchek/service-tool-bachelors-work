@@ -1,6 +1,7 @@
 export * from './CollapsableContainer';
+export * from './collapsed-list';
 export * from './StretchedFlex';
-export * from './GridContainer';
+export * from './grid-container';
 export * from './ScrollableFlex';
 
 export * from './card';

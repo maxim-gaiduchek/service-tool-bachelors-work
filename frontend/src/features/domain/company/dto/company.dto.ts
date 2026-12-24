@@ -3,5 +3,6 @@ export interface CompanyDto {
     name: string;
     description?: string;
     address: string;
+    registrationNumber?: string;
     deleted: boolean;
 }

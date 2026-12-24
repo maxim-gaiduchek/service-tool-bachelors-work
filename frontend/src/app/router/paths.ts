@@ -1,4 +1,4 @@
-import { UUID } from 'node:crypto';
+import type { UUID } from 'features/common';
 
 export const PATHS = {
     HEALTH: '/health',
@@ -6,6 +6,9 @@ export const PATHS = {
     AUTH: {
         LOGIN: '/login',
         LOGOUT: '/logout',
+        PASSWORD_RECOVERY_REQUEST: '/password-recovery',
+        PASSWORD_RECOVERY_RESET: '/password-recovery/reset',
+        REGISTRATION: '/registration',
     },
 
     ROOT: '/',
@@ -37,13 +40,13 @@ export const PATHS = {
         },
     },
 
-    FORKLIFTS: {
-        ROOT: '/forklifts',
-        DETAIL: (forkliftId: number | string) => `/forklifts/${forkliftId}`,
+    TRUCKS: {
+        ROOT: '/trucks',
+        DETAIL: (truckId: number | string) => `/trucks/${truckId}`,
         ATTACHMENTS: {
-            ROOT: '/forklifts/attachments',
-            DETAIL: (forkliftComponentId: number | string) =>
-                `/forklifts/attachments/${forkliftComponentId}`,
+            ROOT: '/trucks/attachments',
+            DETAIL: (attachmentId: number | string) =>
+                `/trucks/attachments/${attachmentId}`,
         },
     },
 

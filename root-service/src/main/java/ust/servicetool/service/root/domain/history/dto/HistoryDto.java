@@ -26,6 +26,7 @@ public class HistoryDto {
     private HistoryEntityType entityType;
     private Long linkedEntityId;
     private HistoryEntityType linkedEntityType;
+    private String linkedContractNumber;
     private HistoryOperationType operationType;
     private HistoryAction action;
     private UserBaseInfoDto createdByUser;

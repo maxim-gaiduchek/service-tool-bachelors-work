@@ -1,6 +1,7 @@
 package ust.servicetool.service.chats.domain.message.repository;
 
 import ust.servicetool.service.chats.domain.message.Message;
+import ust.servicetool.service.chats.domain.message.projection.ChatMemberUnreadCountProjection;
 import ust.servicetool.service.chats.domain.message.projection.ChatUnreadCountProjection;
 import ust.servicetool.service.chats.domain.message.projection.MessageSeenByProjection;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -123,4 +124,26 @@ public interface MessageRepository extends JpaRepository<Message, UUID> {
             group by m.chat.id
             """)
     List<ChatUnreadCountProjection> countUnreadByChatIdsAndUserId(Collection<UUID> chatIds, Long userId);
+
+    @Query("""
+            select
+                cm.userId as userId,
+                count(m.id) as unreadCount
+            from Message m
+                join ChatMember cm on cm.chat = m.chat
+                left join m.sender s
+            where m.chat.id = :chatId
+              and cm.userId in :userIds
+              and (s is null or s.userId <> cm.userId)
+              and m.processed
+              and m.deleted = false
+              and (
+                  cm.lastSeenMessageAt is null
+                  or m.processedAt > cm.lastSeenMessageAt
+              )
+            group by cm.userId
+            """)
+    List<ChatMemberUnreadCountProjection> countUnreadByChatIdAndUserIds(UUID chatId, Collection<Long> userIds);
+
+    List<Message> findAllByProcessedFalseAndCreatedAtBefore(ZonedDateTime createdAt);
 }

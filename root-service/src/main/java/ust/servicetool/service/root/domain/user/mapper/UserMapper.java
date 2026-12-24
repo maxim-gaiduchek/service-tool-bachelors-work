@@ -1,6 +1,8 @@
 package ust.servicetool.service.root.domain.user.mapper;
 
-import ust.servicetool.common.services.amqp.domain.security.dto.UserCredentialsDto;
+import ust.servicetool.common.services.amqp.domain.root.dto.UserUpdateDto;
+import ust.servicetool.common.security.domain.user.dto.UserCredentialsDto;
+import ust.servicetool.common.services.amqp.domain.security.dto.UserAuthUpdateDto;
 import ust.servicetool.common.services.configuration.DefaultMapperConfiguration;
 import ust.servicetool.service.root.domain.avatar.service.AvatarService;
 import ust.servicetool.service.root.domain.user.User;
@@ -26,6 +28,8 @@ public interface UserMapper {
 
     List<UserDto> toDtos(List<User> users);
 
+    UserUpdateDto toUserUpdateDto(User user);
+
     UserCredentialsDto buildCredentialsDto(Long userId, Boolean authEnabled, String login, String password,
                                            String email, Boolean sendMail, Boolean generatePassword);
 
@@ -39,4 +43,8 @@ public interface UserMapper {
     @Mapping(target = "email", source = "email")
     @Mapping(target = "phone", source = "phone")
     void update(@MappingTarget User user, UserSettingsDto userSettingsDto);
+
+    @BeanMapping(ignoreByDefault = true)
+    @Mapping(target = "authEnabled", source = "authEnabled")
+    void updateAuthInfo(@MappingTarget User user, UserAuthUpdateDto userAuthUpdateDto);
 }

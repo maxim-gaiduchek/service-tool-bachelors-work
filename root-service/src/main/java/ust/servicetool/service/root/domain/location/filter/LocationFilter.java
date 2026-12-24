@@ -1,15 +1,5 @@
 package ust.servicetool.service.root.domain.location.filter;
 
-import ust.servicetool.common.security.domain.Role;
-import ust.servicetool.common.services.domain.BaseEntity;
-import ust.servicetool.common.services.domain.search.filter.GeneralFilter;
-import ust.servicetool.common.services.utils.specification.SpecificationBuilder;
-import ust.servicetool.service.root.domain.location.Location;
-import ust.servicetool.service.root.domain.location.Region;
-import ust.servicetool.service.root.domain.user.ContactPerson;
-import ust.servicetool.service.root.domain.user.Worker;
-import ust.servicetool.service.root.utils.specification.RootSpecificationBuilder;
-import ust.servicetool.service.root.utils.specification.RootSpecificationUserCondition;
 import jakarta.persistence.criteria.Expression;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -17,6 +7,17 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.experimental.SuperBuilder;
 import org.springframework.data.jpa.domain.Specification;
+import ust.servicetool.common.security.domain.Role;
+import ust.servicetool.common.services.domain.BaseEntity;
+import ust.servicetool.common.services.utils.specification.SpecificationBuilder;
+import ust.servicetool.service.root.domain.company.Company;
+import ust.servicetool.service.root.domain.location.Location;
+import ust.servicetool.service.root.domain.location.Region;
+import ust.servicetool.service.root.domain.user.ContactPerson;
+import ust.servicetool.service.root.domain.user.Worker;
+import ust.servicetool.service.root.filter.GeneralSecurityFilter;
+import ust.servicetool.service.root.utils.specification.RootSpecificationBuilder;
+import ust.servicetool.service.root.utils.specification.RootSpecificationUserCondition;
 
 import java.util.Collection;
 import java.util.List;
@@ -26,7 +27,7 @@ import java.util.List;
 @Getter
 @Setter
 @SuperBuilder
-public class LocationFilter extends GeneralFilter<Location> {
+public class LocationFilter extends GeneralSecurityFilter<Location> {
 
     private String name;
     private String address;
@@ -35,11 +36,12 @@ public class LocationFilter extends GeneralFilter<Location> {
     private List<Long> companyIds;
 
     {
-        sortVariants.put("name", List.of(Location.Fields.name, "region.name"));
-        sortVariants.put("address", List.of(Location.Fields.address));
-        sortVariants.put("deleted", List.of(Location.Fields.deleted));
-        sortVariants.put("region", List.of("region.name"));
-        sortVariants.put("company", List.of("company.name"));
+        sortSpecification
+                .on("name", Location.Fields.name)
+                .on("address", Location.Fields.address)
+                .on("deleted", Location.Fields.deleted)
+                .on("region", Location.Fields.region, Region.Fields.name)
+                .on("company", Location.Fields.company, Company.Fields.name);
     }
 
     @Override
@@ -55,6 +57,7 @@ public class LocationFilter extends GeneralFilter<Location> {
                 .and(generalSpecification);
     }
 
+    @Override
     public Specification<Location> buildSpecification(Long userId, Role userRole) {
         var generalSpecification = buildSpecification();
         return RootSpecificationBuilder.<Location>where()

@@ -1,32 +1,54 @@
 import React from 'react';
 
 import { DownOutlined } from '@ant-design/icons';
-import { FloatButton, FloatButtonProps } from 'antd';
+import { Badge, Button } from 'antd';
+import { useTranslation } from 'react-i18next';
 
-import { useUnreadMessagesCountBadgeProps } from 'features/domain/chat';
+import { joinClassNames } from 'utils/class-names';
+
+import { UNREAD_MESSAGES_OVERFLOW_COUNT } from 'features/domain/chat';
 
 import styles from './ScrollToBottomButton.module.scss';
 
-interface ScrollToBottomButtonProps extends FloatButtonProps {
+interface ScrollToBottomButtonProps {
     visible: boolean;
+    count?: number;
+    onClick: () => void;
+    className?: string;
 }
 
 export const ScrollToBottomButton: React.FC<ScrollToBottomButtonProps> = ({
     visible,
-    ...props
+    count,
+    onClick,
+    className,
 }) => {
-    const badgeProps = useUnreadMessagesCountBadgeProps({
-        key: 'scrollToBottomButton',
+    const { t } = useTranslation('chats', {
+        keyPrefix: 'page.root.message.container',
     });
-
     return (
-        <FloatButton
-            className={`${styles.button} ${
-                visible ? styles.visible : styles.hidden
-            }`}
-            icon={<DownOutlined />}
-            {...props}
-            badge={badgeProps}
-        />
+        <div
+            className={joinClassNames(
+                styles.container,
+                !visible && styles.hidden,
+                className,
+            )}
+        >
+            <Badge
+                count={count}
+                overflowCount={UNREAD_MESSAGES_OVERFLOW_COUNT}
+                size="small"
+            >
+                <Button
+                    shape="circle"
+                    size="large"
+                    icon={<DownOutlined />}
+                    onClick={onClick}
+                    tabIndex={visible ? undefined : -1}
+                    aria-label={t('scrollToBottom')}
+                    className={styles.button}
+                />
+            </Badge>
+        </div>
     );
 };

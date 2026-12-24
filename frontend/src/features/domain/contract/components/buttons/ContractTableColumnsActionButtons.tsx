@@ -1,10 +1,12 @@
 import React from 'react';
 
 import { EditOutlined } from '@ant-design/icons';
-import { Space } from 'antd';
-import { ContractDto, useContractUpdateModal } from 'features/domain/contract';
 
 import { GuardedButton } from 'components/buttons';
+import { TableActions } from 'components/tables';
+
+import { ContractDto, useContractUpdateModal } from 'features/domain/contract';
+import { COMPANY_MANAGEMENT_ROLES } from 'features/domain/user';
 
 interface ContractTableColumnsActionButtonsProps {
     contract: ContractDto;
@@ -17,13 +19,14 @@ export const ContractTableColumnsActionButtons: React.FC<
         useContractUpdateModal({ contract });
 
     return (
-        <Space style={{ margin: 10 }}>
+        <TableActions>
             <GuardedButton
-                roles={['ROLE_ADMIN', 'ROLE_SERVICE_MANAGER']}
+                hint="edit"
+                roles={COMPANY_MANAGEMENT_ROLES}
                 icon={<EditOutlined />}
                 onClick={showContractUpdateModal}
             />
             {contractUpdateModal}
-        </Space>
+        </TableActions>
     );
 };

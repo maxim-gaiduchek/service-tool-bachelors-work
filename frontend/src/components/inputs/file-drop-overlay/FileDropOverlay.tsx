@@ -1,16 +1,19 @@
 import React, { PropsWithChildren, useEffect, useRef, useState } from 'react';
 
-import type { UploadFile, UploadProps } from 'antd';
-import { Upload } from 'antd';
+import { joinClassNames } from 'utils/class-names';
+
+import { matchesAccept } from 'features/files';
 
 import styles from './FileDropOverlay.module.scss';
 
-export interface FileDropConfig extends Omit<UploadProps, 'onDrop'> {
+export interface FileDropConfig {
     key: string;
     label: React.ReactNode;
     description?: React.ReactNode;
     icon?: React.ReactNode;
-    onDrop: (files: UploadFile[]) => void;
+    accept?: string;
+    disabled?: boolean;
+    onDrop: (files: File[]) => void;
 }
 
 interface FileDropOverlayProps extends PropsWithChildren {
@@ -18,12 +21,16 @@ interface FileDropOverlayProps extends PropsWithChildren {
     disabled?: boolean;
 }
 
+const hasFiles = (event: DragEvent | React.DragEvent) =>
+    !!event.dataTransfer?.types.includes('Files');
+
 export const FileDropOverlay: React.FC<FileDropOverlayProps> = ({
     children,
     configs,
     disabled = false,
 }) => {
     const [isDragging, setIsDragging] = useState(false);
+    const [activeZone, setActiveZone] = useState<string>();
     const dragCounterRef = useRef(0);
 
     useEffect(() => {
@@ -31,65 +38,85 @@ export const FileDropOverlay: React.FC<FileDropOverlayProps> = ({
             return undefined;
         }
 
+        const reset = () => {
+            dragCounterRef.current = 0;
+            setIsDragging(false);
+            setActiveZone(undefined);
+        };
+
         const handleDragEnter = (event: DragEvent) => {
-            if (!event.dataTransfer?.types.includes('Files')) {
+            if (!hasFiles(event)) {
                 return;
             }
-
             event.preventDefault();
-
             dragCounterRef.current += 1;
             setIsDragging(true);
         };
 
         const handleDragLeave = (event: DragEvent) => {
-            if (!event.dataTransfer?.types.includes('Files')) {
+            if (!hasFiles(event)) {
                 return;
             }
-
-            event.preventDefault();
-
             dragCounterRef.current -= 1;
-
-            if (dragCounterRef.current <= 0) {
-                dragCounterRef.current = 0;
-                setIsDragging(false);
+            if (dragCounterRef.current <= 0 || event.relatedTarget === null) {
+                reset();
             }
         };
 
         const handleDragOver = (event: DragEvent) => {
-            if (!event.dataTransfer?.types.includes('Files')) {
-                return;
+            if (hasFiles(event)) {
+                event.preventDefault();
             }
-
-            event.preventDefault();
         };
 
-        const handleDrop = () => {
-            dragCounterRef.current = 0;
-            setIsDragging(false);
+        const handleDrop = (event: DragEvent) => {
+            if (hasFiles(event)) {
+                event.preventDefault();
+            }
+            reset();
         };
 
         document.addEventListener('dragenter', handleDragEnter);
         document.addEventListener('dragleave', handleDragLeave);
         document.addEventListener('dragover', handleDragOver);
         document.addEventListener('drop', handleDrop);
+        window.addEventListener('blur', reset);
 
         return () => {
+            reset();
             document.removeEventListener('dragenter', handleDragEnter);
             document.removeEventListener('dragleave', handleDragLeave);
             document.removeEventListener('dragover', handleDragOver);
             document.removeEventListener('drop', handleDrop);
+            window.removeEventListener('blur', reset);
         };
     }, [disabled]);
 
-    const handleChange =
-        (onDrop: FileDropConfig['onDrop']): UploadProps['onChange'] =>
-        ({ fileList }) => {
-            if (fileList.length === 0) {
+    const handleZoneDrop =
+        ({ accept, disabled: zoneDisabled, onDrop }: FileDropConfig) =>
+        (event: React.DragEvent) => {
+            event.preventDefault();
+            if (zoneDisabled) {
                 return;
             }
-            onDrop(fileList);
+            const files = Array.from(event.dataTransfer.files).filter((file) =>
+                matchesAccept(file, accept),
+            );
+            if (files.length > 0) {
+                onDrop(files);
+            }
+        };
+
+    const handleZoneDragOver =
+        ({ key, disabled: zoneDisabled }: FileDropConfig) =>
+        (event: React.DragEvent) => {
+            if (!hasFiles(event)) {
+                return;
+            }
+            event.preventDefault();
+            // eslint-disable-next-line no-param-reassign
+            event.dataTransfer.dropEffect = zoneDisabled ? 'none' : 'copy';
+            setActiveZone(zoneDisabled ? undefined : key);
         };
 
     return (
@@ -99,35 +126,34 @@ export const FileDropOverlay: React.FC<FileDropOverlayProps> = ({
             {isDragging && (
                 <div className={styles.backdrop}>
                     <div className={styles.zones}>
-                        {configs.map(
-                            ({
-                                key,
-                                label,
-                                description,
-                                icon,
-                                onDrop,
-                                ...uploadProps
-                            }) => (
-                                <Upload.Dragger
-                                    {...uploadProps}
-                                    key={key}
-                                    className={styles.zone}
-                                    showUploadList={false}
-                                    beforeUpload={() => false}
-                                    onChange={handleChange(onDrop)}
-                                >
-                                    <div className={styles.icon}>{icon}</div>
-
-                                    <div className={styles.label}>{label}</div>
-
-                                    {description && (
-                                        <div className={styles.description}>
-                                            {description}
-                                        </div>
-                                    )}
-                                </Upload.Dragger>
-                            ),
-                        )}
+                        {configs.map((config) => (
+                            <div
+                                key={config.key}
+                                className={joinClassNames(
+                                    styles.zone,
+                                    activeZone === config.key &&
+                                        styles.zoneActive,
+                                    config.disabled && styles.zoneDisabled,
+                                )}
+                                onDragOver={handleZoneDragOver(config)}
+                                onDrop={handleZoneDrop(config)}
+                                aria-disabled={config.disabled}
+                            >
+                                {config.icon && (
+                                    <div className={styles.icon}>
+                                        {config.icon}
+                                    </div>
+                                )}
+                                <div className={styles.label}>
+                                    {config.label}
+                                </div>
+                                {config.description && (
+                                    <div className={styles.description}>
+                                        {config.description}
+                                    </div>
+                                )}
+                            </div>
+                        ))}
                     </div>
                 </div>
             )}

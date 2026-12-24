@@ -20,6 +20,7 @@ public class GeneralDataDto {
 
     private List<RegionDto> regions;
     private List<ManufacturerDto> manufacturers;
+    private List<ModelDto> models;
     private List<EquipmentTypeDto> equipmentTypes;
     private List<ServiceRequestTypeDto> serviceRequestTypes;
     private List<ServiceRequestStatusDto> serviceRequestStatuses;

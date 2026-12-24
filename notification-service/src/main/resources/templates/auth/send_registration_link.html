@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/email :: layout(~{::title}, ~{::#ua}, ~{::#en})}">
+<head>
+    <title>Service Tool</title>
+</head>
+<body>
+<div id="ua" th:remove="tag"
+     th:with="daysUa=${validityDays % 10 == 1 and validityDays % 100 != 11 ? 'доби' : 'діб'}">
+    <h1 th:replace="~{layout/components :: title('Ваш обліковий запис створено')}"></h1>
+    <p th:replace="~{layout/components :: paragraph('Вам надано доступ до платформи Service Tool. Щоб завершити активацію, натисніть кнопку нижче та створіть свій логін і пароль.')}"></p>
+    <table th:replace="~{layout/components :: button(${activationUrl}, 'Активувати акаунт')}"></table>
+    <p th:replace="~{layout/components :: linkFallback('Якщо кнопка не працює, скопіюйте це посилання в браузер:', ${activationUrl})}"></p>
+    <p th:replace="~{layout/components :: hint(|Посилання дійсне протягом ${validityDays} ${daysUa}. Нікому не пересилайте його.|)}"></p>
+    <p th:replace="~{layout/components :: hint('Якщо ви не очікували цього листа, просто проігноруйте його.')}"></p>
+</div>
+<div id="en" th:remove="tag" th:with="daysEn=${validityDays == 1 ? 'day' : 'days'}">
+    <h1 th:replace="~{layout/components :: title('Your account has been created')}"></h1>
+    <p th:replace="~{layout/components :: paragraph('You have been granted access to the Service Tool platform. To complete the activation, click the button below and create your login and password.')}"></p>
+    <table th:replace="~{layout/components :: button(${activationUrl}, 'Activate account')}"></table>
+    <p th:replace="~{layout/components :: linkFallback('If the button does not work, copy this link into your browser:', ${activationUrl})}"></p>
+    <p th:replace="~{layout/components :: hint(|The link is valid for ${validityDays} ${daysEn}. Do not forward it to anyone.|)}"></p>
+    <p th:replace="~{layout/components :: hint('If you were not expecting this email, you can safely ignore it.')}"></p>
+</div>
+</body>
+</html>

@@ -1,0 +1,49 @@
+{
+    "page": {
+        "userRegistration": {
+            "title": "Create account",
+            "submit": "Create account",
+            "success": "Account created successfully",
+            "error": "Failed to create account",
+            "invalidToken": {
+                "title": "Invalid or expired link",
+                "description": "This registration link is invalid or has expired. Please request a new registration link.",
+                "backToLogin": "Back to login"
+            },
+            "result": {
+                "title": "Account created successfully",
+                "description": "Your account has been created. You can now log in with your new password.",
+                "backToLogin": "Back to login"
+            },
+            "form": {
+                "fields": {
+                    "login": {
+                        "label": "Login",
+                        "placeholder": "Login"
+                    },
+                    "password": {
+                        "label": "Password",
+                        "placeholder": "Enter password"
+                    },
+                    "passwordConfirmation": {
+                        "label": "Confirm password",
+                        "placeholder": "Enter password again"
+                    }
+                },
+                "validation": {
+                    "login": {
+                        "required": "Login is required"
+                    },
+                    "password": {
+                        "required": "Password is required",
+                        "min": "Password must be at least {{min}} characters long"
+                    },
+                    "passwordConfirmation": {
+                        "required": "Password confirmation is required",
+                        "match": "Passwords do not match"
+                    }
+                }
+            }
+        }
+    }
+}

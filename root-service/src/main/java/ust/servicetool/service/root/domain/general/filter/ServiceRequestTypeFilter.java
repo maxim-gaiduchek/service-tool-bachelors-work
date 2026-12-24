@@ -1,17 +1,16 @@
 package ust.servicetool.service.root.domain.general.filter;
 
-import ust.servicetool.common.services.domain.search.filter.GeneralFilter;
-import ust.servicetool.common.services.utils.specification.SpecificationBuilder;
-import ust.servicetool.service.root.domain.general.EquipmentType;
-import ust.servicetool.service.root.domain.general.ServiceRequestType;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.experimental.SuperBuilder;
 import org.springframework.data.jpa.domain.Specification;
-
-import java.util.List;
+import ust.servicetool.common.services.domain.search.filter.GeneralFilter;
+import ust.servicetool.common.services.utils.specification.SpecificationBuilder;
+import ust.servicetool.service.root.domain.general.EquipmentType;
+import ust.servicetool.service.root.domain.general.ServiceRequestStatus;
+import ust.servicetool.service.root.domain.general.ServiceRequestType;
 
 @AllArgsConstructor
 @NoArgsConstructor
@@ -23,7 +22,9 @@ public class ServiceRequestTypeFilter extends GeneralFilter<ServiceRequestType> 
     private Boolean deleted;
 
     {
-        sortVariants.put("deleted", List.of(ServiceRequestType.Fields.deleted));
+        sortSpecification
+                .on("deleted", ServiceRequestType.Fields.deleted)
+                .onJsonb("name", ServiceRequestStatus.Fields.names);
     }
 
     @Override

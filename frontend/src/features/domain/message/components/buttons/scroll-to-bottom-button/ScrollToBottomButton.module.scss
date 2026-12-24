@@ -1,16 +1,6 @@
-.button {
-  position: static !important;
-
-  transition: opacity var(--ant-motion-duration-mid) ease,
-  transform var(--ant-motion-duration-mid) ease,
-  visibility var(--ant-motion-duration-mid) ease;
-}
-
-.visible {
-  opacity: 1;
-  visibility: visible;
-  pointer-events: auto;
-  transform: translateY(0);
+.container {
+  transition: opacity var(--ant-motion-duration-mid) ease, transform var(--ant-motion-duration-mid) ease,
+    visibility var(--ant-motion-duration-mid) ease;
 }
 
 .hidden {
@@ -18,4 +8,8 @@
   visibility: hidden;
   pointer-events: none;
   transform: translateY(8px);
+}
+
+.button {
+  box-shadow: var(--ant-box-shadow-secondary);
 }

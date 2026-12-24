@@ -1,0 +1,57 @@
+{
+    "deletedStatus": {
+        "active": "Active",
+        "deleted": "Deleted"
+    },
+
+    "buttonHint": {
+        "edit": "Edit",
+        "copy": "Copy",
+        "delete": "Delete"
+    },
+    "table": {
+        "pagination": {
+            "total_one": "{{from}}-{{to}} of {{count}} item",
+            "total_other": "{{from}}-{{to}} of {{count}} items"
+        }
+    },
+
+    "input": {
+        "translation": {
+            "text": {
+                "warning": {
+                    "title": "Translations",
+                    "description": "English value is required and will be used as a fallback when a translation is missing."
+                }
+            },
+            "textArea": {
+                "warning": {
+                    "title": "Translations",
+                    "description": "English value is optional, but will be used as a fallback when a translation for another language is missing."
+                }
+            }
+        }
+    },
+
+    "fileUpload": {
+        "uploadHint": "Click or drag {{type}} to this area to upload",
+        "invalidFileType": "Only {{fileTypes}} {{type}} are allowed",
+        "types": {
+            "image": "image",
+            "images": "images",
+            "file": "file",
+            "files": "files"
+        }
+    },
+
+    "infoList": {
+        "more_one": "+{{count}} more",
+        "more_other": "+{{count}} more"
+    },
+
+    "lang": {
+        "EN": "English",
+        "UA": "Ukrainian",
+        "CZ": "Czech"
+    }
+}

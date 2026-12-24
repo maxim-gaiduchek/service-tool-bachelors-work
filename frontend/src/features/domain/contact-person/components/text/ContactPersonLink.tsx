@@ -1,26 +1,32 @@
 import React from 'react';
 
 import { PATHS } from 'app/router';
+
+import { EntityBadge, EntityBadgeProps } from 'components/text';
+
 import { ContactPersonDto } from 'features/domain/contact-person';
 import { useUserName } from 'features/domain/user';
 
-import { LinkText, LinkTextProps } from 'components/text';
-
 export interface ContactPersonLinkProps extends Omit<
-    LinkTextProps,
-    'deleted' | 'to'
+    EntityBadgeProps,
+    'deleted' | 'to' | 'children'
 > {
     contactPerson: ContactPersonDto;
 }
 
 export const ContactPersonLink: React.FC<ContactPersonLinkProps> = ({
     contactPerson,
+    ...badgeProps
 }: ContactPersonLinkProps) => {
     const userName = useUserName(contactPerson);
-    const { id } = contactPerson;
+    const { id, deleted } = contactPerson;
     return (
-        <LinkText to={PATHS.COMPANIES.CONTACT_PEOPLE.DETAIL(id)}>
+        <EntityBadge
+            to={PATHS.COMPANIES.CONTACT_PEOPLE.DETAIL(id)}
+            deleted={deleted}
+            {...badgeProps}
+        >
             {userName}
-        </LinkText>
+        </EntityBadge>
     );
 };

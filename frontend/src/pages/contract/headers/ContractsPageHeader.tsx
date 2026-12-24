@@ -1,12 +1,13 @@
 import React from 'react';
 
 import { PlusOutlined } from '@ant-design/icons';
-import { Space } from 'antd';
-import { useContractCreationModal } from 'features/domain/contract';
 import { useTranslation } from 'react-i18next';
 
 import { GuardedButton } from 'components/buttons';
 import { PageHeader } from 'components/text';
+
+import { useContractCreationModal } from 'features/domain/contract';
+import { COMPANY_MANAGEMENT_ROLES } from 'features/domain/user';
 
 export const ContractsPageHeader: React.FC = () => {
     const { t } = useTranslation('contract', { keyPrefix: 'page.root.header' });
@@ -20,16 +21,14 @@ export const ContractsPageHeader: React.FC = () => {
                 title={t(`title`)}
                 path
                 extra={
-                    <Space size="middle">
-                        <GuardedButton
-                            roles={['ROLE_ADMIN', 'ROLE_SERVICE_MANAGER']}
-                            type="primary"
-                            icon={<PlusOutlined />}
-                            onClick={showContractCreationModal}
-                        >
-                            {t(`addButton`)}
-                        </GuardedButton>
-                    </Space>
+                    <GuardedButton
+                        roles={COMPANY_MANAGEMENT_ROLES}
+                        type="primary"
+                        icon={<PlusOutlined />}
+                        onClick={showContractCreationModal}
+                    >
+                        {t(`addButton`)}
+                    </GuardedButton>
                 }
             />
             {contractCreationModal}

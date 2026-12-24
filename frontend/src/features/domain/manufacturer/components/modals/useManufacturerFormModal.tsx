@@ -10,7 +10,7 @@ interface ExpectedManufacturerDto {
 export const useManufacturerFormModal = <T extends ExpectedManufacturerDto>(
     formModalProps: UseFormModalProps<T>,
 ) => {
-    const ns = 'manufacturer.modal.form';
+    const ns = 'manufacturer:modal.form';
 
     const manufacturerFormItems: FormProps<T>['formItemsProps'] =
         useManufacturerFormItems<T>({

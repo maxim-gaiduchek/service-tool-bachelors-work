@@ -18,15 +18,13 @@ export const useFileUploadModal = ({
 }: UseFileUploadHookProps) => {
     const [files, setFiles] = useState<UploadFile[]>([]);
 
-    const handleOk = async () => {
-        if (!files) {
-            throw new Error('No files selected');
-        }
-        return onFileUpload(files);
-    };
-
     return useModal({
-        onOk: () => handleOk(),
+        ...modalProps,
+        onOk: () => onFileUpload(files),
+        afterClose: () => {
+            setFiles([]);
+            modalProps?.afterClose?.();
+        },
         destroyOnHidden: true,
         children: (
             <CustomFileUploadDragger
@@ -34,13 +32,9 @@ export const useFileUploadModal = ({
                 {...customUploadProps}
             />
         ),
-        ...modalProps,
         okButtonProps: {
             ...modalProps?.okButtonProps,
-            disabled:
-                !files ||
-                files.length === 0 ||
-                modalProps?.okButtonProps?.disabled,
+            disabled: files.length === 0 || modalProps?.okButtonProps?.disabled,
         },
     });
 };

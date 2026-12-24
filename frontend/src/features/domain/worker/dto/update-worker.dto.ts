@@ -1,7 +1,14 @@
 import { IdDto } from 'features/common';
-import { Role, Sex } from 'features/domain/user';
 
-export interface UpdateWorkerDto {
+import { CustomFieldDto } from 'features/domain/custom-field';
+import {
+    Role,
+    Sex,
+    UserBaseInfoDto,
+    UserCredentialsDto,
+} from 'features/domain/user';
+
+export interface UpdateWorkerDto extends UserBaseInfoDto {
     firstName: string;
     lastName: string;
     middleName?: string;
@@ -10,9 +17,6 @@ export interface UpdateWorkerDto {
     sex: Sex;
     regions: IdDto[];
     roles: Role[];
-    authEnabled: boolean;
-    login?: string;
-    password?: string;
-    sendMail: boolean;
-    generatePassword: boolean;
+    credentials?: UserCredentialsDto;
+    customFields?: CustomFieldDto[];
 }

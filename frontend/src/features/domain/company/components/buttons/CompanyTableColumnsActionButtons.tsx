@@ -1,10 +1,12 @@
 import React from 'react';
 
 import { EditOutlined } from '@ant-design/icons';
-import { Space } from 'antd';
-import { CompanyDto, useCompanyUpdateModal } from 'features/domain/company';
 
 import { GuardedButton } from 'components/buttons';
+import { TableActions } from 'components/tables';
+
+import { CompanyDto, useCompanyUpdateModal } from 'features/domain/company';
+import { COMPANY_MANAGEMENT_ROLES } from 'features/domain/user';
 
 import { CompanyDeleteButton } from './CompanyDeleteButton';
 
@@ -19,14 +21,15 @@ export const CompanyTableColumnsActionButtons: React.FC<
         useCompanyUpdateModal({ company });
 
     return (
-        <Space style={{ margin: 10 }}>
+        <TableActions>
             <GuardedButton
-                roles={['ROLE_ADMIN', 'ROLE_SERVICE_MANAGER']}
+                hint="edit"
+                roles={COMPANY_MANAGEMENT_ROLES}
                 icon={<EditOutlined />}
                 onClick={showCompanyUpdateModal}
             />
             <CompanyDeleteButton company={company} />
             {companyUpdateModal}
-        </Space>
+        </TableActions>
     );
 };

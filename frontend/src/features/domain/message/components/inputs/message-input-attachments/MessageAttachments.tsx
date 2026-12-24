@@ -1,75 +1,83 @@
 import React, { useState } from 'react';
 
-import { Image, Upload, UploadFile } from 'antd';
+import { Image, Upload, UploadFile, UploadProps } from 'antd';
 
-import { getBase64FromFile } from 'features/files';
+import { getBase64FromFile, getVideoPosterDataUrl } from 'features/files';
+
+import {
+    AttachmentMessageType,
+    getMediaDocumentType,
+} from 'features/domain/message';
 
 import styles from './MessageAttachments.module.scss';
 
 interface MessageAttachmentsProps {
     files: UploadFile[];
+    messageType: AttachmentMessageType | undefined;
     onChange: (files: UploadFile[]) => void;
-    maxAttachments?: number;
 }
+
+const previewFile: UploadProps['previewFile'] = (file) =>
+    getMediaDocumentType(file.type) === 'VIDEO'
+        ? getVideoPosterDataUrl(file).catch(() => '')
+        : getBase64FromFile(file);
+
+const isImageFile = (file: UploadFile) =>
+    getMediaDocumentType(file.type) === 'IMAGE';
 
 export const MessageAttachments: React.FC<MessageAttachmentsProps> = ({
     files,
+    messageType,
     onChange,
-    maxAttachments,
 }) => {
-    const [previewOpen, setPreviewOpen] = useState(false);
-    const [previewImage, setPreviewImage] = useState('');
+    const [previewImage, setPreviewImage] = useState<string>();
 
     if (files.length === 0) {
         return null;
     }
 
-    const handleChange = (fileList: UploadFile[]) => {
-        onChange(fileList);
-    };
+    const isMedia = messageType === 'MEDIA';
 
     const handlePreview = async (file: UploadFile) => {
-        let preview = file.url || file.preview;
-        if (!preview && file.originFileObj) {
-            preview = await getBase64FromFile(file.originFileObj);
-        }
-        if (!preview) {
+        if (!isImageFile(file)) {
             return;
         }
-        setPreviewImage(preview);
-        setPreviewOpen(true);
+        const preview =
+            file.url ||
+            file.thumbUrl ||
+            (file.originFileObj &&
+                (await getBase64FromFile(file.originFileObj)));
+        if (preview) {
+            setPreviewImage(preview);
+        }
     };
 
     return (
         <div className={styles.container}>
             <Upload
                 className={styles.upload}
-                listType="picture-card"
+                listType={isMedia ? 'picture-card' : 'text'}
                 fileList={files}
                 beforeUpload={() => false}
+                previewFile={previewFile}
                 showUploadList={{
-                    showPreviewIcon: true,
+                    showPreviewIcon: (file) => isMedia && isImageFile(file),
                     showRemoveIcon: true,
                 }}
-                onChange={({ fileList }) => handleChange(fileList)}
-                onPreview={handlePreview}
-                maxCount={maxAttachments}
+                onChange={({ fileList }) => onChange(fileList)}
+                onPreview={isMedia ? handlePreview : undefined}
+                openFileDialogOnClick={false}
             />
             {previewImage && (
                 <Image
                     src={previewImage}
                     preview={{
-                        open: previewOpen,
+                        open: true,
                         actionsRender: () => null,
-                        onOpenChange: (visible) => setPreviewOpen(visible),
-                        afterOpenChange: (visible) =>
-                            !visible && setPreviewImage(''),
+                        onOpenChange: (open) =>
+                            !open && setPreviewImage(undefined),
                     }}
-                    styles={{
-                        root: {
-                            display: 'none',
-                        },
-                    }}
+                    styles={{ root: { display: 'none' } }}
                 />
             )}
         </div>

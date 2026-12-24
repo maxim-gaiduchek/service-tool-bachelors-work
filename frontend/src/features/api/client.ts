@@ -1,7 +1,13 @@
 import axios from 'axios';
-import { API } from 'features/api';
-import { refreshToken, TokenType } from 'features/auth';
 import qs from 'qs';
+
+import { API } from 'features/api';
+import {
+    getTokenStatus,
+    initializeCsrfToken,
+    refreshToken,
+    TokenType,
+} from 'features/auth';
 
 let tokenType: TokenType | undefined;
 let accessToken: string | undefined;
@@ -15,22 +21,33 @@ const createDefaultClient = (baseURL?: string) =>
                     arrayFormat: 'comma',
                 }),
         },
+        withCredentials: true,
+        withXSRFToken: true,
+        xsrfCookieName: 'XSRF-TOKEN',
+        xsrfHeaderName: 'X-XSRF-TOKEN',
         // TODO transformRequest
         // TODO transformResponse
-        withCredentials: true,
     });
+
+type DefaultClient = ReturnType<typeof createDefaultClient>;
 
 export const rootClient = createDefaultClient(API.ROOT);
 export const securityClient = createDefaultClient(API.SECURITY);
 export const chatsClient = createDefaultClient(API.CHATS);
+export const csrfClient = axios.create({
+    baseURL: API.SECURITY,
+    withCredentials: true,
+});
 
-export const setUpTokenType = (type?: TokenType) => {
+export const setUpTokenType = (type: TokenType | undefined) => {
     tokenType = type;
 };
 
-export const setUpAccessToken = (token?: string) => {
+export const setUpAccessToken = (token: string | undefined) => {
     accessToken = token;
 };
+
+export const getAccessToken = () => accessToken;
 
 const buildAuthorizationToken = () => {
     if (tokenType && accessToken) {
@@ -42,9 +59,8 @@ const buildAuthorizationToken = () => {
     return undefined;
 };
 
-const setupAuthorizationInterceptor = (client: typeof rootClient) => {
+const setupAuthorizationInterceptor = (client: DefaultClient) => {
     client.interceptors.request.use((config) => {
-        // eslint-disable-next-line no-param-reassign
         const token = buildAuthorizationToken();
         if (token) {
             // eslint-disable-next-line no-param-reassign
@@ -54,7 +70,7 @@ const setupAuthorizationInterceptor = (client: typeof rootClient) => {
     });
 };
 
-const setupRefreshInterceptor = (client: typeof rootClient) => {
+const setupRefreshInterceptor = (client: DefaultClient) => {
     client.interceptors.response.use(
         (response) => response,
         async (error) => {
@@ -63,10 +79,7 @@ const setupRefreshInterceptor = (client: typeof rootClient) => {
             }
 
             const { config } = error;
-            if (!config) {
-                return Promise.reject(error);
-            }
-            if (config.isTokenRefresh) {
+            if (!config || config.skipTokenRefresh || config.tokenRefreshed) {
                 return Promise.reject(error);
             }
 
@@ -75,13 +88,48 @@ const setupRefreshInterceptor = (client: typeof rootClient) => {
                 return Promise.reject(error);
             }
 
-            config.isTokenRefresh = true;
+            if (getTokenStatus() === 'invalid') {
+                return Promise.reject(error);
+            }
+
             try {
                 await refreshToken();
-                return client(config);
             } catch {
                 return Promise.reject(error);
             }
+            return client({ ...config, tokenRefreshed: true });
+        },
+    );
+};
+
+const setupCsrfInterceptor = (client: DefaultClient) => {
+    if (import.meta.env.DEV) {
+        return;
+    }
+    client.interceptors.request.use(async (config) => {
+        const method = config.method?.toUpperCase();
+        if (method && !['GET', 'HEAD', 'OPTIONS', 'TRACE'].includes(method)) {
+            await initializeCsrfToken();
+        }
+        return config;
+    });
+    client.interceptors.response.use(
+        (response) => response,
+        async (error) => {
+            if (!axios.isAxiosError(error)) {
+                return Promise.reject(error);
+            }
+            const { config } = error;
+            const code = error.response?.data?.code;
+            if (!config || config.csrfRetried || code !== 'SEC-AUTH-007') {
+                return Promise.reject(error);
+            }
+            try {
+                await initializeCsrfToken({ force: true });
+            } catch {
+                return Promise.reject(error);
+            }
+            return client({ ...config, csrfRetried: true });
         },
     );
 };
@@ -93,3 +141,7 @@ setupAuthorizationInterceptor(chatsClient);
 setupRefreshInterceptor(rootClient);
 setupRefreshInterceptor(securityClient);
 setupRefreshInterceptor(chatsClient);
+
+setupCsrfInterceptor(rootClient);
+setupCsrfInterceptor(securityClient);
+setupCsrfInterceptor(chatsClient);

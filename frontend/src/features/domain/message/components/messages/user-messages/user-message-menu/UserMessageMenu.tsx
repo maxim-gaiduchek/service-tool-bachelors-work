@@ -1,183 +1,145 @@
-import React, { PropsWithChildren, useCallback } from 'react';
+import React, { useState } from 'react';
 
 import {
-    CloseOutlined,
     CopyOutlined,
     DeleteOutlined,
     EditOutlined,
+    EllipsisOutlined,
 } from '@ant-design/icons';
-import { Dropdown, DropdownProps, MenuProps, Typography } from 'antd';
+import { Button, Dropdown, DropdownProps, MenuProps } from 'antd';
 import { useTranslation } from 'react-i18next';
 
 import { useApp } from 'components/antd';
-import { TextWithIcon } from 'components/text';
+import { EntityBadge } from 'components/text';
+import { joinClassNames } from 'utils/class-names';
 
-import { useUser } from 'features/auth';
-import { UuidDto } from 'features/common';
-import { useWebsocket } from 'features/websocket';
-
-import {
-    ChatMessage,
-    isPersistedMessage,
-    useEditedAtText,
-} from 'features/domain/message';
+import { ChatMessage, useEditedAtText } from 'features/domain/message';
 
 import styles from './UserMessageMenu.module.scss';
 
-interface UserMessageMenuProps extends DropdownProps, PropsWithChildren {
+interface UserMessageMenuProps {
     message: ChatMessage;
-    onEdit?: () => void;
-    onDelete?: () => void;
-    isMessageEditing?: boolean;
-    isMessageLoading?: boolean;
+    editable: boolean;
+    disabled?: boolean;
+    onEdit: () => void;
+    onDelete: () => void;
+    children: (menuButton: React.ReactNode) => React.ReactNode;
 }
 
 export const UserMessageMenu: React.FC<UserMessageMenuProps> = ({
     message,
-    children,
+    editable,
+    disabled = false,
     onEdit,
     onDelete,
-    isMessageEditing = false,
-    isMessageLoading = false,
-    ...dropdownProps
+    children,
 }) => {
     const { t } = useTranslation('chats', {
-        keyPrefix: 'page.root.message.item',
+        keyPrefix: 'page.root.message.item.menu',
     });
-    const { notification } = useApp();
-    const { publish } = useWebsocket();
-    const { user } = useUser();
-
-    const isCurrentUser = message.sender.user.id === user?.id;
+    const { notification, modal } = useApp();
     const editedAt = useEditedAtText(message);
 
-    const handleCopy = useCallback(async () => {
+    const [openTrigger, setOpenTrigger] = useState<'button' | 'context'>();
+
+    const handleCopy = async () => {
         if (!message.content) {
             return;
         }
         try {
             await navigator.clipboard.writeText(message.content);
-            notification.success({ title: t('menu.actions.copy.success') });
-        } catch (error) {
-            console.error('Failed to copy message', error);
-            notification.error({ title: t('menu.actions.copy.error') });
+            notification.success({ title: t('actions.copy.success') });
+        } catch {
+            notification.error({ title: t('actions.copy.error') });
         }
-    }, [message.content, notification, t]);
+    };
 
-    const handleEdit = useCallback(() => {
-        if (
-            !isCurrentUser ||
-            !isPersistedMessage(message) ||
-            !message.processed
-        ) {
-            return;
-        }
-        onEdit?.();
-    }, [isCurrentUser, message, onEdit]);
+    const handleDelete = () =>
+        modal.confirm({
+            title: t('actions.delete.confirmTitle'),
+            content: t('actions.delete.confirmDescription'),
+            okText: t('actions.delete.confirm'),
+            okButtonProps: { danger: true },
+            cancelText: t('actions.delete.cancel'),
+            onOk: onDelete,
+        });
 
-    const handleDelete = useCallback(() => {
-        if (
-            !isCurrentUser ||
-            !isPersistedMessage(message) ||
-            !message.processed
-        ) {
-            return;
-        }
-        const deleteMessage: UuidDto = {
-            id: message.id,
-        };
-        publish('/app/chats/message.delete', deleteMessage);
-        onDelete?.();
-    }, [isCurrentUser, message, onDelete, publish]);
-
-    const handleMenuClick: MenuProps['onClick'] = useCallback(
-        ({ key }: { key: string }) => {
-            const handlers: Record<string, () => void | Promise<void>> = {
-                copy: handleCopy,
-                edit: handleEdit,
-                'delete-confirm': handleDelete,
-            };
-
-            handlers[key]?.();
-        },
-        [handleCopy, handleEdit, handleDelete],
-    );
-
-    const menuProps: MenuProps = {
-        onClick: handleMenuClick,
-        expandIcon: null,
-        triggerSubMenuAction: 'click',
+    const menu: MenuProps = {
         items: [
             {
                 key: 'copy',
-                label: t('menu.actions.copy.title'),
+                label: t('actions.copy.title'),
                 icon: <CopyOutlined />,
                 disabled: !message.content,
+                onClick: handleCopy,
             },
-            ...(isCurrentUser
+            ...(editable
                 ? [
                       {
                           key: 'edit',
-                          label: t('menu.actions.edit.title'),
+                          label: t('actions.edit.title'),
                           icon: <EditOutlined />,
+                          onClick: onEdit,
                       },
                       {
                           key: 'delete',
-                          label: (
-                              <Typography.Text className={styles.deleteMenu}>
-                                  {t('menu.actions.delete.title')}
-                              </Typography.Text>
-                          ),
-                          icon: (
-                              <DeleteOutlined className={styles.deleteMenu} />
-                          ),
-                          children: [
-                              {
-                                  key: 'delete-confirm',
-                                  label: t('menu.actions.delete.confirm'),
-                                  danger: true,
-                                  icon: <DeleteOutlined />,
-                              },
-                              {
-                                  key: 'delete-cancel',
-                                  label: t('menu.actions.delete.cancel'),
-                                  icon: <CloseOutlined />,
-                              },
-                          ],
+                          label: t('actions.delete.title'),
+                          icon: <DeleteOutlined />,
+                          danger: true,
+                          onClick: handleDelete,
                       },
                   ]
                 : []),
         ],
     };
 
-    const popupRender: DropdownProps['popupRender'] = useCallback(
-        (menu: React.ReactNode) => (
-            <div className={styles.popup}>
-                {editedAt && (
-                    <TextWithIcon
-                        className={styles.editedAt}
-                        icon={<EditOutlined style={{ marginRight: 4 }} />}
-                    >
-                        {editedAt}
-                    </TextWithIcon>
-                )}
-                {menu}
-            </div>
-        ),
-        [editedAt],
+    const popupRender: DropdownProps['popupRender'] = (menuNode) => (
+        <div className={styles.popup}>
+            {editedAt && (
+                <EntityBadge className={styles.editedAt} icon={<EditOutlined />}>
+                    {editedAt}
+                </EntityBadge>
+            )}
+            {menuNode}
+        </div>
     );
 
-    if (isMessageEditing || isMessageLoading) {
-        return children;
-    }
+    const handleOpenChange =
+        (trigger: 'button' | 'context') => (open: boolean) =>
+            setOpenTrigger(open ? trigger : undefined);
+
+    const menuButton = disabled ? null : (
+        <Dropdown
+            menu={menu}
+            popupRender={popupRender}
+            trigger={['click']}
+            placement="topRight"
+            open={openTrigger === 'button'}
+            onOpenChange={handleOpenChange('button')}
+        >
+            <Button
+                type="text"
+                size="small"
+                icon={<EllipsisOutlined />}
+                aria-label={t('more')}
+                className={joinClassNames(
+                    styles.button,
+                    openTrigger === 'button' && styles.buttonOpen,
+                )}
+            />
+        </Dropdown>
+    );
+
     return (
         <Dropdown
-            menu={menuProps}
+            menu={menu}
             popupRender={popupRender}
             trigger={['contextMenu']}
-            {...dropdownProps}
+            disabled={disabled}
+            open={!disabled && openTrigger === 'context'}
+            onOpenChange={handleOpenChange('context')}
         >
-            {children}
+            {children(menuButton)}
         </Dropdown>
     );
 };

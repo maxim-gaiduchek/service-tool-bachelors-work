@@ -4,10 +4,7 @@ import { UseEntitiesQueryByIds } from 'features/api';
 import { IdDto } from 'features/common';
 
 import { extractEntitiesFromValue, extractIdsFromValue } from './funcs';
-import {
-    EMPTY_ENTITIES,
-    EntityTableSelectValue,
-} from './types';
+import { EMPTY_ENTITIES, EntityTableSelectValue } from './types';
 
 interface UseResolvedEntitiesProps<TEntity extends IdDto> {
     value: EntityTableSelectValue<TEntity>;
@@ -56,7 +53,7 @@ export const useResolvedEntities = <TEntity extends IdDto>({
             return hydratedEntities;
         }
 
-        return EMPTY_ENTITIES as TEntity[];
+        return EMPTY_ENTITIES;
     }, [directEntities, hydratedEntities, shouldHydrate]);
 
     return {

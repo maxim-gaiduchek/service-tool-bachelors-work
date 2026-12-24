@@ -1,3 +1,9 @@
+import { Form, FormModalFormProps, FormProps } from 'components/forms';
+
+import {
+    CustomFieldsFormModalProps,
+    useCustomFieldsFormModal,
+} from 'features/domain/custom-field';
 import { useServiceRequestFormItems } from 'features/domain/service-request';
 import {
     toTypeToUnitsMap,
@@ -5,21 +11,13 @@ import {
     UnitDto,
 } from 'features/domain/unit';
 
-import {
-    Form,
-    FormModalFormProps,
-    FormProps,
-    useFormModal,
-    UseFormModalProps,
-} from 'components/forms';
-
 interface ExpectedServiceRequestDto {
     units?: (UnitDto | UnitBaseInfoDto)[];
 }
 
 type ServiceRequestFormParams<T extends ExpectedServiceRequestDto> = T & {
-    forklift?: UnitDto | UnitBaseInfoDto;
-    forkliftComponent?: UnitDto | UnitBaseInfoDto;
+    truck?: UnitDto | UnitBaseInfoDto;
+    attachment?: UnitDto | UnitBaseInfoDto;
 };
 
 export const useServiceRequestFormModal = <
@@ -28,7 +26,8 @@ export const useServiceRequestFormModal = <
     formProps: { onFinish: defaultOnFinish, ...formProps } = {},
     modalProps,
     defaultValue,
-}: UseFormModalProps<T>) => {
+    entityId,
+}: CustomFieldsFormModalProps<T>) => {
     const [form] = Form.useForm<ServiceRequestFormParams<T>>();
 
     const unitsMap = toTypeToUnitsMap(defaultValue?.units);
@@ -41,10 +40,10 @@ export const useServiceRequestFormModal = <
 
     const onFinish: FormModalFormProps<
         ServiceRequestFormParams<T>
-    >['onFinish'] = ({ forklift, forkliftComponent, ...values }) => {
+    >['onFinish'] = ({ truck, attachment, ...values }) => {
         const units = [
-            ...(forklift ? [forklift] : []),
-            ...(forkliftComponent ? [forkliftComponent] : []),
+            ...(truck ? [truck] : []),
+            ...(attachment ? [attachment] : []),
         ];
         return defaultOnFinish?.({
             ...values,
@@ -52,11 +51,13 @@ export const useServiceRequestFormModal = <
         } as T);
     };
 
-    return useFormModal<ServiceRequestFormParams<T>>({
+    return useCustomFieldsFormModal<ServiceRequestFormParams<T>>({
+        entityType: 'SERVICE_REQUEST',
+        entityId,
         defaultValue: defaultValue && {
             ...defaultValue,
-            forklift: unitsMap.get('FORKLIFT')?.[0],
-            forkliftComponent: unitsMap.get('FORKLIFT_COMPONENT')?.[0],
+            truck: unitsMap.get('TRUCK')?.[0],
+            attachment: unitsMap.get('ATTACHMENT')?.[0],
         },
         modalProps: {
             ...modalProps,

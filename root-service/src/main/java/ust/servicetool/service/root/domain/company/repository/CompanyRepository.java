@@ -13,4 +13,8 @@ public interface CompanyRepository extends JpaRepository<Company, Long> {
     boolean existsByName(String name);
 
     boolean existsByNameAndIdNot(String name, Long id);
+
+    boolean existsByRegistrationNumber(String registrationNumber);
+
+    boolean existsByRegistrationNumberAndIdNot(String registrationNumber, Long id);
 }

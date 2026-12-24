@@ -1,19 +1,21 @@
 package ust.servicetool.common.services.websocket.configuration;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import ust.servicetool.common.security.authentication.JwtAuthentication;
+import ust.servicetool.common.security.configuration.properties.CorsProperties;
 import ust.servicetool.common.security.constant.JwtTokensConstants;
 import ust.servicetool.common.security.service.JwtProvider;
 import ust.servicetool.common.security.utils.JwtUtils;
-import ust.servicetool.common.services.domain.error.mapper.ErrorMapper;
-import ust.servicetool.common.services.exception.AbstractException;
 import ust.servicetool.common.services.exception.AccessException;
 import ust.servicetool.common.services.exception.code.AccessExceptionCode;
+import ust.servicetool.common.services.websocket.handler.StompErrorHandler;
 import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
-import lombok.SneakyThrows;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang3.StringUtils;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.context.annotation.Lazy;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Profile;
 import org.springframework.http.HttpHeaders;
@@ -24,15 +26,14 @@ import org.springframework.messaging.simp.config.MessageBrokerRegistry;
 import org.springframework.messaging.simp.stomp.StompCommand;
 import org.springframework.messaging.simp.stomp.StompHeaderAccessor;
 import org.springframework.messaging.support.ChannelInterceptor;
-import org.springframework.messaging.support.MessageBuilder;
 import org.springframework.messaging.support.MessageHeaderAccessor;
-import org.springframework.web.cors.CorsConfiguration;
+import org.springframework.scheduling.TaskScheduler;
 import org.springframework.web.socket.config.annotation.EnableWebSocket;
 import org.springframework.web.socket.config.annotation.EnableWebSocketMessageBroker;
 import org.springframework.web.socket.config.annotation.StompEndpointRegistry;
 import org.springframework.web.socket.config.annotation.WebSocketMessageBrokerConfigurer;
-import org.springframework.web.socket.messaging.StompSubProtocolErrorHandler;
 
+import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 
@@ -50,44 +51,41 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
     private static final String WEBSOCKET_DESTINATION_PREFIX = "/websocket";
     private static final String USERS_DESTINATION_PREFIX = "/users";
     private static final String GENERAL_DESTINATION_PREFIX = "/general";
+    private static final long HEARTBEAT_MILLIS = 10_000;
 
     private final JwtProvider jwtProvider;
-    private final ErrorMapper errorMapper;
-    private final ObjectMapper objectMapper;
+    private final StompErrorHandler stompErrorHandler;
+    private final CorsProperties corsProperties;
+
+    private TaskScheduler messageBrokerTaskScheduler;
+
+    @Autowired
+    public void setMessageBrokerTaskScheduler(
+            @Lazy @Qualifier("messageBrokerTaskScheduler") TaskScheduler messageBrokerTaskScheduler) {
+        this.messageBrokerTaskScheduler = messageBrokerTaskScheduler;
+    }
 
     @Override
     public void configureMessageBroker(MessageBrokerRegistry config) {
-        config.enableSimpleBroker(USERS_DESTINATION_PREFIX, GENERAL_DESTINATION_PREFIX);
+        config.enableSimpleBroker(USERS_DESTINATION_PREFIX, GENERAL_DESTINATION_PREFIX)
+                .setHeartbeatValue(new long[]{HEARTBEAT_MILLIS, HEARTBEAT_MILLIS})
+                .setTaskScheduler(messageBrokerTaskScheduler);
         config.setUserDestinationPrefix(USERS_DESTINATION_PREFIX);
         config.setApplicationDestinationPrefixes(APP_DESTINATION_PREFIX);
     }
 
     @Override
     public void registerStompEndpoints(StompEndpointRegistry registry) {
+        var allowedOrigins = toArray(corsProperties.getAllowedOrigins());
+        var allowedOriginPatterns = toArray(corsProperties.getAllowedOriginPatterns());
         registry.addEndpoint(WEBSOCKET_DESTINATION_PREFIX)
-                .setAllowedOriginPatterns(CorsConfiguration.ALL)
+                .setAllowedOrigins(allowedOrigins)
+                .setAllowedOriginPatterns(allowedOriginPatterns)
                 .withSockJS();
         registry.addEndpoint(WEBSOCKET_DESTINATION_PREFIX)
-                .setAllowedOriginPatterns(CorsConfiguration.ALL);
-        registry.setErrorHandler(new StompSubProtocolErrorHandler() {
-            @SneakyThrows
-            @Override
-            public Message<byte[]> handleClientMessageProcessingError(Message<byte[]> clientMessage, @NonNull Throwable ex) {
-                var headerAccessor = StompHeaderAccessor.create(StompCommand.ERROR);
-                var exception = ex.getCause();
-                if (exception instanceof AbstractException abstractException) {
-                    var exceptionCode = abstractException.getExceptionCode();
-                    var errorDto = errorMapper.buildErrorDto(abstractException);
-                    var errorPayload = objectMapper.writeValueAsBytes(errorDto);
-                    headerAccessor.setMessage(exceptionCode.getCode());
-                    headerAccessor.setLeaveMutable(true);
-                    log.error("WebSocket AbstractException: code={}, description={}", exceptionCode.getCode(),
-                            exceptionCode.getDescription());
-                    return MessageBuilder.createMessage(errorPayload, headerAccessor.getMessageHeaders());
-                }
-                return null;
-            }
-        });
+                .setAllowedOrigins(allowedOrigins)
+                .setAllowedOriginPatterns(allowedOriginPatterns);
+        registry.setErrorHandler(stompErrorHandler);
     }
 
     @Override
@@ -101,10 +99,16 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
                             onConnect(accessor);
                         } else if (accessor != null && StompCommand.SUBSCRIBE.equals(accessor.getCommand())) {
                             onSubscribe(accessor);
+                        } else if (accessor != null && StompCommand.SEND.equals(accessor.getCommand())) {
+                            onSend(accessor);
                         }
                         return message;
                     }
                 });
+    }
+
+    private static String[] toArray(List<String> values) {
+        return CollectionUtils.emptyIfNull(values).toArray(String[]::new);
     }
 
     private void onConnect(StompHeaderAccessor accessor) {
@@ -144,6 +148,13 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
 
     private Long fetchUserId(String destination) {
         return Long.parseLong(destination.split("/")[2]);
+    }
+
+    private void onSend(StompHeaderAccessor accessor) {
+        var destination = accessor.getDestination();
+        if (StringUtils.isBlank(destination) || !destination.startsWith(APP_DESTINATION_PREFIX + "/")) {
+            throw new AccessException(AccessExceptionCode.ACCESS_DENIED);
+        }
     }
 
     private void onGeneralSubscribe(StompHeaderAccessor accessor) {

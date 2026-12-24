@@ -39,6 +39,8 @@ export const ScrollableFlex = forwardRef<
                 scrollbarGutter:
                     verticalScroll || horizontalScroll ? 'stable' : undefined,
 
+                ...({ '--table-sticky-inset': '0px' } as React.CSSProperties),
+
                 ...style,
             }}
         >

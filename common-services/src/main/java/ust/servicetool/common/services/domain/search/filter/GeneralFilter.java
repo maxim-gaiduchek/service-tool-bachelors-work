@@ -1,8 +1,5 @@
 package ust.servicetool.common.services.domain.search.filter;
 
-import ust.servicetool.common.services.domain.BaseEntity;
-import ust.servicetool.common.services.utils.DateTimeUtils;
-import ust.servicetool.common.services.utils.specification.SpecificationBuilder;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -10,17 +7,21 @@ import lombok.Setter;
 import lombok.ToString;
 import lombok.experimental.SuperBuilder;
 import org.springframework.data.jpa.domain.Specification;
+import ust.servicetool.common.services.domain.BaseEntity;
+import ust.servicetool.common.services.utils.DateTimeUtils;
+import ust.servicetool.common.services.utils.specification.SpecificationBuilder;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 
 @NoArgsConstructor
 @AllArgsConstructor
-@SuperBuilder(builderMethodName = "generalBuilder")
+@SuperBuilder(builderMethodName = "generalFilterBuilder")
 @Getter
 @Setter
 @ToString
-public class GeneralFilter<T extends BaseEntity> extends GeneralPagination {
+public class GeneralFilter<T extends BaseEntity> extends GeneralPagination<T> {
 
     protected List<Long> ids;
     protected LocalDate createdAtMin;
@@ -29,8 +30,10 @@ public class GeneralFilter<T extends BaseEntity> extends GeneralPagination {
     protected LocalDate updatedAtMax;
 
     {
-        sortVariants.put("id", List.of(BaseEntity.Fields.id));
-        sortVariants.put("createdAt", List.of(BaseEntity.Fields.createdAt));
+        sortSpecification
+                .on("id", BaseEntity.Fields.id)
+                .on("createdAt", BaseEntity.Fields.createdAt)
+                .on("updatedAt", BaseEntity.Fields.updatedAt);
     }
 
     public Specification<T> buildSpecification() {
@@ -59,5 +62,24 @@ public class GeneralFilter<T extends BaseEntity> extends GeneralPagination {
         }
 
         return builder.build();
+    }
+
+    public Specification<T> buildSpecificationWithSort() {
+        return buildSpecification()
+                .and(buildSortSpecification())
+                .and(buildIdOrderSpecification());
+    }
+
+    protected Specification<T> buildIdOrderSpecification() {
+        var direction = getSortDirection();
+        return (root, query, builder) -> {
+            if (query != null) {
+                var orders = new ArrayList<>(query.getOrderList());
+                var idPath = root.get(BaseEntity.Fields.id);
+                orders.add(direction.isAscending() ? builder.asc(idPath) : builder.desc(idPath));
+                query.orderBy(orders);
+            }
+            return builder.conjunction();
+        };
     }
 }

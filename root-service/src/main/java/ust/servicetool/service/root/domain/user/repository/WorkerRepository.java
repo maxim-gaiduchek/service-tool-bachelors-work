@@ -20,7 +20,7 @@ public interface WorkerRepository extends JpaRepository<Worker, Long> {
             from Worker w
             join w.roles role
             join w.regions region
-            where role = :role and region.id in (:regionIds)
+            where role = :role and region.id in (:regionIds) and w.deleted = false
             """)
     List<Worker> findAllByRolesContainsAndRegionsIdIn(Role role, Collection<Long> regionIds);
 }

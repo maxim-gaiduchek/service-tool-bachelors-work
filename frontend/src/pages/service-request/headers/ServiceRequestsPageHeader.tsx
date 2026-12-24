@@ -1,16 +1,18 @@
 import React from 'react';
 
 import { PlusOutlined } from '@ant-design/icons';
-import { Space } from 'antd';
-import { useServiceRequestCreationModal } from 'features/domain/service-request';
 import { useTranslation } from 'react-i18next';
 
 import { GuardedButton } from 'components/buttons';
 import { PageHeader } from 'components/text';
 
+import { useServiceRequestCreationModal } from 'features/domain/service-request';
+import { SERVICE_REQUEST_CREATION_ROLES } from 'features/domain/user';
+
 export const ServiceRequestsPageHeader: React.FC = () => {
-    const { t } = useTranslation();
-    const ns = 'serviceRequest.page.root.header';
+    const { t } = useTranslation('serviceRequest', {
+        keyPrefix: 'page.root.header',
+    });
 
     const {
         modal: serviceRequestCreationModal,
@@ -20,22 +22,17 @@ export const ServiceRequestsPageHeader: React.FC = () => {
     return (
         <>
             <PageHeader
-                title={t(`${ns}.title`)}
+                title={t('title')}
                 path
                 extra={
-                    <Space size="middle">
-                        <GuardedButton
-                            roles={[
-                                'ROLE_ADMIN',
-                                'ROLE_COMPANY_CONTACT_PERSON',
-                            ]}
+                    <GuardedButton
+                            roles={SERVICE_REQUEST_CREATION_ROLES}
                             type="primary"
                             icon={<PlusOutlined />}
                             onClick={showServiceRequestCreationModal}
                         >
-                            {t(`${ns}.addButton`)}
+                            {t('addButton')}
                         </GuardedButton>
-                    </Space>
                 }
             />
             {serviceRequestCreationModal}

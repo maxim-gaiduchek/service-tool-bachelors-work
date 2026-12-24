@@ -1,0 +1,4 @@
+--
+Цей лист надіслано автоматично, не відповідайте на нього.
+This is an automated message, please do not reply.
+[(${#temporals.createNow().year == 2025 ? '© 2025 Service Tool' : '© 2025–' + #temporals.createNow().year + ' Service Tool'})]

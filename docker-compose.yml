@@ -1,163 +1,183 @@
+# The whole application on one computer, without an AWS account: S3 and SQS are emulated by LocalStack.
+#   docker compose up -d --build --wait    -> http://localhost:3000
+#   docker compose down -v                 -> stops everything and deletes the data
+# All values below are for local use only. Never use them on a server.
+name: service-tool-demo
+
+x-java-service: &java-service
+  mem_limit: 768m
+  depends_on:
+    postgres:
+      condition: service_healthy
+    rabbitmq:
+      condition: service_healthy
+    localstack:
+      condition: service_healthy
+    mailpit:
+      condition: service_healthy
+
+x-java-environment: &java-environment
+  SPRING_PROFILES_ACTIVE: dev
+  JAVA_TOOL_OPTIONS: -XX:MaxRAMPercentage=50 -XX:+ExitOnOutOfMemoryError
+  DB_HOST: postgres
+  DB_PORT: "5432"
+  DB_NAME: service-tool
+  DB_USER: admin
+  DB_PASSWORD: admin123
+  RABBITMQ_HOST: rabbitmq
+  RABBITMQ_PORT: "5672"
+  RABBITMQ_USERNAME: guest
+  RABBITMQ_PASSWORD: guest
+  DOMAIN_URL: http://localhost:3000
+  # Base64 of "local-demo-access-key-do-not-use-on-server" / "local-demo-refresh-key-do-not-use-on-server"
+  JWT_SECRET_ACCESS: bG9jYWwtZGVtby1hY2Nlc3Mta2V5LWRvLW5vdC11c2Utb24tc2VydmVy
+  JWT_SECRET_REFRESH: bG9jYWwtZGVtby1yZWZyZXNoLWtleS1kby1ub3QtdXNlLW9uLXNlcnZlcg==
+  JWT_COOKIE_AGE_ACCESS: "900"
+  JWT_COOKIE_AGE_REFRESH: "86400"
+  SECURITY_API_KEY: local-demo-api-key
+  AWS_REGION: eu-central-1
+  AWS_ACCESS_KEY_ID: test
+  AWS_SECRET_ACCESS_KEY: test
+  AWS_ENDPOINT_OVERRIDE: http://localstack:4566
+  AWS_S3_BUCKET: service-tool
+  AWS_S3_ENDPOINT: http://localhost:3000/storage
+  AWS_SQS_S3_QUEUE_URL: http://localstack:4566/000000000000/service-tool-s3-events
+  MAIL_HOST: mailpit
+  MAIL_PORT: "1025"
+  MAIL_USERNAME: service-tool@localhost
+  MAIL_PASSWORD: unused
+  MAIL_SMTP_AUTH: "false"
+  MAIL_SMTP_SSL_ENABLE: "false"
+
 services:
-  nginx:
-    image: nginx:1.27-alpine
-    restart: unless-stopped
+  gateway:
+    image: nginx:1.30.7-alpine3.24
     depends_on:
       frontend:
-        condition: service_started
+        condition: service_healthy
+      root-service:
+        condition: service_healthy
+      security-service:
+        condition: service_healthy
+      chats-service:
+        condition: service_healthy
     ports:
-      - "80:80"
-      - "443:443"
+      - "127.0.0.1:3000:80"
     volumes:
-      - ./nginx/conf.d:/etc/nginx/conf.d:ro
-      - ./volumes/letsencrypt:/etc/letsencrypt
-      - ./volumes/certbot:/var/www/certbot
-    networks:
-      - public
-      - internal
-
-  certbot:
-    image: certbot/certbot:latest
-    volumes:
-      - ./volumes/letsencrypt:/etc/letsencrypt
-      - ./volumes/certbot:/var/www/certbot
+      - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
 
   frontend:
-    image: ${IMAGE_REGISTRY}/frontend:${IMAGE_TAG}
-    restart: unless-stopped
-    networks:
-      - internal
+    build:
+      context: ./frontend
+      dockerfile: ../docker/frontend.Dockerfile
 
   root-service:
-    image: ${IMAGE_REGISTRY}/root-service:${IMAGE_TAG}
-    restart: unless-stopped
-    env_file:
-      - .env
-    depends_on:
-      postgres:
-        condition: service_healthy
-      rabbitmq:
-        condition: service_started
-      minio:
-        condition: service_healthy
-    healthcheck:
+    <<: *java-service
+    build:
+      context: .
+      dockerfile: docker/backend.Dockerfile
+      args:
+        SERVICE: root-service
+    environment: *java-environment
+    healthcheck: &java-healthcheck
       test: ["CMD", "curl", "-f", "http://localhost:8080/root/actuator/health"]
-      interval: 15s
+      interval: 10s
       timeout: 5s
-      retries: 10
-      start_period: 30s
-    networks:
-      - internal
+      retries: 30
 
   security-service:
-    image: ${IMAGE_REGISTRY}/security-service:${IMAGE_TAG}
-    restart: unless-stopped
-    env_file:
-      - .env
-    depends_on:
-      postgres:
-        condition: service_healthy
-      rabbitmq:
-        condition: service_started
+    <<: *java-service
+    build:
+      context: .
+      dockerfile: docker/backend.Dockerfile
+      args:
+        SERVICE: security-service
+    environment: *java-environment
     healthcheck:
+      <<: *java-healthcheck
       test: ["CMD", "curl", "-f", "http://localhost:8090/security/actuator/health"]
-      interval: 15s
-      timeout: 5s
-      retries: 10
-      start_period: 30s
-    networks:
-      - internal
-
-  notification-service:
-    image: ${IMAGE_REGISTRY}/notification-service:${IMAGE_TAG}
-    restart: unless-stopped
-    env_file:
-      - .env
-    depends_on:
-      rabbitmq:
-        condition: service_started
-    healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:8082/notification/actuator/health"]
-      interval: 15s
-      timeout: 5s
-      retries: 10
-      start_period: 30s
-    networks:
-      - internal
 
   chats-service:
-    image: ${IMAGE_REGISTRY}/chats-service:${IMAGE_TAG}
-    restart: unless-stopped
-    env_file:
-      - .env
-    depends_on:
-      postgres:
-        condition: service_healthy
-      rabbitmq:
-        condition: service_started
-      minio:
-        condition: service_healthy
+    <<: *java-service
+    build:
+      context: .
+      dockerfile: docker/backend.Dockerfile
+      args:
+        SERVICE: chats-service
+    environment: *java-environment
     healthcheck:
+      <<: *java-healthcheck
       test: ["CMD", "curl", "-f", "http://localhost:8081/chats/actuator/health"]
-      interval: 15s
-      timeout: 5s
-      retries: 10
-      start_period: 30s
-    networks:
-      - internal
+
+  notification-service:
+    <<: *java-service
+    build:
+      context: .
+      dockerfile: docker/backend.Dockerfile
+      args:
+        SERVICE: notification-service
+    environment: *java-environment
+    healthcheck:
+      <<: *java-healthcheck
+      test: ["CMD", "curl", "-f", "http://localhost:8082/notification/actuator/health"]
 
   postgres:
-    image: postgres:16
-    restart: unless-stopped
-    env_file:
-      - .env
+    image: postgres:16.16
+    environment:
+      POSTGRES_DB: service-tool
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin123
     ports:
-      - "5432:5432"
+      - "127.0.0.1:5432:5432"
     volumes:
-      - ./volumes/postgres:/var/lib/postgresql/data
+      - postgres-data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
-      interval: 10s
+      test: ["CMD-SHELL", "pg_isready -U admin -d service-tool"]
+      interval: 5s
       timeout: 5s
-      retries: 5
-    networks:
-      - internal
-
-  minio:
-    image: minio/minio:latest
-    restart: unless-stopped
-    env_file:
-      - .env
-    ports:
-      - "9001:9001"
-    command: server /data --console-address ":9001"
-    volumes:
-      - ./volumes/minio:/data
-    healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
-    networks:
-      - internal
+      retries: 10
 
   rabbitmq:
-    image: rabbitmq:4-management
-    restart: unless-stopped
-    env_file:
-      - .env
+    image: rabbitmq:4.4.1-management
+    hostname: rabbitmq
     ports:
-      - "15672:15672"
+      - "127.0.0.1:5672:5672"
+      - "127.0.0.1:15672:15672"
     volumes:
-      - ./volumes/rabbitmq:/var/lib/rabbitmq
+      - rabbitmq-data:/var/lib/rabbitmq
     healthcheck:
-      test: ["CMD", "rabbitmq-diagnostics", "ping"]
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  # Accepts every email and sends nothing out: http://localhost:8025
+  mailpit:
+    image: axllent/mailpit:v1.34.1
+    ports:
+      - "127.0.0.1:1025:1025"
+      - "127.0.0.1:8025:8025"
+    healthcheck:
+      test: ["CMD", "/mailpit", "readyz"]
       interval: 10s
       timeout: 5s
       retries: 5
-    networks:
-      - internal
 
-networks:
-  public:
-  internal:
+  # Pinned: newer images need a LocalStack account. Files are lost when the container restarts.
+  localstack:
+    image: localstack/localstack:3.8.1
+    environment:
+      SERVICES: s3,sqs
+    ports:
+      - "127.0.0.1:4566:4566"
+    volumes:
+      - ./docker/localstack/init-aws.sh:/etc/localstack/init/ready.d/init-aws.sh:ro
+    healthcheck:
+      test: ["CMD", "test", "-f", "/tmp/service-tool-ready"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+volumes:
+  postgres-data:
+  rabbitmq-data:

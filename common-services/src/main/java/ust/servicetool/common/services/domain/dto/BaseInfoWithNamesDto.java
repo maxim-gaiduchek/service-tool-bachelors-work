@@ -18,4 +18,5 @@ public class BaseInfoWithNamesDto {
 
     private Long id;
     private Map<LanguageCode, String> names;
+    private Boolean deleted;
 }

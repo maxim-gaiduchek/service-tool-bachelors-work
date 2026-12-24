@@ -1,12 +1,14 @@
-import { ServiceRequestsSearchParams } from 'features/domain/service-request';
-import { ServiceRequestStatusGroup } from 'features/domain/service-request-status';
 import {
     FilteringConfig,
     useFiltering,
     UseFilteringProps,
 } from 'features/search';
 
-export type ServiceRequestFilteringConfig = FilteringConfig<ServiceRequestsSearchParams>;
+import { ServiceRequestsSearchParams } from 'features/domain/service-request';
+import { ServiceRequestStatusGroup } from 'features/domain/service-request-status';
+
+export type ServiceRequestFilteringConfig =
+    FilteringConfig<ServiceRequestsSearchParams>;
 
 export const useServiceRequestsFiltering = ({
     mapper,
@@ -36,7 +38,7 @@ export const useServiceRequestsFiltering = ({
                     .getAll('requestTypeIds')
                     .map(Number),
                 requestStatusIds: searchParams
-                    .getAll('requestTypeIds')
+                    .getAll('requestStatusIds')
                     .map(Number),
                 requestStatusGroups: searchParams
                     .getAll('requestStatusGroups')
@@ -46,6 +48,9 @@ export const useServiceRequestsFiltering = ({
                     )
                     .filter(Boolean),
                 unitIds: searchParams.getAll('unitIds').map(Number),
+                locationIds: searchParams.getAll('locationIds').map(Number),
+                regionIds: searchParams.getAll('regionIds').map(Number),
+                companyIds: searchParams.getAll('companyIds').map(Number),
                 createdByContactPersonIds: searchParams
                     .getAll('createdByContactPersonIds')
                     .map(Number),

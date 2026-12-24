@@ -1,16 +1,19 @@
 import {
+    type MutationMeta,
     useMutation,
     UseMutationResult,
     useQueryClient,
 } from '@tanstack/react-query';
+
 import { IdDto, UpdateEntity } from 'features/common';
+import { CustomAxiosError } from 'features/errors';
+
 import {
     CreateManufacturerDto,
     manufacturerApi,
     ManufacturerDto,
     UpdateManufacturerDto,
 } from 'features/domain/manufacturer';
-import { CustomAxiosError } from 'features/errors';
 
 import { manufacturerKeysFactory } from './manufacturer.keys';
 
@@ -27,13 +30,16 @@ const updateCache = (
     });
 };
 
-export const useManufacturerCreateMutation = (): UseMutationResult<
+export const useManufacturerCreateMutation = (
+    meta?: MutationMeta,
+): UseMutationResult<
     ManufacturerDto,
     CustomAxiosError,
     CreateManufacturerDto
 > => {
     const queryClient = useQueryClient();
     return useMutation({
+        meta,
         mutationFn: manufacturerApi.create,
         onSuccess: (manufacturer) => {
             updateCache(queryClient, manufacturer);
@@ -41,13 +47,16 @@ export const useManufacturerCreateMutation = (): UseMutationResult<
     });
 };
 
-export const useManufacturerUpdateMutation = (): UseMutationResult<
+export const useManufacturerUpdateMutation = (
+    meta?: MutationMeta,
+): UseMutationResult<
     ManufacturerDto,
     CustomAxiosError,
     UpdateEntity<UpdateManufacturerDto>
 > => {
     const queryClient = useQueryClient();
     return useMutation({
+        meta,
         mutationFn: manufacturerApi.update,
         onSuccess: (manufacturer) => {
             updateCache(queryClient, manufacturer);
@@ -55,13 +64,12 @@ export const useManufacturerUpdateMutation = (): UseMutationResult<
     });
 };
 
-export const useManufacturerDeleteMutation = (): UseMutationResult<
-    void,
-    CustomAxiosError,
-    IdDto
-> => {
+export const useManufacturerDeleteMutation = (
+    meta?: MutationMeta,
+): UseMutationResult<void, CustomAxiosError, IdDto> => {
     const queryClient = useQueryClient();
     return useMutation({
+        meta,
         mutationFn: manufacturerApi.delete,
         onSuccess: (_, { id }) => {
             queryClient.removeQueries({

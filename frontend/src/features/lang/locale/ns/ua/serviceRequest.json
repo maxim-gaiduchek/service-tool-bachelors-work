@@ -1,10 +1,9 @@
 {
     "name_one": "Заявка",
+    "name_few": "Заявки",
+    "name_many": "Заявок",
     "name_other": "Заявки",
-    "nameLower_one": "заявка",
-    "nameLower_other": "заявки",
     "nameWithId": "Заявка #{{id}}",
-    "nameLowerWithId": "заявка #{{id}}",
     "id": "#{{id}}",
 
     "page": {
@@ -15,8 +14,11 @@
             }
         },
         "detail": {
+            "notFound": "Сервісну заявку не знайдено",
+            "error": "Не вдалося завантажити сервісну заявку",
             "header": {
                 "title": "Сервісна заявка",
+                "titleWithId": "Сервісна заявка #{{id}}",
                 "editButton": "Редагувати сервісну заявку",
                 "deleteButton": "Видалити сервісну заявку",
                 "closeRequestButton": "Закрити сервісну заявку"
@@ -44,22 +46,27 @@
                     "error": "Не вдалося створити чат"
                 },
                 "load": {
-                    "error": "Не вдалося завантажити чат"
+                    "error": "Не вдалося завантажити чат",
+                    "forbidden": "Ви не є учасником цього чату"
                 }
             },
             "status": {
                 "title": "Статус",
                 "requestStatus": "Статус заявки",
-                "resultComment": "Коментар до результату"
+                "resultComment": "Коментар до результату",
+                "updateStatus": {
+                    "success": "Статус заявки успішно оновлено",
+                    "error": "Не вдалося оновити статус заявки"
+                }
             },
-            "forklift": {
+            "truck": {
                 "table": {
                     "header": {
                         "title": "Техніка"
                     }
                 }
             },
-            "component": {
+            "attachment": {
                 "table": {
                     "header": {
                         "title": "Обладнання"
@@ -82,13 +89,16 @@
                             "title": "Створено користувачем"
                         },
                         "units": {
-                            "title": "Техніка"
+                            "title": "Одиниці техніки"
                         },
                         "issueDescription": {
                             "title": "Опис проблеми"
                         },
-                        "preferredExecutionDateTime": {
-                            "title": "Бажана дата та час"
+                        "preferredExecutionDate": {
+                            "title": "Бажана дата"
+                        },
+                        "preferredExecutionTime": {
+                            "title": "Бажаний час"
                         },
                         "resultComment": {
                             "title": "Коментар до результату"
@@ -100,7 +110,6 @@
         "general": {
             "root": {
                 "title": "Налаштування заявок",
-                "generalTitle": "Налаштування",
                 "serviceRequestStatus": {
                     "title": "Статуси сервісних заявок",
                     "addButton": "Додати статус сервісної заявки"
@@ -120,10 +129,11 @@
             "requestType": "Тип заявки",
             "requestStatus": "Статус заявки",
             "createdByContactPerson": "Створено користувачем",
-            "units": "Техніка",
+            "units": "Одиниці техніки",
             "issueDescription": "Опис проблеми",
             "preferredExecutionDateTime": "Бажана дата та час",
-            "resultComment": "Коментар до результату"
+            "resultComment": "Коментар до результату",
+            "customFields": "Додаткова інформація"
         }
     },
 
@@ -131,7 +141,7 @@
         "title": "Фільтр",
         "sections": {
             "requestStatusAndType": "Статус та тип заявки",
-            "unit": "Техніка",
+            "unit": "Одиниці техніки",
             "preferredExecutionDateTime": "Бажана дата та час"
         },
         "fields": {
@@ -147,11 +157,11 @@
                 "label": "Групи статусів",
                 "placeholder": "Оберіть групи статусів"
             },
-            "forklifts": {
+            "trucks": {
                 "label": "Техніка",
                 "placeholder": "Оберіть техніку"
             },
-            "forkliftComponents": {
+            "attachments": {
                 "label": "Обладнання",
                 "placeholder": "Оберіть обладнання"
             },
@@ -193,13 +203,18 @@
     },
 
     "modal": {
+        "select": {
+            "title": "Оберіть сервісну заявку",
+            "selectedTableTitle": "Обрані сервісні заявки",
+            "searchTableTitle": "Пошук сервісних заявок"
+        },
         "create": {
             "title": "Створити сервісну заявку",
             "success": "Сервісну заявку #{{id}} успішно створено",
             "error": "Не вдалося створити сервісну заявку"
         },
         "update": {
-            "title": "Оновити сервісну заявку",
+            "title": "Редагувати сервісну заявку",
             "success": "Сервісну заявку #{{id}} успішно оновлено",
             "error": "Не вдалося оновити сервісну заявку"
         },
@@ -219,7 +234,7 @@
                     "label": "Коментар до результату",
                     "placeholder": "Введіть коментар до результату",
                     "validation": {
-                        "max": "Коментар має містити не більше {{max}} символів"
+                        "max": "Коментар не може перевищувати {{max}} символів"
                     }
                 }
             },
@@ -236,7 +251,7 @@
                         "label": "Опис проблеми",
                         "placeholder": "Опишіть проблему",
                         "validation": {
-                            "max": "Опис має містити не більше {{max}} символів"
+                            "max": "Опис не може перевищувати {{max}} символів"
                         }
                     }
                 }
@@ -245,7 +260,7 @@
         "form": {
             "sections": {
                 "issue": "Інформація про проблему",
-                "unit": "Техніка",
+                "unit": "Одиниці техніки",
                 "preferredExecutionDateTime": "Бажана дата та час"
             },
             "fields": {
@@ -260,14 +275,14 @@
                     "label": "Опис проблеми",
                     "placeholder": "Опишіть проблему",
                     "validation": {
-                        "max": "Опис має містити не більше {{max}} символів"
+                        "max": "Опис не може перевищувати {{max}} символів"
                     }
                 },
-                "forklifts": {
+                "trucks": {
                     "label": "Техніка",
                     "placeholder": "Оберіть техніку"
                 },
-                "forkliftComponents": {
+                "attachments": {
                     "label": "Обладнання",
                     "placeholder": "Оберіть обладнання"
                 },

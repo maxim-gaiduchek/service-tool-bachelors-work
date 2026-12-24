@@ -1,55 +1,75 @@
-import React from 'react';
+import React, { Dispatch, SetStateAction } from 'react';
 
-import { Card, Image, Layout, Space } from 'antd';
-import { Link } from 'react-router-dom';
+import { MenuOutlined } from '@ant-design/icons';
+import { Button, Image, Layout } from 'antd';
+import { PATHS } from 'app/router/paths';
+import { Link, useLocation } from 'react-router-dom';
 
-import { StretchedFlex } from 'components/containers';
+import { useScreenBreakpoints } from 'components/layout';
 
-import { ThemeSwitch, useAppConfig } from 'features/app';
-import { LanguageSelector } from 'features/lang';
+import { useAppConfig } from 'features/app';
+import { useUser } from 'features/auth';
+
+import { buildUserProfilePath } from 'features/domain/user';
+
+import { MainLayoutHeaderSettings } from './MainLayoutHeaderSettings';
+
+import styles from './MainLayoutHeader.module.scss';
 
 const { Header } = Layout;
 
-export const MainLayoutHeader: React.FC = () => {
+interface MainLayoutHeaderProps {
+    setNavbarCollapsed?: Dispatch<SetStateAction<boolean>>;
+}
+
+export const MainLayoutHeader: React.FC<MainLayoutHeaderProps> = ({
+    setNavbarCollapsed,
+}) => {
+    const { isMobile } = useScreenBreakpoints();
     const { appTheme } = useAppConfig();
+    const { user } = useUser();
+    const { pathname } = useLocation();
+
+    const homePath = user
+        ? buildUserProfilePath(user.id, [user.currentRole])
+        : PATHS.AUTH.LOGIN;
+
+    const onMenuButtonClick = () => {
+        setNavbarCollapsed?.((prev) => !prev);
+    };
+
     return (
-        <Header
-            style={{
-                margin: 4,
-                padding: 0,
-                height: 90,
-                background: 'transparent',
-            }}
-        >
-            <Card
-                style={{ height: '100%' }}
-                styles={{
-                    body: {
-                        padding: '0 32px',
-                        height: '100%',
-                    },
-                }}
-            >
-                <StretchedFlex
-                    byWidth
-                    byHeight
-                    align="center"
-                    justify="space-between"
+        <Header className={styles.header}>
+            <div className={styles.container}>
+                {isMobile && (
+                    <div className={styles.start}>
+                        {setNavbarCollapsed && (
+                            <Button
+                                icon={<MenuOutlined />}
+                                className={styles.iconButton}
+                                onClick={onMenuButtonClick}
+                            />
+                        )}
+                    </div>
+                )}
+
+                <Link
+                    to={homePath}
+                    replace={pathname === homePath}
+                    className={styles.logoLink}
                 >
-                    <Link to="/" style={{ display: 'inline-block' }}>
-                        <Image
-                            src={`/assets/banner-${appTheme}.svg`}
-                            preview={false}
-                            height={72}
-                            style={{ width: 'auto' }}
-                        />
-                    </Link>
-                    <Space size="middle">
-                        <ThemeSwitch />
-                        <LanguageSelector />
-                    </Space>
-                </StretchedFlex>
-            </Card>
+                    <Image
+                        src={`/assets/banner-${appTheme}.svg`}
+                        preview={false}
+                        height={isMobile ? 48 : 72}
+                        className={styles.logo}
+                    />
+                </Link>
+
+                <div className={styles.end}>
+                    <MainLayoutHeaderSettings className={styles.iconButton} />
+                </div>
+            </div>
         </Header>
     );
 };

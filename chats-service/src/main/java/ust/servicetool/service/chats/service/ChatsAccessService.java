@@ -2,6 +2,7 @@ package ust.servicetool.service.chats.service;
 
 import ust.servicetool.common.security.service.AccessService;
 import ust.servicetool.service.chats.domain.chat.Chat;
+import ust.servicetool.service.chats.domain.chat.dto.ChatDto;
 
 import java.security.Principal;
 import java.util.UUID;
@@ -25,4 +26,10 @@ public interface ChatsAccessService extends AccessService {
     boolean isAuthorizedUserPresentInServiceRequest(Long serviceRequestId);
 
     boolean hasAccessToServiceRequestChat(Long serviceRequestId);
+
+    boolean canCreateChat(ChatDto chatDto);
+
+    boolean canCreateServiceRequestChat(Long serviceRequestId);
+
+    boolean canUpdateChat(UUID chatId);
 }

@@ -5,11 +5,16 @@ import {
     FlagOutlined,
 } from '@ant-design/icons';
 import { DatePicker, TimePicker } from 'antd';
+import { useTranslation } from 'react-i18next';
+
+import { FormProps } from 'components/forms';
+
 import dayjs from 'features/dates';
+import { useLanguageConfig } from 'features/lang';
+
+import { AttachmentTableSelect } from 'features/domain/attachment';
 import { CompanySelect } from 'features/domain/company';
-import { ForkliftTableSelect } from 'features/domain/forklift';
-import { ForkliftComponentTableSelect } from 'features/domain/forklift-component';
-import { LocationTableSelect } from 'features/domain/location';
+import { LocationFilterTableSelect } from 'features/domain/location';
 import { RegionSelect } from 'features/domain/region';
 import { ServiceRequestsSearchParams } from 'features/domain/service-request';
 import {
@@ -17,10 +22,7 @@ import {
     ServiceRequestStatusSelect,
 } from 'features/domain/service-request-status';
 import { ServiceRequestTypeSelect } from 'features/domain/service-request-type';
-import { useLanguageConfig } from 'features/lang';
-import { useTranslation } from 'react-i18next';
-
-import { FormProps } from 'components/forms';
+import { TruckTableSelect } from 'features/domain/truck';
 
 interface UseServiceRequestFilterFormItemsProps {
     ns: string;
@@ -88,25 +90,25 @@ export const useServiceRequestFilterFormItems = ({
                         span: 8,
                         items: [
                             {
-                                name: 'forkliftIds',
-                                field: 'forklifts',
+                                name: 'truckIds',
+                                field: 'trucks',
                                 children: (
-                                    <ForkliftTableSelect
+                                    <TruckTableSelect
                                         multiple
                                         placeholder={t(
-                                            `${ns}.fields.forklifts.placeholder`,
+                                            `${ns}.fields.trucks.placeholder`,
                                         )}
                                     />
                                 ),
                             },
                             {
-                                name: 'forkliftComponentIds',
-                                field: 'forkliftComponents',
+                                name: 'attachmentIds',
+                                field: 'attachments',
                                 children: (
-                                    <ForkliftComponentTableSelect
+                                    <AttachmentTableSelect
                                         multiple
                                         placeholder={t(
-                                            `${ns}.fields.forkliftComponents.placeholder`,
+                                            `${ns}.fields.attachments.placeholder`,
                                         )}
                                     />
                                 ),
@@ -115,7 +117,7 @@ export const useServiceRequestFilterFormItems = ({
                                 name: 'locationIds',
                                 field: 'locations',
                                 children: (
-                                    <LocationTableSelect
+                                    <LocationFilterTableSelect
                                         multiple
                                         placeholder={t(
                                             `${ns}.fields.locations.placeholder`,

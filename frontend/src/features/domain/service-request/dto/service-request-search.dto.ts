@@ -1,9 +1,10 @@
-import { ServiceRequestStatusGroup } from 'features/domain/service-request-status';
 import {
     BasePageDto,
     BaseSearchParams,
     BaseSortVariant,
 } from 'features/search';
+
+import { ServiceRequestStatusGroup } from 'features/domain/service-request-status';
 
 import { ServiceRequestDto } from './service-request.dto';
 
@@ -11,7 +12,7 @@ export type ServiceRequestsSortVariant =
     | 'preferredExecutionDateTime'
     | 'requestType'
     | 'requestStatus'
-    | 'requestStatusGroups'
+    | 'requestStatusGroup'
     | 'unit'
     | 'createdByContactPerson'
     | BaseSortVariant;

@@ -1,0 +1,176 @@
+{
+    "API-ERR-001": "Došlo k neočekávané chybě",
+    "API-VLD-001": "Některá pole jsou vyplněna nesprávně",
+
+    "API-VLD-002": "Data požadavku nelze přečíst",
+    "API-VLD-003": "Parametr „{{name}}“ má neplatnou hodnotu",
+    "API-VLD-004": "Chybí povinný parametr „{{name}}“",
+
+    "API-REQ-001": "Metoda {{method}} není pro tento požadavek podporována",
+    "API-REQ-002": "Typ obsahu {{contentType}} není podporován",
+    "API-REQ-003": "Požadovaný formát odpovědi není podporován",
+    "API-REQ-004": "Požadovaný prostředek neexistuje",
+    "API-REQ-005": "Zpracování požadavku trvalo příliš dlouho. Zkuste to znovu",
+    "API-REQ-006": "Soubor je příliš velký. Maximální velikost je {{max}}",
+
+    "API-DB-001": "Data jsou v konfliktu s existujícími záznamy. Zkontrolujte zadané hodnoty",
+    "API-DB-002": "Data mezitím změnil někdo jiný. Obnovte stránku a zkuste to znovu",
+    "API-DB-003": "Související objekt neexistuje",
+
+    "API-SRV-001": "Jedna ze služeb systému vrátila neočekávanou odpověď",
+    "API-SRV-002": "Interní požadavek mezi službami systému byl odmítnut",
+    "API-SRV-003": "Jedna ze služeb systému je dočasně nedostupná. Zkuste to později",
+
+    "NTFC-EMAIL-001": "Nepodařilo se odeslat e-mail",
+    "NTFC-EMAIL-002": "Požadavek na odeslání e-mailu je neplatný",
+
+    "SEC-AUTH-001": "Relace je neplatná. Přihlaste se znovu",
+    "SEC-AUTH-002": "Platnost relace vypršela. Přihlaste se znovu",
+    "SEC-AUTH-003": "Pro pokračování se přihlaste",
+    "SEC-AUTH-004": "K tomuto prostředku nemáte přístup",
+    "SEC-AUTH-005": "Požadavek není autorizován",
+    "SEC-AUTH-006": "Neplatné přihlašovací jméno nebo heslo",
+    "SEC-AUTH-007": "Bezpečnostní token vypršel. Obnovte stránku a zkuste to znovu",
+
+    "SEC-PWRC-001": "Odkaz pro obnovení hesla je neplatný nebo vypršel",
+    "SEC-UREG-001": "Odkaz pro registraci je neplatný nebo vypršel",
+
+    "SEC-USAU-001": "Přihlašovací údaje uživatele s ID #{{id}} neexistují",
+    "SEC-USAU-002": "Přihlašovací jméno nebo heslo není vyplněno",
+    "SEC-USAU-003": "Toto přihlašovací jméno je již obsazeno",
+    "SEC-USAU-004": "Tento e-mail se již používá",
+    "SEC-USAU-005": "Uživatel s přihlašovacím jménem {{login}} neexistuje",
+    "SEC-USAU-006": "Uživatel s e-mailem {{email}} neexistuje",
+    "SEC-USAU-007": "Není určeno, zda je autentizace povolena",
+
+    "ROOT-USER-001": "Uživatel s ID #{{id}} neexistuje",
+    "ROOT-USER-002": "Uživatel s ID #{{id}} a rolí <role/> neexistuje",
+    "ROOT-USER-003": "<user/> nemůže přepnout na roli <role/>, protože mu tato role nebyla přidělena",
+    "ROOT-USER-004": "Přihlašovací jméno nebo heslo není vyplněno",
+    "ROOT-USER-005": "<user/> byl smazán, akci nelze provést",
+    "ROOT-USER-006": "Nemůžete smazat sami sebe",
+
+    "ROOT-WORK-001": "Pracovník s ID #{{id}} neexistuje",
+    "ROOT-WORK-002": "Pracovníkovi nelze přidělit roli <role/>, která nepatří mezi role pracovníků",
+    "ROOT-WORK-003": "Pracovník musí mít alespoň jednu roli",
+
+    "ROOT-CTPS-001": "Kontaktní osoba s ID #{{id}} neexistuje",
+
+    "ROOT-AVT-001": "Nepodařilo se nahrát obrázek avatara",
+    "ROOT-AVT-002": "Soubor není podporovaný obrázek",
+    "ROOT-AVT-003": "Rozlišení obrázku je příliš velké (nejvýše 40 megapixelů)",
+
+    "ROOT-COM-001": "Společnost s ID #{{id}} neexistuje",
+    "ROOT-COM-002": "Společnost s názvem „{{name}}“ již existuje",
+    "ROOT-COM-003": "Společnost s IČO {{p0}} již existuje",
+
+    "ROOT-REG-001": "Region s ID #{{id}} neexistuje",
+    "ROOT-REG-002": "Region s názvem „{{name}}“ již existuje",
+
+    "ROOT-LOC-001": "Lokalita s ID #{{id}} neexistuje",
+    "ROOT-LOC-002": "Lokalita s názvem „{{name}}“ již existuje v regionu <region/> společnosti <company/>",
+    "ROOT-LOC-003": "Lokalita <location/> nepatří společnosti <company/>",
+
+    "ROOT-CNTR-001": "Smlouva s ID #{{id}} neexistuje",
+    "ROOT-CNTR-002": "Datum ukončení smlouvy ({{endDate}}) nemůže být dříve než datum zahájení ({{startDate}})",
+    "ROOT-CNTR-003": "Smlouva <contract/> již byla ukončena {{date}}",
+    "ROOT-CNTR-004": "Jednotka <unit/> je již přiřazena ke smlouvě <contract/>",
+    "ROOT-CNTR-005": "Jednotku <unit/> nelze kvůli jejímu typu přiřadit ke smlouvě",
+    "ROOT-CNTR-006": "Smlouva s číslem {{p0}} již existuje",
+    "ROOT-CNTR-007": "Jednotka <unit/> se nachází u jiné společnosti než smlouva <contract/>",
+
+    "ROOT-UNIT-001": "Jednotka s ID #{{id}} neexistuje",
+    "ROOT-UNIT-002": "Jednotka se sériovým číslem {{serialNumber}} již existuje",
+
+    "ROOT-TRCK-001": "Technika s ID #{{id}} neexistuje",
+    "ROOT-TRCK-002": "Příslušenství <attachment/> je již připojeno k technice <truck/>",
+
+    "ROOT-TCAT-001": "Příslušenství s ID #{{id}} neexistuje",
+
+    "ROOT-UNDC-001": "Dokument jednotky s ID #{{id}} neexistuje",
+    "ROOT-UNDC-002": "Nahrajte soubor nebo zadejte odkaz",
+    "ROOT-UNDC-003": "Nepodařilo se nahrát soubor dokumentu",
+
+    "ROOT-S3-001": "Nepodařilo se načíst dokument",
+    "ROOT-S3-002": "Nepodařilo se smazat dokument",
+    "ROOT-S3-003": "Nepodařilo se nahrát dokument",
+    "ROOT-S3-004": "Nepodařilo se zahájit nahrávání dokumentu po částech",
+    "ROOT-S3-005": "Nepodařilo se dokončit nahrávání dokumentu po částech",
+    "ROOT-S3-006": "Nepodařilo se zrušit nahrávání dokumentu po částech",
+
+    "ROOT-EQTP-001": "Typ zařízení s ID #{{id}} neexistuje",
+    "ROOT-EQTP-002": "Typ zařízení s názvem „{{name}}“ (<language/>) již existuje",
+
+    "ROOT-MNFC-001": "Výrobce s ID #{{id}} neexistuje",
+    "ROOT-MNFC-002": "Výrobce s názvem „{{name}}“ již existuje pro typ jednotky <unitType/>",
+    "ROOT-MODL-001": "Model s ID #{{id}} neexistuje",
+    "ROOT-MODL-002": "Model s názvem „{{name}}“ již u výrobce <manufacturer/> existuje",
+    "ROOT-MODL-003": "Model <model/> nelze použít pro typ jednotky <unitType/>",
+    "ROOT-MODL-004": "Model <model/> nelze přesunout k výrobci <manufacturer/> jiného typu jednotky",
+
+    "ROOT-SREQ-001": "Servisní požadavek s ID #{{id}} neexistuje",
+    "ROOT-SREQ-002": "Pro uzavření <request/> musí být skupina stavu <statusGroupSuccess/> nebo <statusGroupCanceled/>, ale aktuálně je <currentStatus/> se skupinou stavu <currentStatusGroup/>.",
+    "ROOT-SREQ-003": "Servisní požadavek nelze vytvořit pro jednotku <unit/> typu <type/>",
+
+    "ROOT-SRS-001": "Stav servisního požadavku s ID #{{id}} neexistuje",
+    "ROOT-SRS-002": "Stav servisního požadavku s názvem „{{name}}“ (<language/>) již existuje",
+    "ROOT-SRS-003": "Výchozím nebo nouzovým stavem může být pouze stav ze skupiny <pendingGroup/>",
+    "ROOT-SRS-004": "Výchozí stav nelze zrušit – nastavte jako výchozí jiný stav",
+    "ROOT-SRS-005": "Nouzový stav nelze zrušit – nastavte jako nouzový jiný stav",
+    "ROOT-SRS-006": "Stav <status/> nelze smazat, protože je výchozí nebo nouzový",
+
+    "ROOT-SRT-001": "Typ servisního požadavku s ID #{{id}} neexistuje",
+    "ROOT-SRT-002": "Typ servisního požadavku s názvem „{{name}}“ (<language/>) již existuje",
+    "ROOT-SRT-003": "Nouzový typ nelze zrušit – nastavte jako nouzový jiný typ",
+    "ROOT-SRT-004": "Typ <type/> nelze smazat, protože je nouzový",
+
+    "ROOT-HIST-001": "Záznam historie s ID #{{id}} neexistuje",
+    "ROOT-HIST-002": "Historii změn se nepodařilo uložit, proto byla akce zrušena. Zkuste to prosím znovu",
+
+    "ROOT-CSTF-001": "Pole s ID #{{id}} neexistuje",
+    "ROOT-CSTF-002": "Pole s ID #{{id}} je uvedeno více než jednou",
+    "ROOT-CSTF-003": "Pole musí být viditelné pro vaši aktuální roli <role/>",
+    "ROOT-CSTF-004": "Doplňující informace nelze změnit bez aktuální role",
+
+    "CHAT-CHAT-001": "Chat s ID #{{id}} neexistuje",
+    "CHAT-CHAT-002": "Chat pro <request/> již existuje",
+    "CHAT-CHAT-003": "Chat pro <request/> neexistuje",
+    "CHAT-CHAT-004": "Tento chat je uzavřen",
+    "CHAT-CHAT-005": "Osobní chat musí mít přesně jednoho dalšího účastníka",
+    "CHAT-CHAT-006": "Chat typu „{{type}}“ nemůže mít název",
+    "CHAT-CHAT-007": "Do chatu typu „{{type}}“ nelze přidávat účastníky",
+    "CHAT-CHAT-008": "Název skupinového chatu je povinný",
+    "CHAT-CHAT-009": "Skupinový chat musí mít kromě vás alespoň jednoho účastníka",
+    "CHAT-CHAT-010": "Pro chat typu „{{type}}“ je nutné vybrat servisní požadavek",
+    "CHAT-CHM-001": "Účastník chatu s ID #{{id}} neexistuje",
+    "CHAT-CHM-002": "Uživatel s ID #{{id}} neexistuje",
+    "CHAT-CHM-003": "Uživatel s ID #{{id}} byl smazán a nelze ho přidat do chatu",
+    "CHAT-MSG-001": "Zpráva s ID #{{id}} neexistuje",
+    "CHAT-MSG-002": "Zpráva nesmí být prázdná",
+    "CHAT-MSG-003": "Zpráva s ID #{{id}} ještě nebyla zpracována",
+    "CHAT-MSG-004": "Nepodařilo se načíst historii chatu: chybí pozice v historii",
+    "CHAT-MSDC-001": "Nepodařilo se nahrát soubor zprávy",
+    "CHAT-MSDC-002": "Zpráva může obsahovat nejvýše {{p0}} příloh",
+    "CHAT-MSDC-003": "Soubor „{{p0}}“ překračuje maximální velikost {{p1}} bajtů",
+    "CHAT-MSDC-004": "Soubor „{{p0}}“ má nepodporovaný formát ({{p1}})",
+    "CHAT-MSDC-005": "Soubor s ID #{{p0}} ve zprávě s ID #{{p1}} neexistuje",
+    "CHAT-MSDC-006": "Soubor s ID #{{p0}} se nenahrává po částech",
+    "CHAT-MSDC-007": "Soubor s ID #{{p0}} již byl nahrán",
+
+    "errorHandler": {
+        "connectionError": "Chyba připojení",
+        "unknown": "Něco se pokazilo. Zkuste to prosím znovu",
+        "invalidField": "Neplatná hodnota",
+        "alreadyExists": "Již existuje",
+        "status": {
+            "400": "Požadavek obsahuje neplatná data",
+            "403": "K této akci nemáte přístup",
+            "404": "Požadovaný objekt nebyl nalezen",
+            "409": "Akci nelze v aktuálním stavu objektu provést",
+            "500": "Došlo k neočekávané chybě serveru",
+            "502": "Server je dočasně nedostupný",
+            "503": "Server je dočasně nedostupný",
+            "504": "Server je dočasně nedostupný"
+        }
+    }
+}

@@ -1,9 +1,8 @@
-import { AxiosProgressEvent } from 'axios';
-import { UUID } from 'node:crypto';
-
 import { chatsClient } from 'features/api';
+import type { UUID } from 'features/common';
 
 import { ChatHistoryType } from 'features/domain/chat';
+import { UploadedDocumentPartDto } from 'features/domain/document';
 import { MessageDto, SendMessageDto } from 'features/domain/message';
 
 const URL = '/chats';
@@ -31,41 +30,17 @@ export const messageApi = {
                 },
             },
         );
-
         return data;
     },
 
-    uploadMessageDocument: async ({
-        messageId,
-        messageTemporaryId,
-        file,
-        onUploadProgress,
-    }: {
-        messageId: UUID;
-        messageTemporaryId: UUID;
-        file: File;
-        onUploadProgress?: (event: AxiosProgressEvent) => void;
-    }) => {
-        const formData = new FormData();
-
-        formData.append(
-            'dto',
-            new Blob([JSON.stringify({ temporaryId: messageTemporaryId })], {
-                type: 'application/json',
-            }),
+    completeDocumentUpload: async (
+        messageId: UUID,
+        documentId: number,
+        parts: UploadedDocumentPartDto[],
+    ) => {
+        await chatsClient.post(
+            `${URL}/messages/${messageId}/documents/${documentId}/complete`,
+            { parts },
         );
-        formData.append('file', file);
-
-        const { data } = await chatsClient.post<MessageDto>(
-            `${URL}/messages/${messageId}/documents`,
-            formData,
-            {
-                headers: {
-                    'Content-Type': 'multipart/form-data',
-                },
-                onUploadProgress,
-            },
-        );
-        return data;
     },
 };

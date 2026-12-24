@@ -1,9 +1,9 @@
 package ust.servicetool.service.root.domain.request.service;
 
+import org.springframework.data.domain.Page;
 import ust.servicetool.common.services.domain.request.dto.ServiceRequestUsersDto;
 import ust.servicetool.service.root.domain.request.ServiceRequest;
 import ust.servicetool.service.root.domain.request.dto.ServiceRequestDto;
-import ust.servicetool.service.root.domain.request.dto.ServiceRequestSearchResultDto;
 import ust.servicetool.service.root.domain.request.filter.ServiceRequestFilter;
 
 import java.util.List;
@@ -15,7 +15,7 @@ public interface ServiceRequestService {
 
     ServiceRequest getByIdOrThrow(Long id);
 
-    ServiceRequestSearchResultDto findAll(ServiceRequestFilter filter);
+    Page<ServiceRequest> findAll(ServiceRequestFilter filter);
 
     List<ServiceRequest> findAllByIds(Iterable<Long> ids);
 

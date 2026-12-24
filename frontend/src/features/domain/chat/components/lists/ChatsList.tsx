@@ -1,158 +1,97 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 
-import { useQueryClient } from '@tanstack/react-query';
-import { Typography } from 'antd';
-import { UUID } from 'node:crypto';
+import { Empty } from 'antd';
 import { useTranslation } from 'react-i18next';
 
-import { ScrollableFlex, StretchedFlex } from 'components/containers';
 import { LoadingLayout } from 'components/layout';
 
 import { useUser } from 'features/auth';
-import dayjs from 'features/dates';
+import type { UUID } from 'features/common';
 import { useLanguageConfig } from 'features/lang';
-import { useChatsSubscription } from 'features/websocket';
 
 import {
     ChatDto,
-    chatKeysFactory,
-    ChatsSearchParams,
-    isChatFiltered,
-    useUserChatsQuery,
+    ChatsFilter,
+    getChatsTabs,
+    getChatTitle,
+    matchesChatsFilter,
+    sortChatsByActivity,
 } from 'features/domain/chat';
 
 import { ChatsListHeader } from './ChatsListHeader';
 import { ChatsListItem } from './ChatsListItem';
 
+import styles from './ChatsList.module.scss';
+
 interface ChatsListProps {
+    chats: ChatDto[] | undefined;
+    loading: boolean;
     activeChatId?: UUID;
-    onChatSelect?: (chat: ChatDto | undefined) => void;
+    onCreate?: () => void;
 }
 
 export const ChatsList: React.FC<ChatsListProps> = ({
+    chats,
+    loading,
     activeChatId,
-    onChatSelect,
+    onCreate,
 }) => {
-    const { user } = useUser();
-    const { id: userId } = user!;
-
-    const { data: chats, isPending: loadingChats } = useUserChatsQuery(
-        userId,
-        0,
-        true,
-        true,
-    );
-
-    const [chatsState, setChatsState] = useState<ChatDto[]>([]);
-
-    const queryClient = useQueryClient();
-
-    const { lang } = useLanguageConfig();
     const { t } = useTranslation('chats', {
         keyPrefix: 'page.root.list',
     });
-    const { t: tCommon } = useTranslation();
+    const { t: tRoot } = useTranslation();
+    const { user } = useUser();
+    const { lang } = useLanguageConfig();
 
-    const [filterParams, setFilterParams] = useState<ChatsSearchParams>({
-        closed: false,
-    });
+    const [filter, setFilter] = useState<ChatsFilter>({ tab: 'ALL' });
 
-    useEffect(() => {
-        queryClient.invalidateQueries({
-            queryKey: chatKeysFactory.all(),
-        });
-    }, [queryClient]);
-
-    useEffect(() => {
-        setChatsState(chats ?? []);
-    }, [chats]);
-
-    useChatsSubscription({
-        key: `chats-users-${userId}`,
-        userId,
-        onUpdate: (chat) => {
-            setChatsState((current) => {
-                const withoutUpdatedChat = current.filter(
-                    (currentChat) => currentChat.id !== chat.id,
-                );
-                return [...withoutUpdatedChat, chat];
-            });
-        },
-    });
-
-    useEffect(() => {
-        if (!activeChatId || loadingChats) {
-            return;
-        }
-        const activeChat = chatsState.find((chat) => chat.id === activeChatId);
-        if (activeChat) {
-            onChatSelect?.(activeChat);
-        }
-    }, [activeChatId, chatsState, loadingChats, onChatSelect]);
+    const tabs = useMemo(() => getChatsTabs(chats), [chats]);
+    const activeFilter = useMemo<ChatsFilter>(
+        () => (tabs.includes(filter.tab) ? filter : { ...filter, tab: 'ALL' }),
+        [filter, tabs],
+    );
 
     const chatsToShow = useMemo(
         () =>
-            [...chatsState]
-                .filter((chat) =>
-                    isChatFiltered(chat, filterParams, user, lang, tCommon),
-                )
-                .sort((a, b) => {
-                    if (a.lastMessage && !b.lastMessage) {
-                        return -1;
-                    }
-                    if (!a.lastMessage && b.lastMessage) {
-                        return 1;
-                    }
-                    if (a.lastMessage && b.lastMessage) {
-                        const aTime = dayjs(a.lastMessage.processedAt).valueOf();
-                        const bTime = dayjs(b.lastMessage.processedAt).valueOf();
-                        return bTime - aTime;
-                    }
-                    const aCreatedAt = dayjs(a.createdAt).valueOf();
-                    const bCreatedAt = dayjs(b.createdAt).valueOf();
-                    return bCreatedAt - aCreatedAt;
-                }),
-        [chatsState, filterParams, lang, tCommon, user],
+            sortChatsByActivity(
+                (chats ?? []).filter((chat) =>
+                    matchesChatsFilter(
+                        chat,
+                        activeFilter,
+                        getChatTitle(chat, user, lang, tRoot),
+                    ),
+                ),
+            ),
+        [activeFilter, chats, lang, tRoot, user],
     );
 
-    if (loadingChats) {
-        return (
-            <StretchedFlex byHeight byWidth>
-                <LoadingLayout />
-            </StretchedFlex>
-        );
-    }
-
     return (
-        <ScrollableFlex
-            vertical
-            style={{
-                width: '100%',
-                height: '100%',
-            }}
-        >
+        <div className={styles.list}>
             <ChatsListHeader
-                filterParams={filterParams}
-                setFilterParams={setFilterParams}
+                tabs={tabs}
+                filter={activeFilter}
+                onFilterChange={setFilter}
+                onCreate={onCreate}
             />
-
-            {chatsToShow.length > 0 &&
-                chatsToShow.map((chat) => (
-                    <ChatsListItem
-                        key={`chat-list-item-${chat.id}`}
-                        chat={chat}
-                        onClick={() => onChatSelect?.(chat)}
-                        active={chat.id === activeChatId}
+            <div className={styles.items}>
+                {loading && <LoadingLayout />}
+                {!loading &&
+                    chatsToShow.map((chat) => (
+                        <ChatsListItem
+                            key={chat.id}
+                            chat={chat}
+                            active={chat.id === activeChatId}
+                            replace={!!activeChatId}
+                        />
+                    ))}
+                {!loading && chatsToShow.length === 0 && (
+                    <Empty
+                        image={Empty.PRESENTED_IMAGE_SIMPLE}
+                        description={t('noChats')}
+                        className={styles.empty}
                     />
-                ))}
-
-            {chatsToShow.length === 0 && (
-                <StretchedFlex byHeight byWidth align="center" justify="center">
-                    <Typography.Text strong ellipsis>
-                        {t('noChats')}
-                    </Typography.Text>
-                </StretchedFlex>
-            )}
-        </ScrollableFlex>
+                )}
+            </div>
+        </div>
     );
 };

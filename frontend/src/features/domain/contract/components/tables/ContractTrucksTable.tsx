@@ -1,14 +1,15 @@
 import React from 'react';
 
-import { ContractDto } from 'features/domain/contract';
-import {
-    ForkliftsSortVariant,
-    ForkliftsTable,
-    useForkliftFiltering,
-} from 'features/domain/forklift';
+import { StretchedFlex } from 'components/containers';
+
 import { useSearch } from 'features/search';
 
-import { StretchedFlex } from 'components/containers';
+import { ContractDto } from 'features/domain/contract';
+import {
+    TrucksSortVariant,
+    TrucksTable,
+    useTruckFiltering,
+} from 'features/domain/truck';
 
 import { ContractTrucksTableHeader } from './headers';
 
@@ -19,24 +20,22 @@ interface ContractTrucksTableProps {
 export const ContractTrucksTable: React.FC<ContractTrucksTableProps> = ({
     contract,
 }) => {
-    const filteringConfig = useForkliftFiltering({
+    const filteringConfig = useTruckFiltering({
         params: {
             contractIds: [contract.id],
         },
     });
-    const { paginationConfig, sortingConfig } = useSearch<ForkliftsSortVariant>(
-        {
-            initPageSize: 5,
-            initFromSearchParams: false,
-            updateSearchParams: false,
-            filteringConfig,
-        },
-    );
+    const { paginationConfig, sortingConfig } = useSearch<TrucksSortVariant>({
+        initPageSize: 5,
+        initFromSearchParams: false,
+        updateSearchParams: false,
+        filteringConfig,
+    });
 
     return (
         <StretchedFlex vertical byWidth>
             <ContractTrucksTableHeader contract={contract} />
-            <ForkliftsTable
+            <TrucksTable
                 filteringConfig={filteringConfig}
                 paginationConfig={paginationConfig}
                 sortingConfig={sortingConfig}

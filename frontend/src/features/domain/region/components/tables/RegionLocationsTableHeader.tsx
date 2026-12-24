@@ -1,12 +1,14 @@
 import React from 'react';
 
-import { PlusOutlined } from '@ant-design/icons';
-import { Button, Space, Typography } from 'antd';
-import { useLocationCreationModal } from 'features/domain/location';
-import { RegionDto } from 'features/domain/region';
+import { EnvironmentOutlined, PlusOutlined } from '@ant-design/icons';
 import { useTranslation } from 'react-i18next';
 
-import { StretchedFlex } from 'components/containers';
+import { GuardedButton } from 'components/buttons';
+import { SectionHeader } from 'components/text';
+
+import { useLocationCreationModal } from 'features/domain/location';
+import { RegionDto } from 'features/domain/region';
+import { REFERENCE_DATA_MANAGEMENT_ROLES } from 'features/domain/user';
 
 interface RegionLocationsTableHeaderProps {
     region: RegionDto;
@@ -15,8 +17,9 @@ interface RegionLocationsTableHeaderProps {
 export const RegionLocationsTableHeader: React.FC<
     RegionLocationsTableHeaderProps
 > = ({ region }) => {
-    const { t } = useTranslation();
-    const ns = 'region.page.detail.location.table.header';
+    const { t } = useTranslation('region', {
+        keyPrefix: 'page.detail.location.table.header',
+    });
 
     const {
         modal: locationCreationModal,
@@ -24,18 +27,22 @@ export const RegionLocationsTableHeader: React.FC<
     } = useLocationCreationModal({ defaultRegion: region });
 
     return (
-        <StretchedFlex byWidth justify="space-between">
-            <Typography.Title level={3}>{t(`${ns}.title`)}</Typography.Title>
-            <Space size="middle">
-                <Button
-                    type="primary"
-                    icon={<PlusOutlined />}
-                    onClick={showLocationCreationModal}
-                >
-                    {t(`${ns}.addButton`)}
-                </Button>
-            </Space>
+        <>
+            <SectionHeader
+                title={t('title')}
+                icon={<EnvironmentOutlined />}
+                extra={
+                    <GuardedButton
+                        roles={REFERENCE_DATA_MANAGEMENT_ROLES}
+                        type="primary"
+                        icon={<PlusOutlined />}
+                        onClick={showLocationCreationModal}
+                    >
+                        {t('addButton')}
+                    </GuardedButton>
+                }
+            />
             {locationCreationModal}
-        </StretchedFlex>
+        </>
     );
 };

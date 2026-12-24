@@ -1,17 +1,29 @@
+import { useTableColumns, UseTableColumnsParams } from 'components/tables';
+
 import { RegionDto, RegionsLinksCol } from 'features/domain/region';
-import { RolesCol, UserBadge } from 'features/domain/user';
+import {
+    RolesCol,
+    USER_MANAGEMENT_ROLES,
+    UserBadge,
+} from 'features/domain/user';
 import {
     WorkerDto,
     WorkerTableColumnsActionButtons,
 } from 'features/domain/worker';
 
-import { useTableColumns, UseTableColumnsParams } from 'components/tables';
+interface UseWorkersTableColumnsParams extends Pick<
+    UseTableColumnsParams<WorkerDto>,
+    'sortBy' | 'sortDirection'
+> {
+    showActions?: boolean;
+}
 
-export const useWorkersTableColumns = (
-    params: Pick<UseTableColumnsParams<WorkerDto>, 'sortBy' | 'sortDirection'>,
-) =>
+export const useWorkersTableColumns = ({
+    showActions = true,
+    ...params
+}: UseWorkersTableColumnsParams) =>
     useTableColumns<WorkerDto>({
-        ns: 'worker.table',
+        ns: 'worker:table',
         columns: [
             {
                 key: 'fullName',
@@ -38,7 +50,7 @@ export const useWorkersTableColumns = (
                 render: (regions: RegionDto[]) => (
                     <RegionsLinksCol regions={regions} />
                 ),
-                sortKey: 'regions',
+                sortKey: 'region',
             },
             {
                 key: 'roles',
@@ -46,15 +58,22 @@ export const useWorkersTableColumns = (
                 render: (roles) => <RolesCol roles={roles} />,
                 sortKey: 'role',
             },
-            {
-                key: 'actions',
-                title: false,
-                align: 'center',
-                fixed: 'end',
-                render: (worker) => (
-                    <WorkerTableColumnsActionButtons worker={worker} />
-                ),
-            },
+            ...(showActions
+                ? [
+                      {
+                          key: 'actions',
+                          roles: USER_MANAGEMENT_ROLES,
+                          title: false as const,
+                          align: 'center' as const,
+                          fixed: 'end' as const,
+                          render: (worker: WorkerDto) => (
+                              <WorkerTableColumnsActionButtons
+                                  worker={worker}
+                              />
+                          ),
+                      },
+                  ]
+                : []),
         ],
         ...params,
     });

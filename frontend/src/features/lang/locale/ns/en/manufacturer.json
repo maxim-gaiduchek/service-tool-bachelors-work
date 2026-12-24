@@ -1,0 +1,57 @@
+{
+    "table": {
+        "columns": {
+            "name": "Name",
+            "unitType": "Unit type",
+            "description": "Description"
+        }
+    },
+
+    "modal": {
+        "create": {
+            "title": "Create manufacturer",
+            "success": "Manufacturer {{name}} has been created successfully",
+            "error": "Failed to create manufacturer"
+        },
+        "update": {
+            "title": "Edit manufacturer",
+            "success": "Manufacturer {{name}} has been updated successfully",
+            "error": "Failed to update manufacturer"
+        },
+        "form": {
+            "fields": {
+                "name": {
+                    "label": "Name",
+                    "placeholder": "Enter manufacturer name",
+                    "validation": {
+                        "required": "Name is required",
+                        "max": "Name must be at most {{max}} characters long"
+                    }
+                },
+                "unitType": {
+                    "label": "Unit type",
+                    "placeholder": "Select unit type",
+                    "validation": {
+                        "required": "Unit type is required"
+                    }
+                },
+                "description": {
+                    "label": "Description",
+                    "placeholder": "Enter manufacturer description",
+                    "validation": {
+                        "max": "Description must be at most {{max}} characters long"
+                    }
+                }
+            }
+        }
+    },
+
+    "action": {
+        "delete": {
+            "confirmTitle": "Do you really want to delete manufacturer {{name}}?",
+            "confirmDescription": "The manufacturer will be marked as deleted. All objects linked to this manufacturer will remain, but the manufacturer will be shown as deleted.",
+            "success": "Manufacturer {{name}} has been deleted successfully",
+            "error": "Failed to delete manufacturer {{name}}"
+        }
+    }
+}

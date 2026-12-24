@@ -7,37 +7,51 @@ import {
     TeamOutlined,
 } from '@ant-design/icons';
 import { Input } from 'antd';
-import { CompanyDto, CompanySelect } from 'features/domain/company';
-import { LocationDto, LocationTableSelect } from 'features/domain/location';
-import { SexSelect, useUserCredentialsFormItems } from 'features/domain/user';
 import { useTranslation } from 'react-i18next';
 
-import { FormProps } from 'components/forms';
+import { Form, FormProps, NamePath } from 'components/forms';
 import { PHONE_PATTERN } from 'utils/patterns';
 
-interface UseWorkerFormItemsProps<T> {
+import { CompanyDto, CompanySelect } from 'features/domain/company';
+import { LocationDto, LocationTableSelect } from 'features/domain/location';
+import {
+    SexSelect,
+    UserDtoWithCredentials,
+    useUserCredentialsFormItems,
+    UseUserCredentialsFormItemsProps,
+} from 'features/domain/user';
+
+export interface UseContactPersonFormItemsProps<T> {
     form: FormProps<T>['form'];
     ns: string;
-    createCredentials?: boolean;
-    updateCredentials?: boolean;
+    credentialsActionType: UseUserCredentialsFormItemsProps<T>['credentialsActionType'];
     defaultCompany?: CompanyDto;
     defaultLocations?: LocationDto[];
 }
 
-export const useContactPersonFormItems = <T,>({
+export const useContactPersonFormItems = <T extends UserDtoWithCredentials>({
     form,
     ns,
-    createCredentials,
-    updateCredentials,
+    credentialsActionType,
     defaultCompany,
     defaultLocations,
-}: UseWorkerFormItemsProps<T>): FormProps<T>['formItemsProps'] => {
+}: UseContactPersonFormItemsProps<T>): FormProps<T>['formItemsProps'] => {
     const { t } = useTranslation();
+
+    const companyId = Form.useWatch<number | undefined>(
+        ['company', 'id'],
+        form,
+    );
+
+    const clearLocationsOnCompanyChange = (newCompanyId?: number) => {
+        if (newCompanyId !== companyId) {
+            form?.setFieldValue('locations' as NamePath<T>, []);
+        }
+    };
 
     const userCredentialsItems = useUserCredentialsFormItems({
         form,
-        createCredentials,
-        updateCredentials,
+        credentialsActionType,
     });
 
     return {
@@ -252,6 +266,7 @@ export const useContactPersonFormItems = <T,>({
                                         )}
                                         disabled={!!defaultCompany}
                                         allowClear
+                                        onChange={clearLocationsOnCompanyChange}
                                     />
                                 ),
                             },
@@ -264,7 +279,15 @@ export const useContactPersonFormItems = <T,>({
                                         placeholder={t(
                                             `${ns}.fields.locations.placeholder`,
                                         )}
-                                        disabled={!!defaultLocations?.length}
+                                        searchParams={
+                                            companyId
+                                                ? { companyIds: [companyId] }
+                                                : undefined
+                                        }
+                                        disabled={
+                                            !!defaultLocations?.length ||
+                                            !companyId
+                                        }
                                     />
                                 ),
                             },

@@ -2,17 +2,18 @@ import React, { PropsWithChildren, useEffect, useMemo, useState } from 'react';
 
 import { PickerLocale } from 'antd/es/date-picker/generatePicker';
 import type { Locale } from 'antd/lib/locale';
-import dayjs from 'dayjs';
-import { Lang } from 'features/lang/config/lang.config';
+import i18n from 'i18next';
+
+import { createContext } from 'utils/create-context';
+
+import dayjs from 'features/dates';
+import { APP_LANGS, Lang } from 'features/lang/config/lang.config';
 import {
     antdLocaleMap,
     antdPickerLocaleMap,
     dayjsLocaleMap,
     i18nLocaleMap,
 } from 'features/lang/utils/lang.mappers';
-import i18n from 'i18next';
-
-import { createContext } from 'utils/create-context';
 
 const LS_KEY = 'app_lang';
 
@@ -32,8 +33,8 @@ const [useLanguageConfig, LangProvider] = createContext<UseLanguageConfigValue>(
 
 export const LanguageProvider: React.FC<PropsWithChildren> = ({ children }) => {
     const [lang, setLang] = useState<Lang>(() => {
-        const saved = localStorage.getItem(LS_KEY) as Lang | null;
-        return saved ?? 'EN';
+        const saved = localStorage.getItem(LS_KEY);
+        return APP_LANGS.find((appLang) => appLang === saved) ?? 'EN';
     });
 
     const setLanguage = (l: Lang) => {

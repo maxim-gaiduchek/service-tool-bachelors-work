@@ -1,21 +1,12 @@
-import React, { forwardRef } from 'react';
+import React from 'react';
 
 import { useTranslation } from 'react-i18next';
 
-import { SystemMessage, SystemMessageProps } from './SystemMessage';
+import { SystemMessage } from './SystemMessage';
 
-export type UnreadDividerMessageProps = Omit<SystemMessageProps, 'children'>;
-
-export const UnreadDividerMessage = forwardRef<
-    HTMLDivElement,
-    UnreadDividerMessageProps
->(({ withDivider = true, ...props }, ref) => {
+export const UnreadDividerMessage: React.FC = () => {
     const { t } = useTranslation('chats', {
         keyPrefix: 'page.root.message.container',
     });
-    return (
-        <SystemMessage ref={ref} {...props} withDivider={withDivider}>
-            {t('newMessages')}
-        </SystemMessage>
-    );
-});
+    return <SystemMessage withDivider>{t('newMessages')}</SystemMessage>;
+};

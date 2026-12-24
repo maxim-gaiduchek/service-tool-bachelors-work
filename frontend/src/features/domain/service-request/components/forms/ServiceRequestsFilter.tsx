@@ -1,11 +1,11 @@
 import React from 'react';
 
+import { EntityFilter } from 'components/forms';
+
 import {
     ServiceRequestFilteringConfig,
     ServiceRequestsSearchParams,
 } from 'features/domain/service-request';
-
-import { EntityFilter } from 'components/forms';
 
 import { useServiceRequestFilterFormItems } from './useServiceRequestFilterFormItems';
 
@@ -20,8 +20,8 @@ interface ServiceRequestsFormParams extends Omit<
     | 'preferredExecutionTimeMin'
     | 'preferredExecutionTimeMax'
 > {
-    forkliftIds?: number[];
-    forkliftComponentIds?: number[];
+    truckIds?: number[];
+    attachmentIds?: number[];
     preferredExecutionDateRange: [
         ServiceRequestsSearchParams['preferredExecutionDateMin'],
         ServiceRequestsSearchParams['preferredExecutionDateMax'],
@@ -35,7 +35,7 @@ interface ServiceRequestsFormParams extends Omit<
 export const ServiceRequestsFilter: React.FC<ServiceRequestsFilterProps> = ({
     filteringConfig,
 }) => {
-    const ns = 'serviceRequest.filter';
+    const ns = 'serviceRequest:filter';
 
     const formItemsProps = useServiceRequestFilterFormItems({ ns });
 
@@ -48,8 +48,8 @@ export const ServiceRequestsFilter: React.FC<ServiceRequestsFilterProps> = ({
         ...searchParams
     }: ServiceRequestsSearchParams): ServiceRequestsFormParams => ({
         ...searchParams,
-        forkliftIds: unitIds,
-        forkliftComponentIds: unitIds,
+        truckIds: unitIds,
+        attachmentIds: unitIds,
         preferredExecutionDateRange: [
             preferredExecutionDateMin,
             preferredExecutionDateMax,
@@ -61,8 +61,8 @@ export const ServiceRequestsFilter: React.FC<ServiceRequestsFilterProps> = ({
     });
 
     const toSearchParams = ({
-        forkliftIds,
-        forkliftComponentIds,
+        truckIds,
+        attachmentIds,
         preferredExecutionDateRange: [
             preferredExecutionDateMin,
             preferredExecutionDateMax,
@@ -74,7 +74,7 @@ export const ServiceRequestsFilter: React.FC<ServiceRequestsFilterProps> = ({
         ...formParams
     }: ServiceRequestsFormParams): ServiceRequestsSearchParams => ({
         ...formParams,
-        unitIds: [...(forkliftIds ?? []), ...(forkliftComponentIds ?? [])],
+        unitIds: [...(truckIds ?? []), ...(attachmentIds ?? [])],
         preferredExecutionDateMin,
         preferredExecutionDateMax,
         preferredExecutionTimeMin,

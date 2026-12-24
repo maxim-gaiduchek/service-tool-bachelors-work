@@ -1,6 +1,6 @@
-import { UUID } from 'node:crypto';
-
 import { TranslationMap } from 'features/lang';
+
+export type UUID = `${string}-${string}-${string}-${string}-${string}`;
 
 export interface UuidDto {
     id: UUID;

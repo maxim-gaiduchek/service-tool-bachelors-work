@@ -1,0 +1,18 @@
+jwt:
+  secret:
+    access: ${JWT_SECRET_ACCESS}
+    refresh: ${JWT_SECRET_REFRESH}
+  cookie:
+    secure: true
+    age:
+      access: ${JWT_COOKIE_AGE_ACCESS}
+      refresh: ${JWT_COOKIE_AGE_REFRESH}
+
+service:
+  domain-url: ${DOMAIN_URL}
+  cors:
+    allowed-origins:
+      - ${DOMAIN_URL}
+
+security:
+  api-key: ${SECURITY_API_KEY}

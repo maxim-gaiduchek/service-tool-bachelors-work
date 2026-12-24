@@ -29,7 +29,7 @@ export const ServiceRequestStatusSelect: React.FC<
         useServiceRequestStatusesQuery();
 
     const { lang } = useLanguageConfig();
-    const { t } = useTranslation();
+    const { t } = useTranslation('serviceRequestStatus');
 
     const normalizedStatuses = serviceRequestStatuses?.sort((a, b) =>
         compareTranslationsMaps(a.names, b.names, lang),

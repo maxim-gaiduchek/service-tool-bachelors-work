@@ -1,0 +1,61 @@
+{
+    "deletedStatus": {
+        "active": "Активний",
+        "deleted": "Видалений"
+    },
+
+    "buttonHint": {
+        "edit": "Редагувати",
+        "copy": "Копіювати",
+        "delete": "Видалити"
+    },
+    "table": {
+        "pagination": {
+            "total_one": "{{from}}-{{to}} з {{count}} запису",
+            "total_few": "{{from}}-{{to}} з {{count}} записів",
+            "total_many": "{{from}}-{{to}} з {{count}} записів",
+            "total_other": "{{from}}-{{to}} з {{count}} записів"
+        }
+    },
+
+    "input": {
+        "translation": {
+            "text": {
+                "warning": {
+                    "title": "Переклади",
+                    "description": "Значення англійською мовою обов’язковий і буде використовуватися як значення за замовчуванням, якщо переклад відсутній."
+                }
+            },
+            "textArea": {
+                "warning": {
+                    "title": "Переклади",
+                    "description": "Значення англійською мовою не обов’язковий, але буде використовуватися, якщо переклад для іншої мови відсутній."
+                }
+            }
+        }
+    },
+
+    "fileUpload": {
+        "uploadHint": "Натисніть або перетягніть {{type}} у цю область для завантаження",
+        "invalidFileType": "Підтримуються лише {{type}} типів: {{fileTypes}}",
+        "types": {
+            "image": "зображення",
+            "images": "зображення",
+            "file": "файл",
+            "files": "файли"
+        }
+    },
+
+    "infoList": {
+        "more_one": "ще {{count}}",
+        "more_few": "ще {{count}}",
+        "more_many": "ще {{count}}",
+        "more_other": "ще {{count}}"
+    },
+
+    "lang": {
+        "EN": "Англійська",
+        "UA": "Українська",
+        "CZ": "Чеська"
+    }
+}

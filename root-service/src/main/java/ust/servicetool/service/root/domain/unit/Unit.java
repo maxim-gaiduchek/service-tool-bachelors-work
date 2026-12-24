@@ -5,6 +5,7 @@ import ust.servicetool.common.services.domain.BaseEntity;
 import ust.servicetool.service.root.domain.contract.Contract;
 import ust.servicetool.service.root.domain.general.EquipmentType;
 import ust.servicetool.service.root.domain.general.Manufacturer;
+import ust.servicetool.service.root.domain.general.Model;
 import ust.servicetool.service.root.domain.location.Location;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
@@ -46,8 +47,6 @@ public class Unit extends BaseEntity {
 
     @Column(name = "serial_number")
     private String serialNumber;
-    @Column(name = "model")
-    private String model;
     @Column(name = "year_of_production")
     private Integer yearOfProduction;
     @Column(name = "type", insertable = false, updatable = false)
@@ -59,8 +58,8 @@ public class Unit extends BaseEntity {
     private Boolean deleted;
 
     @ManyToOne
-    @JoinColumn(name = "manufacturer_id")
-    private Manufacturer manufacturer;
+    @JoinColumn(name = "model_id")
+    private Model model;
     @ManyToOne
     @JoinColumn(name = "equipment_type_id")
     private EquipmentType equipmentType;
@@ -76,12 +75,12 @@ public class Unit extends BaseEntity {
     )
     private Location location;
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinTable(
-            name = "unit_to_contract",
-            joinColumns = @JoinColumn(name = "unit_id"),
-            inverseJoinColumns = @JoinColumn(name = "contract_id")
-    )
+    @JoinColumn(name = "contract_id")
     private Contract contract;
+
+    public Manufacturer getManufacturer() {
+        return model == null ? null : model.getManufacturer();
+    }
 
     public List<UnitDocument> getDocuments() {
         if (documents == null) {

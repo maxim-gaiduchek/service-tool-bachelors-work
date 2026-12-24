@@ -15,7 +15,7 @@ export const useServiceRequestStatusFormModal = <
 >(
     formModalProps: UseFormModalProps<T>,
 ) => {
-    const ns = 'serviceRequestStatus.modal.form';
+    const ns = 'serviceRequestStatus:modal.form';
 
     const [form] = Form.useForm<T>();
 

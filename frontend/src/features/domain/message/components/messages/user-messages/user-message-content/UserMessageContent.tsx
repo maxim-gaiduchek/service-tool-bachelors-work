@@ -1,17 +1,18 @@
 import React from 'react';
 
-import { ChatMessage } from 'features/domain/message';
+import { ChatMessage, ChatMessageActions } from 'features/domain/message';
 
 import { UserMessageFiles } from './user-message-files';
-import { UserMessageImages } from './user-message-images';
+import { UserMessageMedia } from './user-message-media';
 import { UserMessageText } from './user-message-text';
 
 import styles from './UserMessageContent.module.scss';
 
 interface UserMessageContentProps {
     message: ChatMessage;
-    isCurrentUser: boolean;
+    isOwn: boolean;
     isVisible?: boolean;
+    onRefreshDocuments: ChatMessageActions['refreshDocuments'];
     isEditing?: boolean;
     onEditSave?: (content: string) => void;
     onEditCancel?: () => void;
@@ -19,20 +20,29 @@ interface UserMessageContentProps {
 
 export const UserMessageContent: React.FC<UserMessageContentProps> = ({
     message,
-    isCurrentUser,
+    isOwn,
     isVisible = false,
+    onRefreshDocuments,
     isEditing = false,
     onEditSave,
     onEditCancel,
 }) => (
     <div className={styles.container}>
-        <UserMessageImages message={message} isVisible={isVisible} />
+        <UserMessageMedia
+            message={message}
+            isVisible={isVisible}
+            onRefreshDocuments={onRefreshDocuments}
+        />
 
-        <UserMessageFiles message={message} isCurrentUser={isCurrentUser} />
+        <UserMessageFiles
+            message={message}
+            isOwn={isOwn}
+            onRefreshDocuments={onRefreshDocuments}
+        />
 
         <UserMessageText
             message={message}
-            isCurrentUser={isCurrentUser}
+            isOwn={isOwn}
             isEditing={isEditing}
             onEditSave={onEditSave}
             onEditCancel={onEditCancel}

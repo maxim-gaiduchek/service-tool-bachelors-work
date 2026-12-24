@@ -64,7 +64,7 @@ public class ServiceRequestStatusServiceImpl implements ServiceRequestStatusServ
         if (filter == null) {
             return findAll();
         }
-        var specification = filter.buildSpecification();
+        var specification = filter.buildSpecificationWithSort();
         return serviceRequestStatusRepository.findAll(specification);
     }
 

@@ -3,6 +3,7 @@ import {
     BaseSearchParams,
     BaseSortVariant,
 } from 'features/search';
+
 import { LocationDto } from './location.dto';
 
 export type LocationsSortVariant =
@@ -20,6 +21,11 @@ export interface LocationsSearchParams extends BaseSearchParams<LocationsSortVar
     regionIds?: number[];
     companyIds?: number[];
 }
+
+export type LocationsFixedSearchParams = Pick<
+    LocationsSearchParams,
+    'regionIds' | 'companyIds'
+>;
 
 export interface LocationsPageDto extends BasePageDto {
     locations: LocationDto[];

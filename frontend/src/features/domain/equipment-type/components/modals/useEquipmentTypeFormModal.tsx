@@ -10,7 +10,7 @@ interface ExpectedEquipmentTypeDto {
 export const useEquipmentTypeFormModal = <T extends ExpectedEquipmentTypeDto>(
     formModalProps: UseFormModalProps<T>,
 ) => {
-    const ns = 'equipmentType.modal.form';
+    const ns = 'equipmentType:modal.form';
 
     const equipmentTypeFormItems: FormProps<T>['formItemsProps'] =
         useEquipmentTypeFormItems<T>({

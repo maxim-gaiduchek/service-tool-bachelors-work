@@ -1,20 +1,20 @@
 package ust.servicetool.service.root.domain.general.filter;
 
-import ust.servicetool.common.services.domain.search.filter.GeneralFilter;
-import ust.servicetool.common.services.utils.specification.SpecificationBuilder;
-import ust.servicetool.service.root.domain.general.Manufacturer;
-import ust.servicetool.service.root.domain.unit.UnitType;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.experimental.SuperBuilder;
 import org.springframework.data.jpa.domain.Specification;
+import ust.servicetool.common.services.domain.search.filter.GeneralFilter;
+import ust.servicetool.common.services.utils.specification.SpecificationBuilder;
+import ust.servicetool.service.root.domain.general.Manufacturer;
+import ust.servicetool.service.root.domain.unit.UnitType;
 
 import java.util.List;
 
-@AllArgsConstructor
 @NoArgsConstructor
+@AllArgsConstructor
 @Getter
 @Setter
 @SuperBuilder
@@ -25,9 +25,10 @@ public class ManufacturerFilter extends GeneralFilter<Manufacturer> {
     private Boolean deleted;
 
     {
-        sortVariants.put("name", List.of(Manufacturer.Fields.name));
-        sortVariants.put("unitType", List.of(Manufacturer.Fields.unitType));
-        sortVariants.put("deleted", List.of(Manufacturer.Fields.deleted));
+        sortSpecification
+                .on("name", Manufacturer.Fields.name)
+                .on("unitType", Manufacturer.Fields.unitType)
+                .on("deleted", Manufacturer.Fields.deleted);
     }
 
     @Override

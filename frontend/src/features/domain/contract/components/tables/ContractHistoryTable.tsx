@@ -1,11 +1,10 @@
 import React from 'react';
 
-import { Typography } from 'antd';
-import { ContractDto } from 'features/domain/contract';
-import { HistoryTable } from 'features/domain/history';
 import { useTranslation } from 'react-i18next';
 
-import { StretchedFlex } from 'components/containers';
+import { ContractDto } from 'features/domain/contract';
+import { HistorySection, HistoryTable } from 'features/domain/history';
+import { WORKER_ROLES } from 'features/domain/user';
 
 import {
     useContractChangeItemConfig,
@@ -28,8 +27,7 @@ export const ContractHistoryTable: React.FC<ContractHistoryTableProps> = ({
     const contractChangeItemConfigs = useContractChangeItemConfig();
 
     return (
-        <StretchedFlex vertical byWidth>
-            <Typography.Title level={3}>{t('header.title')}</Typography.Title>
+        <HistorySection title={t('header.title')} roles={WORKER_ROLES}>
             <HistoryTable
                 entityId={contract.id}
                 entityType="CONTRACT"
@@ -37,6 +35,6 @@ export const ContractHistoryTable: React.FC<ContractHistoryTableProps> = ({
                 changeItemConfigs={contractChangeItemConfigs}
                 ns={ns}
             />
-        </StretchedFlex>
+        </HistorySection>
     );
 };

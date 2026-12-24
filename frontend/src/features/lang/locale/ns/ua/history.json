@@ -1,0 +1,109 @@
+{
+    "table": {
+        "columns": {
+            "title": "Дія",
+            "description": "Опис",
+            "entity": "Об’єкт",
+            "createdAt": "Дата та час створення",
+            "createdByUser": "Створено користувачем"
+        }
+    },
+
+    "system": "Система",
+
+    "userActions": {
+        "title": "Дії користувача"
+    },
+
+    "change": {
+        "yes": "Так",
+        "no": "Ні",
+        "added": "Додано",
+        "removed": "Видалено"
+    },
+
+    "entityType": {
+        "TRUCK": "Техніка",
+        "ATTACHMENT": "Обладнання",
+        "CONTRACT": "Контракт",
+        "SERVICE_REQUEST": "Сервісна заявка",
+        "WORKER": "Працівник",
+        "CONTACT_PERSON": "Контактна особа",
+        "COMPANY": "Компанія",
+        "LOCATION": "Локація",
+        "REGION": "Регіон",
+        "UNIT_DOCUMENT": "Документ"
+    },
+
+    "historyOperationType": {
+        "CREATE": "Створено",
+        "UPDATE": "Оновлено",
+        "DELETE": "Видалено",
+        "CREATE_LINKED_ENTITY": "Створено пов’язаний об’єкт",
+        "UPDATE_LINKED_ENTITY": "Оновлено пов’язаний об’єкт",
+        "DELETE_LINKED_ENTITY": "Видалено пов’язаний об’єкт"
+    },
+
+    "historyAction": {
+        "CREATE_TRUCK": "Створено техніку",
+        "UPDATE_TRUCK": "Оновлено техніку",
+        "DELETE_TRUCK": "Видалено техніку",
+        "ATTACH_ATTACHMENTS_TO_TRUCK": "Додано обладнання до техніки",
+        "CREATE_ATTACHMENT": "Створено обладнання",
+        "UPDATE_ATTACHMENT": "Оновлено обладнання",
+        "DELETE_ATTACHMENT": "Видалено обладнання",
+        "ATTACH_ATTACHMENT_TO_TRUCK": "Додано обладнання до техніки",
+        "DETACH_ATTACHMENT_FROM_TRUCK": "Видалено обладнання з техніки",
+        "CREATE_CONTRACT": "Створено контракт",
+        "UPDATE_CONTRACT": "Оновлено контракт",
+        "DELETE_CONTRACT": "Видалено контракт",
+        "END_CONTRACT": "Завершено контракт",
+        "ATTACH_UNITS_TO_CONTRACT": "Одиниці техніки додано до контракту",
+        "CREATE_CONTRACT_FOR_TRUCK": "Створено контракт для техніки",
+        "UPDATE_CONTRACT_FOR_TRUCK": "Оновлено контракт для техніки",
+        "DELETE_CONTRACT_FOR_TRUCK": "Видалено контракт для техніки",
+        "END_CONTRACT_FOR_TRUCK": "Завершено контракт для техніки",
+        "CREATE_CONTRACT_FOR_ATTACHMENT": "Створено контракт для обладнання",
+        "UPDATE_CONTRACT_FOR_ATTACHMENT": "Оновлено контракт для обладнання",
+        "DELETE_CONTRACT_FOR_ATTACHMENT": "Видалено контракт для обладнання",
+        "END_CONTRACT_FOR_ATTACHMENT": "Завершено контракт для обладнання",
+        "ATTACH_TRUCK_TO_CONTRACT": "Техніку додано до контракту",
+        "DETACH_TRUCK_FROM_CONTRACT": "Техніку видалено з контракту",
+        "ATTACH_ATTACHMENT_TO_CONTRACT": "Обладнання додано до контракту",
+        "DETACH_ATTACHMENT_FROM_CONTRACT": "Обладнання видалено з контракту",
+        "CREATE_SERVICE_REQUEST": "Створено сервісну заявку",
+        "CREATE_EMERGENCE_SERVICE_REQUEST": "Створено аварійну сервісну заявку",
+        "UPDATE_SERVICE_REQUEST": "Оновлено сервісну заявку",
+        "CLOSE_SERVICE_REQUEST": "Закрито сервісну заявку",
+        "CREATE_SERVICE_REQUEST_FOR_TRUCK": "Створено сервісну заявку на техніку",
+        "CREATE_EMERGENCE_SERVICE_REQUEST_FOR_TRUCK": "Створено аварійну сервісну заявку на техніку",
+        "UPDATE_SERVICE_REQUEST_FOR_TRUCK": "Оновлено сервісну заявку на техніку",
+        "CLOSE_SERVICE_REQUEST_FOR_TRUCK": "Закрито сервісну заявку на техніку",
+        "CREATE_SERVICE_REQUEST_FOR_ATTACHMENT": "Створено сервісну заявку на обладнання",
+        "CREATE_EMERGENCE_SERVICE_REQUEST_FOR_ATTACHMENT": "Створено аварійну сервісну заявку на обладнання",
+        "UPDATE_SERVICE_REQUEST_FOR_ATTACHMENT": "Оновлено сервісну заявку на обладнання",
+        "CLOSE_SERVICE_REQUEST_FOR_ATTACHMENT": "Закрито сервісну заявку на обладнання",
+        "UPDATE_CUSTOM_FIELDS": "Оновлено додаткову інформацію",
+        "CREATE_COMPANY": "Створено компанію",
+        "UPDATE_COMPANY": "Оновлено компанію",
+        "DELETE_COMPANY": "Видалено компанію",
+        "CREATE_LOCATION": "Створено локацію",
+        "UPDATE_LOCATION": "Оновлено локацію",
+        "DELETE_LOCATION": "Видалено локацію",
+        "CREATE_REGION": "Створено регіон",
+        "UPDATE_REGION": "Оновлено регіон",
+        "DELETE_REGION": "Видалено регіон",
+        "CREATE_DOCUMENT_FOR_TRUCK": "Додано документ до техніки",
+        "DELETE_DOCUMENT_FOR_TRUCK": "Видалено документ техніки",
+        "CREATE_DOCUMENT_FOR_ATTACHMENT": "Додано документ до обладнання",
+        "DELETE_DOCUMENT_FOR_ATTACHMENT": "Видалено документ обладнання",
+        "CREATE_WORKER": "Створено працівника",
+        "UPDATE_WORKER": "Оновлено працівника",
+        "UPDATE_WORKER_SETTINGS": "Працівник оновив свій профіль",
+        "DELETE_WORKER": "Видалено працівника",
+        "CREATE_CONTACT_PERSON": "Створено контактну особу",
+        "UPDATE_CONTACT_PERSON": "Оновлено контактну особу",
+        "UPDATE_CONTACT_PERSON_SETTINGS": "Контактна особа оновила свій профіль",
+        "DELETE_CONTACT_PERSON": "Видалено контактну особу"
+    }
+}

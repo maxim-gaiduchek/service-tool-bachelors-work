@@ -1,2 +1,2 @@
-export * from './MessagesContainer';
 export * from './MessageDateBlock';
+export * from './messages-container';

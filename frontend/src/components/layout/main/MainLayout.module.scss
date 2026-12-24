@@ -1,0 +1,18 @@
+.layout {
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.contentLayout {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+}
+
+.navbarMask {
+  position: absolute;
+  inset: 0;
+  z-index: 9;
+  background: var(--ant-color-bg-mask);
+}

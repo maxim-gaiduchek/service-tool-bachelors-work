@@ -16,6 +16,7 @@ import org.mapstruct.Named;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.function.Function;
 
 /**
@@ -120,7 +121,11 @@ public class AbstractErrorParamMapper {
     }
 
     public ErrorParamDto mapToParamDto(Object param) {
-        return mapToParamDto(param, Hibernate.getClass(param), null);
+        if (param == null) {
+            return buildDefaultErrorParam(null);
+        }
+        var unproxiedParam = Hibernate.unproxy(param);
+        return mapToParamDto(unproxiedParam, unproxiedParam.getClass(), null);
     }
 
     /**
@@ -131,11 +136,13 @@ public class AbstractErrorParamMapper {
      *     <li>Verify that {@code param} is an instance of {@code paramType}.</li>
      *     <li>Find the first registered entity class that is assignable from {@code paramType}.</li>
      *     <li>Apply the associated mapping function.</li>
-     *     <li>Resolve the appropriate {@link ErrorParamEntityType} for the runtime class.</li>
+     *     <li>Set {@link ErrorParamEntityType#ENTITY} for entities and {@link ErrorParamEntityType#VALUE} otherwise,
+     *         and the {@code entityClass} of the real (unproxied) runtime class.</li>
      *     <li>Attach the parameter index.</li>
      * </ol>
      *
-     * <p>If type validation fails, a default fallback {@link ObjectErrorParamDto} is returned.
+     * <p>If the parameter is null or type validation fails, a default fallback {@link ObjectErrorParamDto}
+     * is returned.
      *
      * @param param     the actual parameter passed into the error template
      * @param paramType the declared expected type
@@ -143,7 +150,7 @@ public class AbstractErrorParamMapper {
      * @return populated {@link ErrorParamDto} instance matching the resolved entity type
      */
     public ErrorParamDto mapToParamDto(Object param, Class<?> paramType, Integer index) {
-        if (!paramType.isInstance(param)) {
+        if (param == null || !paramType.isInstance(param)) {
             return buildDefaultErrorParam(index);
         }
         var mapper = classToMappingFunction.entrySet().stream()
@@ -151,15 +158,16 @@ public class AbstractErrorParamMapper {
                 .map(Map.Entry::getValue)
                 .findFirst()
                 .orElse(this::mapObjectToParamDto);
-        var errorParamDto = mapper.apply(param);
-        var entityType = ErrorParamEntityType.getEntityClassToEntityTypeMap().entrySet().stream()
-                .filter(entry -> entry.getKey().isAssignableFrom(param.getClass()))
-                .map(Map.Entry::getValue)
-                .findFirst()
-                .orElse(ErrorParamEntityType.VALUE);
-        errorParamDto.setEntityType(entityType);
+        var errorParamDto = Optional.ofNullable(mapper.apply(param))
+                .orElseGet(this::mapEmptyObjectToParamDto);
+        errorParamDto.setEntityType(isEntity(param) ? ErrorParamEntityType.ENTITY : ErrorParamEntityType.VALUE);
+        errorParamDto.setEntityClass(mapParamEntityTypeToString(param));
         errorParamDto.setIndex(index);
         return errorParamDto;
+    }
+
+    private boolean isEntity(Object param) {
+        return param instanceof BaseEntity || param instanceof UuidBaseEntity;
     }
 
     /**
@@ -173,8 +181,8 @@ public class AbstractErrorParamMapper {
      */
     @Named("mapParamEntityTypeToString")
     protected String mapParamEntityTypeToString(Object param) {
-        var className = param.getClass().getSimpleName();
-        return CustomStringUtils.camelCaseToSnakeUpperCase(className);
+        var paramClass = param instanceof Enum<?> enumParam ? enumParam.getDeclaringClass() : Hibernate.getClass(param);
+        return CustomStringUtils.camelCaseToSnakeUpperCase(paramClass.getSimpleName());
     }
 
     /**
@@ -191,9 +199,10 @@ public class AbstractErrorParamMapper {
     @Named("tryToFetchNameFieldValue")
     protected String tryToFetchNameFieldValue(Object object) {
         return Try.of(() -> {
-                    var field = object.getClass().getDeclaredField(NAME_FIELD);
+                    var unproxiedObject = Hibernate.unproxy(object);
+                    var field = unproxiedObject.getClass().getDeclaredField(NAME_FIELD);
                     field.setAccessible(true);
-                    return field.get(object).toString();
+                    return field.get(unproxiedObject).toString();
                 })
                 .getOrElse(() -> null);
     }
@@ -213,23 +222,23 @@ public class AbstractErrorParamMapper {
      * @return default DTO for unmatched values
      */
     private ErrorParamDto buildDefaultErrorParam(Integer index) {
-        var errorParamDto = mapObjectToParamDto(null);
+        var errorParamDto = mapEmptyObjectToParamDto();
         errorParamDto.setEntityType(ErrorParamEntityType.VALUE);
         errorParamDto.setIndex(index);
         return errorParamDto;
+    }
+
+    private ObjectErrorParamDto mapEmptyObjectToParamDto() {
+        return ObjectErrorParamDto.builder().build();
     }
 
     protected NamedBaseEntityErrorParamDto mapBaseEntityToParamDto(BaseEntity baseEntity) {
         if (baseEntity == null) {
             return null;
         }
-        var id = baseEntity.getId();
-        var name = tryToFetchNameFieldValue(baseEntity);
-        var entityClass = mapParamEntityTypeToString(baseEntity);
         return NamedBaseEntityErrorParamDto.builder()
-                .id(id)
-                .name(name)
-                .entityClass(entityClass)
+                .id(baseEntity.getId())
+                .name(tryToFetchNameFieldValue(baseEntity))
                 .build();
     }
 
@@ -237,13 +246,9 @@ public class AbstractErrorParamMapper {
         if (uuidBaseEntity == null) {
             return null;
         }
-        var id = uuidBaseEntity.getId();
-        var name = tryToFetchNameFieldValue(uuidBaseEntity);
-        var entityClass = mapParamEntityTypeToString(uuidBaseEntity);
         return NamedUuidBaseEntityErrorParamDto.builder()
-                .id(id)
-                .name(name)
-                .entityClass(entityClass)
+                .id(uuidBaseEntity.getId())
+                .name(tryToFetchNameFieldValue(uuidBaseEntity))
                 .build();
     }
 
@@ -270,11 +275,9 @@ public class AbstractErrorParamMapper {
 
     protected ObjectErrorParamDto mapObjectToParamDto(Object object) {
         if (object == null) {
-            return ObjectErrorParamDto.builder().build();
+            return mapEmptyObjectToParamDto();
         }
-        var entityClass = mapParamEntityTypeToString(object);
         return ObjectErrorParamDto.builder()
-                .entityClass(entityClass)
                 .value(Objects.toString(object))
                 .build();
     }

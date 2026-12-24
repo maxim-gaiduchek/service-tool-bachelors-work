@@ -8,14 +8,17 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import ust.servicetool.service.root.domain.general.GeneralDataType;
 import ust.servicetool.service.root.domain.general.dto.EquipmentTypeDto;
 import ust.servicetool.service.root.domain.general.dto.ManufacturerDto;
+import ust.servicetool.service.root.domain.general.dto.ModelDto;
 import ust.servicetool.service.root.domain.general.dto.ServiceRequestStatusDto;
 import ust.servicetool.service.root.domain.general.dto.ServiceRequestTypeDto;
 import ust.servicetool.service.root.domain.general.mapper.EquipmentTypeMapper;
 import ust.servicetool.service.root.domain.general.mapper.ManufacturerMapper;
+import ust.servicetool.service.root.domain.general.mapper.ModelMapper;
 import ust.servicetool.service.root.domain.general.mapper.ServiceRequestStatusMapper;
 import ust.servicetool.service.root.domain.general.mapper.ServiceRequestTypeMapper;
 import ust.servicetool.service.root.domain.general.service.EquipmentTypeService;
 import ust.servicetool.service.root.domain.general.service.ManufacturerService;
+import ust.servicetool.service.root.domain.general.service.ModelService;
 import ust.servicetool.service.root.domain.general.service.ServiceRequestStatusService;
 import ust.servicetool.service.root.domain.general.service.ServiceRequestTypeService;
 import ust.servicetool.service.root.domain.location.dto.RegionDto;
@@ -46,6 +49,11 @@ class GeneralDataServiceImplTest {
     private ManufacturerMapper manufacturerMapper;
 
     @Mock
+    private ModelService modelService;
+    @Mock
+    private ModelMapper modelMapper;
+
+    @Mock
     private EquipmentTypeService equipmentTypeService;
     @Mock
     private EquipmentTypeMapper equipmentTypeMapper;
@@ -67,6 +75,7 @@ class GeneralDataServiceImplTest {
     void buildGeneralData_shouldReturnAllData_whenDataTypesIsNull() {
         var regionDtos = List.of(mock(RegionDto.class));
         var manufacturerDtos = List.of(mock(ManufacturerDto.class));
+        var modelDtos = List.of(mock(ModelDto.class));
         var equipmentTypeDtos = List.of(mock(EquipmentTypeDto.class));
         var serviceRequestTypeDtos = List.of(mock(ServiceRequestTypeDto.class));
         var serviceRequestStatusDtos = List.of(mock(ServiceRequestStatusDto.class));
@@ -76,6 +85,9 @@ class GeneralDataServiceImplTest {
 
         when(manufacturerService.findAll()).thenReturn(List.of());
         when(manufacturerMapper.toDtos(any())).thenReturn(manufacturerDtos);
+
+        when(modelService.findAll()).thenReturn(List.of());
+        when(modelMapper.toDtos(any())).thenReturn(modelDtos);
 
         when(equipmentTypeService.findAll()).thenReturn(List.of());
         when(equipmentTypeMapper.toDtos(any())).thenReturn(equipmentTypeDtos);
@@ -90,6 +102,7 @@ class GeneralDataServiceImplTest {
 
         assertThat(result.getRegions()).isEqualTo(regionDtos);
         assertThat(result.getManufacturers()).isEqualTo(manufacturerDtos);
+        assertThat(result.getModels()).isEqualTo(modelDtos);
         assertThat(result.getEquipmentTypes()).isEqualTo(equipmentTypeDtos);
         assertThat(result.getServiceRequestTypes()).isEqualTo(serviceRequestTypeDtos);
         assertThat(result.getServiceRequestStatuses()).isEqualTo(serviceRequestStatusDtos);
@@ -105,6 +118,7 @@ class GeneralDataServiceImplTest {
     void buildGeneralData_shouldReturnAllData_whenDataTypesIsEmpty() {
         var regionDtos = List.of(mock(RegionDto.class));
         var manufacturerDtos = List.of(mock(ManufacturerDto.class));
+        var modelDtos = List.of(mock(ModelDto.class));
         var equipmentTypeDtos = List.of(mock(EquipmentTypeDto.class));
         var serviceRequestTypeDtos = List.of(mock(ServiceRequestTypeDto.class));
         var serviceRequestStatusDtos = List.of(mock(ServiceRequestStatusDto.class));
@@ -114,6 +128,9 @@ class GeneralDataServiceImplTest {
 
         when(manufacturerService.findAll()).thenReturn(List.of());
         when(manufacturerMapper.toDtos(any())).thenReturn(manufacturerDtos);
+
+        when(modelService.findAll()).thenReturn(List.of());
+        when(modelMapper.toDtos(any())).thenReturn(modelDtos);
 
         when(equipmentTypeService.findAll()).thenReturn(List.of());
         when(equipmentTypeMapper.toDtos(any())).thenReturn(equipmentTypeDtos);
@@ -128,9 +145,25 @@ class GeneralDataServiceImplTest {
 
         assertThat(result.getRegions()).isEqualTo(regionDtos);
         assertThat(result.getManufacturers()).isEqualTo(manufacturerDtos);
+        assertThat(result.getModels()).isEqualTo(modelDtos);
         assertThat(result.getEquipmentTypes()).isEqualTo(equipmentTypeDtos);
         assertThat(result.getServiceRequestTypes()).isEqualTo(serviceRequestTypeDtos);
         assertThat(result.getServiceRequestStatuses()).isEqualTo(serviceRequestStatusDtos);
+    }
+
+    @Test
+    void buildGeneralData_shouldReturnOnlyModels_whenOnlyModelRequested() {
+        var modelDtos = List.of(mock(ModelDto.class));
+
+        when(modelService.findAll()).thenReturn(List.of());
+        when(modelMapper.toDtos(any())).thenReturn(modelDtos);
+
+        var result = generalDataService.buildGeneralData(Set.of(GeneralDataType.MODEL));
+
+        assertThat(result.getModels()).isEqualTo(modelDtos);
+        assertThat(result.getManufacturers()).isNull();
+        assertThat(result.getRegions()).isNull();
+        verifyNoInteractions(manufacturerService, regionService);
     }
 
     @Test

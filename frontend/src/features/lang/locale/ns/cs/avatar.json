@@ -1,0 +1,7 @@
+{
+    "upload": {
+        "title": "Nahrát obrázek avatara",
+        "success": "Avatar byl úspěšně nahrán",
+        "error": "Nepodařilo se nahrát avatar"
+    }
+}

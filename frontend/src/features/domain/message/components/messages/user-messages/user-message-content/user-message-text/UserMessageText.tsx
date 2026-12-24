@@ -1,108 +1,63 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React from 'react';
 
-import { CloseOutlined, SendOutlined } from '@ant-design/icons';
-import { Button, Input, Space, Typography } from 'antd';
-import { TextAreaRef } from 'antd/es/input/TextArea';
+import { LinkOutlined } from '@ant-design/icons';
 
-import { ChatMessage } from 'features/domain/message';
+import { joinClassNames } from 'utils/class-names';
+
+import { ChatMessage, splitMessageTextByLinks } from 'features/domain/message';
+
+import { UserMessageTextEditor } from './UserMessageTextEditor';
 
 import styles from './UserMessageText.module.scss';
 
 interface UserMessageTextProps {
     message: ChatMessage;
-    isCurrentUser: boolean;
+    isOwn: boolean;
     isEditing?: boolean;
     onEditSave?: (content: string) => void;
     onEditCancel?: () => void;
 }
 
 export const UserMessageText: React.FC<UserMessageTextProps> = ({
-    message,
-    isCurrentUser,
+    message: { content },
+    isOwn,
     isEditing = false,
     onEditSave,
     onEditCancel,
 }) => {
-    const { content } = message;
-
-    const [value, setValue] = useState(content ?? '');
-
-    const textAreaRef = useRef<TextAreaRef>(null);
-
-    useEffect(() => {
-        setValue(content ?? '');
-    }, [content, isEditing]);
-
-    useEffect(() => {
-        if (!isEditing) {
-            return;
-        }
-
-        const textArea = textAreaRef.current
-            ?.nativeElement as HTMLTextAreaElement;
-
-        if (!textArea) {
-            return;
-        }
-
-        textArea.focus();
-        textArea.setSelectionRange(
-            textArea.value.length,
-            textArea.value.length,
+    if (isEditing && onEditSave && onEditCancel) {
+        return (
+            <UserMessageTextEditor
+                initialValue={content ?? ''}
+                isOwn={isOwn}
+                onSave={onEditSave}
+                onCancel={onEditCancel}
+            />
         );
-    }, [isEditing]);
-
-    if (!content && !isEditing) {
+    }
+    if (!content) {
         return null;
     }
-
-    if (isEditing) {
-        return (
-            <div className={styles.editContainer}>
-                <Input.TextArea
-                    ref={textAreaRef}
-                    autoFocus
-                    autoSize={{ minRows: 1, maxRows: 6 }}
-                    value={value}
-                    onChange={(event) => setValue(event.target.value)}
-                    onKeyDown={(event) => {
-                        if (event.key === 'Escape') {
-                            event.preventDefault();
-                            onEditCancel?.();
-                            return;
-                        }
-                        if (event.key === 'Enter' && !event.shiftKey) {
-                            event.preventDefault();
-                            onEditSave?.(value);
-                        }
-                    }}
-                    className={styles.editInput}
-                />
-                <Space.Compact className={styles.actionButtonsContainer}>
-                    <Button
-                        type="text"
-                        icon={<CloseOutlined />}
-                        className={styles.actionButton}
-                        onClick={() => onEditCancel?.()}
-                    />
-                    <Button
-                        type="text"
-                        icon={<SendOutlined />}
-                        className={styles.actionButton}
-                        onClick={() => onEditSave?.(value)}
-                    />
-                </Space.Compact>
-            </div>
-        );
-    }
-
     return (
-        <Typography.Text
-            className={`${styles.text} ${
-                isCurrentUser ? styles.textCurrent : ''
-            }`}
-        >
-            {content}
-        </Typography.Text>
+        <span className={joinClassNames(styles.text, isOwn && styles.textOwn)}>
+            {splitMessageTextByLinks(content).map((part, index) =>
+                part.type === 'link' ? (
+                    <a
+                        // eslint-disable-next-line react/no-array-index-key
+                        key={index}
+                        href={part.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={styles.link}
+                    >
+                        <LinkOutlined className={styles.linkIcon} />
+                        {part.value}
+                    </a>
+                ) : (
+                    // eslint-disable-next-line react/no-array-index-key
+                    <React.Fragment key={index}>{part.value}</React.Fragment>
+                ),
+            )}
+        </span>
     );
 };

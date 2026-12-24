@@ -1,25 +1,16 @@
+import { useUser } from 'features/auth';
+import { WebsocketUpdateHandler } from 'features/websocket';
+
 import { MessageDto } from 'features/domain/message';
 
-import {
-    useWebsocketSubscription,
-    UseWebsocketSubscriptionHook,
-} from './useWebsocketSubscription';
+import { useWebsocketSubscription } from './useWebsocketSubscription';
 
-interface UseMessagesSubscriptionHook extends Omit<
-    UseWebsocketSubscriptionHook<MessageDto>,
-    'destination'
-> {
-    userId: number;
-}
-
-export const useMessagesSubscription = ({
-    key,
-    onUpdate,
-    userId,
-}: UseMessagesSubscriptionHook): void => {
-    useWebsocketSubscription({
-        destination: `/users/${userId}/messages`,
-        key,
+export const useMessagesSubscription = (
+    onUpdate: WebsocketUpdateHandler<MessageDto>,
+): void => {
+    const { user } = useUser();
+    useWebsocketSubscription(
+        user ? `/users/${user.id}/messages` : undefined,
         onUpdate,
-    });
+    );
 };

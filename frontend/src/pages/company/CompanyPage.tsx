@@ -1,16 +1,17 @@
 import React from 'react';
 
 import { PATHS } from 'app/router';
-import {
-    CompanyContactPeopleTable,
-    useCompanyQuery,
-} from 'features/domain/company';
 import { useTranslation } from 'react-i18next';
 import { Navigate, useParams } from 'react-router-dom';
 
-import { StretchedFlex } from 'components/containers';
 import { ErrorLayout, LoadingLayout } from 'components/layout';
 import { DocumentTitle } from 'components/meta';
+
+import {
+    CompanyContactPeopleTable,
+    CompanyHistoryTable,
+    useCompanyQuery,
+} from 'features/domain/company';
 
 import { CompanyDetailsContainer } from './containers';
 import { CompanyPageHeader } from './headers';
@@ -26,8 +27,7 @@ export const CompanyPage: React.FC = () => {
         failureReason,
     } = useCompanyQuery(companyId);
 
-    const { t } = useTranslation();
-    const ns = 'company.page.detail';
+    const { t } = useTranslation('company', { keyPrefix: 'page.detail' });
 
     if (!companyId) {
         return <Navigate to={PATHS.COMPANIES.ROOT} replace />;
@@ -36,17 +36,18 @@ export const CompanyPage: React.FC = () => {
         return <LoadingLayout />;
     }
     if (failureReason?.status === 404) {
-        return <ErrorLayout error={404} title={t(`${ns}.notFound`)} />;
+        return <ErrorLayout error={404} title={t('notFound')} />;
     }
     if (!company || isError) {
-        return <ErrorLayout error={500} title={t(`${ns}.error`)} />;
+        return <ErrorLayout error={500} title={t('error')} />;
     }
     return (
-        <StretchedFlex vertical byWidth gap="large" style={{ padding: 24 }}>
-            <DocumentTitle path={[company.name, t(`${ns}.title`)]} />
+        <>
+            <DocumentTitle path={[company.name, t('title')]} />
             <CompanyPageHeader company={company} />
             <CompanyDetailsContainer company={company} />
             <CompanyContactPeopleTable company={company} />
-        </StretchedFlex>
+            <CompanyHistoryTable company={company} />
+        </>
     );
 };

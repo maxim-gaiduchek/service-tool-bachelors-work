@@ -1,4 +1,5 @@
 import { useMutation, type UseMutationResult } from '@tanstack/react-query';
+
 import { authApi, JwtTokensDto, UserCredentialsDto } from 'features/auth';
 import type { CustomAxiosError } from 'features/errors';
 
@@ -9,6 +10,9 @@ export const useLoginMutation = (): UseMutationResult<
 > =>
     useMutation({
         mutationFn: authApi.login,
+        meta: {
+            silent: true,
+        },
     });
 
 export const useLogoutMutation = (): UseMutationResult<

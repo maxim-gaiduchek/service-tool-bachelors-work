@@ -3,11 +3,12 @@ import React from 'react';
 import { MessageOutlined } from '@ant-design/icons';
 import { Avatar } from 'antd';
 import { AvatarGroupProps } from 'antd/es/avatar/AvatarGroup';
+
 import { ChatDto } from 'features/domain/chat';
 import { UserAvatarProps } from 'features/domain/user';
 
 import { GroupChatAvatar } from './GroupChatAvatar';
-import { PrivateChatAvatar } from './PrivateChatAvatar';
+import { PersonalChatAvatar } from './PersonalChatAvatar';
 import { ServiceRequestChatAvatar } from './ServiceRequestChatAvatar';
 
 interface ChatsListItemAvatarProps {
@@ -19,8 +20,15 @@ interface ChatsListItemAvatarProps {
 export const ChatAvatar: React.FC<ChatsListItemAvatarProps> = ({
     chat,
     userAvatarProps,
-    avatarGroupProps,
+    avatarGroupProps: defaultAvatarGroupProps,
 }) => {
+    const avatarGroupProps: AvatarGroupProps = {
+        ...defaultAvatarGroupProps,
+        max: {
+            ...defaultAvatarGroupProps?.max,
+            popover: { open: false },
+        },
+    };
     if (chat.type === 'GROUP') {
         return (
             <GroupChatAvatar
@@ -30,9 +38,9 @@ export const ChatAvatar: React.FC<ChatsListItemAvatarProps> = ({
             />
         );
     }
-    if (chat.type === 'PRIVATE') {
+    if (chat.type === 'PERSONAL') {
         return (
-            <PrivateChatAvatar
+            <PersonalChatAvatar
                 chat={chat}
                 userAvatarProps={userAvatarProps}
                 avatarGroupProps={avatarGroupProps}

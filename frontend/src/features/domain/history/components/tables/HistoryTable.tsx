@@ -1,13 +1,14 @@
-import React, { useEffect } from 'react';
+import { useEffect } from 'react';
+
+import { TableContainer } from 'components/tables';
+
+import { usePagination } from 'features/search';
 
 import {
     HistoryChangeItemConfig,
     HistoryEntityType,
     useHistoryQuery,
 } from 'features/domain/history';
-import { usePagination } from 'features/search';
-
-import { TableContainer } from 'components/tables';
 
 import {
     HistoryTableActionConfig,

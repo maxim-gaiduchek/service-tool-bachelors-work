@@ -23,7 +23,7 @@ public class HistorySearchRequestDto extends BaseSearchRequestDto {
     private List<HistoryEntityType> entityTypes;
     private List<Long> linkedEntityIds;
     private List<HistoryEntityType> linkedEntityTypes;
-    private List<Long> updatedByIds;
+    private List<Long> createdByUserIds;
     private List<HistoryOperationType> operationTypes;
     private List<HistoryAction> actions;
 }

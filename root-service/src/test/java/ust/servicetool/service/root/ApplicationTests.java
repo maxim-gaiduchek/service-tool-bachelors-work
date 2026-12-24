@@ -1,15 +1,14 @@
 package ust.servicetool.service.root;
 
+import org.junit.jupiter.api.Test;
 import ust.servicetool.service.root.configuration.AbstractIntegrationTest;
-import org.junit.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-public class ApplicationTests extends AbstractIntegrationTest {
+class ApplicationTests extends AbstractIntegrationTest {
 
     @Test
-    public void contextLoads() {
-        /* loads context */
+    void contextLoads() {
         assertThat(Boolean.TRUE).isTrue();
     }
 }

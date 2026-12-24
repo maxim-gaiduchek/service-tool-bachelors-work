@@ -1,10 +1,11 @@
 import React from 'react';
 
-import { Col, Form, FormItemProps, Row, RowProps } from 'antd';
+import { Col, Flex, FlexProps, Form, FormItemProps, Row, RowProps } from 'antd';
 import { useTranslation } from 'react-i18next';
 
 import { DividerCol } from 'components/grid';
-import { TitleWithIcon } from 'components/text';
+import { useScreenBreakpoints } from 'components/layout';
+import { SectionHeader, TitleWithIcon } from 'components/text';
 
 interface FormItemConfig extends Omit<FormItemProps, 'label' | 'children'> {
     type?: 'formItem';
@@ -15,6 +16,7 @@ interface FormItemConfig extends Omit<FormItemProps, 'label' | 'children'> {
 
 interface RegularItemConfig {
     type: 'regularItem';
+    key: string;
     children: React.ReactNode;
 }
 
@@ -39,36 +41,41 @@ interface ItemsRowConfig {
 export interface FormItemsProps {
     ns: string;
     rows?: ItemsRowConfig[];
+    containerProps?: FlexProps;
 }
 
-export const FormItems = ({ ns, rows = [] }: FormItemsProps) => {
+export const FormItems = ({
+    ns,
+    containerProps,
+    rows = [],
+}: FormItemsProps) => {
     const { t } = useTranslation();
+    const { isPhone } = useScreenBreakpoints();
     return (
-        <>
+        <Flex vertical {...containerProps}>
             {rows.map((row, rowIndex) => (
                 <Row key={row.section ?? rowIndex} gutter={row.gutter}>
                     {(row.title || row.section) && (
-                        <TitleWithIcon icon={row.icon} level={4}>
-                            {row.title
-                                ? row.title
-                                : t(`${ns}.sections.${row.section}`)}
-                        </TitleWithIcon>
+                        <SectionHeader
+                            icon={row.icon}
+                            title={
+                                row.title
+                                    ? row.title
+                                    : t(`${ns}.sections.${row.section}`)
+                            }
+                        />
                     )}
                     {row.cols?.map((col, colIndex, cols) => {
                         const divide =
+                            !isPhone &&
                             (row.withDividers ||
                                 row.withDividers === undefined) &&
                             colIndex < cols.length - 1;
+                        const span =
+                            divide && col.span ? col.span - 1 : col.span;
                         return (
-                            <>
-                                <Col
-                                    key={col.section ?? colIndex}
-                                    span={
-                                        divide && col.span
-                                            ? col.span - 1
-                                            : col.span
-                                    }
-                                >
+                            <React.Fragment key={col.section ?? colIndex}>
+                                <Col span={isPhone ? 24 : span}>
                                     {col.section && (
                                         <TitleWithIcon
                                             icon={col.icon}
@@ -79,7 +86,11 @@ export const FormItems = ({ ns, rows = [] }: FormItemsProps) => {
                                     )}
                                     {col.items?.map((item, itemIndex) => {
                                         if (item.type === 'regularItem') {
-                                            return item.children;
+                                            return (
+                                                <React.Fragment key={item.key}>
+                                                    {item.children}
+                                                </React.Fragment>
+                                            );
                                         }
                                         const {
                                             field,
@@ -109,11 +120,11 @@ export const FormItems = ({ ns, rows = [] }: FormItemsProps) => {
                                     })}
                                 </Col>
                                 {divide && <DividerCol span={1} />}
-                            </>
+                            </React.Fragment>
                         );
                     })}
                 </Row>
             ))}
-        </>
+        </Flex>
     );
 };

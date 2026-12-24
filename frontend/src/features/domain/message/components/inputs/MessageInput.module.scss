@@ -1,0 +1,63 @@
+.container {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px 12px 12px;
+
+  background: var(--ant-color-bg-container);
+  border-top: 1px solid var(--ant-color-border-secondary);
+}
+
+.inputRow {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  padding: 4px;
+
+  background: var(--ant-color-fill-quaternary);
+  border: 1px solid var(--ant-color-border);
+  border-radius: 20px;
+
+  transition: border-color var(--ant-motion-duration-mid), background-color var(--ant-motion-duration-mid);
+
+  &:hover {
+    border-color: var(--ant-color-primary-hover);
+  }
+
+  &:focus-within {
+    background: var(--ant-color-bg-container);
+    border-color: var(--ant-color-primary);
+  }
+}
+
+.textArea.textArea {
+  flex: 1 1 auto;
+  min-height: 32px;
+  padding: 5px 4px;
+  line-height: 22px;
+  background: transparent;
+  border: none;
+  outline: none;
+  box-shadow: none;
+  resize: none;
+
+  &:hover,
+  &:focus,
+  &:focus-visible {
+    background: transparent;
+    border: none;
+    outline: none;
+    box-shadow: none;
+  }
+}
+
+.sendButton.sendButton {
+  flex: 0 0 auto;
+}
+
+@media (max-width: 767px) {
+  .container {
+    padding: 8px;
+  }
+}

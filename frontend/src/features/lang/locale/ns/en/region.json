@@ -1,0 +1,109 @@
+{
+    "page": {
+        "root": {
+            "title": "Regions",
+            "header": {
+                "title": "Regions",
+                "addButton": "Add region"
+            }
+        },
+        "detail": {
+            "history": {
+                "table": {
+                    "header": {
+                        "title": "History"
+                    },
+                    "field": {
+                        "name": {
+                            "title": "Name"
+                        },
+                        "description": {
+                            "title": "Description"
+                        },
+                        "deleted": {
+                            "title": "Status"
+                        }
+                    }
+                }
+            },
+            "title": "Regions",
+            "notFound": "Region not found",
+            "error": "Failed to load region",
+            "header": {
+                "title": "Regions",
+                "editButton": "Edit region",
+                "deleteButton": "Delete region"
+            },
+            "general": {
+                "title": "General information",
+                "name": "Name",
+                "description": "Description",
+                "status": "Status"
+            },
+            "worker": {
+                "serviceCoordinator": {
+                    "title": "Region's service coordinators"
+                },
+                "serviceManager": {
+                    "title": "Region's service managers"
+                }
+            },
+            "location": {
+                "table": {
+                    "header": {
+                        "title": "Region's locations",
+                        "addButton": "Add location"
+                    }
+                }
+            }
+        }
+    },
+
+    "table": {
+        "columns": {
+            "name": "Name",
+            "description": "Description"
+        }
+    },
+
+    "modal": {
+        "create": {
+            "title": "Create region",
+            "success": "Region {{name}} has been created successfully",
+            "error": "Failed to create region"
+        },
+        "update": {
+            "title": "Edit region",
+            "success": "Region {{name}} has been updated successfully",
+            "error": "Failed to update region"
+        },
+        "form": {
+            "fields": {
+                "name": {
+                    "label": "Name",
+                    "placeholder": "Enter region name",
+                    "validation": {
+                        "required": "Name is required",
+                        "max": "Name must be at most {{max}} characters long"
+                    }
+                },
+                "description": {
+                    "label": "Description",
+                    "placeholder": "Enter region description",
+                    "validation": {
+                        "max": "Description must be at most {{max}} characters long"
+                    }
+                }
+            }
+        }
+    },
+
+    "action": {
+        "delete": {
+            "confirmTitle": "Do you really want to delete region {{name}}?",
+            "confirmDescription": "The region will be marked as deleted. All objects linked to this region will remain, but the region will be shown as deleted.",
+            "success": "Region {{name}} has been deleted successfully",
+            "error": "Failed to delete region {{name}}"
+        }
+    }
+}

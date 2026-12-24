@@ -15,6 +15,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.experimental.FieldNameConstants;
 import lombok.experimental.SuperBuilder;
+import org.hibernate.annotations.BatchSize;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -34,6 +35,7 @@ public class ContactPerson extends User {
     @JoinColumn(name = "company_id")
     private Company company;
     @ManyToMany
+    @BatchSize(size = 100)
     @JoinTable(
             name = "contact_person_to_location",
             joinColumns = @JoinColumn(name = "contact_person_id"),

@@ -1,12 +1,14 @@
 import { App } from 'antd';
+import { useTranslation } from 'react-i18next';
+
+import { useLanguageConfig } from 'features/lang';
+
 import { buildUserName } from 'features/domain/user';
 import {
     UpdateWorkerDto,
     useWorkerUpdateMutation,
     WorkerDto,
 } from 'features/domain/worker';
-import { useLanguageConfig } from 'features/lang';
-import { useTranslation } from 'react-i18next';
 
 import { useWorkerFormModal } from './useWorkerFormModal';
 
@@ -16,37 +18,30 @@ interface UseWorkerUpdateModalProps {
 
 export const useWorkerUpdateModal = ({ worker }: UseWorkerUpdateModalProps) => {
     const { notification } = App.useApp();
-    const { mutateAsync: updateWorker, isPending: loading } =
-        useWorkerUpdateMutation();
 
     const { lang } = useLanguageConfig();
-    const { t } = useTranslation();
-    const ns = 'worker.modal.update';
+    const { t } = useTranslation('worker', { keyPrefix: 'modal.update' });
+    const { mutateAsync: updateWorker, isPending: loading } =
+        useWorkerUpdateMutation({ errorTitle: () => t('error') });
 
     const onFinish = async (dto: UpdateWorkerDto) => {
-        try {
-            const resultDto = await updateWorker({
-                id: worker.id,
-                entity: dto,
-            });
-            notification.success({
-                description: t(`${ns}.success`, {
-                    fullName: buildUserName(resultDto, lang),
-                }),
-            });
-        } catch (e) {
-            notification.error({
-                description: t(`${ns}.error`),
-            });
-            throw e;
-        }
+        const resultDto = await updateWorker({
+            id: worker.id,
+            entity: dto,
+        });
+        notification.success({
+            description: t('success', {
+                fullName: buildUserName(resultDto, lang),
+            }),
+        });
     };
 
     return useWorkerFormModal<UpdateWorkerDto>({
+        entityId: worker.id,
         defaultValue: worker,
-        updateCredentials: true,
+        credentialsActionType: 'update',
         modalProps: {
-            title: t(`${ns}.title`),
+            title: t('title'),
             confirmLoading: loading,
         },
         formProps: {

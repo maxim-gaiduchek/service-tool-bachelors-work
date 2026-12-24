@@ -1,0 +1,109 @@
+{
+    "table": {
+        "columns": {
+            "title": "Action",
+            "description": "Description",
+            "entity": "Object",
+            "createdAt": "Created at",
+            "createdByUser": "Created by"
+        }
+    },
+
+    "system": "System",
+
+    "userActions": {
+        "title": "User actions"
+    },
+
+    "change": {
+        "yes": "Yes",
+        "no": "No",
+        "added": "Added",
+        "removed": "Removed"
+    },
+
+    "entityType": {
+        "TRUCK": "Truck",
+        "ATTACHMENT": "Attachment",
+        "CONTRACT": "Contract",
+        "SERVICE_REQUEST": "Service request",
+        "WORKER": "Worker",
+        "CONTACT_PERSON": "Contact person",
+        "COMPANY": "Company",
+        "LOCATION": "Location",
+        "REGION": "Region",
+        "UNIT_DOCUMENT": "Document"
+    },
+
+    "historyOperationType": {
+        "CREATE": "Created",
+        "UPDATE": "Updated",
+        "DELETE": "Deleted",
+        "CREATE_LINKED_ENTITY": "Linked entity created",
+        "UPDATE_LINKED_ENTITY": "Linked entity updated",
+        "DELETE_LINKED_ENTITY": "Linked entity deleted"
+    },
+
+    "historyAction": {
+        "CREATE_TRUCK": "Truck created",
+        "UPDATE_TRUCK": "Truck updated",
+        "DELETE_TRUCK": "Truck deleted",
+        "ATTACH_ATTACHMENTS_TO_TRUCK": "Attachments added to truck",
+        "CREATE_ATTACHMENT": "Attachment created",
+        "UPDATE_ATTACHMENT": "Attachment updated",
+        "DELETE_ATTACHMENT": "Attachment deleted",
+        "ATTACH_ATTACHMENT_TO_TRUCK": "Attachment added to truck",
+        "DETACH_ATTACHMENT_FROM_TRUCK": "Attachment removed from truck",
+        "CREATE_CONTRACT": "Contract created",
+        "UPDATE_CONTRACT": "Contract updated",
+        "DELETE_CONTRACT": "Contract deleted",
+        "END_CONTRACT": "Contract ended",
+        "ATTACH_UNITS_TO_CONTRACT": "Units added to contract",
+        "CREATE_CONTRACT_FOR_TRUCK": "Contract created for truck",
+        "UPDATE_CONTRACT_FOR_TRUCK": "Contract updated for truck",
+        "DELETE_CONTRACT_FOR_TRUCK": "Contract deleted for truck",
+        "END_CONTRACT_FOR_TRUCK": "Contract ended for truck",
+        "CREATE_CONTRACT_FOR_ATTACHMENT": "Contract created for attachment",
+        "UPDATE_CONTRACT_FOR_ATTACHMENT": "Contract updated for attachment",
+        "DELETE_CONTRACT_FOR_ATTACHMENT": "Contract deleted for attachment",
+        "END_CONTRACT_FOR_ATTACHMENT": "Contract ended for attachment",
+        "ATTACH_TRUCK_TO_CONTRACT": "Truck added to contract",
+        "DETACH_TRUCK_FROM_CONTRACT": "Truck removed from contract",
+        "ATTACH_ATTACHMENT_TO_CONTRACT": "Attachment added to contract",
+        "DETACH_ATTACHMENT_FROM_CONTRACT": "Attachment removed from contract",
+        "CREATE_SERVICE_REQUEST": "Service request created",
+        "CREATE_EMERGENCE_SERVICE_REQUEST": "Emergency service request created",
+        "UPDATE_SERVICE_REQUEST": "Service request updated",
+        "CLOSE_SERVICE_REQUEST": "Service request closed",
+        "CREATE_SERVICE_REQUEST_FOR_TRUCK": "Service request created for truck",
+        "CREATE_EMERGENCE_SERVICE_REQUEST_FOR_TRUCK": "Emergency service request created for truck",
+        "UPDATE_SERVICE_REQUEST_FOR_TRUCK": "Service request updated for truck",
+        "CLOSE_SERVICE_REQUEST_FOR_TRUCK": "Service request closed for truck",
+        "CREATE_SERVICE_REQUEST_FOR_ATTACHMENT": "Service request created for attachment",
+        "CREATE_EMERGENCE_SERVICE_REQUEST_FOR_ATTACHMENT": "Emergency service request created for attachment",
+        "UPDATE_SERVICE_REQUEST_FOR_ATTACHMENT": "Service request updated for attachment",
+        "CLOSE_SERVICE_REQUEST_FOR_ATTACHMENT": "Service request closed for attachment",
+        "UPDATE_CUSTOM_FIELDS": "Additional information updated",
+        "CREATE_COMPANY": "Company created",
+        "UPDATE_COMPANY": "Company updated",
+        "DELETE_COMPANY": "Company deleted",
+        "CREATE_LOCATION": "Location created",
+        "UPDATE_LOCATION": "Location updated",
+        "DELETE_LOCATION": "Location deleted",
+        "CREATE_REGION": "Region created",
+        "UPDATE_REGION": "Region updated",
+        "DELETE_REGION": "Region deleted",
+        "CREATE_DOCUMENT_FOR_TRUCK": "Document added to truck",
+        "DELETE_DOCUMENT_FOR_TRUCK": "Document deleted from truck",
+        "CREATE_DOCUMENT_FOR_ATTACHMENT": "Document added to attachment",
+        "DELETE_DOCUMENT_FOR_ATTACHMENT": "Document deleted from attachment",
+        "CREATE_WORKER": "Worker created",
+        "UPDATE_WORKER": "Worker updated",
+        "UPDATE_WORKER_SETTINGS": "Worker updated their profile",
+        "DELETE_WORKER": "Worker deleted",
+        "CREATE_CONTACT_PERSON": "Contact person created",
+        "UPDATE_CONTACT_PERSON": "Contact person updated",
+        "UPDATE_CONTACT_PERSON_SETTINGS": "Contact person updated their profile",
+        "DELETE_CONTACT_PERSON": "Contact person deleted"
+    }
+}

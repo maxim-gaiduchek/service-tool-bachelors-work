@@ -1,34 +1,40 @@
 import React from 'react';
 
 import { FireOutlined } from '@ant-design/icons';
-import { theme, Tooltip } from 'antd';
+import { theme } from 'antd';
+import { useTranslation } from 'react-i18next';
+
+import { EntityBadge, EntityBadgeProps } from 'components/text';
+
+import { fetchTranslationOrFallback, useLanguageConfig } from 'features/lang';
+
 import {
     ServiceRequestStatusDto,
     ServiceRequestStatusGroupWithUndefined,
-} from 'features/domain/service-request-status/index';
-import { fetchTranslationOrFallback, useLanguageConfig } from 'features/lang';
-import { useTranslation } from 'react-i18next';
-
-import { TextWithIcon } from 'components/text';
+} from 'features/domain/service-request-status';
 
 import { useServiceRequestStatusGroupIcons } from './useServiceRequestStatusGroupIcons';
 
-interface ServiceRequestStatusBadgeProps {
+interface ServiceRequestStatusBadgeProps extends Omit<
+    EntityBadgeProps,
+    'icon' | 'deleted' | 'tooltip' | 'children'
+> {
     statusGroup?: ServiceRequestStatusGroupWithUndefined;
-    status?: ServiceRequestStatusDto;
+    status?: Pick<ServiceRequestStatusDto, 'names'> &
+        Partial<Omit<ServiceRequestStatusDto, 'names'>>;
 }
 
 export const ServiceRequestStatusBadge: React.FC<
     ServiceRequestStatusBadgeProps
-> = ({ statusGroup = 'UNDEFINED', status }) => {
+> = ({ statusGroup = 'UNDEFINED', status, ...badgeProps }) => {
     const icons = useServiceRequestStatusGroupIcons();
     const { token } = theme.useToken();
 
     const { lang } = useLanguageConfig();
-    const { t } = useTranslation();
+    const { t } = useTranslation('serviceRequestStatus');
 
     const group = status?.statusGroup ?? statusGroup;
-    const tooltipTitle = status
+    const tooltip = status
         ? fetchTranslationOrFallback(status.descriptions, lang)
         : undefined;
     const content = status?.names
@@ -44,10 +50,13 @@ export const ServiceRequestStatusBadge: React.FC<
     );
 
     return (
-        <Tooltip title={tooltipTitle}>
-            <TextWithIcon ellipsis icon={icon} delete={status?.deleted}>
-                {content}
-            </TextWithIcon>
-        </Tooltip>
+        <EntityBadge
+            icon={icon}
+            deleted={status?.deleted}
+            tooltip={tooltip}
+            {...badgeProps}
+        >
+            {content}
+        </EntityBadge>
     );
 };

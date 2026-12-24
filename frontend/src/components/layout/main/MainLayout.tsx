@@ -1,55 +1,70 @@
-import React from 'react';
+import React, { Suspense, useState } from 'react';
 
-import { Card, Layout } from 'antd';
-import { Outlet } from 'react-router-dom';
+import { Layout } from 'antd';
+import { Outlet, useLocation } from 'react-router-dom';
 
+import { PageErrorBoundary } from 'components/layout/error';
+import { useScreenBreakpoints } from 'components/layout/hooks';
+import { LoadingLayout } from 'components/layout/loading';
+
+import { useWebsocketErrorsSubscription } from 'features/websocket';
+
+import { useChatsCacheSync } from 'features/domain/chat';
+
+import { MainLayoutContent } from './content';
 import { MainLayoutHeader } from './header';
 import { MainLayoutNavbar } from './navbar';
 
-const { Content } = Layout;
+import styles from './MainLayout.module.scss';
 
 interface MainLayoutProps {
     showNavbar?: boolean;
+    imageBg?: boolean;
 }
 
 export const MainLayout: React.FC<MainLayoutProps> = ({
     showNavbar = true,
-}: MainLayoutProps) => (
-    <Layout style={{ width: '100vw', height: '100vh', overflow: 'hidden' }}>
-        <MainLayoutHeader />
-        <Layout hasSider style={{ minWidth: 0, minHeight: 0 }}>
-            {showNavbar && <MainLayoutNavbar />}
-            <Content
-                style={{
-                    margin: 4,
-                    padding: 0,
-                    minWidth: 0,
-                    minHeight: 0,
-                    overflow: 'hidden',
-                }}
-            >
-                <Card
-                    style={{
-                        width: '100%',
-                        height: '100%',
-                    }}
-                    styles={{
-                        body: {
-                            width: '100%',
-                            height: '100%',
-                            display: 'flex',
-                            minWidth: 0,
-                            minHeight: 0,
-                            overflowY: 'auto',
-                            overflowX: 'hidden',
-                            padding: 0,
-                            margin: 0,
-                        },
-                    }}
-                >
-                    <Outlet />
-                </Card>
-            </Content>
+    imageBg = false,
+}: MainLayoutProps) => {
+    const [navbarCollapsed, setNavbarCollapsed] = useState(true);
+    const { isMobile } = useScreenBreakpoints();
+    const { pathname } = useLocation();
+    useWebsocketErrorsSubscription();
+    useChatsCacheSync();
+
+    const [navbarPathname, setNavbarPathname] = useState(pathname);
+    if (navbarPathname !== pathname) {
+        setNavbarPathname(pathname);
+        setNavbarCollapsed(true);
+    }
+
+    return (
+        <Layout className={styles.layout}>
+            <MainLayoutHeader
+                setNavbarCollapsed={showNavbar ? setNavbarCollapsed : undefined}
+            />
+            <Layout hasSider={showNavbar} className={styles.contentLayout}>
+                {showNavbar && (
+                    <MainLayoutNavbar
+                        navbarCollapsed={navbarCollapsed}
+                        setNavbarCollapsed={setNavbarCollapsed}
+                    />
+                )}
+                {showNavbar && isMobile && !navbarCollapsed && (
+                    <div
+                        className={styles.navbarMask}
+                        aria-hidden
+                        onClick={() => setNavbarCollapsed(true)}
+                    />
+                )}
+                <MainLayoutContent imageBg={imageBg}>
+                    <PageErrorBoundary resetKey={pathname}>
+                        <Suspense fallback={<LoadingLayout />}>
+                            <Outlet />
+                        </Suspense>
+                    </PageErrorBoundary>
+                </MainLayoutContent>
+            </Layout>
         </Layout>
-    </Layout>
-);
+    );
+};

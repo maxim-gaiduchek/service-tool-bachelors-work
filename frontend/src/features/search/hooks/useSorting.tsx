@@ -1,13 +1,14 @@
 import { useState } from 'react';
 
+import type { SorterResult } from 'antd/es/table/interface';
+import { useSearchParams } from 'react-router-dom';
+
 import {
     fromAntSortDirectionMap,
     MaybeSortDirection,
     SortDirection,
     SortVariant,
 } from 'features/search';
-import { useSearchParams } from 'react-router-dom';
-import type { SorterResult } from 'antd/es/table/interface';
 
 interface UseSortingHook<TSortBy extends SortVariant> {
     initFromSearchParams?: boolean;
@@ -15,12 +16,18 @@ interface UseSortingHook<TSortBy extends SortVariant> {
     initSortDirection?: SortDirection;
 }
 
+interface SortableColumn<TSortBy extends SortVariant> {
+    sortKey?: TSortBy;
+}
+
 export interface SortingConfig<TSortBy extends SortVariant> {
     sortBy: TSortBy;
     setSortBy: (sortBy: TSortBy) => void;
     sortDirection: MaybeSortDirection;
     setSortDirection: (sortDirection: MaybeSortDirection) => void;
-    handleSorterChange: <T,>(sorter: SorterResult<T> | SorterResult<T>[]) => void;
+    handleSorterChange: <T>(
+        sorter: SorterResult<T> | SorterResult<T>[],
+    ) => void;
 }
 
 export const useSorting = <TSortBy extends SortVariant>({
@@ -32,7 +39,7 @@ export const useSorting = <TSortBy extends SortVariant>({
 
     const [sortBy, setSortBy] = useState<TSortBy>(() => {
         if (initFromSearchParams) {
-            return searchParams.get('sortBy') as TSortBy;
+            return (searchParams.get('sortBy') ?? undefined) as TSortBy;
         }
         if (initSortBy) {
             return initSortBy;
@@ -43,7 +50,8 @@ export const useSorting = <TSortBy extends SortVariant>({
     const [sortDirection, setSortDirection] = useState<MaybeSortDirection>(
         () => {
             if (initFromSearchParams) {
-                return searchParams.get('sortDirection') as SortDirection;
+                return (searchParams.get('sortDirection') ??
+                    undefined) as MaybeSortDirection;
             }
             if (initSortDirection) {
                 return initSortDirection;
@@ -55,14 +63,16 @@ export const useSorting = <TSortBy extends SortVariant>({
     const handleSorterChange = <T,>(
         sorter: SorterResult<T> | SorterResult<T>[],
     ) => {
-        if (!Array.isArray(sorter)) {
-            setSortBy(sorter.columnKey as TSortBy);
-            setSortDirection(
-                sorter.order
-                    ? fromAntSortDirectionMap[sorter.order]
-                    : undefined,
-            );
+        if (Array.isArray(sorter)) {
+            return;
         }
+
+        const column = sorter.column as SortableColumn<TSortBy> | undefined;
+
+        setSortBy(column?.sortKey ?? (sorter.columnKey as TSortBy));
+        setSortDirection(
+            sorter.order ? fromAntSortDirectionMap[sorter.order] : undefined,
+        );
     };
 
     return {

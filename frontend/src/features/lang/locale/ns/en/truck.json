@@ -1,0 +1,292 @@
+{
+    "page": {
+        "root": {
+            "title": "Trucks",
+            "header": {
+                "title": "Trucks",
+                "addButton": "Add truck"
+            }
+        },
+
+        "detail": {
+            "title": "Trucks",
+            "notFound": "Truck not found",
+            "error": "Failed to load truck",
+            "header": {
+                "title": "Trucks",
+                "editButton": "Edit truck",
+                "copyButton": "Copy truck",
+                "createServiceRequestButton": "Create service request",
+                "createEmergenceServiceRequestButton": "Create emergency service request",
+                "deleteButton": "Delete truck"
+            },
+            "general": {
+                "title": "General information",
+                "serialNumber": "Serial number",
+                "model": "Model",
+                "yearOfProduction": "Year of production",
+                "description": "Description"
+            },
+            "location": {
+                "title": "Location information",
+                "location": "Location",
+                "region": "Region",
+                "company": "Company",
+                "contract": "Contract"
+            },
+            "truck": {
+                "title": "Truck details",
+                "operatingHours": "Operating hours",
+                "manufacturer": "Manufacturer",
+                "equipmentType": "Equipment type"
+            },
+            "contract": {
+                "title": "Contract information",
+                "contract": "Contract",
+                "company": "Company"
+            },
+            "attachment": {
+                "table": {
+                    "header": {
+                        "title": "Attachments",
+                        "action": {
+                            "add": {
+                                "button": "Add attachment",
+                                "success": "Attachment has been added to truck {{serialNumber}} successfully",
+                                "error": "Failed to add attachment to truck {{serialNumber}}"
+                            }
+                        }
+                    }
+                }
+            },
+            "history": {
+                "table": {
+                    "header": {
+                        "title": "History"
+                    },
+                    "field": {
+                        "serialNumber": {
+                            "title": "Serial number"
+                        },
+                        "model": {
+                            "title": "Model"
+                        },
+                        "yearOfProduction": {
+                            "title": "Year of production"
+                        },
+                        "manufacturer": {
+                            "title": "Manufacturer"
+                        },
+                        "equipmentType": {
+                            "title": "Equipment type"
+                        },
+                        "operatingHours": {
+                            "title": "Operating hours"
+                        },
+                        "description": {
+                            "title": "Description"
+                        },
+                        "attachments": {
+                            "title": "Attachments"
+                        },
+                        "components": {
+                            "title": "Attachments"
+                        },
+                        "location": {
+                            "title": "Location",
+                            "description": "Location"
+                        },
+                        "contract": {
+                            "title": "Contract",
+                            "description": "Contract"
+                        },
+                        "serviceRequest": {
+                            "title": "Service request",
+                            "description": "Service request"
+                        }
+                    }
+                }
+            }
+        }
+    },
+
+    "filter": {
+        "title": "Filter",
+        "sections": {
+            "general": "General information",
+            "location": "Truck location",
+            "truck": "Truck details"
+        },
+        "fields": {
+            "serialNumber": {
+                "label": "Serial number",
+                "placeholder": "Serial number contains"
+            },
+            "model": {
+                "label": "Model",
+                "placeholder": "Model contains"
+            },
+            "yearOfProduction": {
+                "label": "Year of production",
+                "min": {
+                    "placeholder": "From year"
+                },
+                "max": {
+                    "placeholder": "To year"
+                }
+            },
+            "manufacturer": {
+                "label": "Manufacturer",
+                "placeholder": "Select manufacturers"
+            },
+            "models": {
+                "label": "Models",
+                "placeholder": "Select models"
+            },
+            "equipmentType": {
+                "label": "Equipment type",
+                "placeholder": "Select equipment types"
+            },
+            "operatingHours": {
+                "label": "Operating hours",
+                "min": {
+                    "placeholder": "From operating hours"
+                },
+                "max": {
+                    "placeholder": "To operating hours"
+                }
+            },
+            "location": {
+                "label": "Locations",
+                "placeholder": "Select locations"
+            },
+            "companies": {
+                "label": "Companies",
+                "placeholder": "Select companies"
+            },
+            "regions": {
+                "label": "Regions",
+                "placeholder": "Select regions"
+            }
+        },
+        "actions": {
+            "search": "Search",
+            "reset": "Reset"
+        }
+    },
+
+    "table": {
+        "columns": {
+            "serialNumber": "Serial number",
+            "model": "Model",
+            "yearOfProduction": "Year of production",
+            "manufacturer": "Manufacturer",
+            "equipmentType": "Equipment type",
+            "operatingHours": "Operating hours",
+            "description": "Description",
+            "customFields": "Additional information",
+            "location": "Location",
+            "company": "Company",
+            "region": "Region",
+            "contract": "Contract"
+        }
+    },
+
+    "modal": {
+        "create": {
+            "title": "Create truck",
+            "copyTitle": "Copy truck",
+            "success": "Truck {{serialNumber}} has been created successfully",
+            "error": "Failed to create truck"
+        },
+        "update": {
+            "title": "Edit truck",
+            "success": "Truck {{serialNumber}} has been updated successfully",
+            "error": "Failed to update truck"
+        },
+        "select": {
+            "title": "Select trucks",
+            "selectedTableTitle": "Selected trucks",
+            "searchTableTitle": "Search trucks"
+        },
+        "form": {
+            "sections": {
+                "general": "General information",
+                "location": "Location & Contract",
+                "truck": "Truck details"
+            },
+            "fields": {
+                "serialNumber": {
+                    "label": "Serial number",
+                    "placeholder": "Enter serial number",
+                    "validation": {
+                        "required": "Serial number is required",
+                        "max": "Serial number must be at most {{max}} characters long"
+                    }
+                },
+                "model": {
+                    "label": "Model",
+                    "placeholder": "Select model",
+                    "validation": {
+                        "required": "Model is required"
+                    }
+                },
+                "yearOfProduction": {
+                    "label": "Year of production",
+                    "placeholder": "Enter year of production",
+                    "validation": {
+                        "required": "Year of production is required"
+                    }
+                },
+                "manufacturer": {
+                    "label": "Manufacturer",
+                    "placeholder": "Select manufacturer",
+                    "validation": {
+                        "required": "Manufacturer is required"
+                    }
+                },
+                "equipmentType": {
+                    "label": "Equipment type",
+                    "placeholder": "Select equipment type",
+                    "validation": {
+                        "required": "Equipment type is required"
+                    }
+                },
+                "operatingHours": {
+                    "label": "Operating hours",
+                    "placeholder": "Enter operating hours",
+                    "validation": {
+                        "required": "Operating hours are required"
+                    }
+                },
+                "description": {
+                    "label": "Description",
+                    "placeholder": "Enter description",
+                    "validation": {
+                        "max": "Description must be at most {{max}} characters long"
+                    }
+                },
+                "location": {
+                    "label": "Location",
+                    "placeholder": "Select location",
+                    "validation": {
+                        "required": "Location is required"
+                    }
+                },
+                "contract": {
+                    "label": "Contract",
+                    "placeholder": "Select contract"
+                }
+            }
+        }
+    },
+
+    "action": {
+        "delete": {
+            "confirmTitle": "Do you really want to delete truck {{serialNumber}}?",
+            "confirmDescription": "The truck will be marked as deleted. All objects linked to this truck will remain, but the truck will be shown as deleted.",
+            "success": "Truck {{serialNumber}} has been deleted successfully",
+            "error": "Failed to delete truck {{serialNumber}}"
+        }
+    }
+}

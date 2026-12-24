@@ -1,0 +1,14 @@
+.video {
+  display: block;
+  max-width: min(90vw, 1280px);
+  max-height: 80vh;
+  background: #000;
+  outline: none;
+}
+
+.result {
+  max-width: min(90vw, 480px);
+  padding: 24px;
+  border-radius: 8px;
+  background: var(--ant-color-bg-elevated);
+}

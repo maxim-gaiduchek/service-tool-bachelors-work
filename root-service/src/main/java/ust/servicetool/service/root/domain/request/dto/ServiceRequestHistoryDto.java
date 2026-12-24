@@ -9,6 +9,7 @@ import ust.servicetool.common.services.domain.dto.BaseInfoDto;
 import ust.servicetool.service.root.domain.history.dto.BaseEntityHistoryDto;
 
 import java.time.LocalDate;
+import java.time.LocalTime;
 
 @NoArgsConstructor
 @AllArgsConstructor
@@ -20,6 +21,7 @@ public class ServiceRequestHistoryDto implements BaseEntityHistoryDto {
     private Long id;
     private String issueDescription;
     private LocalDate preferredExecutionDate;
+    private LocalTime preferredExecutionTime;
     private String resultComment;
     private BaseInfoDto requestType;
     private BaseInfoDto requestStatus;

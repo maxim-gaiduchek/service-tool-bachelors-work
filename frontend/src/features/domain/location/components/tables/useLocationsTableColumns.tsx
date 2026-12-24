@@ -1,4 +1,11 @@
 import { TableProps } from 'antd';
+
+import {
+    ColumnConfig,
+    useTableColumns,
+    UseTableColumnsParams,
+} from 'components/tables';
+
 import { CompanyLink } from 'features/domain/company';
 import {
     LocationDto,
@@ -6,12 +13,7 @@ import {
     LocationTableColumnsActionButtons,
 } from 'features/domain/location';
 import { RegionLink } from 'features/domain/region';
-
-import {
-    ColumnConfig,
-    useTableColumns,
-    UseTableColumnsParams,
-} from 'components/tables';
+import { REFERENCE_DATA_MANAGEMENT_ROLES } from 'features/domain/user';
 
 interface UseLocationsTableColumnsHook extends Pick<
     UseTableColumnsParams<LocationDto>,
@@ -26,10 +28,11 @@ export const useLocationsTableColumns = ({
     showRegionSort = true,
     ...params
 }: UseLocationsTableColumnsHook = {}): TableProps<LocationDto>['columns'] => {
-    const ns = 'location.table';
+    const ns = 'location:table';
 
     const actionsColumn: ColumnConfig<LocationDto> = {
         key: 'actions',
+        roles: REFERENCE_DATA_MANAGEMENT_ROLES,
         title: false,
         align: 'center',
         fixed: 'end',

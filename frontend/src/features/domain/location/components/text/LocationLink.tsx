@@ -1,21 +1,31 @@
 import React from 'react';
 
 import { PATHS } from 'app/router';
+
+import { EntityBadge, EntityBadgeProps } from 'components/text';
+
 import { LocationDto } from 'features/domain/location';
 
-import { LinkText } from 'components/text';
-
-export interface LocationLinkProps {
-    location: LocationDto;
+export interface LocationLinkProps extends Omit<
+    EntityBadgeProps,
+    'to' | 'deleted' | 'children'
+> {
+    location: Pick<LocationDto, 'id' | 'name'> &
+        Partial<Pick<LocationDto, 'deleted'>>;
 }
 
 export const LocationLink: React.FC<LocationLinkProps> = ({
     location,
+    ...badgeProps
 }: LocationLinkProps) => {
     const { id, name, deleted } = location;
     return (
-        <LinkText to={PATHS.LOCATIONS.DETAIL(id)} deleted={deleted}>
+        <EntityBadge
+            to={PATHS.LOCATIONS.DETAIL(id)}
+            deleted={deleted}
+            {...badgeProps}
+        >
             {name}
-        </LinkText>
+        </EntityBadge>
     );
 };

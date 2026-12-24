@@ -7,36 +7,46 @@ import {
     TeamOutlined,
 } from '@ant-design/icons';
 import { Input } from 'antd';
-import { RegionSelect } from 'features/domain/region';
-import {
-    RoleSelect,
-    SexSelect,
-    useUserCredentialsFormItems,
-} from 'features/domain/user';
 import { useTranslation } from 'react-i18next';
 
+import { hasAccess } from 'components/buttons';
 import { FormProps } from 'components/forms';
 import { PHONE_PATTERN } from 'utils/patterns';
 
-interface UseWorkerFormItemsProps<T> {
+import { useUser } from 'features/auth';
+
+import { RegionSelect } from 'features/domain/region';
+import {
+    ADMIN_MANAGEMENT_ROLES,
+    RoleSelect,
+    SexSelect,
+    UserDtoWithCredentials,
+    useUserCredentialsFormItems,
+    UseUserCredentialsFormItemsProps,
+    WORKER_ROLES,
+} from 'features/domain/user';
+
+export interface UseWorkerFormItemsProps<T> {
     form: FormProps<T>['form'];
     ns: string;
-    createCredentials?: boolean;
-    updateCredentials?: boolean;
+    credentialsActionType: UseUserCredentialsFormItemsProps<T>['credentialsActionType'];
 }
 
-export const useWorkerFormItems = <T,>({
+export const useWorkerFormItems = <T extends UserDtoWithCredentials>({
     form,
     ns,
-    createCredentials,
-    updateCredentials,
+    credentialsActionType,
 }: UseWorkerFormItemsProps<T>): FormProps<T>['formItemsProps'] => {
     const { t } = useTranslation();
+    const { user } = useUser();
+
+    const grantableRoles = hasAccess(user, ADMIN_MANAGEMENT_ROLES)
+        ? WORKER_ROLES
+        : WORKER_ROLES.filter((role) => role !== 'ROLE_ADMIN');
 
     const userCredentialsItems = useUserCredentialsFormItems({
         form,
-        createCredentials,
-        updateCredentials,
+        credentialsActionType,
     });
 
     return {
@@ -265,11 +275,7 @@ export const useWorkerFormItems = <T,>({
                                         placeholder={t(
                                             `${ns}.fields.roles.placeholder`,
                                         )}
-                                        rolesOptions={[
-                                            'ROLE_ADMIN',
-                                            'ROLE_SERVICE_COORDINATOR',
-                                            'ROLE_SERVICE_MANAGER',
-                                        ]}
+                                        rolesOptions={grantableRoles}
                                     />
                                 ),
                             },

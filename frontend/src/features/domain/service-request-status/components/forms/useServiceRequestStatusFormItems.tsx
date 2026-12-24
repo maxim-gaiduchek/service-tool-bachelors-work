@@ -2,10 +2,6 @@ import { useEffect } from 'react';
 
 import { EditOutlined } from '@ant-design/icons';
 import { Checkbox, Divider, FormInstance } from 'antd';
-import {
-    ServiceRequestStatusGroup,
-    ServiceRequestStatusGroupSelect,
-} from 'features/domain/service-request-status';
 import { useTranslation } from 'react-i18next';
 
 import { Form, FormProps } from 'components/forms';
@@ -13,6 +9,11 @@ import {
     TranslationInputText,
     TranslationInputTextArea,
 } from 'components/inputs';
+
+import {
+    ServiceRequestStatusGroup,
+    ServiceRequestStatusGroupSelect,
+} from 'features/domain/service-request-status';
 
 export interface ServiceRequestStatusExpectedDto {
     statusGroup: ServiceRequestStatusGroup;
@@ -68,6 +69,7 @@ export const useServiceRequestStatusFormItems = <
                             },
                             {
                                 type: 'regularItem',
+                                key: 'divider',
                                 children: <Divider />,
                             },
                             {

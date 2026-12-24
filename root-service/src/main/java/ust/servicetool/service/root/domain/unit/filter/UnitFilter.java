@@ -1,16 +1,5 @@
 package ust.servicetool.service.root.domain.unit.filter;
 
-import ust.servicetool.common.security.domain.Role;
-import ust.servicetool.common.services.domain.BaseEntity;
-import ust.servicetool.common.services.domain.search.filter.GeneralFilter;
-import ust.servicetool.common.services.utils.specification.SpecificationBuilder;
-import ust.servicetool.service.root.domain.location.Location;
-import ust.servicetool.service.root.domain.location.Region;
-import ust.servicetool.service.root.domain.unit.Unit;
-import ust.servicetool.service.root.domain.user.ContactPerson;
-import ust.servicetool.service.root.domain.user.Worker;
-import ust.servicetool.service.root.utils.specification.RootSpecificationBuilder;
-import ust.servicetool.service.root.utils.specification.RootSpecificationUserCondition;
 import jakarta.persistence.criteria.Expression;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -18,6 +7,23 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.experimental.SuperBuilder;
 import org.springframework.data.jpa.domain.Specification;
+import ust.servicetool.common.security.domain.Role;
+import ust.servicetool.common.services.domain.BaseEntity;
+import ust.servicetool.common.services.utils.specification.EntityFieldPath;
+import ust.servicetool.common.services.utils.specification.SpecificationBuilder;
+import ust.servicetool.service.root.domain.company.Company;
+import ust.servicetool.service.root.domain.contract.Contract;
+import ust.servicetool.service.root.domain.general.EquipmentType;
+import ust.servicetool.service.root.domain.general.Manufacturer;
+import ust.servicetool.service.root.domain.general.Model;
+import ust.servicetool.service.root.domain.location.Location;
+import ust.servicetool.service.root.domain.location.Region;
+import ust.servicetool.service.root.domain.unit.Unit;
+import ust.servicetool.service.root.domain.user.ContactPerson;
+import ust.servicetool.service.root.domain.user.Worker;
+import ust.servicetool.service.root.filter.GeneralSecurityFilter;
+import ust.servicetool.service.root.utils.specification.RootSpecificationBuilder;
+import ust.servicetool.service.root.utils.specification.RootSpecificationUserCondition;
 
 import java.util.Collection;
 import java.util.List;
@@ -27,13 +33,14 @@ import java.util.List;
 @Getter
 @Setter
 @SuperBuilder
-public class UnitFilter<T extends Unit> extends GeneralFilter<T> {
+public class UnitFilter<T extends Unit> extends GeneralSecurityFilter<T> {
 
     private String serialNumber;
     private String model;
     private Integer yearOfProductionMin;
     private Integer yearOfProductionMax;
     private Boolean deleted;
+    private List<Long> modelIds;
     private List<Long> manufacturerIds;
     private List<Long> equipmentTypeIds;
     private List<Long> contractIds;
@@ -42,16 +49,30 @@ public class UnitFilter<T extends Unit> extends GeneralFilter<T> {
     private List<Long> companyIds;
 
     {
-        sortVariants.put("serialNumber", List.of(Unit.Fields.serialNumber));
-        sortVariants.put("model", List.of(Unit.Fields.model));
-        sortVariants.put("yearOfProduction", List.of(Unit.Fields.yearOfProduction));
-        sortVariants.put("deleted", List.of(Unit.Fields.deleted));
-        sortVariants.put("manufacturer", List.of("manufacturer.name", "manufacturer.unitType"));
-        sortVariants.put("equipmentType", List.of("equipmentType.name", "equipmentType.unitType"));
-        sortVariants.put("contract", List.of("contract.id"));
-        sortVariants.put("location", List.of("location.name", "location.region.name", "location.company.name"));
-        sortVariants.put("region", List.of("location.region.name", "location.company.name"));
-        sortVariants.put("company", List.of("location.company.name"));
+        sortSpecification
+                .on("serialNumber", Unit.Fields.serialNumber)
+                .on("model", Unit.Fields.model, Model.Fields.name)
+                .on("yearOfProduction", Unit.Fields.yearOfProduction)
+                .on("deleted", Unit.Fields.deleted)
+                .on("manufacturer", List.of(
+                        EntityFieldPath.buildJoinAndGet(Unit.Fields.model, Model.Fields.manufacturer,
+                                Manufacturer.Fields.name),
+                        EntityFieldPath.buildJoinAndGet(Unit.Fields.model, Model.Fields.manufacturer,
+                                Manufacturer.Fields.unitType)
+                ))
+                .onJsonb("equipmentType", Unit.Fields.equipmentType, EquipmentType.Fields.names)
+                .on("equipmentType", Unit.Fields.equipmentType, EquipmentType.Fields.unitType)
+                .on("contract", Unit.Fields.contract, Contract.Fields.contractNumber)
+                .on("location", List.of(
+                        EntityFieldPath.buildJoinAndGet(Unit.Fields.location, Location.Fields.name),
+                        EntityFieldPath.buildJoinAndGet(Unit.Fields.location, Location.Fields.region, Region.Fields.name),
+                        EntityFieldPath.buildJoinAndGet(Unit.Fields.location, Location.Fields.company, Company.Fields.name)
+                ))
+                .on("region", List.of(
+                        EntityFieldPath.buildJoinAndGet(Unit.Fields.location, Location.Fields.region, Region.Fields.name),
+                        EntityFieldPath.buildJoinAndGet(Unit.Fields.location, Location.Fields.company, Company.Fields.name)
+                ))
+                .on("company", Unit.Fields.location, Location.Fields.company, Company.Fields.name);
     }
 
     @Override
@@ -59,11 +80,12 @@ public class UnitFilter<T extends Unit> extends GeneralFilter<T> {
         var generalSpecification = super.buildSpecification();
         return SpecificationBuilder.<T>where()
                 .likeIgnoreCase(Unit.Fields.serialNumber, serialNumber)
-                .likeIgnoreCase(Unit.Fields.model, model)
+                .likeIgnoreCase(Model.Fields.name, model, Unit.Fields.model)
                 .gte(Unit.Fields.yearOfProduction, yearOfProductionMin)
                 .lte(Unit.Fields.yearOfProduction, yearOfProductionMax)
                 .eq(Unit.Fields.deleted, deleted)
-                .in(BaseEntity.Fields.id, manufacturerIds, Unit.Fields.manufacturer)
+                .in(BaseEntity.Fields.id, modelIds, Unit.Fields.model)
+                .in(BaseEntity.Fields.id, manufacturerIds, Unit.Fields.model, Model.Fields.manufacturer)
                 .in(BaseEntity.Fields.id, equipmentTypeIds, Unit.Fields.equipmentType)
                 .in(BaseEntity.Fields.id, contractIds, Unit.Fields.contract)
                 .in(BaseEntity.Fields.id, locationIds, Unit.Fields.location)
@@ -73,6 +95,7 @@ public class UnitFilter<T extends Unit> extends GeneralFilter<T> {
                 .and(generalSpecification);
     }
 
+    @Override
     public Specification<T> buildSpecification(Long userId, Role userRole) {
         var generalSpecification = buildSpecification();
         return RootSpecificationBuilder.<T>where()

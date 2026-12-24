@@ -1,318 +1,58 @@
 <!DOCTYPE html>
-<html lang="uk">
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/email :: layout(~{::title}, ~{::#ua}, ~{::#en})}">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>New Service Request</title>
-
-    <style>
-        body {
-            margin: 0;
-            padding: 0;
-            background-color: #f5f5f5;
-            font-family: Montserrat, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            color: #111111;
-        }
-
-        .email-wrapper {
-            width: 100%;
-            padding: 32px 16px;
-            box-sizing: border-box;
-            background-color: #f5f5f5;
-        }
-
-        .email-container {
-            max-width: 640px;
-            margin: 0 auto;
-            background-color: #ffffff;
-            border: 1px solid #e5e5e5;
-            border-radius: 16px;
-            overflow: hidden;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
-        }
-
-        .header {
-            background: linear-gradient(135deg, #ffffff 0%, #fff5f5 100%);
-            padding: 24px 32px;
-            border-bottom: 3px solid #df0c1e;
-        }
-
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 16px;
-        }
-
-        .brand img {
-            width: 56px;
-            height: 56px;
-            object-fit: contain;
-            display: block;
-        }
-
-        .brand-title {
-            font-size: 28px;
-            font-weight: 700;
-            color: #111111;
-            line-height: 1.2;
-        }
-
-        .content {
-            padding: 32px;
-        }
-
-        .section {
-            margin-bottom: 32px;
-        }
-
-        .section:last-child {
-            margin-bottom: 0;
-        }
-
-        .section-title {
-            font-size: 22px;
-            font-weight: 700;
-            color: #df0c1e;
-            margin: 0 0 16px;
-        }
-
-        .section-text {
-            font-size: 16px;
-            line-height: 1.6;
-            margin: 0 0 16px;
-            color: #111111;
-        }
-
-        .request-card {
-            display: flex;
-            align-items: center;
-            gap: 16px;
-            background-color: #fff7f8;
-            border: 1px solid #f3c7cc;
-            border-radius: 14px;
-            padding: 20px;
-            margin-top: 24px;
-        }
-
-        .avatar {
-            width: 64px;
-            height: 64px;
-            min-width: 64px;
-            border-radius: 50%;
-            object-fit: cover;
-            display: block;
-            border: 2px solid #ffffff;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-            background-color: #f0f0f0;
-        }
-
-        .request-info {
-            flex: 1;
-            min-width: 0;
-        }
-
-        .contact-name {
-            font-size: 18px;
-            font-weight: 700;
-            color: #111111;
-            line-height: 1.4;
-            margin: 0 0 6px;
-            word-break: break-word;
-        }
-
-        .company-name {
-            font-size: 15px;
-            font-weight: 500;
-            color: #666666;
-            line-height: 1.5;
-            margin: 0;
-            word-break: break-word;
-        }
-
-        .button-wrapper {
-            margin-top: 24px;
-            margin-bottom: 8px;
-        }
-
-        .button {
-            display: inline-block;
-            background-color: #df0c1e;
-            color: #ffffff !important;
-            text-decoration: none;
-            font-size: 16px;
-            font-weight: 700;
-            padding: 14px 28px;
-            border-radius: 10px;
-            text-align: center;
-        }
-
-        .button:hover {
-            background-color: #c40b1a;
-        }
-
-        .hint {
-            font-size: 14px;
-            line-height: 1.6;
-            color: #666666;
-            margin-top: 16px;
-        }
-
-        .divider {
-            height: 1px;
-            background-color: #ececec;
-            margin: 32px 0;
-            border: 0;
-        }
-
-        .footer {
-            padding: 20px 32px 28px;
-            background-color: #fafafa;
-            border-top: 1px solid #eeeeee;
-            font-size: 13px;
-            line-height: 1.5;
-            color: #666666;
-            text-align: center;
-        }
-
-        @media only screen and (max-width: 600px) {
-            .header,
-            .content,
-            .footer {
-                padding-left: 20px;
-                padding-right: 20px;
-            }
-
-            .brand-title {
-                font-size: 24px;
-            }
-
-            .section-title {
-                font-size: 20px;
-            }
-
-            .request-card {
-                flex-direction: column;
-                align-items: flex-start;
-            }
-
-            .button {
-                display: block;
-                width: 100%;
-                box-sizing: border-box;
-            }
-        }
-    </style>
+    <title>Service Tool</title>
 </head>
 <body>
-<div class="email-wrapper">
-    <div class="email-container">
-        <div class="header">
-            <div class="brand">
-                <img th:src="${logoUrl}" src="cid:logo" alt="Service Tool Logo" />
-                <div class="brand-title">Service Tool</div>
-            </div>
-        </div>
-
-        <div class="content">
-            <div class="section">
-                <h1 class="section-title">Вам надійшла нова сервісна заявка від</h1>
-                <p class="section-text">
-                    У системі створено нову сервісну заявку. Нижче наведено інформацію про контактну особу та компанію.
-                </p>
-
-                <div class="request-card">
-                    <img
-                            class="avatar"
-                            th:src="${contactPerson.avatars != null and contactPerson.avatars.get('SMALL') != null ? contactPerson.avatars.get('SMALL') : (contactPerson.avatars != null and contactPerson.avatars.get('MEDIUM') != null ? contactPerson.avatars.get('MEDIUM') : (contactPerson.avatars != null and contactPerson.avatars.get('LARGE') != null ? contactPerson.avatars.get('LARGE') : 'https://via.placeholder.com/64'))}"
-                            src="https://via.placeholder.com/64"
-                            alt="Contact avatar"
-                    />
-
-                    <div class="request-info">
-                        <p class="contact-name"
-                           th:text="${#strings.trim(
-                               (contactPerson.lastName != null ? contactPerson.lastName : '') + ' ' +
-                               (contactPerson.firstName != null ? contactPerson.firstName : '') + ' ' +
-                               (contactPerson.middleName != null ? contactPerson.middleName : '')
-                           )}">
-                            Прізвище Ім'я По батькові
-                        </p>
-
-                        <p class="company-name"
-                           th:text="${company.name}">
-                            Назва компанії
-                        </p>
-                    </div>
-                </div>
-
-                <div class="button-wrapper">
-                    <a
-                            class="button"
-                            th:href="${serviceRequestUrl}"
-                            href="#"
-                    >
-                        Перейти до сервісної заявки
-                    </a>
-                </div>
-
-                <p class="hint">
-                    Якщо кнопка не працює, відкрийте посилання на сервісну заявку у браузері.
-                </p>
-            </div>
-
-            <hr class="divider" />
-
-            <div class="section">
-                <h2 class="section-title">You have received a new service request from</h2>
-                <p class="section-text">
-                    A new service request has been created in the system. Below is the contact person and company information.
-                </p>
-
-                <div class="request-card">
-                    <img
-                            class="avatar"
-                            th:src="${contactPerson.avatars != null and contactPerson.avatars.get('SMALL') != null ? contactPerson.avatars.get('SMALL') : (contactPerson.avatars != null and contactPerson.avatars.get('MEDIUM') != null ? contactPerson.avatars.get('MEDIUM') : (contactPerson.avatars != null and contactPerson.avatars.get('LARGE') != null ? contactPerson.avatars.get('LARGE') : 'https://via.placeholder.com/64'))}"
-                            src="https://via.placeholder.com/64"
-                            alt="Contact avatar"
-                    />
-
-                    <div class="request-info">
-                        <p class="contact-name"
-                           th:text="${#strings.trim(
-                               (contactPerson.lastName != null ? contactPerson.lastName : '') + ' ' +
-                               (contactPerson.firstName != null ? contactPerson.firstName : '') + ' ' +
-                               (contactPerson.middleName != null ? contactPerson.middleName : '')
-                           )}">
-                            Last name First name Middle name
-                        </p>
-
-                        <p class="company-name"
-                           th:text="${company.name}">
-                            Company name
-                        </p>
-                    </div>
-                </div>
-
-                <div class="button-wrapper">
-                    <a
-                            class="button"
-                            th:href="${serviceRequestUrl}"
-                            href="#"
-                    >
-                        Go to service request
-                    </a>
-                </div>
-
-                <p class="hint">
-                    If the button does not work, open the service request link in your browser.
-                </p>
-            </div>
-        </div>
-
-        <div class="footer">
-            Service Tool
-        </div>
-    </div>
+<div id="ua" th:remove="tag">
+    <th:block th:if="${emergency}">
+        <table th:replace="~{layout/components :: notice('Термінова заявка — потребує негайної реакції')}"></table>
+    </th:block>
+    <h1 th:replace="~{layout/components :: title(|Нова сервісна заявка №${serviceRequestId}|)}"></h1>
+    <th:block th:if="${companyName != null}">
+        <p th:replace="~{layout/components :: paragraph(|Компанія «${companyName}» створила нову сервісну заявку.|)}"></p>
+    </th:block>
+    <th:block th:unless="${companyName != null}">
+        <p th:replace="~{layout/components :: paragraph('У системі створено нову сервісну заявку.')}"></p>
+    </th:block>
+    <table th:replace="~{layout/components :: detail('Тип заявки', ${requestTypeNameUa})}"></table>
+    <th:block th:if="${preferredExecutionDate != null}">
+        <table th:replace="~{layout/components :: detail('Бажана дата виконання', ${#temporals.format(preferredExecutionDate, 'dd.MM.yyyy')
+                + (preferredExecutionTime != null ? ', ' + #temporals.format(preferredExecutionTime, 'HH:mm') : '')})}"></table>
+    </th:block>
+    <th:block th:each="unit : ${units}">
+        <table th:replace="~{layout/components :: detail(${unit.unitType == 'TRUCK' ? 'Техніка' : 'Обладнання'},
+                ${unit.serialNumber + (unit.model != null ? ' · ' + unit.model : '')
+                + (unit.locationName != null ? ' · ' + unit.locationName : '')})}"></table>
+    </th:block>
+    <table th:replace="~{layout/components :: button(${serviceRequestUrl}, 'Відкрити заявку')}"></table>
+    <p th:replace="~{layout/components :: linkFallback('Якщо кнопка не працює, скопіюйте це посилання в браузер:', ${serviceRequestUrl})}"></p>
+    <p th:replace="~{layout/components :: hint('Ви отримали цей лист, тому що є сервісним координатором регіону, до якого належить техніка із заявки.')}"></p>
+</div>
+<div id="en" th:remove="tag">
+    <th:block th:if="${emergency}">
+        <table th:replace="~{layout/components :: notice('Emergency request — requires immediate attention')}"></table>
+    </th:block>
+    <h1 th:replace="~{layout/components :: title(|New service request #${serviceRequestId}|)}"></h1>
+    <th:block th:if="${companyName != null}">
+        <p th:replace="~{layout/components :: paragraph(|The company “${companyName}” has created a new service request.|)}"></p>
+    </th:block>
+    <th:block th:unless="${companyName != null}">
+        <p th:replace="~{layout/components :: paragraph('A new service request has been created in the system.')}"></p>
+    </th:block>
+    <table th:replace="~{layout/components :: detail('Request type', ${requestTypeNameEn})}"></table>
+    <th:block th:if="${preferredExecutionDate != null}">
+        <table th:replace="~{layout/components :: detail('Preferred execution date', ${#temporals.format(preferredExecutionDate, 'dd.MM.yyyy')
+                + (preferredExecutionTime != null ? ', ' + #temporals.format(preferredExecutionTime, 'HH:mm') : '')})}"></table>
+    </th:block>
+    <th:block th:each="unit : ${units}">
+        <table th:replace="~{layout/components :: detail(${unit.unitType == 'TRUCK' ? 'Truck' : 'Attachment'},
+                ${unit.serialNumber + (unit.model != null ? ' · ' + unit.model : '')
+                + (unit.locationName != null ? ' · ' + unit.locationName : '')})}"></table>
+    </th:block>
+    <table th:replace="~{layout/components :: button(${serviceRequestUrl}, 'Open request')}"></table>
+    <p th:replace="~{layout/components :: linkFallback('If the button does not work, copy this link into your browser:', ${serviceRequestUrl})}"></p>
+    <p th:replace="~{layout/components :: hint('You received this email because you are a service coordinator of the region the equipment in this request belongs to.')}"></p>
 </div>
 </body>
 </html>

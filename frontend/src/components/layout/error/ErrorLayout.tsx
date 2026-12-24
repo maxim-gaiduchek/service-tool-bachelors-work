@@ -1,8 +1,11 @@
 import React from 'react';
 
-import { Result } from 'antd';
+import { Result, ResultProps } from 'antd';
 
 import { CenteredLayout, CenteredLayoutProps } from 'components/layout';
+import { DocumentTitle } from 'components/meta';
+
+import styles from './ErrorLayout.module.scss';
 
 interface ErrorResultProps {
     error?: string | number;
@@ -10,32 +13,27 @@ interface ErrorResultProps {
 }
 export type ErrorLayoutProps = ErrorResultProps & CenteredLayoutProps;
 
+const toResultStatus = (code: number | undefined): ResultProps['status'] => {
+    if (code === 403) {
+        return '403';
+    }
+    if (code === 404) {
+        return '404';
+    }
+    return '500';
+};
+
 export const ErrorLayout: React.FC<ErrorLayoutProps> = ({
     error,
     title,
     fullScreen,
 }) => {
-    const code = error ? Number(error) : undefined;
-    const style = {
-        fontWeight: 'bold',
-    };
-    if (code === 403) {
-        return (
-            <CenteredLayout fullScreen={fullScreen}>
-                <Result status="403" title={title} style={style} />
-            </CenteredLayout>
-        );
-    }
-    if (code === 404) {
-        return (
-            <CenteredLayout fullScreen={fullScreen}>
-                <Result status="404" title={title} style={style} />
-            </CenteredLayout>
-        );
-    }
+    const status = toResultStatus(error ? Number(error) : undefined);
+
     return (
         <CenteredLayout fullScreen={fullScreen}>
-            <Result status="500" title={title} style={style} />
+            <DocumentTitle path={[title ?? status?.toString()]} />
+            <Result status={status} title={title} className={styles.result} />
         </CenteredLayout>
     );
 };

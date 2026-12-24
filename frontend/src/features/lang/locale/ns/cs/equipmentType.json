@@ -1,0 +1,59 @@
+{
+    "table": {
+        "columns": {
+            "name": "Název",
+            "unitType": "Typ jednotky",
+            "description": "Popis"
+        }
+    },
+
+    "modal": {
+        "create": {
+            "title": "Vytvořit typ zařízení",
+            "success": "Typ zařízení {{name}} byl úspěšně vytvořen",
+            "error": "Nepodařilo se vytvořit typ zařízení"
+        },
+        "update": {
+            "title": "Upravit typ zařízení",
+            "success": "Typ zařízení {{name}} byl úspěšně aktualizován",
+            "error": "Nepodařilo se aktualizovat typ zařízení"
+        },
+        "form": {
+            "fields": {
+                "names": {
+                    "title": "Názvy",
+                    "label": "Název",
+                    "placeholder": "Zadejte název typu zařízení",
+                    "validation": {
+                        "required": "Název je povinný",
+                        "max": "Název nesmí překročit {{max}} znaků"
+                    }
+                },
+                "unitType": {
+                    "label": "Typ jednotky",
+                    "placeholder": "Vyberte typ jednotky",
+                    "validation": {
+                        "required": "Typ jednotky je povinný"
+                    }
+                },
+                "descriptions": {
+                    "title": "Popisy",
+                    "label": "Popis",
+                    "placeholder": "Zadejte popis typu zařízení",
+                    "validation": {
+                        "max": "Popis nesmí překročit {{max}} znaků"
+                    }
+                }
+            }
+        }
+    },
+
+    "action": {
+        "delete": {
+            "confirmTitle": "Opravdu chcete smazat typ zařízení {{name}}?",
+            "confirmDescription": "Typ zařízení bude označen jako smazaný. Všechny objekty propojené s tímto typem zařízení zůstanou, ale typ zařízení se bude zobrazovat jako smazaný.",
+            "success": "Typ zařízení {{name}} byl úspěšně smazán",
+            "error": "Nepodařilo se smazat typ zařízení {{name}}"
+        }
+    }
+}

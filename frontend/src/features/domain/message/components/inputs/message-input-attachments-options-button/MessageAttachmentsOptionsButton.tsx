@@ -1,99 +1,95 @@
-import React from 'react';
+import React, { useRef } from 'react';
 
 import {
     FileOutlined,
     PaperClipOutlined,
     PictureOutlined,
 } from '@ant-design/icons';
-import { Button, Dropdown, MenuProps, Upload, UploadFile } from 'antd';
+import { Button, Dropdown, MenuProps } from 'antd';
 import { useTranslation } from 'react-i18next';
 
-import { MessageType } from 'features/domain/message';
+import {
+    AttachmentMessageType,
+    MEDIA_ATTACHMENTS_ACCEPT,
+} from 'features/domain/message';
+
+import styles from './MessageAttachmentsOptionsButton.module.scss';
 
 interface MessageAttachmentsOptionsButtonProps {
-    files: UploadFile[];
-    messageType: MessageType | undefined;
-    onChange: (files: UploadFile[], newMessageType: MessageType) => void;
-    maxAttachments?: number;
+    filesCount: number;
+    messageType: AttachmentMessageType | undefined;
+    maxAttachments: number;
+    onAdd: (files: File[], messageType: AttachmentMessageType) => void;
 }
 
 export const MessageAttachmentsOptionsButton: React.FC<
     MessageAttachmentsOptionsButtonProps
-> = ({ files, onChange, messageType, maxAttachments }) => {
+> = ({ filesCount, messageType, maxAttachments, onAdd }) => {
     const { t } = useTranslation('chats', {
         keyPrefix: 'page.root.message.input.attachment.button',
     });
 
-    const handleChange = (
-        fileList: UploadFile[],
-        newMessageType: MessageType,
-    ) => {
-        onChange(fileList, newMessageType);
-    };
+    const mediaInputRef = useRef<HTMLInputElement>(null);
+    const filesInputRef = useRef<HTMLInputElement>(null);
 
-    const hasMaxAttachments =
-        !!maxAttachments && files.length >= maxAttachments;
+    const hasMaxAttachments = filesCount >= maxAttachments;
+    const isTypeDisabled = (type: AttachmentMessageType) =>
+        hasMaxAttachments || (messageType !== undefined && messageType !== type);
 
-    const menuItems: MenuProps['items'] = [
+    const handleInputChange =
+        (type: AttachmentMessageType) =>
+        (event: React.ChangeEvent<HTMLInputElement>) => {
+            const files = Array.from(event.target.files ?? []);
+            // eslint-disable-next-line no-param-reassign
+            event.target.value = '';
+            if (files.length > 0) {
+                onAdd(files, type);
+            }
+        };
+
+    const items: MenuProps['items'] = [
         {
-            key: 'images',
+            key: 'media',
             icon: <PictureOutlined />,
-            label: (
-                <Upload
-                    multiple
-                    fileList={files}
-                    accept="image/*"
-                    beforeUpload={() => false}
-                    showUploadList={false}
-                    onChange={({ fileList }) => handleChange(fileList, 'IMAGE')}
-                    maxCount={maxAttachments}
-                    disabled={
-                        hasMaxAttachments ||
-                        (messageType !== undefined && messageType !== 'IMAGE')
-                    }
-                >
-                    {t('dropdown.images.label')}
-                </Upload>
-            ),
+            label: t('dropdown.media.label'),
+            disabled: isTypeDisabled('MEDIA'),
+            onClick: () => mediaInputRef.current?.click(),
         },
         {
             key: 'files',
             icon: <FileOutlined />,
-            label: (
-                <Upload
-                    multiple
-                    fileList={files}
-                    beforeUpload={() => false}
-                    showUploadList={false}
-                    onChange={({ fileList }) => handleChange(fileList, 'FILE')}
-                    maxCount={maxAttachments}
-                    disabled={
-                        hasMaxAttachments ||
-                        (messageType !== undefined && messageType !== 'FILE')
-                    }
-                >
-                    {t('dropdown.files.label')}
-                </Upload>
-            ),
+            label: t('dropdown.files.label'),
+            disabled: isTypeDisabled('FILE'),
+            onClick: () => filesInputRef.current?.click(),
         },
     ];
 
     return (
-        <Dropdown
-            menu={{
-                items: menuItems,
-            }}
-            trigger={['click']}
-        >
-            <Button
-                icon={<PaperClipOutlined />}
-                type="primary"
-                style={{
-                    borderRadius: '0 0 0 16px',
-                    border: 'none',
-                    height: '100%',
-                }}
+        <>
+            <Dropdown menu={{ items }} trigger={['click']} placement="topLeft">
+                <Button
+                    type="text"
+                    shape="circle"
+                    icon={<PaperClipOutlined />}
+                    aria-label={t('label')}
+                    className={styles.button}
+                />
+            </Dropdown>
+            <input
+                ref={mediaInputRef}
+                type="file"
+                accept={MEDIA_ATTACHMENTS_ACCEPT}
+                multiple
+                hidden
+                onChange={handleInputChange('MEDIA')}
             />
-        </Dropdown>
+            <input
+                ref={filesInputRef}
+                type="file"
+                multiple
+                hidden
+                onChange={handleInputChange('FILE')}
+            />
+        </>
     );
 };

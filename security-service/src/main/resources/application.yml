@@ -14,5 +14,10 @@ spring:
     schemas: security
 
 server:
+  port: 8090
   servlet:
     context-path: /security
+
+jwt:
+  cookie:
+    refresh-path: ${server.servlet.context-path}/auth

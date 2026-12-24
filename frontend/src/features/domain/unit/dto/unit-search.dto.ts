@@ -17,9 +17,12 @@ export type UnitsSortVariant =
     | 'contract'
     | BaseSortVariant;
 
-export interface UnitsSearchParams<T extends SortVariant> extends BaseSearchParams<T> {
+export interface UnitsSearchParams<
+    T extends SortVariant,
+> extends BaseSearchParams<T> {
     serialNumber?: string;
     model?: string;
+    modelIds?: number[];
     yearOfProductionMin?: number;
     yearOfProductionMax?: number;
     deleted?: boolean;

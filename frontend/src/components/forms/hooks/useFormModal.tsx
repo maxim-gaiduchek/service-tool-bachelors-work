@@ -5,6 +5,8 @@ import { FormInstance, Modal } from 'antd';
 import { Form, FormItems, FormProps } from 'components/forms';
 import { ModalProps, UseModalHook } from 'components/modal';
 
+import { applyErrorFields, ignoreRequestError } from 'features/errors';
+
 export interface FormModalFormProps<Values> extends Omit<
     FormProps<Values>,
     'onFinish'
@@ -63,7 +65,7 @@ export const useFormModal = <Values,>({
 
     const clear = () => {
         form.resetFields();
-        form.setFieldsValue({} as Partial<Values>);
+        form.setFieldsValue({});
     };
 
     const submit = () => {
@@ -75,6 +77,9 @@ export const useFormModal = <Values,>({
         try {
             await defaultOnFinish?.(values);
             hide();
+        } catch (e) {
+            applyErrorFields(form, e);
+            ignoreRequestError(e);
         } finally {
             setLoading(false);
         }
@@ -88,6 +93,9 @@ export const useFormModal = <Values,>({
         ),
         [form, formProps],
     );
+
+    const callerStyles =
+        typeof modalProps.styles === 'object' ? modalProps.styles : undefined;
 
     const modal = (
         <Modal
@@ -105,11 +113,10 @@ export const useFormModal = <Values,>({
                 onCancel?.(e);
             }}
             styles={{
+                ...callerStyles,
                 body: {
                     paddingTop: 10,
-                    ...(typeof modalProps.styles === 'object'
-                        ? modalProps.styles.body
-                        : {}),
+                    ...callerStyles?.body,
                 },
             }}
         >

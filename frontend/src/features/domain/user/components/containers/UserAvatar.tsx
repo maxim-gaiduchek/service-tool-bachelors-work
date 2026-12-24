@@ -2,6 +2,7 @@ import React from 'react';
 
 import { UserOutlined } from '@ant-design/icons';
 import { Avatar, AvatarProps } from 'antd';
+
 import { AvatarLinks } from 'features/domain/avatar';
 
 export interface UserAvatarProps extends AvatarProps {

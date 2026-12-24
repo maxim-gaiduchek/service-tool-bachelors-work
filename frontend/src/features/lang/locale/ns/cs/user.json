@@ -1,0 +1,107 @@
+{
+    "role": {
+        "ROLE_ADMIN": "Administrátor",
+        "ROLE_SERVICE_COORDINATOR": "Servisní koordinátor",
+        "ROLE_SERVICE_MANAGER": "Servisní manažer",
+        "ROLE_COMPANY_CONTACT_PERSON": "Kontaktní osoba společnosti"
+    },
+
+    "sex": {
+        "MALE": "Muž",
+        "FEMALE": "Žena",
+        "UNDEFINED": "Neuvedeno"
+    },
+
+    "page": {
+        "detail": {
+            "notFound": "Uživatel nebyl nalezen",
+            "error": "Nepodařilo se načíst uživatele",
+            "contacts": {
+                "title": "Kontaktní informace",
+                "email": "E-mail",
+                "phone": "Telefon",
+                "status": "Stav"
+            }
+        }
+    },
+
+    "modal": {
+        "delete": {
+            "ok": "Smazat",
+            "nameHint": "Pro potvrzení zadejte celé jméno uživatele (jméno, příjmení, prostřední jméno):",
+            "namePlaceholder": "Zadejte celé jméno",
+            "nameMismatch": "Zadané jméno neodpovídá celému jménu uživatele"
+        },
+        "credentials": {
+            "create": {
+                "title": "Přihlašovací údaje uživatele",
+
+                "option": {
+                    "NONE": "Bez přístupu",
+                    "USER_REGISTRATION": "Samostatná registrace uživatele",
+                    "AUTHORITY_REGISTRATION": "Registrace administrátorem"
+                },
+
+                "byUser": {
+                    "form": {
+                        "fields": {
+                            "login": {
+                                "label": "Přihlašovací jméno",
+                                "placeholder": "Zadejte přihlašovací jméno"
+                            }
+                        },
+                        "validation": {
+                            "login": {
+                                "required": "Přihlašovací jméno je povinné",
+                                "min": "Přihlašovací jméno musí obsahovat alespoň {{min}} znaky",
+                                "max": "Přihlašovací jméno nesmí překročit {{max}} znaků",
+                                "pattern": "Přihlašovací jméno může obsahovat pouze písmena, číslice a následující znaky: . _ % + - @"
+                            }
+                        }
+                    }
+                },
+
+                "byAuthority": {
+                    "form": {
+                        "fields": {
+                            "generatePassword": {
+                                "label": "Automaticky generovat silné heslo"
+                            },
+                            "login": {
+                                "label": "Přihlašovací jméno",
+                                "placeholder": "Zadejte přihlašovací jméno"
+                            },
+                            "password": {
+                                "label": "Heslo",
+                                "placeholder": "Zadejte heslo"
+                            }
+                        },
+                        "validation": {
+                            "login": {
+                                "required": "Přihlašovací jméno je povinné",
+                                "min": "Přihlašovací jméno musí obsahovat alespoň {{min}} znaky",
+                                "max": "Přihlašovací jméno nesmí překročit {{max}} znaků",
+                                "pattern": "Přihlašovací jméno může obsahovat pouze písmena, číslice a následující znaky: . _ % + - @"
+                            },
+                            "password": {
+                                "required": "Heslo je povinné",
+                                "min": "Heslo musí obsahovat alespoň {{min}} znaků"
+                            }
+                        }
+                    }
+                }
+            },
+            "update": {
+                "title": "Přihlašovací údaje uživatele",
+                "hint": "Přihlašovací údaje budou aktualizovány pouze při změně přihlašovacího jména, hesla nebo nastavení generování hesla.",
+                "form": {
+                    "fields": {
+                        "authEnabled": {
+                            "label": "Povolit autentizaci"
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

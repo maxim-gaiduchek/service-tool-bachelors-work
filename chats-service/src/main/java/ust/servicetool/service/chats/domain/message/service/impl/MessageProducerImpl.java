@@ -33,6 +33,13 @@ public class MessageProducerImpl implements MessageProducer {
     private final MessageService messageService;
     private final ChatService chatService;
 
+    @Transactional
+    @Override
+    public void sendMessage(UUID messageId) {
+        var message = messageService.getByIdOrThrow(messageId);
+        sendMessage(message);
+    }
+
     @Override
     @Transactional
     public void sendMessage(UUID messageId, UUID temporaryId) {

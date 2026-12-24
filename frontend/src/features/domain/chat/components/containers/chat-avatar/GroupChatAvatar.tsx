@@ -3,6 +3,7 @@ import React from 'react';
 import { TeamOutlined } from '@ant-design/icons';
 import { Avatar } from 'antd';
 import { AvatarGroupProps } from 'antd/es/avatar/AvatarGroup';
+
 import { ChatDto } from 'features/domain/chat';
 import { UserAvatar, UserAvatarProps } from 'features/domain/user';
 
@@ -17,12 +18,11 @@ export const GroupChatAvatar: React.FC<GroupChatAvatarProps> = ({
     userAvatarProps,
     avatarGroupProps,
 }) => {
-    const userAvatars = members
+    const users = members
         .map(({ user }) => user)
-        .sort((a, b) => a.id - b.id)
-        .map(({ avatars }) => avatars);
+        .sort((a, b) => a.id - b.id);
 
-    if (userAvatars.length === 0) {
+    if (users.length === 0) {
         return <Avatar icon={<TeamOutlined />} />;
     }
     return (
@@ -30,15 +30,15 @@ export const GroupChatAvatar: React.FC<GroupChatAvatarProps> = ({
             {...avatarGroupProps}
             max={{
                 count: 2,
+                ...avatarGroupProps?.max,
                 popover: {
                     trigger: 'click',
                     ...avatarGroupProps?.max?.popover,
                 },
-                ...avatarGroupProps?.max,
             }}
         >
-            {userAvatars.map((avatars) => (
-                <UserAvatar avatars={avatars} {...userAvatarProps} />
+            {users.map(({ id, avatars }) => (
+                <UserAvatar key={id} avatars={avatars} {...userAvatarProps} />
             ))}
         </Avatar.Group>
     );

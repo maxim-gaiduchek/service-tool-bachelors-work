@@ -17,15 +17,21 @@ public interface ChatService {
 
     Chat getByServiceRequestIdOrThrow(Long serviceRequestId);
 
+    Chat joinServiceRequestChat(Long serviceRequestId, Long userId);
+
     List<Chat> findAllByUserId(Long userId);
 
     Chat save(Chat chat);
 
-    Chat createGroup(ChatDto chatDto);
+    Chat create(ChatDto chatDto);
 
-    Chat createByServiceRequest(ChatDto chatDto);
+    Chat update(UUID id, ChatDto chatDto);
 
-    void setLastReadMessageToPreLastRead(UUID chatId, UUID messageId);
+    void checkChatIsOpen(Chat chat);
+
+    void setLastMessageToPreviousMessage(UUID chatId, UUID messageId);
 
     void updateServiceRequestChatClosed(Long serviceRequestId, boolean closed);
+
+    void processUserDeleted(Long userId);
 }

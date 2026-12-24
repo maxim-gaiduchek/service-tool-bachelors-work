@@ -1,0 +1,148 @@
+{
+    "page": {
+        "root": {
+            "title": "Společnosti",
+            "header": {
+                "title": "Společnosti",
+                "addButton": "Přidat společnost"
+            }
+        },
+        "detail": {
+            "history": {
+                "table": {
+                    "header": {
+                        "title": "Historie"
+                    },
+                    "field": {
+                        "name": {
+                            "title": "Název"
+                        },
+                        "description": {
+                            "title": "Popis"
+                        },
+                        "address": {
+                            "title": "Adresa"
+                        },
+                        "registrationNumber": {
+                            "title": "Registrační číslo"
+                        },
+                        "deleted": {
+                            "title": "Stav"
+                        }
+                    }
+                }
+            },
+            "title": "Společnosti",
+            "notFound": "Společnost nebyla nalezena",
+            "error": "Nepodařilo se načíst společnost",
+            "header": {
+                "title": "Společnosti",
+                "editButton": "Upravit společnost",
+                "deleteButton": "Smazat společnost"
+            },
+            "general": {
+                "title": "Obecné informace",
+                "name": "Název",
+                "registrationNumber": "IČO",
+                "address": "Adresa",
+                "description": "Popis",
+                "status": "Stav"
+            },
+            "contactPerson": {
+                "table": {
+                    "header": {
+                        "title": "Kontaktní osoby společnosti",
+                        "addButton": "Přidat kontaktní osobu"
+                    }
+                }
+            }
+        }
+    },
+
+    "table": {
+        "columns": {
+            "name": "Název",
+            "registrationNumber": "IČO",
+            "address": "Adresa",
+            "description": "Popis"
+        }
+    },
+
+    "filter": {
+        "title": "Filtr",
+        "fields": {
+            "name": {
+                "label": "Název",
+                "placeholder": "Název společnosti obsahuje"
+            },
+            "registrationNumber": {
+                "label": "IČO",
+                "placeholder": "IČO společnosti obsahuje"
+            },
+            "address": {
+                "label": "Adresa",
+                "placeholder": "Adresa společnosti obsahuje"
+            }
+        },
+        "actions": {
+            "search": "Vyhledat",
+            "reset": "Resetovat"
+        }
+    },
+
+    "modal": {
+        "create": {
+            "title": "Vytvořit společnost",
+            "success": "Společnost {{name}} byla úspěšně vytvořena",
+            "error": "Nepodařilo se vytvořit společnost"
+        },
+        "update": {
+            "title": "Upravit společnost",
+            "success": "Společnost {{name}} byla úspěšně aktualizována",
+            "error": "Nepodařilo se aktualizovat společnost"
+        },
+        "form": {
+            "fields": {
+                "name": {
+                    "label": "Název",
+                    "placeholder": "Zadejte název společnosti",
+                    "validation": {
+                        "required": "Název je povinný",
+                        "max": "Název nesmí překročit {{max}} znaků"
+                    }
+                },
+                "registrationNumber": {
+                    "label": "IČO",
+                    "placeholder": "Zadejte IČO",
+                    "validation": {
+                        "max": "IČO nesmí překročit {{max}} znaků"
+                    }
+                },
+                "address": {
+                    "label": "Adresa",
+                    "placeholder": "Zadejte adresu společnosti",
+                    "validation": {
+                        "required": "Adresa je povinná",
+                        "max": "Adresa nesmí překročit {{max}} znaků"
+                    }
+                },
+                "description": {
+                    "label": "Popis",
+                    "placeholder": "Zadejte popis společnosti",
+                    "validation": {
+                        "max": "Popis nesmí překročit {{max}} znaků"
+                    }
+                }
+            }
+        }
+    },
+
+    "action": {
+        "delete": {
+            "confirmTitle": "Opravdu chcete smazat společnost {{name}}?",
+            "confirmDescription": "Společnost bude označena jako smazaná. Všechny objekty propojené s touto společností zůstanou, ale společnost se bude zobrazovat jako smazaná.",
+            "success": "Společnost {{name}} byla úspěšně smazána",
+            "error": "Nepodařilo se smazat společnost {{name}}"
+        }
+    }
+}

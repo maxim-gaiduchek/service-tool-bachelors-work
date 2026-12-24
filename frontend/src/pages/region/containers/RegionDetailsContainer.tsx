@@ -1,17 +1,17 @@
 import React from 'react';
 
-import {
-    CheckCircleOutlined,
-    EditOutlined,
-    FileTextOutlined,
-    InfoCircleOutlined,
-} from '@ant-design/icons';
-import { RegionDto } from 'features/domain/region';
-import { useTranslation } from 'react-i18next';
-
 import { GridContainer } from 'components/containers';
-import { InfoCard, InfoCardProps } from 'components/containers/card';
-import { DeletedStatus } from 'components/text';
+
+import {
+    CustomFieldsCard,
+    useVisibleCustomFields,
+} from 'features/domain/custom-field';
+import {
+    RegionDto,
+    RegionGeneralInfoCard,
+    RegionServiceCoordinatorsList,
+    RegionServiceManagersList,
+} from 'features/domain/region';
 
 interface RegionDetailsContainerProps {
     region: RegionDto;
@@ -20,30 +20,29 @@ interface RegionDetailsContainerProps {
 export const RegionDetailsContainer: React.FC<RegionDetailsContainerProps> = ({
     region,
 }) => {
-    const { t } = useTranslation();
-    const ns = 'region.page.detail.general';
+    const { visible: customFieldsVisible } = useVisibleCustomFields({
+        entityType: 'REGION',
+        entityId: region.id,
+    });
 
-    const items: InfoCardProps['listItems'] = [
-        {
-            icon: <EditOutlined />,
-            title: `${t(`${ns}.name`)}:`,
-            value: (
-                <DeletedStatus deleted={region.deleted}>
-                    {region.name}
-                </DeletedStatus>
-            ),
-        },
-        {
-            icon: <FileTextOutlined />,
-            title: `${t(`${ns}.description`)}:`,
-            value: region.description || '-',
-        },
-        {
-            icon: <CheckCircleOutlined />,
-            title: `${t(`${ns}.status`)}:`,
-            value: <DeletedStatus deleted={region.deleted} />,
-        },
-    ];
+    const customFieldsCols = customFieldsVisible
+        ? [
+              {
+                  key: 'custom-fields',
+                  items: [
+                      {
+                          key: 'custom-fields',
+                          children: (
+                              <CustomFieldsCard
+                                  entityType="REGION"
+                                  entityId={region.id}
+                              />
+                          ),
+                      },
+                  ],
+              },
+          ]
+        : [];
 
     return (
         <GridContainer
@@ -55,12 +54,44 @@ export const RegionDetailsContainer: React.FC<RegionDetailsContainerProps> = ({
                             key: 'info',
                             items: [
                                 {
-                                    key: 'detail-info',
+                                    key: 'general-info',
                                     children: (
-                                        <InfoCard
-                                            title={t(`${ns}.title`)}
-                                            icon={<InfoCircleOutlined />}
-                                            listItems={items}
+                                        <RegionGeneralInfoCard
+                                            region={region}
+                                        />
+                                    ),
+                                },
+                            ],
+                        },
+                        ...customFieldsCols,
+                    ],
+                },
+                {
+                    key: 'workers',
+                    minCols: 1,
+                    maxCols: 2,
+                    cols: [
+                        {
+                            key: 'service-coordinators',
+                            items: [
+                                {
+                                    key: 'service-coordinators',
+                                    children: (
+                                        <RegionServiceCoordinatorsList
+                                            region={region}
+                                        />
+                                    ),
+                                },
+                            ],
+                        },
+                        {
+                            key: 'service-managers',
+                            items: [
+                                {
+                                    key: 'service-managers',
+                                    children: (
+                                        <RegionServiceManagersList
+                                            region={region}
                                         />
                                     ),
                                 },

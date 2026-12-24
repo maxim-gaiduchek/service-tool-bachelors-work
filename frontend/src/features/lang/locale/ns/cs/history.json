@@ -1,0 +1,109 @@
+{
+    "table": {
+        "columns": {
+            "title": "Akce",
+            "description": "Popis",
+            "entity": "Objekt",
+            "createdAt": "Datum a čas vytvoření",
+            "createdByUser": "Vytvořil"
+        }
+    },
+
+    "system": "Systém",
+
+    "userActions": {
+        "title": "Akce uživatele"
+    },
+
+    "change": {
+        "yes": "Ano",
+        "no": "Ne",
+        "added": "Přidáno",
+        "removed": "Odebráno"
+    },
+
+    "entityType": {
+        "TRUCK": "Technika",
+        "ATTACHMENT": "Příslušenství",
+        "CONTRACT": "Smlouva",
+        "SERVICE_REQUEST": "Servisní požadavek",
+        "WORKER": "Pracovník",
+        "CONTACT_PERSON": "Kontaktní osoba",
+        "COMPANY": "Společnost",
+        "LOCATION": "Lokace",
+        "REGION": "Region",
+        "UNIT_DOCUMENT": "Dokument"
+    },
+
+    "historyOperationType": {
+        "CREATE": "Vytvořeno",
+        "UPDATE": "Aktualizováno",
+        "DELETE": "Smazáno",
+        "CREATE_LINKED_ENTITY": "Vytvořen propojený objekt",
+        "UPDATE_LINKED_ENTITY": "Aktualizován propojený objekt",
+        "DELETE_LINKED_ENTITY": "Smazán propojený objekt"
+    },
+
+    "historyAction": {
+        "CREATE_TRUCK": "Technika vytvořena",
+        "UPDATE_TRUCK": "Technika aktualizována",
+        "DELETE_TRUCK": "Technika smazána",
+        "ATTACH_ATTACHMENTS_TO_TRUCK": "Příslušenství přidáno k technice",
+        "CREATE_ATTACHMENT": "Příslušenství vytvořeno",
+        "UPDATE_ATTACHMENT": "Příslušenství aktualizováno",
+        "DELETE_ATTACHMENT": "Příslušenství smazáno",
+        "ATTACH_ATTACHMENT_TO_TRUCK": "Příslušenství přidáno k technice",
+        "DETACH_ATTACHMENT_FROM_TRUCK": "Příslušenství odebráno z techniky",
+        "CREATE_CONTRACT": "Smlouva vytvořena",
+        "UPDATE_CONTRACT": "Smlouva aktualizována",
+        "DELETE_CONTRACT": "Smlouva smazána",
+        "END_CONTRACT": "Smlouva ukončena",
+        "ATTACH_UNITS_TO_CONTRACT": "Jednotky přidány ke smlouvě",
+        "CREATE_CONTRACT_FOR_TRUCK": "Smlouva vytvořena pro techniku",
+        "UPDATE_CONTRACT_FOR_TRUCK": "Smlouva aktualizována pro techniku",
+        "DELETE_CONTRACT_FOR_TRUCK": "Smlouva smazána pro techniku",
+        "END_CONTRACT_FOR_TRUCK": "Smlouva ukončena pro techniku",
+        "CREATE_CONTRACT_FOR_ATTACHMENT": "Smlouva vytvořena pro příslušenství",
+        "UPDATE_CONTRACT_FOR_ATTACHMENT": "Smlouva aktualizována pro příslušenství",
+        "DELETE_CONTRACT_FOR_ATTACHMENT": "Smlouva smazána pro příslušenství",
+        "END_CONTRACT_FOR_ATTACHMENT": "Smlouva ukončena pro příslušenství",
+        "ATTACH_TRUCK_TO_CONTRACT": "Technika přidána ke smlouvě",
+        "DETACH_TRUCK_FROM_CONTRACT": "Technika odebrána ze smlouvy",
+        "ATTACH_ATTACHMENT_TO_CONTRACT": "Příslušenství přidáno ke smlouvě",
+        "DETACH_ATTACHMENT_FROM_CONTRACT": "Příslušenství odebráno ze smlouvy",
+        "CREATE_SERVICE_REQUEST": "Servisní požadavek vytvořen",
+        "CREATE_EMERGENCE_SERVICE_REQUEST": "Nouzový servisní požadavek vytvořen",
+        "UPDATE_SERVICE_REQUEST": "Servisní požadavek aktualizován",
+        "CLOSE_SERVICE_REQUEST": "Servisní požadavek uzavřen",
+        "CREATE_SERVICE_REQUEST_FOR_TRUCK": "Servisní požadavek vytvořen pro techniku",
+        "CREATE_EMERGENCE_SERVICE_REQUEST_FOR_TRUCK": "Nouzový servisní požadavek vytvořen pro techniku",
+        "UPDATE_SERVICE_REQUEST_FOR_TRUCK": "Servisní požadavek aktualizován pro techniku",
+        "CLOSE_SERVICE_REQUEST_FOR_TRUCK": "Servisní požadavek uzavřen pro techniku",
+        "CREATE_SERVICE_REQUEST_FOR_ATTACHMENT": "Servisní požadavek vytvořen pro příslušenství",
+        "CREATE_EMERGENCE_SERVICE_REQUEST_FOR_ATTACHMENT": "Nouzový servisní požadavek vytvořen pro příslušenství",
+        "UPDATE_SERVICE_REQUEST_FOR_ATTACHMENT": "Servisní požadavek aktualizován pro příslušenství",
+        "CLOSE_SERVICE_REQUEST_FOR_ATTACHMENT": "Servisní požadavek uzavřen pro příslušenství",
+        "UPDATE_CUSTOM_FIELDS": "Doplňující informace aktualizovány",
+        "CREATE_COMPANY": "Společnost vytvořena",
+        "UPDATE_COMPANY": "Společnost aktualizována",
+        "DELETE_COMPANY": "Společnost smazána",
+        "CREATE_LOCATION": "Lokace vytvořena",
+        "UPDATE_LOCATION": "Lokace aktualizována",
+        "DELETE_LOCATION": "Lokace smazána",
+        "CREATE_REGION": "Region vytvořen",
+        "UPDATE_REGION": "Region aktualizován",
+        "DELETE_REGION": "Region smazán",
+        "CREATE_DOCUMENT_FOR_TRUCK": "Dokument přidán k technice",
+        "DELETE_DOCUMENT_FOR_TRUCK": "Dokument techniky smazán",
+        "CREATE_DOCUMENT_FOR_ATTACHMENT": "Dokument přidán k příslušenství",
+        "DELETE_DOCUMENT_FOR_ATTACHMENT": "Dokument příslušenství smazán",
+        "CREATE_WORKER": "Pracovník vytvořen",
+        "UPDATE_WORKER": "Pracovník aktualizován",
+        "UPDATE_WORKER_SETTINGS": "Pracovník aktualizoval svůj profil",
+        "DELETE_WORKER": "Pracovník smazán",
+        "CREATE_CONTACT_PERSON": "Kontaktní osoba vytvořena",
+        "UPDATE_CONTACT_PERSON": "Kontaktní osoba aktualizována",
+        "UPDATE_CONTACT_PERSON_SETTINGS": "Kontaktní osoba aktualizovala svůj profil",
+        "DELETE_CONTACT_PERSON": "Kontaktní osoba smazána"
+    }
+}

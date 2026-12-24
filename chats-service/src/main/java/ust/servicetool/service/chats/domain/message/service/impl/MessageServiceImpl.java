@@ -2,14 +2,15 @@ package ust.servicetool.service.chats.domain.message.service.impl;
 
 import jakarta.annotation.PostConstruct;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
+import software.amazon.awssdk.eventnotifications.s3.model.S3EventNotificationRecord;
 import ust.servicetool.common.security.service.SecurityProvider;
-import ust.servicetool.common.services.document.domain.event.minio.dto.MinioEventDto;
-import ust.servicetool.common.services.document.domain.event.minio.dto.MinioEventRecordDto;
+import ust.servicetool.common.services.document.domain.document.dto.DocumentUploadPartDto;
 import ust.servicetool.common.services.domain.UuidBaseEntity;
 import ust.servicetool.common.services.exception.EntityNotFoundException;
 import ust.servicetool.common.services.exception.ValidationException;
@@ -28,6 +29,7 @@ import ust.servicetool.service.chats.domain.message.MessageType;
 import ust.servicetool.service.chats.domain.message.dto.MessageDto;
 import ust.servicetool.service.chats.domain.message.exception.code.MessageExceptionCode;
 import ust.servicetool.service.chats.domain.message.mapper.MessageMapper;
+import ust.servicetool.service.chats.domain.message.projection.ChatMemberUnreadCountProjection;
 import ust.servicetool.service.chats.domain.message.projection.ChatUnreadCountProjection;
 import ust.servicetool.service.chats.domain.message.projection.MessageSeenByProjection;
 import ust.servicetool.service.chats.domain.message.repository.MessageRepository;
@@ -37,18 +39,19 @@ import ust.servicetool.service.chats.domain.message.strategy.history.ChatHistory
 import ust.servicetool.service.chats.domain.message.strategy.history.CurrentChatHistoryStrategy;
 import ust.servicetool.service.chats.domain.message.strategy.history.NewerChatHistoryStrategy;
 import ust.servicetool.service.chats.domain.message.strategy.history.OlderChatHistoryStrategy;
+import ust.servicetool.service.chats.utils.TransactionUtils;
 
 import java.time.ZonedDateTime;
 import java.util.Collection;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class MessageServiceImpl implements MessageService {
@@ -66,8 +69,8 @@ public class MessageServiceImpl implements MessageService {
     private final OlderChatHistoryStrategy olderChatHistoryStrategy;
     private final NewerChatHistoryStrategy newerChatHistoryStrategy;
 
-    private static final int MESSAGE_DOCUMENT_MESSAGE_ID_INDEX = 4;
-    private static final int MESSAGE_DOCUMENT_DOCUMENT_ID_INDEX = 6;
+    private static final int MESSAGE_DOCUMENT_MESSAGE_ID_INDEX = 3;
+    private static final int MESSAGE_DOCUMENT_DOCUMENT_ID_INDEX = 5;
     private final MessageProducer messageProducer;
     private final ChatProducer chatProducer;
 
@@ -112,6 +115,7 @@ public class MessageServiceImpl implements MessageService {
 
     @Override
     public List<Message> getChatHistory(UUID chatId, ZonedDateTime offset, ChatHistoryType historyType) {
+        checkHistoryOffset(offset, historyType);
         var chat = chatService.getByIdOrThrow(chatId);
         var strategy = chatHistoryStrategies.get(historyType);
         var userId = securityProvider.fetchUserId();
@@ -125,6 +129,16 @@ public class MessageServiceImpl implements MessageService {
         }
         return messageRepository.countUnreadByChatIdsAndUserId(chatIds, userId).stream()
                 .collect(Collectors.toMap(ChatUnreadCountProjection::getChatId, ChatUnreadCountProjection::getUnreadCount));
+    }
+
+    @Override
+    public Map<Long, Long> getUnreadCountsByChatIdAndUserIds(UUID chatId, Collection<Long> userIds) {
+        if (chatId == null || CollectionUtils.isEmpty(userIds)) {
+            return Map.of();
+        }
+        return messageRepository.countUnreadByChatIdAndUserIds(chatId, userIds).stream()
+                .collect(Collectors.toMap(ChatMemberUnreadCountProjection::getUserId,
+                        ChatMemberUnreadCountProjection::getUnreadCount));
     }
 
     @Override
@@ -155,8 +169,11 @@ public class MessageServiceImpl implements MessageService {
     @Transactional
     public Message save(MessageDto messageDto, Long senderUserId) {
         checkMessageContentIsEmpty(messageDto);
+        messageDocumentService.checkDocumentsCreationPossibility(resolveMessageType(messageDto),
+                messageDto.getDocuments());
         normalizeContent(messageDto);
         var chat = chatService.getByIdOrThrow(messageDto.getChat().getId());
+        chatService.checkChatIsOpen(chat);
         var chatMember = ChatUtils.fetchChatMember(chat, senderUserId);
         var message = messageMapper.toEntity(messageDto, chat, chatMember);
         enrichWithBaseInfo(message, messageDto);
@@ -180,14 +197,19 @@ public class MessageServiceImpl implements MessageService {
         checkMessageProcessed(message);
         var chat = message.getChat();
         var chatMember = ChatUtils.fetchChatMember(chat, seenByUserId);
+        if (isSeenAlready(message, chatMember)) {
+            return message;
+        }
         enrichChatMemberWithLastReadMessage(message, chatMember);
         chatMemberService.save(chatMember);
         return message;
     }
 
     @Override
+    @Transactional
     public Message edit(MessageDto messageDto) {
         var message = getByIdOrThrow(messageDto.getId());
+        chatService.checkChatIsOpen(message.getChat());
         checkMessageProcessed(message);
         checkMessageContentIsEmpty(messageDto, message.getType());
         normalizeContent(messageDto);
@@ -206,12 +228,13 @@ public class MessageServiceImpl implements MessageService {
     @Transactional
     public void delete(UUID id) {
         var message = getByIdOrThrow(id);
+        chatService.checkChatIsOpen(message.getChat());
         checkMessageProcessed(message);
         var chatId = message.getChat().getId();
         var messageId = message.getId();
         messageDocumentService.deleteMessageDocuments(message);
-        chatService.setLastReadMessageToPreLastRead(chatId, messageId);
-        chatMemberService.setLastReadMessageToPreLastRead(chatId, messageId);
+        chatService.setLastMessageToPreviousMessage(chatId, messageId);
+        chatMemberService.setLastSeenMessageToPreviousMessage(chatId, messageId);
         messageRepository.delete(message);
     }
 
@@ -219,6 +242,7 @@ public class MessageServiceImpl implements MessageService {
     @Transactional
     public Message uploadDocument(UUID id, MultipartFile file) {
         var message = getByIdOrThrow(id);
+        chatService.checkChatIsOpen(message.getChat());
         var documents = messageDocumentService.uploadDocument(message, file);
         message.setDocuments(documents);
         return setMessageProcessedAndSave(message, documents);
@@ -226,22 +250,67 @@ public class MessageServiceImpl implements MessageService {
 
     @Override
     @Transactional
-    public Message setMessageDocumentProcessedAndSend(MinioEventDto event, MinioEventRecordDto eventRecord) {
-        var key = event.getKey();
+    public Message setMessageDocumentProcessedAndSend(S3EventNotificationRecord eventRecord) {
+        var key = eventRecord.getS3().getObject().getKey();
         var parsedPath = key.split("/");
         var messageId = UUID.fromString(parsedPath[MESSAGE_DOCUMENT_MESSAGE_ID_INDEX]);
         var documentId = Long.parseLong(parsedPath[MESSAGE_DOCUMENT_DOCUMENT_ID_INDEX]);
         var message = getByIdOrThrow(messageId);
-        var documents = setMessageDocumentProcessed(message.getDocuments(), documentId, eventRecord);
-        var savedMessage = setMessageProcessedAndSave(message, documents);
+        if (message.getProcessed()) {
+            return message;
+        }
+        var uploadedSize = eventRecord.getS3().getObject().getSizeAsLong();
+        var marked = messageDocumentService.findByDocumentId(message, documentId)
+                .filter(messageDocument -> !messageDocument.getProcessed())
+                .map(messageDocument -> messageDocumentService.markUploaded(messageDocument, uploadedSize))
+                .orElse(false);
+        if (!marked) {
+            return message;
+        }
+        var savedMessage = setMessageProcessedAndSave(message, message.getDocuments());
         if (!savedMessage.getProcessed()) {
             return savedMessage;
         }
         var savedChat = savedMessage.getChat();
-        messageProducer.sendMessage(savedMessage);
-        chatProducer.sendUpdate(savedChat);
-        savedMessage.setChat(savedChat);
+        TransactionUtils.runAfterCommit(() -> {
+            messageProducer.sendMessage(savedMessage.getId());
+            chatProducer.sendUpdate(savedChat.getId());
+        });
         return savedMessage;
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public void completeDocumentUpload(UUID messageId, Long documentId, List<DocumentUploadPartDto> parts) {
+        var message = getByIdOrThrow(messageId);
+        chatService.checkChatIsOpen(message.getChat());
+        messageDocumentService.completeDocumentUpload(message, documentId, parts);
+    }
+
+    @Override
+    @Transactional
+    public int deleteUnprocessedMessagesCreatedBefore(ZonedDateTime createdAt) {
+        var messages = messageRepository.findAllByProcessedFalseAndCreatedAtBefore(createdAt);
+        messages.forEach(message -> {
+            var messageId = message.getId();
+            var chatId = message.getChat().getId();
+            messageDocumentService.deleteMessageDocuments(message);
+            messageRepository.delete(message);
+            TransactionUtils.runAfterCommit(() -> messageProducer.sendMessageDelete(messageId, chatId));
+        });
+        return messages.size();
+    }
+
+    private void checkHistoryOffset(ZonedDateTime offset, ChatHistoryType historyType) {
+        if (offset == null && !ChatHistoryType.CURRENT.equals(historyType)) {
+            throw new ValidationException(MessageExceptionCode.MESSAGE_HISTORY_OFFSET_IS_REQUIRED,
+                    errorParamMapper.mapToParamDto(historyType));
+        }
+    }
+
+    private boolean isSeenAlready(Message message, ChatMember chatMember) {
+        var lastSeenMessageAt = chatMember.getLastSeenMessageAt();
+        return lastSeenMessageAt != null && !message.getProcessedAt().isAfter(lastSeenMessageAt);
     }
 
     private void checkMessageContentIsEmpty(MessageDto messageDto) {
@@ -274,17 +343,28 @@ public class MessageServiceImpl implements MessageService {
 
     private void enrichWithBaseInfo(Message message, MessageDto messageDto) {
         message.setDeleted(false);
+        message.setType(resolveMessageType(messageDto));
         var uploaded = CollectionUtils.isEmpty(messageDto.getDocuments());
         if (uploaded) {
-            message.setType(MessageType.TEXT);
             message.setProcessedAt(ZonedDateTime.now());
             message.setProcessed(true);
             return;
         }
         message.setProcessed(false);
-        if (!MessageType.TYPES_WITH_FILES.contains(messageDto.getType())) {
-            message.setType(MessageType.FILE);
+    }
+
+    private MessageType resolveMessageType(MessageDto messageDto) {
+        if (CollectionUtils.isEmpty(messageDto.getDocuments())) {
+            return MessageType.TEXT;
         }
+        if (MessageType.TYPES_WITH_FILES.contains(messageDto.getType())) {
+            return messageDto.getType();
+        }
+        var onlyMedia = messageDto.getDocuments().stream()
+                .allMatch(messageDocumentDto -> messageDocumentService
+                        .resolveMediaDocumentType(messageDocumentDto.getContentType())
+                        .isPresent());
+        return onlyMedia ? MessageType.MEDIA : MessageType.FILE;
     }
 
     private void enrichWithDocuments(Message message, MessageDto messageDto) {
@@ -295,26 +375,11 @@ public class MessageServiceImpl implements MessageService {
 
     private void enrichChatWithLastMessage(Message message, Chat chat) {
         chat.setLastMessageId(message.getId());
-        // TODO check chatMember.getLastSeenMessageAt().isBefore(message.getProcessedAt());
     }
 
     private void enrichChatMemberWithLastReadMessage(Message message, ChatMember chatMember) {
         chatMember.setLastSeenMessageId(message.getId());
         chatMember.setLastSeenMessageAt(message.getProcessedAt());
-        // TODO check chatMember.getLastSeenMessageAt().isBefore(message.getProcessedAt());
-    }
-
-    private List<MessageDocument> setMessageDocumentProcessed(List<MessageDocument> messageDocuments, Long documentId,
-                                                              MinioEventRecordDto eventRecord) {
-        messageDocuments.stream()
-                .filter(messageDocument -> Objects.equals(messageDocument.getDocument().getId(), documentId))
-                .findAny()
-                .ifPresent(messageDocument -> {
-                    var document = messageDocument.getDocument();
-                    document.setSize(eventRecord.getS3().getObject().getSize());
-                    messageDocument.setProcessed(true);
-                });
-        return messageDocuments;
     }
 
     private Message setMessageProcessedAndSave(Message message, List<MessageDocument> documents) {

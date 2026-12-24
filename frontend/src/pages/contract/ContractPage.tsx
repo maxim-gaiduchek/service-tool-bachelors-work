@@ -1,18 +1,18 @@
 import React from 'react';
 
 import { PATHS } from 'app/router';
+import { useTranslation } from 'react-i18next';
+import { Navigate, useParams } from 'react-router-dom';
+
+import { ErrorLayout, LoadingLayout } from 'components/layout';
+import { DocumentTitle } from 'components/meta';
+
 import {
     ContractAttachmentsTable,
     ContractHistoryTable,
     ContractTrucksTable,
     useContractQuery,
 } from 'features/domain/contract';
-import { useTranslation } from 'react-i18next';
-import { Navigate, useParams } from 'react-router-dom';
-
-import { StretchedFlex } from 'components/containers';
-import { ErrorLayout, LoadingLayout } from 'components/layout';
-import { DocumentTitle } from 'components/meta';
 
 import { ContractDetailsContainer } from './containers';
 import { ContractPageHeader } from './headers';
@@ -35,7 +35,7 @@ export const ContractPage: React.FC = () => {
     });
 
     if (!contractId) {
-        return <Navigate to={PATHS.COMPANIES.CONTRACTS.ROOT} />;
+        return <Navigate to={PATHS.COMPANIES.CONTRACTS.ROOT} replace />;
     }
     if (loading) {
         return <LoadingLayout />;
@@ -47,15 +47,20 @@ export const ContractPage: React.FC = () => {
         return <ErrorLayout error={500} title={t('error')} />;
     }
     return (
-        <StretchedFlex vertical byWidth gap="large" style={{ padding: 24 }}>
+        <>
             <DocumentTitle
-                path={[t('header.title', { id: contract.id }), t('title')]}
+                path={[
+                    t('header.title', {
+                        contractNumber: contract.contractNumber,
+                    }),
+                    t('title'),
+                ]}
             />
             <ContractPageHeader contract={contract} />
             <ContractDetailsContainer contract={contract} />
             <ContractTrucksTable contract={contract} />
             <ContractAttachmentsTable contract={contract} />
             <ContractHistoryTable contract={contract} />
-        </StretchedFlex>
+        </>
     );
 };

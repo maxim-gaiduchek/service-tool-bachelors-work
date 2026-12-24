@@ -1,5 +1,6 @@
 import { rootClient } from 'features/api';
 import { IdDto, UpdateEntity } from 'features/common';
+
 import {
     CompaniesPageDto,
     CompaniesSearchParams,

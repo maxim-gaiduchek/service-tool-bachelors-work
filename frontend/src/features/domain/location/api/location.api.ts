@@ -1,5 +1,6 @@
 import { rootClient } from 'features/api';
 import { IdDto, UpdateEntity } from 'features/common';
+
 import {
     CreateLocationDto,
     LocationDto,
@@ -40,9 +41,8 @@ export const locationApi = {
         await rootClient.delete(`${URL}/${id}`);
     },
 
-    request: async (params: LocationsSearchParams) => {
-        return rootClient.get<LocationsPageDto>(URL, {
+    request: async (params: LocationsSearchParams) =>
+        rootClient.get<LocationsPageDto>(URL, {
             params,
-        });
-    },
+        }),
 };

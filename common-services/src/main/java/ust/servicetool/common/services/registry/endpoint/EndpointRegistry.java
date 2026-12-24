@@ -74,10 +74,10 @@ public class EndpointRegistry implements InitializingBean {
 
     public boolean isEndpointRegistered(HttpServletRequest request) {
         var requestMethod = EnumUtils.getEnumIgnoreCase(RequestMethod.class, request.getMethod());
-        var requestUri = request.getRequestURI();
         if (requestMethod == null) {
             return false;
         }
+        var requestUri = request.getRequestURI();
         return requestUri.startsWith(contextPath) &&
                isEndpointRegistered(requestUri.substring(contextPath.length()), requestMethod);
     }

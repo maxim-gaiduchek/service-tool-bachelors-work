@@ -1,17 +1,21 @@
 import React from 'react';
 
 import { MessageOutlined } from '@ant-design/icons';
-import { App, Button } from 'antd';
-import { PATHS } from 'app/router';
-import {
-    useServiceRequestChatCreateMutation,
-    useServiceRequestChatQuery,
-} from 'features/domain/chat';
-import { ServiceRequestDto } from 'features/domain/service-request';
+import { Button } from 'antd';
+import { PATHS } from 'app/router/paths';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 
 import { InfoCard } from 'components/containers';
+import { isPlainLeftClick } from 'utils/events';
+
+import { ignoreRequestError } from 'features/errors';
+
+import {
+    useChatCreateMutation,
+    useServiceRequestChatQuery,
+} from 'features/domain/chat';
+import { ServiceRequestDto } from 'features/domain/service-request';
 
 interface ServiceRequestChatInfoCardProps {
     serviceRequest: ServiceRequestDto;
@@ -27,55 +31,67 @@ export const ServiceRequestChatInfoCard: React.FC<
         error: chatLoadingError,
     } = useServiceRequestChatQuery(id);
 
-    const { mutateAsync: createChat, isPending: isChatCreating } =
-        useServiceRequestChatCreateMutation();
-
     const navigate = useNavigate();
+    const { t } = useTranslation('serviceRequest', {
+        keyPrefix: 'page.detail.chat',
+    });
+    const { mutateAsync: createChat, isPending: isChatCreating } =
+        useChatCreateMutation({
+            errorTitle: () => t('create.error'),
+        });
 
-    const { notification } = App.useApp();
-    const { t } = useTranslation();
-    const ns = 'serviceRequest.page.detail.chat';
+    const onCreateChat = () =>
+        createChat({ type: 'SERVICE_REQUEST', serviceRequest: { id } })
+            .then((createdChat) =>
+                navigate(PATHS.COMMUNICATIONS.CHATS.DETAIL(createdChat.id)),
+            )
+            .catch(ignoreRequestError);
 
-    const onCreateChat = async () => {
-        try {
-            const createdChat = await createChat({ serviceRequest: { id } });
-            navigate(PATHS.COMMUNICATIONS.CHATS.DETAIL(createdChat.id));
-        } catch {
-            notification.error({
-                description: t(`${ns}.create.error`),
-            });
-        }
-    };
+    const chatPath = chat && PATHS.COMMUNICATIONS.CHATS.DETAIL(chat.id);
 
-    const onOpenChat = () => {
-        if (!chat) {
+    const onOpenChat = (event: React.MouseEvent<HTMLElement>) => {
+        if (!chatPath || !isPlainLeftClick(event)) {
             return;
         }
-        navigate(PATHS.COMMUNICATIONS.CHATS.DETAIL(chat.id));
+        event.preventDefault();
+        navigate(chatPath);
     };
 
     const isNotFound = isChatLoadingError && chatLoadingError?.status === 404;
-    const isUnknownError = isChatLoadingError && !isNotFound;
+    const isForbidden = isChatLoadingError && chatLoadingError?.status === 403;
+    const isUnknownError = isChatLoadingError && !isNotFound && !isForbidden;
 
     let button: React.ReactNode;
     if (isChatLoading || isChatCreating) {
         button = <Button loading disabled block size="large" />;
     } else if (chat) {
         button = (
-            <Button type="primary" block size="large" onClick={onOpenChat}>
-                {t(`${ns}.redirect`)}
+            <Button
+                type="primary"
+                block
+                size="large"
+                href={chatPath}
+                onClick={onOpenChat}
+            >
+                {t('redirect')}
             </Button>
         );
     } else if (isNotFound) {
         button = (
             <Button type="primary" block size="large" onClick={onCreateChat}>
-                {t(`${ns}.create.title`)}
+                {t('create.title')}
+            </Button>
+        );
+    } else if (isForbidden) {
+        button = (
+            <Button block size="large" disabled>
+                {t('load.forbidden')}
             </Button>
         );
     } else if (isUnknownError) {
         button = (
             <Button block size="large" disabled>
-                {t(`${ns}.load.error`)}
+                {t('load.error')}
             </Button>
         );
     } else {
@@ -83,7 +99,7 @@ export const ServiceRequestChatInfoCard: React.FC<
     }
 
     return (
-        <InfoCard title={t(`${ns}.title`)} icon={<MessageOutlined />}>
+        <InfoCard title={t('title')} icon={<MessageOutlined />}>
             {button}
         </InfoCard>
     );

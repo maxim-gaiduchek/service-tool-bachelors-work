@@ -1,4 +1,7 @@
 import { TableProps } from 'antd';
+
+import { ColumnConfig, useTableColumns } from 'components/tables';
+
 import { getDocumentSize, getDocumentType } from 'features/domain/document';
 import { UnitDto } from 'features/domain/unit';
 import {
@@ -6,8 +9,7 @@ import {
     UnitDocumentDto,
     UnitDocumentLinkButton,
 } from 'features/domain/unit/document';
-
-import { ColumnConfig, useTableColumns } from 'components/tables';
+import { UNIT_MANAGEMENT_ROLES } from 'features/domain/user';
 
 interface UseUnitDocumentsTableColumnsHook {
     unit: UnitDto;
@@ -18,10 +20,11 @@ export const useUnitDocumentsTableColumns = ({
     unit,
     showActions = true,
 }: UseUnitDocumentsTableColumnsHook): TableProps<UnitDocumentDto>['columns'] => {
-    const ns = 'unit.page.detail.document.table';
+    const ns = 'unit:page.detail.document.table';
 
     const actionsColumn: ColumnConfig<UnitDocumentDto> = {
         key: 'actions',
+        roles: UNIT_MANAGEMENT_ROLES,
         title: false,
         width: 80,
         align: 'center',

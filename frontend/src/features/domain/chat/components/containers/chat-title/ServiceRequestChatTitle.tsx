@@ -1,7 +1,7 @@
 import React from 'react';
 
-import { Space } from 'antd';
 import { useUser } from 'features/auth';
+
 import { ChatDto } from 'features/domain/chat';
 import { CompanyLink } from 'features/domain/company';
 import { ContactPersonLink } from 'features/domain/contact-person';
@@ -10,7 +10,7 @@ import {
     ServiceRequestLink,
 } from 'features/domain/service-request';
 
-import { Separator } from 'components/text';
+import styles from './ChatTitle.module.scss';
 
 interface ServiceRequestChatTitleProps {
     chat: ChatDto;
@@ -23,25 +23,26 @@ export const ServiceRequestChatTitle: React.FC<
     const { user } = useUser();
 
     if (!serviceRequest) {
-        return <ServiceRequestBadge strong />;
+        return <ServiceRequestBadge strong ellipsis />;
     }
 
     const { id: requestId, createdByContactPerson: contactPerson } =
         serviceRequest;
 
     if (!fullInfo) {
-        return <ServiceRequestBadge requestId={requestId} strong />;
-    }
-    if (!contactPerson || user?.id === contactPerson.id) {
-        return <ServiceRequestLink requestId={requestId} />;
+        return <ServiceRequestBadge requestId={requestId} strong ellipsis />;
     }
     return (
-        <Space align="center">
-            <ServiceRequestLink requestId={requestId} target="_blank" />
-            <Separator />
-            <ContactPersonLink contactPerson={contactPerson} target="_blank" />
-            <Separator />
-            <CompanyLink company={contactPerson.company} target="_blank" />
-        </Space>
+        <span className={styles.fullInfo}>
+            <ServiceRequestLink requestId={requestId} strong />
+            {contactPerson && user?.id !== contactPerson.id && (
+                <>
+                    <span className={styles.separator}>|</span>
+                    <ContactPersonLink contactPerson={contactPerson} />
+                    <span className={styles.separator}>|</span>
+                    <CompanyLink company={contactPerson.company} />
+                </>
+            )}
+        </span>
     );
 };

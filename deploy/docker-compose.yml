@@ -1,0 +1,207 @@
+# Container logs are rotated (json-file without limits grows until the disk is full).
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "20m"
+    max-file: "5"
+
+# Sized for a 4 GB host: heap = 50 % of the container limit, the rest is metaspace, threads and buffers.
+x-java-environment: &java-environment
+  JAVA_TOOL_OPTIONS: -XX:MaxRAMPercentage=50 -XX:+ExitOnOutOfMemoryError
+  DB_HOST: postgres
+  DB_PORT: "5432"
+  RABBITMQ_HOST: rabbitmq
+  RABBITMQ_PORT: "5672"
+
+services:
+  nginx:
+    image: nginx:1.30.7-alpine3.24
+    restart: unless-stopped
+    logging: *default-logging
+    mem_limit: 64m
+    depends_on:
+      frontend:
+        condition: service_started
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/conf.d:/etc/nginx/conf.d:ro
+      - ./volumes/letsencrypt:/etc/letsencrypt:ro
+      - ./volumes/certbot:/var/www/certbot:ro
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -S -O /dev/null http://127.0.0.1/health 2>&1 | grep -E 'HTTP/[0-9.]+ (200|301)' || exit 1"]
+      interval: 5m
+      timeout: 5s
+      retries: 3
+      start_period: 1m
+      start_interval: 5s
+    networks:
+      - public
+      - internal
+
+  # Not started by `up`: renewed by the host cron with `docker compose run --rm certbot renew`, then nginx is reloaded.
+  certbot:
+    image: certbot/certbot:v5.10.0
+    profiles: ["tools"]
+    volumes:
+      - ./volumes/letsencrypt:/etc/letsencrypt
+      - ./volumes/certbot:/var/www/certbot
+
+  frontend:
+    image: ${IMAGE_REGISTRY}/frontend:${IMAGE_TAG}
+    restart: unless-stopped
+    logging: *default-logging
+    mem_limit: 64m
+    networks:
+      - internal
+
+  root-service:
+    image: ${IMAGE_REGISTRY}/root-service:${IMAGE_TAG}
+    restart: unless-stopped
+    logging: *default-logging
+    mem_limit: 768m
+    env_file:
+      - env/common.env
+      - env/db.env
+      - env/rabbitmq.env
+      - env/s3.env
+    environment: *java-environment
+    depends_on:
+      postgres:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/root/actuator/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    networks:
+      - internal
+
+  security-service:
+    image: ${IMAGE_REGISTRY}/security-service:${IMAGE_TAG}
+    restart: unless-stopped
+    logging: *default-logging
+    mem_limit: 512m
+    env_file:
+      - env/common.env
+      - env/db.env
+      - env/rabbitmq.env
+    environment: *java-environment
+    depends_on:
+      postgres:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8090/security/actuator/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    networks:
+      - internal
+
+  notification-service:
+    image: ${IMAGE_REGISTRY}/notification-service:${IMAGE_TAG}
+    restart: unless-stopped
+    logging: *default-logging
+    mem_limit: 512m
+    env_file:
+      - env/common.env
+      - env/db.env
+      - env/rabbitmq.env
+      - env/notification.env
+    environment: *java-environment
+    volumes:
+      - ./volumes/notification/certs:/etc/service-tool/certs:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8082/notification/actuator/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    networks:
+      - internal
+
+  chats-service:
+    image: ${IMAGE_REGISTRY}/chats-service:${IMAGE_TAG}
+    restart: unless-stopped
+    logging: *default-logging
+    mem_limit: 640m
+    env_file:
+      - env/common.env
+      - env/db.env
+      - env/rabbitmq.env
+      - env/s3.env
+      - env/chats.env
+    environment: *java-environment
+    depends_on:
+      postgres:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8081/chats/actuator/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    networks:
+      - internal
+
+  postgres:
+    image: postgres:16.16
+    restart: unless-stopped
+    logging: *default-logging
+    mem_limit: 512m
+    env_file:
+      - env/db.env
+    # The image reads POSTGRES_* (only on the first start with an empty data folder); the services read DB_*.
+    entrypoint: ["sh", "-c", "export POSTGRES_USER=\"$$DB_USER\" POSTGRES_PASSWORD=\"$$DB_PASSWORD\" POSTGRES_DB=\"$$DB_NAME\" && exec docker-entrypoint.sh postgres"]
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - ./volumes/postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${DB_USER}\" -d \"$${DB_NAME}\""]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - internal
+
+  rabbitmq:
+    image: rabbitmq:4.4.1-management
+    restart: unless-stopped
+    logging: *default-logging
+    mem_limit: 512m
+    hostname: rabbitmq
+    env_file:
+      - env/rabbitmq.env
+    # The broker reads RABBITMQ_DEFAULT_* (only on the first start with an empty data folder); the services read RABBITMQ_*.
+    entrypoint: ["sh", "-c", "export RABBITMQ_DEFAULT_USER=\"$$RABBITMQ_USERNAME\" RABBITMQ_DEFAULT_PASS=\"$$RABBITMQ_PASSWORD\" && exec docker-entrypoint.sh rabbitmq-server"]
+    ports:
+      - "127.0.0.1:5672:5672"
+      - "127.0.0.1:15672:15672"
+    volumes:
+      - ./volumes/rabbitmq:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - internal
+
+networks:
+  public:
+  internal:

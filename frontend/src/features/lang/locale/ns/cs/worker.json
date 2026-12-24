@@ -1,0 +1,218 @@
+{
+    "page": {
+        "root": {
+            "title": "Pracovníci",
+            "header": {
+                "title": "Pracovníci",
+                "addButton": "Přidat pracovníka"
+            }
+        },
+        "detail": {
+            "history": {
+                "table": {
+                    "header": {
+                        "title": "Historie"
+                    },
+                    "field": {
+                        "firstName": {
+                            "title": "Jméno"
+                        },
+                        "lastName": {
+                            "title": "Příjmení"
+                        },
+                        "middleName": {
+                            "title": "Prostřední jméno"
+                        },
+                        "sex": {
+                            "title": "Pohlaví"
+                        },
+                        "email": {
+                            "title": "E-mail"
+                        },
+                        "phone": {
+                            "title": "Telefon"
+                        },
+                        "authEnabled": {
+                            "title": "Přístup do systému"
+                        },
+                        "deleted": {
+                            "title": "Stav"
+                        },
+                        "roles": {
+                            "title": "Role"
+                        },
+                        "regions": {
+                            "title": "Regiony"
+                        }
+                    }
+                }
+            },
+            "serviceRequests": {
+                "title": "Servisní požadavky v regionech pracovníka"
+            },
+            "title": "Pracovníci",
+            "notFound": "Pracovník nebyl nalezen",
+            "error": "Nepodařilo se načíst pracovníka",
+            "header": {
+                "title": "Pracovníci",
+                "editButton": "Upravit pracovníka",
+                "deleteButton": "Smazat pracovníka"
+            },
+            "general": {
+                "title": "Obecné informace",
+                "fullName": "Jméno",
+                "sex": "Pohlaví",
+                "email": "E-mail",
+                "phone": "Telefon"
+            },
+            "work": {
+                "title": "Pracovní informace",
+                "regions": "Regiony",
+                "roles": "Role"
+            }
+        }
+    },
+
+    "table": {
+        "columns": {
+            "fullName": "Jméno",
+            "email": "E-mail",
+            "phone": "Telefon",
+            "sex": "Pohlaví",
+            "regions": "Regiony",
+            "roles": "Role"
+        }
+    },
+
+    "filter": {
+        "title": "Filtr",
+        "sections": {
+            "general": "Obecné informace",
+            "contact": "Kontaktní informace",
+            "work": "Pracovní informace"
+        },
+        "fields": {
+            "fullName": {
+                "label": "Jméno",
+                "placeholder": "Jméno pracovníka obsahuje"
+            },
+            "sex": {
+                "label": "Pohlaví",
+                "placeholder": "Vyberte pohlaví"
+            },
+            "email": {
+                "label": "E-mail",
+                "placeholder": "E-mail pracovníka obsahuje"
+            },
+            "phone": {
+                "label": "Telefon",
+                "placeholder": "Telefon pracovníka obsahuje"
+            },
+            "regions": {
+                "label": "Regiony",
+                "placeholder": "Vyberte regiony"
+            },
+            "roles": {
+                "label": "Role",
+                "placeholder": "Vyberte role"
+            }
+        },
+        "actions": {
+            "search": "Vyhledat",
+            "reset": "Resetovat"
+        }
+    },
+
+    "modal": {
+        "create": {
+            "title": "Vytvořit pracovníka",
+            "success": "Pracovník {{fullName}} byl úspěšně vytvořen",
+            "error": "Nepodařilo se vytvořit pracovníka"
+        },
+        "update": {
+            "title": "Upravit pracovníka",
+            "success": "Pracovník {{fullName}} byl úspěšně aktualizován",
+            "error": "Nepodařilo se aktualizovat pracovníka"
+        },
+        "form": {
+            "sections": {
+                "general": "Obecné informace",
+                "contact": "Kontaktní informace",
+                "work": "Pracovní informace"
+            },
+            "fields": {
+                "firstName": {
+                    "label": "Jméno",
+                    "placeholder": "Zadejte jméno",
+                    "validation": {
+                        "required": "Jméno je povinné",
+                        "max": "Jméno nesmí překročit {{max}} znaků"
+                    }
+                },
+                "lastName": {
+                    "label": "Příjmení",
+                    "placeholder": "Zadejte příjmení",
+                    "validation": {
+                        "required": "Příjmení je povinné",
+                        "max": "Příjmení nesmí překročit {{max}} znaků"
+                    }
+                },
+                "middleName": {
+                    "label": "Prostřední jméno",
+                    "placeholder": "Zadejte prostřední jméno",
+                    "validation": {
+                        "max": "Prostřední jméno nesmí překročit {{max}} znaků"
+                    }
+                },
+                "sex": {
+                    "label": "Pohlaví",
+                    "placeholder": "Vyberte pohlaví",
+                    "validation": {
+                        "required": "Pohlaví je povinné"
+                    }
+                },
+                "email": {
+                    "label": "E-mail",
+                    "placeholder": "Zadejte e-mailovou adresu",
+                    "validation": {
+                        "required": "E-mail je povinný",
+                        "max": "E-mail nesmí překročit {{max}} znaků",
+                        "pattern": "Neplatný formát e-mailu"
+                    }
+                },
+                "phone": {
+                    "label": "Telefon",
+                    "placeholder": "Zadejte telefonní číslo",
+                    "validation": {
+                        "required": "Telefonní číslo je povinné",
+                        "max": "Telefonní číslo nesmí překročit {{max}} znaků",
+                        "pattern": "Neplatný formát telefonního čísla"
+                    }
+                },
+                "regions": {
+                    "label": "Regiony",
+                    "placeholder": "Vyberte regiony",
+                    "validation": {
+                        "required": "Region je povinný"
+                    }
+                },
+                "roles": {
+                    "label": "Role",
+                    "placeholder": "Vyberte role",
+                    "validation": {
+                        "required": "Role je povinná"
+                    }
+                }
+            }
+        }
+    },
+
+    "action": {
+        "delete": {
+            "confirmTitle": "Opravdu chcete smazat pracovníka {{fullName}}?",
+            "confirmDescription": "Pracovník bude označen jako smazaný. Všechny objekty propojené s tímto pracovníkem zůstanou, ale pracovník se bude zobrazovat jako smazaný.",
+            "success": "Pracovník {{fullName}} byl úspěšně smazán",
+            "error": "Nepodařilo se smazat pracovníka {{fullName}}"
+        }
+    }
+}

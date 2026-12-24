@@ -24,4 +24,5 @@ public class UserBaseInfoDto {
     private String middleName;
     private List<Role> roles;
     private Map<AvatarSize, String> avatars;
+    private Boolean deleted;
 }

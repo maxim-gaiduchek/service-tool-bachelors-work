@@ -1,10 +1,11 @@
 export * from './LinkIcon';
-export * from './LinkText';
 export * from './DeletedStatus';
-export * from './TextWithIcon';
 export * from './TitleWithIcon';
-export * from './PageHeader';
-export * from './PagePath';
 export * from './NoData';
 export * from './StrongText';
 export * from './Separator';
+
+export * from './entity-badge';
+export * from './page-header';
+export * from './page-path';
+export * from './section-header';

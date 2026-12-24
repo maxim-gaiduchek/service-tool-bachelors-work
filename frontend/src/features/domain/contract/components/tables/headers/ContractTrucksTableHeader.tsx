@@ -1,19 +1,22 @@
 import React from 'react';
 
-import { Typography } from 'antd';
-import { IdDto } from 'features/common';
-import {
-    ContractDto,
-    useContractUpdateUnitsMutation,
-} from 'features/domain/contract';
-import {
-    ForkliftDto,
-    ForkliftTableSelectButton,
-} from 'features/domain/forklift';
+import { TruckOutlined } from '@ant-design/icons';
 import { useTranslation } from 'react-i18next';
 
 import { useApp } from 'components/antd';
-import { StretchedFlex } from 'components/containers';
+import { hasAccess } from 'components/buttons';
+import { SectionHeader } from 'components/text';
+
+import { useUser } from 'features/auth';
+import { IdDto } from 'features/common';
+
+import {
+    ContractDto,
+    isContractEnded,
+    useContractUpdateUnitsMutation,
+} from 'features/domain/contract';
+import { TruckDto, TruckTableSelectButton } from 'features/domain/truck';
+import { COMPANY_MANAGEMENT_ROLES } from 'features/domain/user';
 
 interface ContractTrucksTableHeaderProps {
     contract: ContractDto;
@@ -21,18 +24,23 @@ interface ContractTrucksTableHeaderProps {
 
 export const ContractTrucksTableHeader: React.FC<
     ContractTrucksTableHeaderProps
-> = ({ contract: { id, units } }) => {
+> = ({ contract }) => {
+    const { id, units } = contract;
     const { notification } = useApp();
+    const { user } = useUser();
+    const canUpdateUnits =
+        hasAccess(user, COMPANY_MANAGEMENT_ROLES) && !isContractEnded(contract);
     const { t } = useTranslation('contract', {
         keyPrefix: 'page.detail.truck.table.header',
     });
 
-    const { mutateAsync: updateContractUnits } =
-        useContractUpdateUnitsMutation();
+    const { mutateAsync: updateContractUnits } = useContractUpdateUnitsMutation(
+        { errorTitle: () => t('add.error') },
+    );
 
     const { trucks, otherUnits } = units?.reduce(
         (acc, { id: unitId, type: unitType }) => {
-            if (unitType === 'FORKLIFT') {
+            if (unitType === 'TRUCK') {
                 acc.trucks.push({ id: unitId });
             } else {
                 acc.otherUnits.push({ id: unitId });
@@ -48,40 +56,40 @@ export const ContractTrucksTableHeader: React.FC<
         otherUnits: [],
     };
 
-    const handleOnEntitiesSelect = async (newTrucks: ForkliftDto[]) => {
-        try {
-            const resultDto = await updateContractUnits({
-                id,
-                entity: {
-                    units: [
-                        ...newTrucks.map(({ id: truckId }) => ({
-                            id: truckId,
-                        })),
-                        ...otherUnits,
-                    ],
-                },
-            });
-            notification.success({
-                description: t('add.success', { id: resultDto.id }),
-            });
-        } catch (e) {
-            notification.error({
-                description: t('add.error'),
-            });
-            throw e;
-        }
+    const handleOnEntitiesSelect = async (newTrucks: TruckDto[]) => {
+        const resultDto = await updateContractUnits({
+            id,
+            entity: {
+                units: [
+                    ...newTrucks.map(({ id: truckId }) => ({
+                        id: truckId,
+                    })),
+                    ...otherUnits,
+                ],
+            },
+        });
+        notification.success({
+            description: t('add.success', {
+                contractNumber: resultDto.contractNumber,
+            }),
+        });
     };
 
     return (
-        <StretchedFlex byWidth justify="space-between" align="center">
-            <Typography.Title level={3}>{t('title')}</Typography.Title>
-            <ForkliftTableSelectButton
-                value={trucks}
-                onEntitiesSelect={handleOnEntitiesSelect}
-                type="primary"
-            >
-                {t('add.button')}
-            </ForkliftTableSelectButton>
-        </StretchedFlex>
+        <SectionHeader
+            title={t('title')}
+            icon={<TruckOutlined />}
+            extra={
+                canUpdateUnits && (
+                    <TruckTableSelectButton
+                        value={trucks}
+                        onEntitiesSelect={handleOnEntitiesSelect}
+                        type="primary"
+                    >
+                        {t('add.button')}
+                    </TruckTableSelectButton>
+                )
+            }
+        />
     );
 };

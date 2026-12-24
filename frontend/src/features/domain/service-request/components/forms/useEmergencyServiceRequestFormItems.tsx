@@ -9,7 +9,7 @@ export const useEmergencyServiceRequestFormItems = <
 >(): FormProps<T>['formItemsProps'] => {
     const { t } = useTranslation();
     const { token } = theme.useToken();
-    const ns = 'serviceRequest.modal.emergency.form';
+    const ns = 'serviceRequest:modal.emergency.form';
     return {
         ns,
         rows: [
@@ -30,7 +30,7 @@ export const useEmergencyServiceRequestFormItems = <
                                     {
                                         max: 1023,
                                         message: t(
-                                            `${ns}.form.fields.issueDescription.validation.max`,
+                                            `${ns}.fields.issueDescription.validation.max`,
                                             {
                                                 max: 1023,
                                             },
@@ -41,7 +41,7 @@ export const useEmergencyServiceRequestFormItems = <
                                     <Input.TextArea
                                         rows={4}
                                         placeholder={t(
-                                            `${ns}.form.fields.issueDescription.placeholder`,
+                                            `${ns}.fields.issueDescription.placeholder`,
                                         )}
                                         showCount
                                         maxLength={1023}

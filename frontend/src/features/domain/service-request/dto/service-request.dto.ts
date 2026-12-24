@@ -1,5 +1,7 @@
 import { IdDto } from 'features/common';
+
 import { ContactPersonDto } from 'features/domain/contact-person';
+import { CustomFieldDto } from 'features/domain/custom-field';
 import { ServiceRequestStatusDto } from 'features/domain/service-request-status';
 import { ServiceRequestTypeDto } from 'features/domain/service-request-type';
 import { UnitBaseInfoDto } from 'features/domain/unit';
@@ -15,6 +17,7 @@ export interface ServiceRequestDto {
     requestStatus: ServiceRequestStatusDto;
     units: UnitBaseInfoDto[];
     createdByContactPerson: ContactPersonDto;
+    customFields?: CustomFieldDto[];
 }
 
 export interface CreateServiceRequestDto {
@@ -23,11 +26,13 @@ export interface CreateServiceRequestDto {
     preferredExecutionTime?: string;
     requestType: IdDto;
     units: IdDto[];
+    customFields?: CustomFieldDto[];
 }
 
 export interface CreateEmergencyServiceRequestDto {
     issueDescription?: string;
     units: IdDto[];
+    customFields?: CustomFieldDto[];
 }
 
 export interface UpdateServiceRequestDto {
@@ -37,6 +42,7 @@ export interface UpdateServiceRequestDto {
     requestType: IdDto;
     requestStatus: IdDto;
     units: IdDto[];
+    customFields?: CustomFieldDto[];
 }
 
 export interface UpdateServiceRequestStatusDto {

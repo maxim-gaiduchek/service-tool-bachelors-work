@@ -1,31 +1,33 @@
 package ust.servicetool.service.security.notification.service.impl;
 
-import ust.servicetool.common.services.amqp.domain.notification.dto.SendAuthLinkEmailRequestDto;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+import ust.servicetool.common.services.amqp.config.properties.RabbitMqQueues;
 import ust.servicetool.common.services.amqp.domain.notification.dto.SendCredentialsEmailRequestDto;
+import ust.servicetool.common.services.amqp.domain.notification.dto.SendPasswordRecoveryEmailRequestDto;
+import ust.servicetool.common.services.amqp.domain.notification.dto.SendRegistrationLinkEmailRequestDto;
 import ust.servicetool.common.services.amqp.service.AmqpService;
 import ust.servicetool.service.security.notification.service.NotificationService;
-import lombok.RequiredArgsConstructor;
-import org.springframework.beans.factory.annotation.Value;
-import org.springframework.stereotype.Service;
 
 @Service
 @RequiredArgsConstructor
 public class NotificationServiceImpl implements NotificationService {
 
-    @Value("${rabbitmq.queues.notification.send-credentials}")
-    private String notificationCredentialsQueue;
-    @Value("${rabbitmq.queues.notification.send-auth-link}")
-    private String notificationAuthLinkQueue;
-
+    private final RabbitMqQueues rabbitMqQueues;
     private final AmqpService amqpService;
 
     @Override
     public void sendCredentials(SendCredentialsEmailRequestDto requestDto) {
-        amqpService.register(notificationCredentialsQueue, requestDto);
+        amqpService.sendAfterCommit(rabbitMqQueues.notification().sendCredentials(), requestDto);
     }
 
     @Override
-    public void sendAuthLink(SendAuthLinkEmailRequestDto requestDto) {
-        amqpService.register(notificationAuthLinkQueue, requestDto);
+    public void sendRegistrationLink(SendRegistrationLinkEmailRequestDto requestDto) {
+        amqpService.sendAfterCommit(rabbitMqQueues.notification().sendRegistrationLink(), requestDto);
+    }
+
+    @Override
+    public void sendPasswordRecovery(SendPasswordRecoveryEmailRequestDto requestDto) {
+        amqpService.sendAfterCommit(rabbitMqQueues.notification().sendPasswordRecovery(), requestDto);
     }
 }

@@ -1,10 +1,11 @@
 import { App } from 'antd';
+import { useTranslation } from 'react-i18next';
+
 import {
     RegionDto,
     UpdateRegionDto,
     useRegionUpdateMutation,
 } from 'features/domain/region';
-import { useTranslation } from 'react-i18next';
 
 import { useRegionFormModal } from './useRegionFormModal';
 
@@ -14,33 +15,26 @@ interface UseRegionUpdateModalProps {
 
 export const useRegionUpdateModal = ({ region }: UseRegionUpdateModalProps) => {
     const { notification } = App.useApp();
-    const { mutateAsync: updateRegion, isPending: loading } =
-        useRegionUpdateMutation();
 
-    const { t } = useTranslation();
-    const ns = 'region.modal.update';
+    const { t } = useTranslation('region', { keyPrefix: 'modal.update' });
+    const { mutateAsync: updateRegion, isPending: loading } =
+        useRegionUpdateMutation({ errorTitle: () => t('error') });
 
     const onFinish = async (dto: UpdateRegionDto) => {
-        try {
-            const resultDto = await updateRegion({
-                id: region.id,
-                entity: dto,
-            });
-            notification.success({
-                description: t(`${ns}.success`, { name: resultDto.name }),
-            });
-        } catch (e) {
-            notification.error({
-                description: t(`${ns}.error`),
-            });
-            throw e;
-        }
+        const resultDto = await updateRegion({
+            id: region.id,
+            entity: dto,
+        });
+        notification.success({
+            description: t('success', { name: resultDto.name }),
+        });
     };
 
     return useRegionFormModal<UpdateRegionDto>({
+        entityId: region.id,
         defaultValue: region,
         modalProps: {
-            title: t(`${ns}.title`),
+            title: t('title'),
             confirmLoading: loading,
         },
         formProps: {

@@ -1,31 +1,30 @@
 package ust.servicetool.service.chats.domain.chat.service.impl;
 
-import ust.servicetool.common.services.domain.user.dto.UserBaseInfoCommonDto;
+import ust.servicetool.common.security.service.SecurityProvider;
 import ust.servicetool.common.services.exception.EntityNotFoundException;
-import ust.servicetool.common.services.exception.ValidationException;
+import ust.servicetool.common.services.exception.StateConflictException;
 import ust.servicetool.service.chats.domain.chat.Chat;
 import ust.servicetool.service.chats.domain.chat.ChatType;
 import ust.servicetool.service.chats.domain.chat.dto.ChatDto;
-import ust.servicetool.service.chats.domain.chat.dto.ChatMemberDto;
 import ust.servicetool.service.chats.domain.chat.exception.code.ChatExceptionCode;
-import ust.servicetool.service.chats.domain.chat.mapper.ChatMapper;
-import ust.servicetool.service.chats.domain.chat.mapper.ChatMemberMapper;
 import ust.servicetool.service.chats.domain.chat.repository.ChatRepository;
+import ust.servicetool.service.chats.domain.chat.service.ChatProducer;
 import ust.servicetool.service.chats.domain.chat.service.ChatService;
+import ust.servicetool.service.chats.domain.chat.strategy.type.ChatMembersFactory;
+import ust.servicetool.service.chats.domain.chat.strategy.type.ChatTypeStrategy;
+import ust.servicetool.service.chats.domain.chat.utils.ChatUtils;
 import ust.servicetool.service.chats.domain.exception.mapper.ErrorParamMapper;
-import ust.servicetool.service.chats.domain.request.service.ServiceRequestService;
-import ust.servicetool.service.chats.domain.user.service.UserService;
+import ust.servicetool.service.chats.utils.TransactionUtils;
+import jakarta.annotation.PostConstruct;
 import lombok.RequiredArgsConstructor;
-import org.apache.commons.collections4.CollectionUtils;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.EnumMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
-import java.util.Set;
 import java.util.UUID;
-import java.util.stream.Collectors;
-import java.util.stream.Stream;
 
 @Service
 @RequiredArgsConstructor
@@ -33,10 +32,17 @@ public class ChatServiceImpl implements ChatService {
 
     private final ChatRepository chatRepository;
     private final ErrorParamMapper errorParamMapper;
-    private final ChatMapper chatMapper;
-    private final UserService userService;
-    private final ChatMemberMapper chatMemberMapper;
-    private final ServiceRequestService serviceRequestService;
+    private final SecurityProvider securityProvider;
+    private final ChatProducer chatProducer;
+    private final ChatMembersFactory chatMembersFactory;
+    private final List<ChatTypeStrategy> chatTypeStrategyList;
+
+    private final Map<ChatType, ChatTypeStrategy> chatTypeStrategies = new EnumMap<>(ChatType.class);
+
+    @PostConstruct
+    private void init() {
+        chatTypeStrategyList.forEach(strategy -> chatTypeStrategies.put(strategy.getType(), strategy));
+    }
 
     @Override
     public Optional<Chat> findById(UUID id) {
@@ -63,6 +69,19 @@ public class ChatServiceImpl implements ChatService {
     }
 
     @Override
+    @Transactional
+    public Chat joinServiceRequestChat(Long serviceRequestId, Long userId) {
+        var chat = getByServiceRequestIdOrThrow(serviceRequestId);
+        if (ChatUtils.fetchChatMemberOptional(chat, userId).isPresent()) {
+            return chat;
+        }
+        chatMembersFactory.addMembers(chat, List.of(userId));
+        var savedChat = chatRepository.save(chat);
+        sendUpdateAfterCommit(savedChat.getId());
+        return savedChat;
+    }
+
+    @Override
     public List<Chat> findAllByUserId(Long userId) {
         return chatRepository.findAllByMemberUserId(userId);
     }
@@ -73,72 +92,68 @@ public class ChatServiceImpl implements ChatService {
     }
 
     @Override
-    public Chat createGroup(ChatDto chatDto) {
-        var chatMemberUserIds = fetchChatMemberUserIds(chatDto.getMembers());
-        var chat = chatMapper.toEntity(chatDto, ChatType.GROUP);
-        enrichWithMembers(chat, chatMemberUserIds);
-        return chatRepository.save(chat);
-    }
-
-    @Override
-    public Chat createByServiceRequest(ChatDto chatDto) {
-        checkServiceRequestChatCreationPossibility(chatDto);
-        var chat = chatMapper.toEntity(chatDto, ChatType.SERVICE_REQUEST);
-        enrichWithServiceRequestAndMembers(chat, chatDto.getServiceRequest().getId());
-        chat.setClosed(false);
-        return chatRepository.save(chat);
-    }
-
-    private void checkServiceRequestChatCreationPossibility(ChatDto chatDto) {
-        var serviceRequestId = chatDto.getServiceRequest().getId();
-        if (chatRepository.existsByServiceRequestId(serviceRequestId)) {
-            throw new ValidationException(ChatExceptionCode.SERVICE_REQUEST_CHAT_ALREADY_EXISTS,
-                    errorParamMapper.mapToParamDto(serviceRequestId));
+    @Transactional
+    public Chat create(ChatDto chatDto) {
+        var creatorUserId = securityProvider.fetchUserId();
+        var chat = chatTypeStrategies.get(chatDto.getType()).create(chatDto, creatorUserId);
+        if (chat.getId() != null) {
+            return chat;
         }
-    }
-
-    private Set<Long> fetchChatMemberUserIds(List<ChatMemberDto> chatMemberDtos) {
-        return chatMemberDtos.stream()
-                .map(ChatMemberDto::getUser)
-                .map(UserBaseInfoCommonDto::getId)
-                .collect(Collectors.toSet());
-    }
-
-    private void enrichWithMembers(Chat chat, Set<Long> chatMemberUserIds) {
-        var members = userService.getAllByIds(chatMemberUserIds).stream()
-                .map(user -> chatMemberMapper.build(chat, user.getId()))
-                .toList();
-        chat.getMembers().clear();
-        chat.getMembers().addAll(members);
-    }
-
-    private void enrichWithServiceRequestAndMembers(Chat chat, Long serviceRequestId) {
-        var serviceRequestUsers = serviceRequestService.getAllUsersRelatedToServiceRequest(serviceRequestId);
-        var serviceRequest = serviceRequestUsers.getServiceRequest();
-        var members = Stream.concat(
-                        Stream.of(serviceRequestUsers.getCreatedByContactPerson()),
-                        CollectionUtils.emptyIfNull(serviceRequestUsers.getServiceCoordinators()).stream()
-                )
-                .map(UserBaseInfoCommonDto::getId)
-                .map(userId -> chatMemberMapper.build(chat, userId))
-                .toList();
-        chat.setServiceRequestId(serviceRequest.getId());
-        chat.getMembers().clear();
-        chat.getMembers().addAll(members);
+        var savedChat = chatRepository.save(chat);
+        sendUpdateAfterCommit(savedChat.getId());
+        return savedChat;
     }
 
     @Override
     @Transactional
-    public void setLastReadMessageToPreLastRead(UUID chatId, UUID messageId) {
-        chatRepository.setLastReadMessageToPreLastRead(chatId, messageId);
+    public Chat update(UUID id, ChatDto chatDto) {
+        var chat = getByIdOrThrow(id);
+        checkChatIsOpen(chat);
+        chatTypeStrategies.get(chat.getType()).update(chat, chatDto);
+        var savedChat = chatRepository.save(chat);
+        sendUpdateAfterCommit(savedChat.getId());
+        return savedChat;
     }
 
     @Override
+    public void checkChatIsOpen(Chat chat) {
+        if (Boolean.TRUE.equals(chat.getClosed())) {
+            throw new StateConflictException(ChatExceptionCode.CHAT_IS_CLOSED,
+                    errorParamMapper.mapToParamDto(chat.getId()));
+        }
+    }
+
+    @Override
+    @Transactional
+    public void setLastMessageToPreviousMessage(UUID chatId, UUID messageId) {
+        chatRepository.setLastMessageToPreviousMessage(chatId, messageId);
+    }
+
+    @Override
+    @Transactional
     public void updateServiceRequestChatClosed(Long serviceRequestId, boolean closed) {
         findByServiceRequestId(serviceRequestId)
+                .filter(chat -> !Boolean.valueOf(closed).equals(chat.getClosed()))
                 .ifPresent(chat -> {
                     chat.setClosed(closed);
-                    chatRepository.save(chat);
+                    var savedChat = chatRepository.save(chat);
+                    sendUpdateAfterCommit(savedChat.getId());
                 });
+    }
+
+    @Override
+    @Transactional
+    public void processUserDeleted(Long userId) {
+        findAllByUserId(userId).forEach(chat -> {
+            if (ChatType.PERSONAL.equals(chat.getType()) && !Boolean.TRUE.equals(chat.getClosed())) {
+                chat.setClosed(true);
+                chatRepository.save(chat);
+            }
+            sendUpdateAfterCommit(chat.getId());
+        });
+    }
+
+    private void sendUpdateAfterCommit(UUID chatId) {
+        TransactionUtils.runAfterCommit(() -> chatProducer.sendUpdate(chatId));
     }
 }

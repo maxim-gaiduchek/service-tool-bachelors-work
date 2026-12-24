@@ -6,9 +6,26 @@
 }
 
 .editedAt {
-  padding: 5px 16px;
+  display: block;
+  padding: 5px 12px;
+  color: var(--ant-color-text-secondary);
+  border-bottom: 1px solid var(--ant-color-split);
 }
 
-.deleteMenu {
-  color: var(--ant-color-error);
+.button {
+  margin-inline-end: auto;
+  color: inherit !important;
+  opacity: 0.72;
+  transition: opacity var(--ant-motion-duration-mid);
+
+  &:hover,
+  &:focus-visible {
+    opacity: 1;
+  }
+}
+
+@media (hover: hover) {
+  .button:not(.buttonOpen, :focus-visible) {
+    opacity: var(--message-actions-opacity, 0);
+  }
 }

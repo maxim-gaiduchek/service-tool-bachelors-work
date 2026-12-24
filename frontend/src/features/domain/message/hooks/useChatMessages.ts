@@ -1,167 +1,266 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef } from 'react';
 
-import { UUID } from 'node:crypto';
+import { useQueryClient } from '@tanstack/react-query';
+
+import { useUser } from 'features/auth';
+import { type UUID, UuidDto } from 'features/common';
+import dayjs from 'features/dates';
+import { useMessagesSubscription, useWebsocket } from 'features/websocket';
 
 import {
+    buildLatestChatHistoryParam,
+    buildMessageNeighbourhoodParam,
+    ChatHistoryData,
     ChatMessage,
-    getUnreadMessageId,
+    ChatMessageActions,
+    EditMessageDto,
+    fetchChatHistoryPage,
+    flattenChatHistoryPages,
     groupMessagesByDate,
-    mergeMessages,
-    MessageDateGroup,
+    hasLocalDocuments,
+    isPersistedMessage,
     MessageDto,
+    messageKeysFactory,
+    removeChatMessage,
+    updateChatMessage,
+    upsertChatMessage,
+    useChatHistoryQuery,
 } from 'features/domain/message';
 
-import { useChatHistory } from './useChatHistory';
-
-interface UseChatMessagesProps {
-    chatId?: UUID;
-    userMessagesQueue: ChatMessage[];
-}
-
-export interface UseChatMessagesResult {
-    messages: ChatMessage[];
-    groups: MessageDateGroup[];
-
-    unreadMessageId?: UUID;
-
-    hasOlder: boolean;
-    hasNewer: boolean;
-
-    isLoading: boolean;
-    isCurrentLoaded: boolean;
-    isLoadingOlder: boolean;
-    isLoadingNewer: boolean;
-    isLoadingLatest: boolean;
-
-    addMessage: (message: MessageDto) => void;
-
-    loadOlder: () => Promise<void>;
-    loadNewer: () => Promise<void>;
-    loadLatest: () => Promise<void>;
-}
-
-export const useChatMessages = ({
-    chatId,
-    userMessagesQueue,
-}: UseChatMessagesProps): UseChatMessagesResult => {
-    const [messages, setMessages] = useState<ChatMessage[]>([]);
-    const [loadedChatId, setLoadedChatId] = useState<UUID | undefined>();
-    const [unreadMessageId, setUnreadMessageId] = useState<UUID | undefined>();
-
-    const messagesRef = useRef<ChatMessage[]>([]);
+export const useChatMessages = (chatId: UUID) => {
+    const queryClient = useQueryClient();
+    const { user } = useUser();
+    const { publish, connectionId } = useWebsocket();
 
     const {
-        loadCurrent,
-        loadOlder,
-        loadNewer,
-        loadLatest,
-        hasOlder,
-        hasNewer,
-        isLoadingCurrent,
-        isLoadingOlder,
-        isLoadingNewer,
-        isLoadingLatest,
-    } = useChatHistory(chatId);
+        data,
+        isPending,
+        hasPreviousPage: hasOlder,
+        hasNextPage: hasNewer,
+        isFetchingPreviousPage: isLoadingOlder,
+        isFetchingNextPage: isLoadingNewer,
+        fetchPreviousPage,
+        fetchNextPage,
+    } = useChatHistoryQuery(chatId);
 
-    const updateMessages = useCallback(
-        (updater: (current: ChatMessage[]) => ChatMessage[]): void => {
-            setMessages((current) => {
-                const next = updater(current);
-                messagesRef.current = next;
-                return next;
+    const messages = useMemo(
+        () => flattenChatHistoryPages(data?.pages),
+        [data],
+    );
+    const groups = useMemo(() => groupMessagesByDate(messages), [messages]);
+    const unreadMessageId = data?.pages.find(
+        (page) => page.unreadMessageId,
+    )?.unreadMessageId;
+
+    const queryKey = useMemo(
+        () => messageKeysFactory.chatHistory(chatId),
+        [chatId],
+    );
+
+    const jumpToLatest = useCallback(async () => {
+        await queryClient.cancelQueries({ queryKey });
+        const latestParam = buildLatestChatHistoryParam();
+        const page = await fetchChatHistoryPage(chatId, latestParam);
+        queryClient.setQueryData<ChatHistoryData>(queryKey, {
+            pages: [page],
+            pageParams: [latestParam],
+        });
+    }, [chatId, queryClient, queryKey]);
+
+    useMessagesSubscription((message) => {
+        if (message.chat.id !== chatId) {
+            return;
+        }
+        switch (message.actionType) {
+            case 'SEND':
+                upsertChatMessage(queryClient, chatId, {
+                    ...message,
+                    receivedAt: Date.now(),
+                });
+                break;
+            case 'EDIT':
+                updateChatMessage(queryClient, chatId, message.id, {
+                    content: message.content,
+                    editedAt: message.editedAt,
+                });
+                break;
+            case 'SEEN':
+                updateChatMessage(queryClient, chatId, message.id, {
+                    seenBy: message.seenBy,
+                });
+                break;
+            case 'DELETE':
+                removeChatMessage(queryClient, chatId, message.id);
+                break;
+            default:
+        }
+    });
+
+    useEffect(() => {
+        if (connectionId > 1) {
+            queryClient.resetQueries({ queryKey });
+        }
+    }, [connectionId, queryClient, queryKey]);
+
+    const addOwnMessage = useCallback(
+        async (message: ChatMessage) => {
+            if (hasNewer) {
+                await jumpToLatest();
+            }
+            upsertChatMessage(queryClient, chatId, message);
+        },
+        [chatId, hasNewer, jumpToLatest, queryClient],
+    );
+
+    const requestedSeenRef = useRef(new Set<UUID>());
+    const pendingSeenRef = useRef(new Set<UUID>());
+
+    const publishSeen = useCallback(
+        (messageId: UUID) => {
+            if (!user) {
+                return;
+            }
+            const seenMessage: UuidDto = { id: messageId };
+            if (!publish('/app/chats/message.seen', seenMessage)) {
+                return;
+            }
+            requestedSeenRef.current.add(messageId);
+            const current = messages.find(
+                (message): message is MessageDto =>
+                    isPersistedMessage(message) && message.id === messageId,
+            );
+            updateChatMessage(queryClient, chatId, messageId, {
+                seen: true,
+                seenBy: [...(current?.seenBy ?? []), user.id],
             });
         },
-        [],
+        [chatId, messages, publish, queryClient, user],
+    );
+
+    const markSeen = useCallback(
+        (message: ChatMessage) => {
+            if (
+                !user ||
+                !isPersistedMessage(message) ||
+                !message.processed ||
+                message.sender.user.id === user.id ||
+                message.seen ||
+                message.seenBy?.includes(user.id) ||
+                requestedSeenRef.current.has(message.id)
+            ) {
+                return;
+            }
+            if (document.visibilityState === 'visible') {
+                publishSeen(message.id);
+            } else {
+                pendingSeenRef.current.add(message.id);
+            }
+        },
+        [publishSeen, user],
     );
 
     useEffect(() => {
-        if (!chatId) {
-            messagesRef.current = [];
-            setMessages([]);
-            setLoadedChatId(undefined);
-            return;
-        }
+        const handleVisibilityChange = () => {
+            if (document.visibilityState !== 'visible') {
+                return;
+            }
+            pendingSeenRef.current.forEach(publishSeen);
+            pendingSeenRef.current.clear();
+        };
+        document.addEventListener('visibilitychange', handleVisibilityChange);
+        return () =>
+            document.removeEventListener(
+                'visibilitychange',
+                handleVisibilityChange,
+            );
+    }, [publishSeen]);
 
-        messagesRef.current = [];
-        setMessages([]);
-        setLoadedChatId(undefined);
+    const editMessage = useCallback(
+        (message: MessageDto, content: string | undefined) => {
+            const editedMessage: EditMessageDto = { id: message.id, content };
+            if (!publish('/app/chats/message.edit', editedMessage)) {
+                return false;
+            }
+            updateChatMessage(queryClient, chatId, message.id, {
+                content,
+                editedAt: dayjs().toISOString(),
+            });
+            return true;
+        },
+        [chatId, publish, queryClient],
+    );
 
-        loadCurrent().then((currentMessages) => {
-            messagesRef.current = currentMessages;
-            setMessages(currentMessages);
-            setLoadedChatId(chatId);
-            setUnreadMessageId(getUnreadMessageId(currentMessages));
-        });
-    }, [chatId, loadCurrent]);
+    const deleteMessage = useCallback(
+        (message: MessageDto) => {
+            const deletedMessage: UuidDto = { id: message.id };
+            return publish('/app/chats/message.delete', deletedMessage);
+        },
+        [publish],
+    );
 
-    useEffect(() => {
-        if (userMessagesQueue.length === 0) {
-            return;
-        }
-        updateMessages((current) => mergeMessages(current, userMessagesQueue));
-    }, [updateMessages, userMessagesQueue]);
+    const refreshingRef = useRef(new Map<UUID, Promise<MessageDto[]>>());
 
-    const addMessage = useCallback((message: MessageDto) => {
-        if (
-            message.temporaryId &&
-            messagesRef.current.some(
-                (currentMessage) =>
-                    currentMessage.temporaryId === message.temporaryId,
-            )
-        ) {
-            return;
-        }
+    const refreshDocuments = useCallback(
+        async (message: MessageDto) => {
+            let request = refreshingRef.current.get(message.id);
+            if (!request) {
+                request = fetchChatHistoryPage(
+                    chatId,
+                    buildMessageNeighbourhoodParam(message),
+                )
+                    .then(({ messages: freshMessages }) =>
+                        freshMessages.filter(isPersistedMessage),
+                    )
+                    .finally(() => refreshingRef.current.delete(message.id));
+                refreshingRef.current.set(message.id, request);
+            }
+            const freshMessages = await request;
+            freshMessages.forEach((freshMessage) => {
+                const current = messages.find(
+                    (cached) =>
+                        isPersistedMessage(cached) &&
+                        cached.id === freshMessage.id,
+                );
+                if (current && !hasLocalDocuments(current)) {
+                    updateChatMessage(queryClient, chatId, freshMessage.id, {
+                        documents: freshMessage.documents,
+                        receivedAt: freshMessage.receivedAt,
+                    });
+                }
+            });
+            return freshMessages.find(({ id }) => id === message.id);
+        },
+        [chatId, messages, queryClient],
+    );
 
-        const next = mergeMessages(messagesRef.current, [message]);
-
-        messagesRef.current = next;
-        setMessages(next);
-    }, []);
-
-    const handleLoadOlder = useCallback(async () => {
-        const olderMessages = await loadOlder();
-
-        updateMessages((current) => mergeMessages(olderMessages, current));
-    }, [loadOlder, updateMessages]);
-
-    const handleLoadNewer = useCallback(async () => {
-        const newerMessages = await loadNewer();
-
-        updateMessages((current) => mergeMessages(current, newerMessages));
-    }, [loadNewer, updateMessages]);
-
-    const handleLoadLatest = useCallback(async () => {
-        if (!hasNewer || isLoadingNewer) {
-            return;
-        }
-
-        const latestMessages = await loadLatest();
-
-        updateMessages((current) => mergeMessages(current, latestMessages));
-    }, [hasNewer, isLoadingNewer, loadLatest, updateMessages]);
-
-    const groups = useMemo(() => groupMessagesByDate(messages), [messages]);
-    const isCurrentLoaded = loadedChatId === chatId;
+    const actions = useMemo<ChatMessageActions>(
+        () => ({
+            markSeen,
+            editMessage,
+            deleteMessage,
+            refreshDocuments,
+        }),
+        [deleteMessage, editMessage, markSeen, refreshDocuments],
+    );
 
     return {
         messages,
         groups,
-
         unreadMessageId,
 
+        isLoading: isPending,
         hasOlder,
         hasNewer,
-
-        isLoading: isLoadingCurrent,
-        isCurrentLoaded,
         isLoadingOlder,
         isLoadingNewer,
-        isLoadingLatest,
 
-        addMessage,
+        loadOlder: fetchPreviousPage,
+        loadNewer: fetchNextPage,
+        jumpToLatest,
 
-        loadOlder: handleLoadOlder,
-        loadNewer: handleLoadNewer,
-        loadLatest: handleLoadLatest,
+        addOwnMessage,
+        actions,
     };
 };
+
+export type UseChatMessagesResult = ReturnType<typeof useChatMessages>;

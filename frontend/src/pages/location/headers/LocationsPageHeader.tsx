@@ -1,38 +1,34 @@
 import React from 'react';
 
 import { PlusOutlined } from '@ant-design/icons';
-import { Space } from 'antd';
-import { useLocationCreationModal } from 'features/domain/location';
 import { useTranslation } from 'react-i18next';
 
 import { GuardedButton } from 'components/buttons';
 import { PageHeader } from 'components/text';
 
-export const LocationsPageHeader: React.FC = () => {
-    const { t } = useTranslation();
-    const ns = 'location.page.root.header';
+import { useLocationCreationModal } from 'features/domain/location';
+import { REFERENCE_DATA_MANAGEMENT_ROLES } from 'features/domain/user';
 
-    const {
-        modal: locationCreationModal,
-        show: showLocationCreationModal,
-    } = useLocationCreationModal();
+export const LocationsPageHeader: React.FC = () => {
+    const { t } = useTranslation('location', { keyPrefix: 'page.root.header' });
+
+    const { modal: locationCreationModal, show: showLocationCreationModal } =
+        useLocationCreationModal();
 
     return (
         <>
             <PageHeader
-                title={t(`${ns}.title`)}
+                title={t('title')}
                 path
                 extra={
-                    <Space size="middle">
-                        <GuardedButton
-                            roles={['ROLE_ADMIN', 'ROLE_SERVICE_MANAGER']}
+                    <GuardedButton
+                            roles={REFERENCE_DATA_MANAGEMENT_ROLES}
                             type="primary"
                             icon={<PlusOutlined />}
                             onClick={showLocationCreationModal}
                         >
-                            {t(`${ns}.addButton`)}
+                            {t('addButton')}
                         </GuardedButton>
-                    </Space>
                 }
             />
             {locationCreationModal}

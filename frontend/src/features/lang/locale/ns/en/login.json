@@ -1,0 +1,35 @@
+{
+    "page": {
+        "title": "Login",
+        "passwordRecovery": "Forgot your password? Recover it here",
+        "form": {
+            "fields": {
+                "login": {
+                    "label": "Login",
+                    "placeholder": "Enter login"
+                },
+                "password": {
+                    "label": "Password",
+                    "placeholder": "Enter password"
+                }
+            },
+            "validation": {
+                "login": {
+                    "required": "Login is required",
+                    "min": "Login must be at least 3 characters long",
+                    "max": "Login must be at most 255 characters long",
+                    "pattern": "Only letters, numbers and . _ % + - @ are allowed"
+                },
+                "password": {
+                    "required": "Password is required",
+                    "min": "Password must be at least 3 characters long"
+                }
+            },
+            "submit": "Log in"
+        },
+        "errors": {
+            "loginFailedTitle": "Login failed",
+            "loginFailedDescription": "Invalid credentials or an unexpected error occurred. Please try again."
+        }
+    }
+}

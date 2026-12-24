@@ -14,6 +14,7 @@ import io.swagger.v3.oas.annotations.media.ExampleObject;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
@@ -55,6 +56,7 @@ public interface ServiceRequestApi {
             )
     )
     @GetMapping("/{id}")
+    @PreAuthorize("@accessService.hasAccessToServiceRequest(#id)")
     ServiceRequestDto get(
             @Parameter(description = "Service request ID", required = true, example = "1")
             @PathVariable Long id
@@ -70,23 +72,31 @@ public interface ServiceRequestApi {
             content = @Content(schema = @Schema(implementation = ServiceRequestSearchResultDto.class))
     )
     @Parameter(name = "ids", in = ParameterIn.QUERY, description = "Filter by request IDs", example = "1,2,3")
-    @Parameter(name = "forkliftIds", in = ParameterIn.QUERY, description = "Filter by forklift IDs", example = "1,2")
+    @Parameter(name = "preferredExecutionDateMin", in = ParameterIn.QUERY, description = "Minimum preferred execution date (YYYY-MM-DD)", example = "2026-01-01")
+    @Parameter(name = "preferredExecutionDateMax", in = ParameterIn.QUERY, description = "Maximum preferred execution date (YYYY-MM-DD)", example = "2026-01-31")
+    @Parameter(name = "preferredExecutionTimeMin", in = ParameterIn.QUERY, description = "Minimum preferred execution time (HH:mm)", example = "08:00")
+    @Parameter(name = "preferredExecutionTimeMax", in = ParameterIn.QUERY, description = "Maximum preferred execution time (HH:mm)", example = "17:00")
     @Parameter(name = "requestTypeIds", in = ParameterIn.QUERY, description = "Filter by request type IDs", example = "1,2")
     @Parameter(name = "requestStatusIds", in = ParameterIn.QUERY, description = "Filter by request status IDs", example = "1,2")
-    @Parameter(name = "createdAtMin", in = ParameterIn.QUERY, description = "Minimum creation date (YYYY-MM-DD)", example = "2026-01-01")
-    @Parameter(name = "createdAtMax", in = ParameterIn.QUERY, description = "Maximum creation date (YYYY-MM-DD)", example = "2026-01-31")
-    @Parameter(name = "updatedAtMin", in = ParameterIn.QUERY, description = "Minimum update date (YYYY-MM-DD)", example = "2026-02-01")
-    @Parameter(name = "updatedAtMax", in = ParameterIn.QUERY, description = "Maximum update date (YYYY-MM-DD)", example = "2026-02-15")
-    @Parameter(name = "page", in = ParameterIn.QUERY, description = "Page number. 1 by default", example = "1")
+    @Parameter(name = "requestStatusGroups", in = ParameterIn.QUERY, description = "Filter by request status groups", example = "PENDING,IN_PROGRESS")
+    @Parameter(name = "unitIds", in = ParameterIn.QUERY, description = "Filter by unit IDs", example = "1,2")
+    @Parameter(name = "locationIds", in = ParameterIn.QUERY, description = "Filter by unit location IDs", example = "1,2")
+    @Parameter(name = "regionIds", in = ParameterIn.QUERY, description = "Filter by unit region IDs", example = "1,2")
+    @Parameter(name = "companyIds", in = ParameterIn.QUERY, description = "Filter by unit company IDs", example = "1,2")
+    @Parameter(name = "createdByContactPersonIds", in = ParameterIn.QUERY, description = "Filter by author contact person IDs", example = "1,2")
+
+    @Parameter(name = "createdAtMin", in = ParameterIn.QUERY, description = "Minimum creation date (YYYY-MM-DD, UTC)", example = "2026-01-01")
+    @Parameter(name = "createdAtMax", in = ParameterIn.QUERY, description = "Maximum creation date (YYYY-MM-DD, UTC)", example = "2026-01-31")
+    @Parameter(name = "updatedAtMin", in = ParameterIn.QUERY, description = "Minimum update date (YYYY-MM-DD, UTC)", example = "2026-02-01")
+    @Parameter(name = "updatedAtMax", in = ParameterIn.QUERY, description = "Maximum update date (YYYY-MM-DD, UTC)", example = "2026-02-15")
+    @Parameter(name = "page", in = ParameterIn.QUERY, description = "Page number, from 1. 1 by default", example = "1")
     @Parameter(name = "pageSize", in = ParameterIn.QUERY,
-            description = "Number of results per page. 20 by default. If pageSize=0, then all filtered results will be returned",
+            description = "Number of results per page, 0..100. 20 by default. pageSize=0 returns all filtered results (at most 1000)",
             example = "20")
     @Parameter(name = "sortBy", in = ParameterIn.QUERY,
-            description = "Field to sort by (id, createdAt, updatedAt, forklift, requestType or requestStatus). createdAt by default",
+            description = "Field to sort by (preferredExecutionDateTime, requestType, requestStatus, requestStatusGroup, unit, createdByContactPerson, id, createdAt, updatedAt). createdAt by default",
             example = "createdAt")
-    @Parameter(name = "sortDirection", in = ParameterIn.QUERY,
-            description = "Sort direction (ASC or DESC). DESC by default",
-            example = "DESC")
+    @Parameter(name = "sortDirection", in = ParameterIn.QUERY, description = "Sort direction (ASC or DESC). DESC by default", example = "DESC")
     @GetMapping
     ServiceRequestSearchResultDto search(
             @Parameter(hidden = true)
@@ -99,7 +109,7 @@ public interface ServiceRequestApi {
                     Creates a new service request.
                     
                     Validation rules:
-                    - forklift must not be null
+                    - truck must not be null
                     - requestType must not be null
                     - requestStatus must not be null
                     """
@@ -122,8 +132,8 @@ public interface ServiceRequestApi {
                                     "requestType": [
                                         "Service request's type must not be null"
                                     ],
-                                    "forklift": [
-                                        "Service request's forklift must not be null"
+                                    "truck": [
+                                        "Service request's truck must not be null"
                                     ],
                                     "requestStatus": [
                                         "Service request's status must not be null"
@@ -161,6 +171,7 @@ public interface ServiceRequestApi {
             )
     )
     @PostMapping
+    @PreAuthorize("hasRole('COMPANY_CONTACT_PERSON') and @accessService.hasAccessToUnits(#serviceRequestDto.units.![id])")
     ServiceRequestDto create(
             @io.swagger.v3.oas.annotations.parameters.RequestBody(
                     description = "Service request data",
@@ -192,8 +203,8 @@ public interface ServiceRequestApi {
                                     "requestType": [
                                         "Service request's type must not be null"
                                     ],
-                                    "forklift": [
-                                        "Service request's forklift must not be null"
+                                    "truck": [
+                                        "Service request's truck must not be null"
                                     ],
                                     "requestStatus": [
                                         "Service request's status must not be null"
@@ -230,6 +241,7 @@ public interface ServiceRequestApi {
                     ))
     )
     @PutMapping("/{id}")
+    @PreAuthorize("hasAnyRole('ADMIN', 'SERVICE_COORDINATOR') and @accessService.hasAccessToServiceRequest(#id)")
     ServiceRequestDto update(
             @Parameter(description = "Service request ID", required = true, example = "1")
             @PathVariable Long id,

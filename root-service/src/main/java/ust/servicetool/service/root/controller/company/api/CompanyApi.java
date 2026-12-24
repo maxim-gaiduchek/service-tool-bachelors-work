@@ -81,19 +81,21 @@ public interface CompanyApi {
             content = @Content(schema = @Schema(implementation = CompanySearchResultDto.class))
     )
     @Parameter(name = "ids", in = ParameterIn.QUERY, description = "Filter by company IDs", example = "1,2,3")
-    @Parameter(name = "name", in = ParameterIn.QUERY, description = "Filter by company name", example = "CTU Inc.")
-    @Parameter(name = "deleted", in = ParameterIn.QUERY, description = "Filter by deletion flag", example = "false")
-    @Parameter(name = "locationIds", in = ParameterIn.QUERY, description = "Filter by location IDs", example = "1,2")
-    @Parameter(name = "createdAtMin", in = ParameterIn.QUERY, description = "Minimum creation date (YYYY-MM-DD)", example = "2026-01-01")
-    @Parameter(name = "createdAtMax", in = ParameterIn.QUERY, description = "Maximum creation date (YYYY-MM-DD)", example = "2026-01-31")
-    @Parameter(name = "updatedAtMin", in = ParameterIn.QUERY, description = "Minimum update date (YYYY-MM-DD)", example = "2026-02-01")
-    @Parameter(name = "updatedAtMax", in = ParameterIn.QUERY, description = "Maximum update date (YYYY-MM-DD)", example = "2026-02-15")
-    @Parameter(name = "page", in = ParameterIn.QUERY, description = "Page number. 1 by default", example = "1")
-    @Parameter(name = "pageSize",
-            description = "Number of results per page. 20 by default. If pageSize=0, then all filtered results will be returned",
+    @Parameter(name = "name", in = ParameterIn.QUERY, description = "Filter by company name like", example = "CTU Inc.")
+    @Parameter(name = "address", in = ParameterIn.QUERY, description = "Filter by address like", example = "Prague")
+    @Parameter(name = "registrationNumber", in = ParameterIn.QUERY, description = "Filter by registration number like", example = "12345678")
+    @Parameter(name = "deleted", in = ParameterIn.QUERY, description = "Filter by deletion flag. false by default, empty for all", example = "false")
+
+    @Parameter(name = "createdAtMin", in = ParameterIn.QUERY, description = "Minimum creation date (YYYY-MM-DD, UTC)", example = "2026-01-01")
+    @Parameter(name = "createdAtMax", in = ParameterIn.QUERY, description = "Maximum creation date (YYYY-MM-DD, UTC)", example = "2026-01-31")
+    @Parameter(name = "updatedAtMin", in = ParameterIn.QUERY, description = "Minimum update date (YYYY-MM-DD, UTC)", example = "2026-02-01")
+    @Parameter(name = "updatedAtMax", in = ParameterIn.QUERY, description = "Maximum update date (YYYY-MM-DD, UTC)", example = "2026-02-15")
+    @Parameter(name = "page", in = ParameterIn.QUERY, description = "Page number, from 1. 1 by default", example = "1")
+    @Parameter(name = "pageSize", in = ParameterIn.QUERY,
+            description = "Number of results per page, 0..100. 20 by default. pageSize=0 returns all filtered results (at most 1000)",
             example = "20")
     @Parameter(name = "sortBy", in = ParameterIn.QUERY,
-            description = "Field to sort by (name, deleted, location, id or createdAt). createdAt by default",
+            description = "Field to sort by (name, address, registrationNumber, deleted, id, createdAt, updatedAt). createdAt by default",
             example = "createdAt")
     @Parameter(name = "sortDirection", in = ParameterIn.QUERY, description = "Sort direction (ASC or DESC). DESC by default", example = "DESC")
     @GetMapping

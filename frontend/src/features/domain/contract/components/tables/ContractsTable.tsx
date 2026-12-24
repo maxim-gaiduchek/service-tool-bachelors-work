@@ -1,14 +1,15 @@
 import React, { useEffect } from 'react';
 
+import { TableContainer, TableContainerProps } from 'components/tables';
+
+import { PaginationConfig, SortingConfig } from 'features/search';
+
 import {
     ContractDto,
     ContractFilteringConfig,
     ContractsSortVariant,
     useContractsQuery,
 } from 'features/domain/contract';
-import { PaginationConfig, SortingConfig } from 'features/search';
-
-import { TableContainer, TableContainerProps } from 'components/tables';
 
 import { useContractsTableColumns } from './useContractsTableColumns';
 
@@ -33,36 +34,24 @@ export const ContractsTable: React.FC<ContractsTableProps> = ({
     showActions = true,
     ...tableProps
 }) => {
-    const {
-        data: contractsPage,
-        isLoading: contractsLoading,
-        refetch: refetchContracts,
-    } = useContractsQuery(
-        {
-            ...filteringConfig?.filterParams,
-            page: paginationConfig?.page,
-            pageSize: paginationConfig?.pageSize,
-            sortBy: sortingConfig?.sortBy,
-            sortDirection: sortingConfig?.sortDirection,
-        },
-        enableQuery,
-    );
+    const { data: contractsPage, isLoading: contractsLoading } =
+        useContractsQuery(
+            {
+                ...filteringConfig?.filterParams,
+                page: paginationConfig?.page,
+                pageSize: paginationConfig?.pageSize,
+                sortBy: sortingConfig?.sortBy,
+                sortDirection: sortingConfig?.sortDirection,
+            },
+            enableQuery,
+            'always',
+        );
     const columns = useContractsTableColumns({
         showActions,
         sortBy: sortingConfig?.sortBy,
         sortDirection: sortingConfig?.sortDirection,
     });
 
-    useEffect(() => {
-        refetchContracts();
-    }, [
-        refetchContracts,
-        filteringConfig?.filterParams,
-        paginationConfig?.page,
-        paginationConfig?.pageSize,
-        sortingConfig?.sortBy,
-        sortingConfig?.sortDirection,
-    ]);
     useEffect(() => {
         paginationConfig?.setTotalMatches(contractsPage?.totalMatches);
     }, [contractsPage?.totalMatches, paginationConfig]);

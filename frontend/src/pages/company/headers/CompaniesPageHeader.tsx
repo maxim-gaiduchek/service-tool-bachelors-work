@@ -1,16 +1,16 @@
 import React from 'react';
 
 import { PlusOutlined } from '@ant-design/icons';
-import { Space } from 'antd';
-import { useCompanyCreationModal } from 'features/domain/company';
 import { useTranslation } from 'react-i18next';
 
 import { GuardedButton } from 'components/buttons';
 import { PageHeader } from 'components/text';
 
+import { useCompanyCreationModal } from 'features/domain/company';
+import { COMPANY_MANAGEMENT_ROLES } from 'features/domain/user';
+
 export const CompaniesPageHeader: React.FC = () => {
-    const { t } = useTranslation();
-    const ns = 'company.page.root.header';
+    const { t } = useTranslation('company', { keyPrefix: 'page.root.header' });
 
     const { modal: companyCreationModal, show: showCompanyCreationModal } =
         useCompanyCreationModal();
@@ -18,19 +18,17 @@ export const CompaniesPageHeader: React.FC = () => {
     return (
         <>
             <PageHeader
-                title={t(`${ns}.title`)}
+                title={t('title')}
                 path
                 extra={
-                    <Space size="middle">
-                        <GuardedButton
-                            roles={['ROLE_ADMIN', 'ROLE_SERVICE_MANAGER']}
+                    <GuardedButton
+                            roles={COMPANY_MANAGEMENT_ROLES}
                             type="primary"
                             icon={<PlusOutlined />}
                             onClick={showCompanyCreationModal}
                         >
-                            {t(`${ns}.addButton`)}
+                            {t('addButton')}
                         </GuardedButton>
-                    </Space>
                 }
             />
             {companyCreationModal}

@@ -1,0 +1,4 @@
+# Only the built bundle and the inner nginx config go into the image (see Dockerfile).
+*
+!dist
+!nginx.conf

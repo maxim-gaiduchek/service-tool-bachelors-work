@@ -1,6 +1,8 @@
 import { useQuery, type UseQueryResult } from '@tanstack/react-query';
-import { RegionDto } from 'features/domain/region';
+
 import { CustomAxiosError } from 'features/errors';
+
+import { RegionDto } from 'features/domain/region';
 
 import { regionApi } from './region.api';
 import { regionKeysFactory } from './region.keys';
@@ -10,6 +12,7 @@ export const useRegionQuery = (
 ): UseQueryResult<RegionDto, CustomAxiosError> =>
     useQuery({
         queryKey: regionKeysFactory.region(regionId),
+        placeholderData: undefined,
         queryFn: () => regionApi.get(regionId!),
         enabled: !!regionId,
     });

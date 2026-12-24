@@ -1,17 +1,12 @@
 import React from 'react';
 
-import {
-    CheckCircleOutlined,
-    EditOutlined,
-    EnvironmentOutlined,
-    FileTextOutlined,
-    InfoCircleOutlined,
-} from '@ant-design/icons';
-import { CompanyDto } from 'features/domain/company';
-import { useTranslation } from 'react-i18next';
+import { GridContainer } from 'components/containers';
 
-import { GridContainer, InfoCard, InfoCardProps } from 'components/containers';
-import { DeletedStatus } from 'components/text';
+import { CompanyDto, CompanyGeneralInfoCard } from 'features/domain/company';
+import {
+    CustomFieldsCard,
+    useVisibleCustomFields,
+} from 'features/domain/custom-field';
 
 interface CompanyDetailsContainerProps {
     company: CompanyDto;
@@ -20,35 +15,29 @@ interface CompanyDetailsContainerProps {
 export const CompanyDetailsContainer: React.FC<
     CompanyDetailsContainerProps
 > = ({ company }) => {
-    const { t } = useTranslation();
-    const ns = 'company.page.detail.general';
+    const { visible: customFieldsVisible } = useVisibleCustomFields({
+        entityType: 'COMPANY',
+        entityId: company.id,
+    });
 
-    const items: InfoCardProps['listItems'] = [
-        {
-            icon: <EditOutlined />,
-            title: `${t(`${ns}.name`)}:`,
-            value: (
-                <DeletedStatus deleted={company.deleted}>
-                    {company.name}
-                </DeletedStatus>
-            ),
-        },
-        {
-            icon: <EnvironmentOutlined />,
-            title: `${t(`${ns}.address`)}:`,
-            value: company.address || '-',
-        },
-        {
-            icon: <FileTextOutlined />,
-            title: `${t(`${ns}.description`)}:`,
-            value: company.description || '-',
-        },
-        {
-            icon: <CheckCircleOutlined />,
-            title: `${t(`${ns}.status`)}:`,
-            value: <DeletedStatus deleted={company.deleted} />,
-        },
-    ];
+    const customFieldsCols = customFieldsVisible
+        ? [
+              {
+                  key: 'custom-fields',
+                  items: [
+                      {
+                          key: 'custom-fields',
+                          children: (
+                              <CustomFieldsCard
+                                  entityType="COMPANY"
+                                  entityId={company.id}
+                              />
+                          ),
+                      },
+                  ],
+              },
+          ]
+        : [];
 
     return (
         <GridContainer
@@ -60,17 +49,16 @@ export const CompanyDetailsContainer: React.FC<
                             key: 'info',
                             items: [
                                 {
-                                    key: 'detail-info',
+                                    key: 'general-info',
                                     children: (
-                                        <InfoCard
-                                            title={t(`${ns}.title`)}
-                                            icon={<InfoCircleOutlined />}
-                                            listItems={items}
+                                        <CompanyGeneralInfoCard
+                                            company={company}
                                         />
                                     ),
                                 },
                             ],
                         },
+                        ...customFieldsCols,
                     ],
                 },
             ]}

@@ -1,42 +1,48 @@
 import React from 'react';
 
-import { Card, Flex, Layout } from 'antd';
+import { Flex, Layout, SiderProps } from 'antd';
 
 import { ScrollableFlex } from 'components/containers';
+import { useScreenBreakpoints } from 'components/layout/hooks';
 
-import { MainLayoutNavbarMenu } from './components/MainLayoutNavbarMenu';
-import { MainLayoutSiderUserProfileCard } from './components/MainLayoutSiderUserProfileCard';
+import {
+    MainLayoutNavbarMenu,
+    MainLayoutSiderUserProfileCard,
+} from './components';
+
+import styles from './MainLayoutNavbar.module.scss';
 
 const { Sider } = Layout;
 
-export const MainLayoutNavbar: React.FC = () => (
-    <Sider
-        width="20%"
-        style={{
-            margin: 4,
-            padding: 0,
-            backgroundColor: 'inherit',
-        }}
-    >
-        <Card
-            style={{ width: '100%', height: '100%' }}
-            styles={{
-                body: {
-                    width: '100%',
-                    height: '100%',
-                },
-            }}
+interface MainLayoutNavbarProps {
+    navbarCollapsed?: boolean;
+    setNavbarCollapsed?: SiderProps['onCollapse'];
+}
+
+export const MainLayoutNavbar: React.FC<MainLayoutNavbarProps> = ({
+    navbarCollapsed = true,
+    setNavbarCollapsed,
+}) => {
+    const { isMobile } = useScreenBreakpoints();
+
+    const collapsed = isMobile && navbarCollapsed;
+
+    return (
+        <Sider
+            className={styles.sider}
+            width={isMobile ? 'min(85%, 360px)' : '20%'}
+            collapsedWidth={0}
+            collapsible={isMobile}
+            collapsed={collapsed}
+            onCollapse={setNavbarCollapsed}
+            trigger={null}
         >
-            <Flex
-                vertical
-                gap="large"
-                style={{ width: '100%', height: '100%' }}
-            >
+            <Flex vertical gap="large" className={styles.container}>
                 <MainLayoutSiderUserProfileCard />
                 <ScrollableFlex>
                     <MainLayoutNavbarMenu />
                 </ScrollableFlex>
             </Flex>
-        </Card>
-    </Sider>
-);
+        </Sider>
+    );
+};

@@ -1,12 +1,8 @@
 {
     "name_one": "Chat",
+    "name_few": "Chaty",
     "name_other": "Chaty",
-    "nameLower_one": "chat",
-    "nameLower_other": "chaty",
-    "nameWithId_one": "Chat #{{id}}",
-    "nameWithId_other": "Chaty #{{id}}",
-    "nameLowerWithId_one": "chat #{{id}}",
-    "nameLowerWithId_other": "chaty #{{id}}",
+    "nameWithId": "Chat #{{id}}",
     "id": "#{{id}}",
 
     "type": {
@@ -14,9 +10,9 @@
             "value": "Skupinový",
             "name": "Skupinový chat"
         },
-        "PRIVATE": {
-            "value": "Soukromý",
-            "name": "Soukromý chat"
+        "PERSONAL": {
+            "value": "Osobní",
+            "name": "Osobní chat"
         },
         "SERVICE_REQUEST": {
             "value": "Servisní požadavek",
@@ -29,39 +25,27 @@
             "title": "Chaty",
             "list": {
                 "header": {
+                    "actions": "Akce s chaty",
+                    "create": "Nový chat",
                     "search": {
                         "placeholder": "Vyhledat chaty"
                     },
                     "tabs": {
-                        "allChats": {
-                            "label": "Všechny"
-                        },
-                        "privateChats": {
-                            "label": "Soukromé"
-                        },
-                        "groupChats": {
-                            "label": "Skupinové"
-                        },
-                        "serviceRequestChats": {
-                            "label": "Servisní požadavky"
-                        },
-                        "closedChats": {
-                            "label": "Uzavřené"
-                        }
+                        "ALL": "Všechny",
+                        "SERVICE_REQUEST": "Servisní požadavky",
+                        "GROUP": "Skupinové",
+                        "PERSONAL": "Osobní",
+                        "CLOSED": "Uzavřené"
                     }
                 },
                 "item": {
-                    "title": {
-                        "request": "Požadavek",
-                        "requestShort": "Požadavek #{{id}}",
-                        "chatType": "Chat {{type}}",
-                        "userWithId": "Uživatel #{{id}}"
-                    },
                     "lastMessage": {
                         "attachments_one": "{{count}} příloha",
                         "attachments_few": "{{count}} přílohy",
                         "attachments_other": "{{count}} příloh",
-                        "noMessages": "Žádné zprávy"
+                        "noMessages": "Žádné zprávy",
+                        "you": "Vy",
+                        "sender": "{{name}}:"
                     }
                 },
                 "noChats": "Žádné chaty"
@@ -70,12 +54,14 @@
                 "container": {
                     "chooseChat": "Vyberte chat pro zahájení komunikace",
                     "chatCreated": "Vytvořen chat",
-                    "newMessages": "Nové zprávy"
+                    "newMessages": "Nové zprávy",
+                    "scrollToBottom": "Na nejnovější zprávy"
                 },
                 "item": {
                     "edited": "upraveno",
                     "editedAt": "Upraveno {{editedAtDate}} v {{editedAtTime}}",
                     "menu": {
+                        "more": "Akce se zprávou",
                         "actions": {
                             "copy": {
                                 "title": "Kopírovat",
@@ -83,28 +69,54 @@
                                 "error": "Zprávu se nepodařilo zkopírovat"
                             },
                             "edit": {
-                                "title": "Upravit",
-                                "success": "Zpráva byla upravena",
-                                "error": "Zprávu se nepodařilo upravit"
+                                "title": "Upravit"
                             },
                             "delete": {
                                 "title": "Smazat",
-                                "confirm": "Smazat zprávu",
-                                "cancel": "Zrušit",
-                                "success": "Zpráva byla smazána",
-                                "error": "Zprávu se nepodařilo smazat"
+                                "confirmTitle": "Smazat zprávu?",
+                                "confirmDescription": "Zpráva bude smazána pro všechny účastníky chatu.",
+                                "confirm": "Smazat",
+                                "cancel": "Zrušit"
                             }
                         }
+                    },
+                    "edit": {
+                        "save": "Uložit",
+                        "cancel": "Zrušit",
+                        "hint": "Esc — zrušit · Enter — uložit"
+                    },
+                    "files": {
+                        "download": "Stáhnout soubor",
+                        "downloadError": "Soubor se nepodařilo otevřít. Zkuste to znovu"
+                    },
+                    "media": {
+                        "play": "Přehrát video „{{name}}“",
+                        "unsupported": "Toto video nelze v prohlížeči přehrát",
+                        "download": "Stáhnout video"
                     }
                 },
                 "input": {
                     "placeholder": "Napište zprávu (Enter pro odeslání, Shift + Enter pro nový řádek)",
+                    "placeholderShort": "Zadejte zprávu",
+                    "send": "Odeslat",
                     "error": "Zprávu se nepodařilo odeslat",
+                    "notConnected": "Žádné připojení k chatům. Zpráva nebyla odeslána",
+                    "uploadError": "Přílohy se nepodařilo nahrát",
+                    "retryUpload": "Zopakovat nahrávání",
+                    "closed": "Chat je uzavřen. Odesílání zpráv již není možné",
                     "attachment": {
+                        "emptyFiles": "Prázdné soubory nelze přiložit: {{names}}",
+                        "unsupportedFiles": "Sem lze přidat pouze fotky a videa: {{names}}",
+                        "tooLargeMedia": "Soubory jsou příliš velké (fotky do {{imageSize}}, videa do {{videoSize}}): {{names}}",
+                        "tooLargeFiles": "Soubory jsou příliš velké (do {{fileSize}}): {{names}}",
+                        "limit_one": "Ke zprávě lze přidat nejvýše {{count}} přílohu",
+                        "limit_few": "Ke zprávě lze přidat nejvýše {{count}} přílohy",
+                        "limit_other": "Ke zprávě lze přidat nejvýše {{count}} příloh",
                         "button": {
+                            "label": "Přidat přílohy",
                             "dropdown": {
-                                "images": {
-                                    "label": "Přidat obrázky"
+                                "media": {
+                                    "label": "Přidat fotky a videa"
                                 },
                                 "files": {
                                     "label": "Přidat soubory"
@@ -112,19 +124,19 @@
                             }
                         },
                         "overlay": {
-                            "images": {
-                                "label": "Přetáhněte sem obrázky",
-                                "description_one": "Až {{count}} obrázek",
-                                "description_few": "Až {{count}} obrázky",
-                                "description_many": "Až {{count}} obrázků",
-                                "description_other": "Až {{count}} obrázku"
+                            "media": {
+                                "label": "Přetáhněte sem fotky a videa",
+                                "description_one": "Až {{count}} fotka nebo video",
+                                "description_few": "Až {{count}} fotky nebo videa",
+                                "description_many": "Až {{count}} fotky nebo videa",
+                                "description_other": "Až {{count}} fotek nebo videí"
                             },
                             "files": {
                                 "label": "Přetáhněte sem soubory",
                                 "description_one": "Až {{count}} soubor",
                                 "description_few": "Až {{count}} soubory",
-                                "description_many": "Až {{count}} souborů",
-                                "description_other": "Až {{count}} souboru"
+                                "description_many": "Až {{count}} souboru",
+                                "description_other": "Až {{count}} souborů"
                             }
                         }
                     }
@@ -141,5 +153,91 @@
         "todayLower": "dnes",
         "yesterday": "Včera",
         "yesterdayLower": "včera"
+    },
+
+    "personalChat": {
+        "open": "Otevřít chat",
+        "create": {
+            "title": "Zahájit chat",
+            "error": "Nepodařilo se vytvořit chat"
+        }
+    },
+
+    "modal": {
+        "create": {
+            "title": "Nový chat",
+            "success": "Chat byl úspěšně vytvořen",
+            "error": "Nepodařilo se vytvořit chat"
+        },
+        "update": {
+            "title": "Upravit chat",
+            "success": "Chat byl aktualizován",
+            "error": "Nepodařilo se aktualizovat chat"
+        },
+        "form": {
+            "fields": {
+                "type": {
+                    "label": "Typ chatu"
+                },
+                "title": {
+                    "label": "Název",
+                    "placeholder": "Zadejte název chatu",
+                    "validation": {
+                        "required": "Název je povinný",
+                        "max": "Název nesmí překročit {{max}} znaků"
+                    }
+                },
+                "serviceRequestId": {
+                    "label": "Servisní požadavek",
+                    "placeholder": "Vyberte servisní požadavek",
+                    "validation": {
+                        "required": "Servisní požadavek je povinný"
+                    }
+                },
+                "members": {
+                    "label": "Účastníci",
+                    "placeholder": "Vyberte účastníky",
+                    "validation": {
+                        "required": "Vyberte alespoň jednoho účastníka"
+                    }
+                },
+                "member": {
+                    "label": "Protějšek",
+                    "placeholder": "Vyberte uživatele",
+                    "validation": {
+                        "required": "Vyberte uživatele"
+                    }
+                }
+            }
+        },
+        "info": {
+            "title": "Informace o chatu",
+            "edit": "Upravit",
+            "close": "Zavřít",
+            "you": "vy",
+            "fields": {
+                "type": "Typ",
+                "title": "Název",
+                "serviceRequest": "Servisní požadavek",
+                "status": "Stav",
+                "createdAt": "Vytvořeno",
+                "members_one": "{{count}} účastník",
+                "members_few": "{{count}} účastníci",
+                "members_other": "{{count}} účastníků"
+            },
+            "status": {
+                "open": "Otevřený",
+                "closed": "Uzavřený"
+            }
+        },
+        "selectMembers": {
+            "titleSingle": "Vyberte uživatele",
+            "titleMultiple": "Vyberte účastníky",
+            "selected": "Vybraní uživatelé",
+            "search": "Hledat uživatele",
+            "empty": "Nejsou vybráni žádní uživatelé",
+            "workers": "Pracovníci",
+            "contactPeople": "Kontaktní osoby"
+        }
     }
 }

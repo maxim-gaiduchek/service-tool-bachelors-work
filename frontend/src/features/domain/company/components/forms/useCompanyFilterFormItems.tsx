@@ -1,9 +1,14 @@
-import { EditOutlined, EnvironmentOutlined } from '@ant-design/icons';
+import {
+    EditOutlined,
+    EnvironmentOutlined,
+    FormOutlined,
+} from '@ant-design/icons';
 import { Input } from 'antd';
-import { CompaniesSearchParams } from 'features/domain/company';
 import { useTranslation } from 'react-i18next';
 
 import { FormProps } from 'components/forms';
+
+import { CompaniesSearchParams } from 'features/domain/company';
 
 interface UseCompanyFilterFormItemsProps {
     ns: string;
@@ -21,7 +26,7 @@ export const useCompanyFilterFormItems = ({
                 withDividers: false,
                 cols: [
                     {
-                        span: 12,
+                        span: 8,
                         items: [
                             {
                                 field: 'name',
@@ -38,7 +43,7 @@ export const useCompanyFilterFormItems = ({
                         ],
                     },
                     {
-                        span: 12,
+                        span: 8,
                         items: [
                             {
                                 field: 'address',
@@ -48,6 +53,23 @@ export const useCompanyFilterFormItems = ({
                                         type="text"
                                         placeholder={t(
                                             `${ns}.fields.address.placeholder`,
+                                        )}
+                                    />
+                                ),
+                            },
+                        ],
+                    },
+                    {
+                        span: 8,
+                        items: [
+                            {
+                                field: 'registrationNumber',
+                                children: (
+                                    <Input
+                                        prefix={<FormOutlined />}
+                                        type="text"
+                                        placeholder={t(
+                                            `${ns}.fields.registrationNumber.placeholder`,
                                         )}
                                     />
                                 ),

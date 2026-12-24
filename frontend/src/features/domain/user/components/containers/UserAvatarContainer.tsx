@@ -1,10 +1,13 @@
 import React, { ReactNode } from 'react';
 
 import { UserOutlined } from '@ant-design/icons';
-import { Flex, Image } from 'antd';
-import { AvatarLinks } from 'features/domain/avatar';
+import { Image } from 'antd';
 
 import { InfoCard } from 'components/containers';
+
+import { AvatarLinks } from 'features/domain/avatar';
+
+import styles from './UserAvatarContainer.module.scss';
 
 interface UserAvatarContainerProps {
     avatars?: AvatarLinks;
@@ -17,39 +20,22 @@ export const UserAvatarContainer: React.FC<UserAvatarContainerProps> = ({
 }) => {
     const avatarLink = avatars?.BIG;
     return (
-        <InfoCard styles={{ body: { padding: 5 } }}>
-            <Flex
-                vertical
-                gap="middle"
-                style={{ width: '100%' }}
-                align="center"
-            >
+        <InfoCard classNames={{ body: styles.body }}>
+            <div className={styles.content}>
                 {avatarLink ? (
                     <Image
                         src={avatarLink}
                         preview={false}
-                        width="100%"
-                        style={{
-                            width: '100%',
-                            height: 'auto',
-                            display: 'block',
-                        }}
+                        rootClassName={styles.imageRoot}
+                        className={styles.image}
                     />
                 ) : (
-                    <div
-                        style={{
-                            width: '100%',
-                            aspectRatio: '1 / 1',
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                        }}
-                    >
-                        <UserOutlined style={{ fontSize: 80 }} />
+                    <div className={styles.placeholder}>
+                        <UserOutlined />
                     </div>
                 )}
                 {extra}
-            </Flex>
+            </div>
         </InfoCard>
     );
 };

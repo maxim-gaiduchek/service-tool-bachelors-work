@@ -7,7 +7,6 @@ import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.JoinColumn;
-import jakarta.persistence.JoinTable;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
@@ -35,6 +34,8 @@ import java.util.List;
 @FieldNameConstants
 public class Contract extends BaseEntity {
 
+    @Column(name = "contract_number")
+    private String contractNumber;
     @Column(name = "ownership_type")
     @Enumerated(EnumType.STRING)
     private UnitOwnershipType ownershipType;
@@ -48,12 +49,7 @@ public class Contract extends BaseEntity {
     @ManyToOne
     @JoinColumn(name = "company_id")
     private Company company;
-    @OneToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE}, fetch = FetchType.LAZY)
-    @JoinTable(
-            name = "unit_to_contract",
-            joinColumns = @JoinColumn(name = "contract_id"),
-            inverseJoinColumns = @JoinColumn(name = "unit_id")
-    )
+    @OneToMany(mappedBy = "contract", cascade = {CascadeType.PERSIST, CascadeType.MERGE}, fetch = FetchType.LAZY)
     private List<Unit> units;
 
     public List<Unit> getUnits() {

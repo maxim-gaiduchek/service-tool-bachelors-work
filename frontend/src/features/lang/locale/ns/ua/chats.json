@@ -1,12 +1,9 @@
 {
     "name_one": "Чат",
+    "name_few": "Чати",
+    "name_many": "Чатів",
     "name_other": "Чати",
-    "nameLower_one": "чат",
-    "nameLower_other": "чати",
-    "nameWithId_one": "Чат #{{id}}",
-    "nameWithId_other": "Чати #{{id}}",
-    "nameLowerWithId_one": "чат #{{id}}",
-    "nameLowerWithId_other": "чати #{{id}}",
+    "nameWithId": "Чат #{{id}}",
     "id": "#{{id}}",
 
     "type": {
@@ -14,9 +11,9 @@
             "value": "Груповий",
             "name": "Груповий чат"
         },
-        "PRIVATE": {
-            "value": "Приватний",
-            "name": "Приватний чат"
+        "PERSONAL": {
+            "value": "Особистий",
+            "name": "Особистий чат"
         },
         "SERVICE_REQUEST": {
             "value": "Сервісна заявка",
@@ -29,40 +26,28 @@
             "title": "Чати",
             "list": {
                 "header": {
+                    "actions": "Дії з чатами",
+                    "create": "Новий чат",
                     "search": {
                         "placeholder": "Пошук чатів"
                     },
                     "tabs": {
-                        "allChats": {
-                            "label": "Усі"
-                        },
-                        "privateChats": {
-                            "label": "Приватні"
-                        },
-                        "groupChats": {
-                            "label": "Групові"
-                        },
-                        "serviceRequestChats": {
-                            "label": "Сервісні заявки"
-                        },
-                        "closedChats": {
-                            "label": "Закриті"
-                        }
+                        "ALL": "Усі",
+                        "SERVICE_REQUEST": "Сервісні заявки",
+                        "GROUP": "Групові",
+                        "PERSONAL": "Особисті",
+                        "CLOSED": "Закриті"
                     }
                 },
                 "item": {
-                    "title": {
-                        "request": "Заявка",
-                        "requestShort": "Заявка #{{id}}",
-                        "chatType": "Чат {{type}}",
-                        "userWithId": "Користувач #{{id}}"
-                    },
                     "lastMessage": {
                         "attachments_one": "{{count}} вкладення",
                         "attachments_few": "{{count}} вкладення",
                         "attachments_many": "{{count}} вкладень",
                         "attachments_other": "{{count}} вкладення",
-                        "noMessages": "Немає повідомлень"
+                        "noMessages": "Немає повідомлень",
+                        "you": "Ви",
+                        "sender": "{{name}}:"
                     }
                 },
                 "noChats": "Немає чатів"
@@ -71,12 +56,14 @@
                 "container": {
                     "chooseChat": "Оберіть чат, щоб почати спілкування",
                     "chatCreated": "Створено чат",
-                    "newMessages": "Нові повідомлення"
+                    "newMessages": "Нові повідомлення",
+                    "scrollToBottom": "До останніх повідомлень"
                 },
                 "item": {
                     "edited": "змінено",
                     "editedAt": "Змінено {{editedAtDate}} о {{editedAtTime}}",
                     "menu": {
+                        "more": "Дії з повідомленням",
                         "actions": {
                             "copy": {
                                 "title": "Копіювати",
@@ -84,28 +71,55 @@
                                 "error": "Не вдалося скопіювати повідомлення"
                             },
                             "edit": {
-                                "title": "Редагувати",
-                                "success": "Повідомлення відредаговано",
-                                "error": "Не вдалося відредагувати повідомлення"
+                                "title": "Редагувати"
                             },
                             "delete": {
                                 "title": "Видалити",
-                                "confirm": "Видалити повідомлення",
-                                "cancel": "Скасувати",
-                                "success": "Повідомлення видалено",
-                                "error": "Не вдалося видалити повідомлення"
+                                "confirmTitle": "Видалити повідомлення?",
+                                "confirmDescription": "Повідомлення буде видалено для всіх учасників чату.",
+                                "confirm": "Видалити",
+                                "cancel": "Скасувати"
                             }
                         }
+                    },
+                    "edit": {
+                        "save": "Зберегти",
+                        "cancel": "Скасувати",
+                        "hint": "Esc — скасувати · Enter — зберегти"
+                    },
+                    "files": {
+                        "download": "Завантажити файл",
+                        "downloadError": "Не вдалося відкрити файл. Спробуйте ще раз"
+                    },
+                    "media": {
+                        "play": "Відтворити відео «{{name}}»",
+                        "unsupported": "Це відео не вдається відтворити в браузері",
+                        "download": "Завантажити відео"
                     }
                 },
                 "input": {
                     "placeholder": "Введіть повідомлення (Enter — надіслати, Shift + Enter — новий рядок)",
+                    "placeholderShort": "Введіть повідомлення",
+                    "send": "Надіслати",
                     "error": "Не вдалося надіслати повідомлення",
+                    "notConnected": "Немає з’єднання з чатами. Повідомлення не надіслано",
+                    "uploadError": "Не вдалося завантажити вкладення",
+                    "retryUpload": "Повторити завантаження",
+                    "closed": "Чат закрито. Надсилати повідомлення більше не можна",
                     "attachment": {
+                        "emptyFiles": "Порожні файли не можна прикріпити: {{names}}",
+                        "unsupportedFiles": "Сюди можна додати лише фото та відео: {{names}}",
+                        "tooLargeMedia": "Файли завеликі (фото до {{imageSize}}, відео до {{videoSize}}): {{names}}",
+                        "tooLargeFiles": "Файли завеликі (до {{fileSize}}): {{names}}",
+                        "limit_one": "До повідомлення можна додати лише {{count}} вкладення",
+                        "limit_few": "До повідомлення можна додати лише {{count}} вкладення",
+                        "limit_many": "До повідомлення можна додати лише {{count}} вкладень",
+                        "limit_other": "До повідомлення можна додати лише {{count}} вкладення",
                         "button": {
+                            "label": "Додати вкладення",
                             "dropdown": {
-                                "images": {
-                                    "label": "Додати зображення"
+                                "media": {
+                                    "label": "Додати фото та відео"
                                 },
                                 "files": {
                                     "label": "Додати файли"
@@ -113,12 +127,12 @@
                             }
                         },
                         "overlay": {
-                            "images": {
-                                "label": "Перетягніть сюди зображення",
-                                "description_one": "До {{count}} зображення",
-                                "description_few": "До {{count}} зображень",
-                                "description_many": "До {{count}} зображень",
-                                "description_other": "До {{count}} зображення"
+                            "media": {
+                                "label": "Перетягніть сюди фото та відео",
+                                "description_one": "До {{count}} фото чи відео",
+                                "description_few": "До {{count}} фото чи відео",
+                                "description_many": "До {{count}} фото чи відео",
+                                "description_other": "До {{count}} фото чи відео"
                             },
                             "files": {
                                 "label": "Перетягніть сюди файли",
@@ -142,5 +156,92 @@
         "todayLower": "сьогодні",
         "yesterday": "Вчора",
         "yesterdayLower": "вчора"
+    },
+
+    "personalChat": {
+        "open": "Відкрити чат",
+        "create": {
+            "title": "Почати чат",
+            "error": "Не вдалося створити чат"
+        }
+    },
+
+    "modal": {
+        "create": {
+            "title": "Новий чат",
+            "success": "Чат успішно створено",
+            "error": "Не вдалося створити чат"
+        },
+        "update": {
+            "title": "Редагувати чат",
+            "success": "Чат оновлено",
+            "error": "Не вдалося оновити чат"
+        },
+        "form": {
+            "fields": {
+                "type": {
+                    "label": "Тип чату"
+                },
+                "title": {
+                    "label": "Назва",
+                    "placeholder": "Введіть назву чату",
+                    "validation": {
+                        "required": "Назва обов’язкова",
+                        "max": "Назва не може перевищувати {{max}} символів"
+                    }
+                },
+                "serviceRequestId": {
+                    "label": "Сервісна заявка",
+                    "placeholder": "Оберіть сервісну заявку",
+                    "validation": {
+                        "required": "Сервісна заявка обов’язкова"
+                    }
+                },
+                "members": {
+                    "label": "Учасники",
+                    "placeholder": "Оберіть учасників",
+                    "validation": {
+                        "required": "Оберіть хоча б одного учасника"
+                    }
+                },
+                "member": {
+                    "label": "Співрозмовник",
+                    "placeholder": "Оберіть користувача",
+                    "validation": {
+                        "required": "Оберіть користувача"
+                    }
+                }
+            }
+        },
+        "info": {
+            "title": "Інформація про чат",
+            "edit": "Редагувати",
+            "close": "Закрити",
+            "you": "ви",
+            "fields": {
+                "type": "Тип",
+                "title": "Назва",
+                "serviceRequest": "Сервісна заявка",
+                "status": "Статус",
+                "createdAt": "Створено",
+                "members_one": "{{count}} учасник",
+                "members_few": "{{count}} учасники",
+                "members_many": "{{count}} учасників",
+                "members_other": "{{count}} учасника"
+            },
+            "status": {
+                "open": "Відкритий",
+                "closed": "Закритий"
+            }
+        },
+        "selectMembers": {
+            "titleSingle": "Оберіть користувача",
+            "titleMultiple": "Оберіть учасників",
+            "selected": "Обрані користувачі",
+            "search": "Пошук користувачів",
+            "empty": "Користувачів не обрано",
+            "workers": "Працівники",
+            "contactPeople": "Контактні особи"
+        }
     }
 }

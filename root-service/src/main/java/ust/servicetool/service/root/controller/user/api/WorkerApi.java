@@ -17,6 +17,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.annotation.security.RolesAllowed;
 import jakarta.validation.Valid;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -75,21 +76,22 @@ public interface WorkerApi {
     @Parameter(name = "sexes", in = ParameterIn.QUERY, description = "Filter by sexes", example = "MALE,FEMALE")
     @Parameter(name = "email", in = ParameterIn.QUERY, description = "Filter by email like", example = "john@")
     @Parameter(name = "phone", in = ParameterIn.QUERY, description = "Filter by phone like", example = "+420")
+    @Parameter(name = "deleted", in = ParameterIn.QUERY, description = "Filter by deletion flag. false by default, empty for all", example = "false")
     @Parameter(name = "regionIds", in = ParameterIn.QUERY, description = "Filter by region IDs", example = "1,2")
-    @Parameter(name = "createdAtMin", in = ParameterIn.QUERY, description = "Minimum creation date (YYYY-MM-DD)", example = "2026-01-01")
-    @Parameter(name = "createdAtMax", in = ParameterIn.QUERY, description = "Maximum creation date (YYYY-MM-DD)", example = "2026-01-31")
-    @Parameter(name = "updatedAtMin", in = ParameterIn.QUERY, description = "Minimum update date (YYYY-MM-DD)", example = "2026-02-01")
-    @Parameter(name = "updatedAtMax", in = ParameterIn.QUERY, description = "Maximum update date (YYYY-MM-DD)", example = "2026-02-15")
-    @Parameter(name = "page", in = ParameterIn.QUERY, description = "Page number. 1 by default", example = "1")
+    @Parameter(name = "roles", in = ParameterIn.QUERY, description = "Filter by roles", example = "ROLE_ADMIN,ROLE_SERVICE_COORDINATOR")
+
+    @Parameter(name = "createdAtMin", in = ParameterIn.QUERY, description = "Minimum creation date (YYYY-MM-DD, UTC)", example = "2026-01-01")
+    @Parameter(name = "createdAtMax", in = ParameterIn.QUERY, description = "Maximum creation date (YYYY-MM-DD, UTC)", example = "2026-01-31")
+    @Parameter(name = "updatedAtMin", in = ParameterIn.QUERY, description = "Minimum update date (YYYY-MM-DD, UTC)", example = "2026-02-01")
+    @Parameter(name = "updatedAtMax", in = ParameterIn.QUERY, description = "Maximum update date (YYYY-MM-DD, UTC)", example = "2026-02-15")
+    @Parameter(name = "page", in = ParameterIn.QUERY, description = "Page number, from 1. 1 by default", example = "1")
     @Parameter(name = "pageSize", in = ParameterIn.QUERY,
-            description = "Number of results per page. 20 by default. If pageSize=0, then all filtered results will be returned",
+            description = "Number of results per page, 0..100. 20 by default. pageSize=0 returns all filtered results (at most 1000)",
             example = "20")
     @Parameter(name = "sortBy", in = ParameterIn.QUERY,
-            description = "Field to sort by (firstName, lastName, createdAt, updatedAt, id). createdAt by default",
+            description = "Field to sort by (fullName, sex, email, phone, deleted, region, role, id, createdAt, updatedAt). createdAt by default",
             example = "createdAt")
-    @Parameter(name = "sortDirection", in = ParameterIn.QUERY,
-            description = "Sort direction (ASC or DESC). DESC by default",
-            example = "DESC")
+    @Parameter(name = "sortDirection", in = ParameterIn.QUERY, description = "Sort direction (ASC or DESC). DESC by default", example = "DESC")
     @GetMapping
     @PreAuthorize("@accessService.isWorker()")
     WorkerSearchResultDto search(
@@ -265,5 +267,91 @@ public interface WorkerApi {
                     required = true
             )
             @RequestBody @Valid UpdateWorkerDto workerDto
+    );
+
+    @Operation(
+            summary = "Delete worker",
+            description = "Marks worker as deleted: disables authentication, revokes sessions and publishes "
+                    + "the user deletion event. A user cannot delete themselves."
+    )
+    @ApiResponse(responseCode = "200", description = "Worker marked as deleted")
+    @ApiResponse(
+            responseCode = "400",
+            description = "User tries to delete themselves",
+            content = @Content(
+                    mediaType = "application/json",
+                    schema = @Schema(implementation = ErrorDto.class),
+                    examples = @ExampleObject(value = """
+                            {
+                                "statusCode": "400 BAD_REQUEST",
+                                "code": "ROOT-USER-006",
+                                "description": "User {} cannot delete themselves",
+                                "timestamp": "2026-10-28T15:02:36.5220049Z",
+                                "params": [
+                                    {
+                                        "entityClass": "WORKER",
+                                        "entityType": "ENTITY",
+                                        "index": 0,
+                                        "id": 1
+                                    }
+                                ]
+                            }
+                            """)
+            )
+    )
+    @ApiResponse(
+            responseCode = "404",
+            description = "Worker not found",
+            content = @Content(
+                    mediaType = "application/json",
+                    schema = @Schema(implementation = ErrorDto.class),
+                    examples = @ExampleObject(value = """
+                            {
+                                "statusCode": "404 NOT_FOUND",
+                                "code": "ROOT-WORK-001",
+                                "description": "Worker with id {} does not exist",
+                                "timestamp": "2026-10-28T15:02:36.5220049Z",
+                                "params": [
+                                    {
+                                        "entityClass": "LONG",
+                                        "entityType": "VALUE",
+                                        "index": 0,
+                                        "value": "2"
+                                    }
+                                ]
+                            }
+                            """)
+            )
+    )
+    @ApiResponse(
+            responseCode = "409",
+            description = "Worker is already deleted",
+            content = @Content(
+                    mediaType = "application/json",
+                    schema = @Schema(implementation = ErrorDto.class),
+                    examples = @ExampleObject(value = """
+                            {
+                                "statusCode": "409 CONFLICT",
+                                "code": "ROOT-USER-005",
+                                "description": "User {} is deleted",
+                                "timestamp": "2026-10-28T15:02:36.5220049Z",
+                                "params": [
+                                    {
+                                        "entityClass": "WORKER",
+                                        "entityType": "ENTITY",
+                                        "index": 0,
+                                        "id": 2,
+                                        "deleted": true
+                                    }
+                                ]
+                            }
+                            """)
+            )
+    )
+    @DeleteMapping("/{id}")
+    @RolesAllowed({"ADMIN", "SERVICE_MANAGER"})
+    void delete(
+            @Parameter(description = "Worker ID", required = true, example = "1")
+            @PathVariable Long id
     );
 }

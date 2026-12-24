@@ -9,14 +9,16 @@ import lombok.experimental.SuperBuilder;
 import org.springframework.data.jpa.domain.Specification;
 import ust.servicetool.common.security.domain.Role;
 import ust.servicetool.common.services.domain.BaseEntity;
-import ust.servicetool.common.services.domain.search.filter.GeneralFilter;
+import ust.servicetool.common.services.utils.specification.EntityFieldPath;
 import ust.servicetool.common.services.utils.specification.SpecificationBuilder;
+import ust.servicetool.service.root.domain.company.Company;
 import ust.servicetool.service.root.domain.contract.Contract;
 import ust.servicetool.service.root.domain.contract.UnitOwnershipType;
 import ust.servicetool.service.root.domain.location.Location;
 import ust.servicetool.service.root.domain.location.Region;
 import ust.servicetool.service.root.domain.user.ContactPerson;
 import ust.servicetool.service.root.domain.user.Worker;
+import ust.servicetool.service.root.filter.GeneralSecurityFilter;
 import ust.servicetool.service.root.utils.specification.RootSpecificationBuilder;
 import ust.servicetool.service.root.utils.specification.RootSpecificationUserCondition;
 
@@ -29,8 +31,9 @@ import java.util.List;
 @Getter
 @Setter
 @SuperBuilder
-public class ContractFilter extends GeneralFilter<Contract> {
+public class ContractFilter extends GeneralSecurityFilter<Contract> {
 
+    private String contractNumber;
     private List<UnitOwnershipType> ownershipTypes;
     private LocalDate contractStartDateMin;
     private LocalDate contractStartDateMax;
@@ -39,16 +42,22 @@ public class ContractFilter extends GeneralFilter<Contract> {
     private List<Long> companyIds;
 
     {
-        sortVariants.put("ownershipType", List.of(Contract.Fields.ownershipType));
-        sortVariants.put("contractStartDate", List.of(Contract.Fields.contractStartDate, Contract.Fields.contractEndDate));
-        sortVariants.put("contractEndDate", List.of(Contract.Fields.contractEndDate));
-        sortVariants.put("company", List.of("company.name"));
+        sortSpecification
+                .on("contractNumber", Contract.Fields.contractNumber)
+                .on("ownershipType", Contract.Fields.ownershipType)
+                .on("contractStartDate", List.of(
+                        EntityFieldPath.buildGet(Contract.Fields.contractStartDate),
+                        EntityFieldPath.buildGet(Contract.Fields.contractEndDate)
+                ))
+                .on("contractEndDate", Contract.Fields.contractEndDate)
+                .on("company", Contract.Fields.company, Company.Fields.name);
     }
 
     @Override
     public Specification<Contract> buildSpecification() {
         var generalSpecification = super.buildSpecification();
         return SpecificationBuilder.<Contract>where()
+                .likeIgnoreCase(Contract.Fields.contractNumber, contractNumber)
                 .in(Contract.Fields.ownershipType, ownershipTypes)
                 .gte(Contract.Fields.contractStartDate, contractStartDateMin)
                 .lte(Contract.Fields.contractStartDate, contractStartDateMax)
@@ -59,6 +68,7 @@ public class ContractFilter extends GeneralFilter<Contract> {
                 .and(generalSpecification);
     }
 
+    @Override
     public Specification<Contract> buildSpecification(Long userId, Role userRole) {
         var generalContractSpecification = buildSpecification();
         return RootSpecificationBuilder.<Contract>where()

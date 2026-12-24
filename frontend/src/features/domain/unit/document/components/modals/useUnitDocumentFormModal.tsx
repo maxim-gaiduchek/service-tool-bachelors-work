@@ -10,7 +10,7 @@ import { useUnitDocumentFormItems } from './useUnitDocumentFormItems';
 export const useUnitDocumentFormModal = <T,>(
     formModalProps: UseFormModalProps<T>,
 ) => {
-    const ns = 'unit.page.detail.document.modal.form';
+    const ns = 'unit:page.detail.document.modal.form';
 
     const [form] = Form.useForm<T>();
 

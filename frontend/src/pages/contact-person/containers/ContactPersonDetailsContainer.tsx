@@ -1,14 +1,16 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 
-import { Col, Row } from 'antd';
+import { Flex } from 'antd';
+import { useTranslation } from 'react-i18next';
+
+import { PersonalChatButton } from 'features/domain/chat';
 import {
     ContactPersonCompanyInfoCard,
     ContactPersonDto,
 } from 'features/domain/contact-person';
-import {
-    UserAvatarContainer,
-    UserContactsInfoCard,
-} from 'features/domain/user';
+import { CustomFieldsCard } from 'features/domain/custom-field';
+import { ServiceRequestsTableSection } from 'features/domain/service-request';
+import { UserContactsInfoCard, UserDetailsLayout } from 'features/domain/user';
 
 interface ContactPersonDetailsContainerProps {
     contactPerson: ContactPersonDto;
@@ -16,16 +18,33 @@ interface ContactPersonDetailsContainerProps {
 
 export const ContactPersonDetailsContainer: React.FC<
     ContactPersonDetailsContainerProps
-> = ({ contactPerson }) => (
-    <Row gutter={8}>
-        <Col flex="20%">
-            <UserAvatarContainer avatars={contactPerson.avatars} />
-        </Col>
-        <Col flex="39%">
-            <UserContactsInfoCard user={contactPerson} />
-        </Col>
-        <Col flex="39%">
-            <ContactPersonCompanyInfoCard contactPerson={contactPerson} />
-        </Col>
-    </Row>
-);
+> = ({ contactPerson }) => {
+    const { t } = useTranslation('contactPerson', {
+        keyPrefix: 'page.detail.serviceRequests',
+    });
+
+    const serviceRequestsParams = useMemo(
+        () => ({ createdByContactPersonIds: [contactPerson.id] }),
+        [contactPerson.id],
+    );
+
+    return (
+        <Flex vertical gap="large">
+            <UserDetailsLayout
+                avatars={contactPerson.avatars}
+                avatarExtra={<PersonalChatButton user={contactPerson} />}
+            >
+                <UserContactsInfoCard user={contactPerson} />
+                <ContactPersonCompanyInfoCard contactPerson={contactPerson} />
+                <CustomFieldsCard
+                    entityType="USER"
+                    entityId={contactPerson.id}
+                />
+            </UserDetailsLayout>
+            <ServiceRequestsTableSection
+                title={t('title')}
+                filterParams={serviceRequestsParams}
+            />
+        </Flex>
+    );
+};

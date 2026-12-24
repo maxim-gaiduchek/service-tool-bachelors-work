@@ -1,8 +1,12 @@
 package ust.servicetool.service.chats.controller.chat;
 
+import ust.servicetool.common.security.service.SecurityProvider;
 import ust.servicetool.common.services.domain.count.dto.CountDto;
 import ust.servicetool.common.services.domain.count.mapper.CountMapper;
+import ust.servicetool.common.services.validation.group.CreateGroup;
+import ust.servicetool.common.services.validation.group.UpdateGroup;
 import ust.servicetool.service.chats.domain.chat.ChatHistoryType;
+import ust.servicetool.service.chats.domain.chat.ChatType;
 import ust.servicetool.service.chats.domain.chat.assembler.ChatDtoAssembler;
 import ust.servicetool.service.chats.domain.chat.dto.ChatDto;
 import ust.servicetool.service.chats.domain.chat.service.ChatService;
@@ -17,6 +21,7 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -33,6 +38,7 @@ import java.util.UUID;
 public class ChatController {
 
     private final ChatService chatService;
+    private final SecurityProvider securityProvider;
     private final ChatDtoAssembler chatDtoAssembler;
     private final MessageService messageService;
     private final MessageDtoAssembler messageDtoAssembler;
@@ -55,7 +61,7 @@ public class ChatController {
     @GetMapping("/service-requests/{serviceRequestId}")
     @PreAuthorize("@accessService.hasAccessToServiceRequestChat(#serviceRequestId)")
     public ChatDto getByServiceRequestId(@PathVariable Long serviceRequestId) {
-        var chat = chatService.getByServiceRequestIdOrThrow(serviceRequestId);
+        var chat = chatService.joinServiceRequestChat(serviceRequestId, securityProvider.fetchUserId());
         return chatDtoAssembler.toDto(chat);
     }
 
@@ -75,10 +81,25 @@ public class ChatController {
         return messageDtoAssembler.toDtos(messages);
     }
 
+    @PostMapping
+    @PreAuthorize("@accessService.canCreateChat(#chatDto)")
+    public ChatDto create(@RequestBody @Validated(CreateGroup.class) ChatDto chatDto) {
+        var chat = chatService.create(chatDto);
+        return chatDtoAssembler.toDto(chat);
+    }
+
     @PostMapping("/service-requests")
-    @PreAuthorize("@accessService.isAuthorizedUserPresentInServiceRequest(#chatDto.serviceRequest.id)")
+    @PreAuthorize("@accessService.canCreateServiceRequestChat(#chatDto.serviceRequest.id)")
     public ChatDto createServiceRequest(@RequestBody @Validated(CreateServiceRequestChatGroup.class) ChatDto chatDto) {
-        var chat = chatService.createByServiceRequest(chatDto);
+        chatDto.setType(ChatType.SERVICE_REQUEST);
+        var chat = chatService.create(chatDto);
+        return chatDtoAssembler.toDto(chat);
+    }
+
+    @PutMapping("/{id}")
+    @PreAuthorize("@accessService.canUpdateChat(#id)")
+    public ChatDto update(@PathVariable UUID id, @RequestBody @Validated(UpdateGroup.class) ChatDto chatDto) {
+        var chat = chatService.update(id, chatDto);
         return chatDtoAssembler.toDto(chat);
     }
 }

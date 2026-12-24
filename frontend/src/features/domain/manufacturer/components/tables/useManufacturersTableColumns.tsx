@@ -16,9 +16,9 @@ interface UseManufacturersTableColumnsHook {
 export const useManufacturersTableColumns = ({
     showUnitType = false,
 }: UseManufacturersTableColumnsHook = {}): TableProps<ManufacturerDto>['columns'] => {
-    const { t } = useTranslation();
+    const { t } = useTranslation('unit');
     return useTableColumns<ManufacturerDto>({
-        ns: 'manufacturer.table',
+        ns: 'manufacturer:table',
         columns: [
             {
                 key: 'name',

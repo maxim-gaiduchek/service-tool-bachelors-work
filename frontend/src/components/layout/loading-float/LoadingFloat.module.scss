@@ -1,0 +1,23 @@
+.container {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  z-index: 1;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+
+  border-radius: 50%;
+  background: var(--ant-color-bg-container);
+  box-shadow: var(--ant-box-shadow-secondary);
+
+  transition: opacity var(--ant-motion-duration-mid), visibility var(--ant-motion-duration-mid);
+}
+
+.hidden {
+  opacity: 0;
+  visibility: hidden;
+}

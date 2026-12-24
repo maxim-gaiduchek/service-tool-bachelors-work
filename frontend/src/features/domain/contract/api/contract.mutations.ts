@@ -1,9 +1,14 @@
 import {
+    type MutationMeta,
     useMutation,
     type UseMutationResult,
     useQueryClient,
 } from '@tanstack/react-query';
+
+import { invalidateQueryKeys } from 'features/api';
 import { IdDto, UpdateEntity } from 'features/common';
+import { CustomAxiosError } from 'features/errors';
+
 import {
     ContractDto,
     CreateContractDto,
@@ -11,7 +16,7 @@ import {
     UpdateContractUnitsDto,
 } from 'features/domain/contract';
 import { historyKeysFactory } from 'features/domain/history';
-import { CustomAxiosError } from 'features/errors';
+import { getAllUnitsQueryKeys } from 'features/domain/unit';
 
 import { contractApi } from './contract.api';
 import { contractKeysFactory } from './contract.keys';
@@ -30,15 +35,15 @@ const updateCache = (
     queryClient.invalidateQueries({
         queryKey: historyKeysFactory.all(),
     });
+    invalidateQueryKeys(queryClient, getAllUnitsQueryKeys());
 };
 
-export const useContractCreateMutation = (): UseMutationResult<
-    ContractDto,
-    CustomAxiosError,
-    CreateContractDto
-> => {
+export const useContractCreateMutation = (
+    meta?: MutationMeta,
+): UseMutationResult<ContractDto, CustomAxiosError, CreateContractDto> => {
     const queryClient = useQueryClient();
     return useMutation({
+        meta,
         mutationFn: contractApi.create,
         onSuccess: (contract) => {
             updateCache(queryClient, contract);
@@ -46,13 +51,16 @@ export const useContractCreateMutation = (): UseMutationResult<
     });
 };
 
-export const useContractUpdateMutation = (): UseMutationResult<
+export const useContractUpdateMutation = (
+    meta?: MutationMeta,
+): UseMutationResult<
     ContractDto,
     CustomAxiosError,
     UpdateEntity<UpdateContractDto>
 > => {
     const queryClient = useQueryClient();
     return useMutation({
+        meta,
         mutationFn: contractApi.update,
         onSuccess: (contract) => {
             updateCache(queryClient, contract);
@@ -60,13 +68,16 @@ export const useContractUpdateMutation = (): UseMutationResult<
     });
 };
 
-export const useContractUpdateUnitsMutation = (): UseMutationResult<
+export const useContractUpdateUnitsMutation = (
+    meta?: MutationMeta,
+): UseMutationResult<
     ContractDto,
     CustomAxiosError,
     UpdateEntity<UpdateContractUnitsDto>
 > => {
     const queryClient = useQueryClient();
     return useMutation({
+        meta,
         mutationFn: contractApi.updateUnits,
         onSuccess: (contract) => {
             updateCache(queryClient, contract);
@@ -74,13 +85,12 @@ export const useContractUpdateUnitsMutation = (): UseMutationResult<
     });
 };
 
-export const useContractEndMutation = (): UseMutationResult<
-    ContractDto,
-    CustomAxiosError,
-    IdDto
-> => {
+export const useContractEndMutation = (
+    meta?: MutationMeta,
+): UseMutationResult<ContractDto, CustomAxiosError, IdDto> => {
     const queryClient = useQueryClient();
     return useMutation({
+        meta,
         mutationFn: contractApi.end,
         onSuccess: (contract) => {
             updateCache(queryClient, contract);
@@ -88,13 +98,12 @@ export const useContractEndMutation = (): UseMutationResult<
     });
 };
 
-export const useContractDeleteMutation = (): UseMutationResult<
-    void,
-    CustomAxiosError,
-    IdDto
-> => {
+export const useContractDeleteMutation = (
+    meta?: MutationMeta,
+): UseMutationResult<void, CustomAxiosError, IdDto> => {
     const queryClient = useQueryClient();
     return useMutation({
+        meta,
         mutationFn: contractApi.delete,
         onSuccess: (_, { id }) => {
             queryClient.removeQueries({
@@ -106,6 +115,7 @@ export const useContractDeleteMutation = (): UseMutationResult<
             queryClient.invalidateQueries({
                 queryKey: historyKeysFactory.all(),
             });
+            invalidateQueryKeys(queryClient, getAllUnitsQueryKeys());
         },
     });
 };

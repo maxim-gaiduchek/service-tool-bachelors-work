@@ -1,46 +1,43 @@
 import { useCallback } from 'react';
 
 import { App, UploadFile } from 'antd';
-import { useUser } from 'features/auth';
-import { useAvatarCreateMutation } from 'features/domain/avatar';
 import { useTranslation } from 'react-i18next';
 
 import { useFileUploadModal } from 'hooks/file';
 
-export const useAvatarUploadModal = () => {
+import { useUser } from 'features/auth';
+
+import { AvatarDto, useAvatarCreateMutation } from 'features/domain/avatar';
+
+export interface UseAvatarUploadModal {
+    onUpload?: (avatar: AvatarDto) => void;
+}
+
+export const useAvatarUploadModal = ({
+    onUpload,
+}: UseAvatarUploadModal = {}) => {
     const { notification } = App.useApp();
     const { user } = useUser();
 
-    const { t } = useTranslation();
-    const ns = 'avatar.upload';
+    const { t } = useTranslation('avatar', { keyPrefix: 'upload' });
 
-    const { mutateAsync: createAvatar } = useAvatarCreateMutation();
+    const { mutateAsync: createAvatar } = useAvatarCreateMutation({
+        errorTitle: () => t('error'),
+    });
 
     const onAvatarUpload = useCallback(
         async (files: UploadFile[]) => {
-            try {
-                const fileObj = files?.[0]?.originFileObj;
-                if (!fileObj || !user) {
-                    throw new Error('File or user is undefined or null');
-                }
-                const file =
-                    fileObj instanceof File
-                        ? fileObj
-                        : new File([fileObj], files[0]?.name ?? 'avatar', {
-                              type: (fileObj as Blob).type,
-                          });
-                await createAvatar({ userId: user.id, file })
-                notification.success({
-                    description: t(`${ns}.success`),
-                });
-            } catch (e) {
-                notification.error({
-                    description: t(`${ns}.error`),
-                });
-                throw e;
+            const file = files[0]?.originFileObj;
+            if (!file || !user) {
+                return;
             }
+            const avatar = await createAvatar({ userId: user.id, file });
+            notification.success({
+                description: t('success'),
+            });
+            onUpload?.(avatar);
         },
-        [createAvatar, notification, t, user],
+        [createAvatar, notification, onUpload, t, user],
     );
 
     return useFileUploadModal({
@@ -50,7 +47,7 @@ export const useAvatarUploadModal = () => {
             cutImage: true,
         },
         modalProps: {
-            title: t(`${ns}.title`),
+            title: t('title'),
         },
     });
 };

@@ -31,7 +31,7 @@ public interface AvatarApi {
                     
                     - Existing avatar will be replaced
                     - Image will be resized to predefined sizes
-                    - Stored in S3 (MinIO)
+                    - Stored in S3
                     """
     )
     @ApiResponse(

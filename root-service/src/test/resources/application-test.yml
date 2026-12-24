@@ -4,6 +4,15 @@ spring:
       - classpath:common-services-test.yml
       - classpath:common-security-test.yml
 
+  datasource:
+    hikari:
+      maximum-pool-size: 4
+
+  rabbitmq:
+    listener:
+      simple:
+        auto-startup: false
+
 # logging:
 #   level:
 #     org.hibernate.SQL: DEBUG

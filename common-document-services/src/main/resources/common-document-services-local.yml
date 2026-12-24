@@ -1,9 +1,9 @@
-minio:
-  endpoint: http://localhost:9000
-  url: http://localhost:9000
-  client:
-    user: admin
-    password: admin123
-    region: eu-central-1
-  bucket:
-    name: service-tool-api
+aws:
+  region: eu-central-1
+  endpoint-override: ${AWS_ENDPOINT_OVERRIDE:http://localhost:4566}
+  credentials:
+    access-key: ${AWS_ACCESS_KEY_ID:test}
+    secret-key: ${AWS_SECRET_ACCESS_KEY:test}
+  s3:
+    bucket:
+      name: ${AWS_S3_BUCKET:service-tool}

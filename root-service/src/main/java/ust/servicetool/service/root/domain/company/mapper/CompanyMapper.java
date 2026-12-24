@@ -3,6 +3,7 @@ package ust.servicetool.service.root.domain.company.mapper;
 import ust.servicetool.common.services.domain.dto.BaseInfoDto;
 import ust.servicetool.service.root.domain.company.Company;
 import ust.servicetool.service.root.domain.company.dto.CompanyDto;
+import ust.servicetool.service.root.domain.company.dto.CompanyHistoryDto;
 import ust.servicetool.service.root.domain.company.dto.CompanySearchRequestDto;
 import ust.servicetool.service.root.domain.company.dto.CompanySearchResultDto;
 import ust.servicetool.service.root.domain.company.filter.CompanyFilter;
@@ -21,8 +22,15 @@ public interface CompanyMapper {
 
     BaseInfoDto toBaseInfoDto(Company company);
 
+    CompanyHistoryDto toHistoryDto(Company company);
+
     List<CompanyDto> toDtos(List<Company> companies);
 
+    @Mapping(target = "id", ignore = true)
+    @Mapping(target = "createdAt", ignore = true)
+    @Mapping(target = "updatedAt", ignore = true)
+    @Mapping(target = "deleted", ignore = true)
+    @Mapping(target = "registrationNumber", ignore = true)
     Company toEntity(CompanyDto companyDto);
 
     @BeanMapping(ignoreByDefault = true)

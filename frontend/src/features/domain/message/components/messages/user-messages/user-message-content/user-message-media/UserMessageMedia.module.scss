@@ -1,0 +1,140 @@
+.grid {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 420px;
+  max-width: 100%;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.row {
+  display: flex;
+  gap: 4px;
+  min-width: 0;
+}
+
+.item {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 6px;
+}
+
+.item :global(.ant-image) {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.item :global(.ant-image-img) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.single {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+}
+
+.single .row {
+  display: block;
+}
+
+.single .item {
+  max-width: 100%;
+  max-height: 420px;
+  aspect-ratio: auto;
+}
+
+.single .item :global(.ant-image-img) {
+  object-fit: contain;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #fff;
+  background: var(--ant-color-bg-mask);
+}
+
+.imageLoading {
+  visibility: hidden;
+}
+
+.clickable {
+  cursor: pointer;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background: transparent;
+    transition: background var(--ant-motion-duration-mid);
+    pointer-events: none;
+  }
+
+  &:hover::after,
+  &:focus-visible::after {
+    background: rgb(0 0 0 / 15%);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--ant-color-primary);
+    outline-offset: -2px;
+  }
+}
+
+.placeholder {
+  font-size: 28px;
+  background: var(--ant-color-text-secondary);
+}
+
+.play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 1;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+
+  font-size: 20px;
+  color: #fff;
+  background: rgb(0 0 0 / 50%);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.duration {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  z-index: 1;
+
+  padding: 0 6px;
+
+  font-size: 12px;
+  line-height: 20px;
+  color: #fff;
+  background: rgb(0 0 0 / 55%);
+  border-radius: 10px;
+  pointer-events: none;
+}

@@ -1,115 +1,72 @@
 import React from 'react';
 
-import { Badge, Card, Col, Row, Space, theme, Typography } from 'antd';
+import { Badge } from 'antd';
+import { PATHS } from 'app/router/paths';
+import { Link } from 'react-router-dom';
 
-import { CenteredLayout } from 'components/layout';
+import { joinClassNames } from 'utils/class-names';
 
 import dayjs from 'features/dates';
 
-import { ChatAvatar, ChatDto, ChatTitle } from 'features/domain/chat';
+import {
+    ChatAvatar,
+    ChatDto,
+    ChatTitle,
+    UNREAD_MESSAGES_OVERFLOW_COUNT,
+} from 'features/domain/chat';
 
 import { ChatsListItemLastMessage } from './ChatsListItemLastMessage';
 
+import styles from './ChatsList.module.scss';
+
+const formatLastMessageTime = (date: string | undefined) => {
+    if (!date) {
+        return undefined;
+    }
+    const value = dayjs(date);
+    return value.isSame(dayjs(), 'day') ? value.format('LT') : value.format('L');
+};
+
 interface ChatsListItemProps {
     chat: ChatDto;
-    onClick?: () => void;
     active?: boolean;
+    replace?: boolean;
 }
 
 export const ChatsListItem: React.FC<ChatsListItemProps> = ({
     chat,
-    onClick,
-    active,
+    active = false,
+    replace = false,
 }) => {
-    const { token } = theme.useToken();
-
-    const { unread, lastMessage } = chat;
-
-    const formatTime = (date?: string) => {
-        if (!date) {
-            return '';
-        }
-        const d = dayjs(date);
-        if (d.isSame(dayjs(), 'day')) {
-            return d.format('LT');
-        }
-        return d.format('L LT');
-    };
-
+    const { id, unread, lastMessage } = chat;
     return (
-        <Card
-            hoverable
-            onClick={onClick}
-            style={{
-                padding: 8,
-                cursor: 'pointer',
-                background: active ? token.colorPrimaryBg : undefined,
-                border: active
-                    ? `1px solid ${token.colorPrimary}`
-                    : `1px solid ${token.colorBorder}`,
-                transition: 'all 0.2s',
-            }}
-            styles={{
-                body: {
-                    padding: 0,
-                },
-            }}
+        <Link
+            to={PATHS.COMMUNICATIONS.CHATS.DETAIL(id)}
+            state={{ openedFromChats: true }}
+            replace={replace}
+            aria-current={active ? 'page' : undefined}
+            className={joinClassNames(styles.item, active && styles.itemActive)}
         >
-            <Row
-                gutter={12}
-                align="middle"
-                wrap={false}
-                style={{ padding: 12 }}
-            >
-                <Col flex="85px">
-                    <CenteredLayout>
-                        <ChatAvatar
-                            chat={chat}
-                            avatarGroupProps={{
-                                max: { popover: { open: false } },
-                            }}
-                        />
-                    </CenteredLayout>
-                </Col>
-
-                <Col
-                    flex="auto"
-                    style={{
-                        minWidth: 0,
-                        display: 'flex',
-                        flexDirection: 'column',
-                        justifyContent: 'space-between',
-                    }}
-                >
-                    <ChatTitle chat={chat} />
-                    <ChatsListItemLastMessage chat={chat} />
-                </Col>
-
-                <Col flex="none">
-                    <Space
-                        vertical
-                        size={4}
-                        align="end"
-                        style={{ width: '100%' }}
-                    >
-                        <Typography.Text
-                            type="secondary"
-                            style={{
-                                fontSize: 12,
-                                whiteSpace: 'nowrap',
-                            }}
-                        >
-                            {formatTime(lastMessage?.processedAt)}
-                        </Typography.Text>
-
-                        {unread ? (
-                            <Badge count={unread} size="small" />
-                        ) : (
-                            <div style={{ height: 20 }} />
-                        )}
-                    </Space>
-                </Col>
-            </Row>
-        </Card>
+            <span className={styles.itemAvatar}>
+                <ChatAvatar
+                    chat={chat}
+                    avatarGroupProps={{ max: { popover: { open: false } } }}
+                />
+            </span>
+            <span className={styles.itemContent}>
+                <ChatTitle chat={chat} />
+                <ChatsListItemLastMessage chat={chat} />
+            </span>
+            <span className={styles.itemMeta}>
+                <span className={styles.itemTime}>
+                    {formatLastMessageTime(lastMessage?.processedAt)}
+                </span>
+                <Badge
+                    count={unread}
+                    overflowCount={UNREAD_MESSAGES_OVERFLOW_COUNT}
+                    size="small"
+                />
+            </span>
+        </Link>
     );
 };

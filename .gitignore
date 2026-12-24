@@ -147,3 +147,15 @@ thumb
 sketch
 
 /_frontend/
+/.env
+/deploy/.deploy.env
+/deploy/env/*.env
+/deploy/volumes/
+/frontend/tsconfig.tsbuildinfo
+/notification-service/src/main/resources/certs/
+
+### Claude Code
+.claude/
+CLAUDE.md
+CLAUDE.local.md
+PLAN.md

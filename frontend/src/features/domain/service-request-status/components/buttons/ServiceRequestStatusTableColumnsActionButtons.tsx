@@ -1,7 +1,10 @@
 import React from 'react';
 
 import { EditOutlined } from '@ant-design/icons';
-import { Button, Space } from 'antd';
+
+import { GuardedButton } from 'components/buttons';
+import { TableActions } from 'components/tables';
+
 import {
     ServiceRequestStatusDeleteButton,
     ServiceRequestStatusDto,
@@ -21,8 +24,9 @@ export const ServiceRequestStatusTableColumnsActionButtons: React.FC<
     } = useServiceRequestStatusUpdateModal({ serviceRequestStatus });
 
     return (
-        <Space>
-            <Button
+        <TableActions>
+            <GuardedButton
+                hint="edit"
                 icon={<EditOutlined />}
                 onClick={showServiceRequestStatusUpdateModal}
             />
@@ -30,6 +34,6 @@ export const ServiceRequestStatusTableColumnsActionButtons: React.FC<
                 serviceRequestStatus={serviceRequestStatus}
             />
             {serviceRequestStatusUpdateModal}
-        </Space>
+        </TableActions>
     );
 };

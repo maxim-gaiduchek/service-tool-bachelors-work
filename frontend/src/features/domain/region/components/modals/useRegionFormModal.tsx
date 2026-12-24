@@ -1,17 +1,22 @@
+import { FormProps } from 'components/forms';
+
+import {
+    CustomFieldsFormModalProps,
+    useCustomFieldsFormModal,
+} from 'features/domain/custom-field';
 import { useRegionFormItems } from 'features/domain/region';
 
-import { FormProps, useFormModal, UseFormModalProps } from 'components/forms';
-
 export const useRegionFormModal = <T,>(
-    formModalProps: UseFormModalProps<T>,
+    formModalProps: CustomFieldsFormModalProps<T>,
 ) => {
-    const ns = 'region.modal.form';
+    const ns = 'region:modal.form';
 
     const regionFormItems: FormProps<T>['formItemsProps'] =
         useRegionFormItems<T>({ ns });
 
-    return useFormModal<T>({
+    return useCustomFieldsFormModal<T>({
         ...formModalProps,
+        entityType: 'REGION',
         formProps: {
             layout: 'vertical',
             ...formModalProps.formProps,

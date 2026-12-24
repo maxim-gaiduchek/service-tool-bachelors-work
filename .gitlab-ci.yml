@@ -1,155 +1,124 @@
+# CI/CD of Service Tool.
+#
+# main / dev push : detect -> child pipeline with only the affected modules: tests -> images :<sha> -> deploy
+#                   (production / development); the floating tag (latest / dev) moves only after a healthy start.
+# merge request   : detect -> tests and frontend checks of the affected modules, no images; not for MRs from main / dev
+#                   (their branch pipeline already tested the same commits).
+# Run pipeline    : FORCE_ALL=true -> every module (deploy on main / dev only);
+#                   ROLLBACK_SERVICE + ROLLBACK_SHA on main / dev -> only the rollback of one service.
+# Pushes of other branches without an MR run nothing. Logic: ci/detect.sh, ci/affected.sh, ci/deploy.sh.
+
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "push" && ($CI_COMMIT_BRANCH == "main" || $CI_COMMIT_BRANCH == "dev")
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event" && ($CI_MERGE_REQUEST_SOURCE_BRANCH_NAME == "main" || $CI_MERGE_REQUEST_SOURCE_BRANCH_NAME == "dev")
+      when: never
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_PIPELINE_SOURCE == "web"
+
 stages:
-  - compile
-  - test
-  - package
-  - image
-  - deploy
+  - detect
+  - run
+  - rollback
 
 variables:
-  MAVEN_OPTS: "-Dmaven.repo.local=.m2/repository"
-  MAVEN_CLI_OPTS: "-B -V"
-  DOCKER_TLS_CERTDIR: ""
-  IMAGE_TAG: "latest"
+  FORCE_ALL:
+    value: "false"
+    options: ["false", "true"]
+    description: "Test, build and deploy every module, not only the affected ones (deploy only on main / dev)."
+  ROLLBACK_SERVICE:
+    value: "none"
+    options: ["none", "root-service", "security-service", "chats-service", "notification-service", "frontend"]
+    description: "On main / dev: instead of a normal pipeline, roll this service back to ROLLBACK_SHA."
+  ROLLBACK_SHA:
+    value: ""
+    description: "Full commit sha whose image to roll back to (an image tag :<sha> built by this pipeline)."
 
-cache:
-  paths:
-    - .m2/repository/
-    - "**/target/"
-    - frontend/node_modules/
+.not-rollback:
+  rules:
+    - if: $ROLLBACK_SERVICE != "none"
+      when: never
+    - when: on_success
 
-compile:
-  stage: compile
-  image: maven:3.9.6-eclipse-temurin-21
-  script:
-    - mvn $MAVEN_CLI_OPTS clean compile
-    - echo "Compile stage completed"
-
-frontend-build:
-  stage: compile
-  image: node:22
-  script:
-    - cd frontend
-    - npm ci
-    - npm run build
-  artifacts:
-    expire_in: 7 days
-    paths:
-      - frontend/dist/
-
-frontend-typecheck:
-  stage: test
-  image: node:22
-  script:
-    - cd frontend
-    - npm ci
-    - npm run typecheck
-  allow_failure: true
-
-backend-test:
-  stage: test
-  image: maven:3.9.6-eclipse-temurin-21
-  services:
-    - name: docker:27-dind
-      command: ["--tls=false"]
+detect:
+  stage: detect
+  image: alpine:3.24
+  extends: .not-rollback
+  interruptible: true
   variables:
-    DOCKER_HOST: tcp://docker:2375
-    DOCKER_TLS_CERTDIR: ""
+    GIT_DEPTH: 0
   script:
-    - mvn $MAVEN_CLI_OPTS test
+    - apk add --no-cache git skopeo jq
+    - git config --global --add safe.directory "$CI_PROJECT_DIR"
+    - |
+      if [ "$CI_PIPELINE_SOURCE" != "merge_request_event" ]; then
+        export REGISTRY_AUTH_FILE="$CI_PROJECT_DIR/.registry-auth.json"
+        echo "$CI_REGISTRY_PASSWORD" | skopeo login --username "$CI_REGISTRY_USER" --password-stdin "$CI_REGISTRY"
+      fi
+    - sh ci/detect.sh > child-pipeline.yml
+    - rm -f .registry-auth.json
+    - cat child-pipeline.yml
   artifacts:
-    name: "Surefire reports - $CI_PROJECT_NAME - $CI_COMMIT_REF_SLUG"
-    expire_in: 1 day
-    reports:
-      junit:
-        - "**/target/surefire-reports/TEST-*.xml"
-
-package:
-  stage: package
-  image: maven:3.9.6-eclipse-temurin-21
-  script:
-    - mvn $MAVEN_CLI_OPTS package -DskipTests
-    - echo "Packaging complete"
-  artifacts:
-    name: "JAR artifacts - $CI_PROJECT_NAME - $CI_COMMIT_REF_SLUG"
     expire_in: 7 days
     paths:
-      - root-service/target/*.jar
-      - security-service/target/*.jar
-      - notification-service/target/*.jar
-      - chats-service/target/*.jar
+      - child-pipeline.yml
 
-.docker-build-template:
-  stage: image
-  only:
-    - main
-  image: docker:27
-  services:
-    - docker:27-dind
-  before_script:
-    - echo "$CI_REGISTRY_PASSWORD" | docker login "$CI_REGISTRY" -u "$CI_REGISTRY_USER" --password-stdin
-
-build-frontend-image:
-  extends: .docker-build-template
+pipeline:
+  stage: run
+  extends: .not-rollback
   needs:
-    - frontend-build
-  script:
-    - docker build -t "$CI_REGISTRY_IMAGE/frontend:$IMAGE_TAG" -f frontend/Dockerfile ./frontend
-    - docker push "$CI_REGISTRY_IMAGE/frontend:$IMAGE_TAG"
+    - detect
+  trigger:
+    include:
+      - artifact: child-pipeline.yml
+        job: detect
+    strategy: depend
 
-build-root-service-image:
-  extends: .docker-build-template
-  needs:
-    - package
-  script:
-    - docker build -t "$CI_REGISTRY_IMAGE/root-service:$IMAGE_TAG" -f root-service/Dockerfile .
-    - docker push "$CI_REGISTRY_IMAGE/root-service:$IMAGE_TAG"
+# ------------------------------------------------------------------------------------------------------------- rollback
 
-build-security-service-image:
-  extends: .docker-build-template
-  needs:
-    - package
+.rollback:
+  stage: rollback
+  image: alpine:3.24
+  interruptible: false
+  variables:
+    DEPLOY_SERVICES: $ROLLBACK_SERVICE
+    SOURCE_TAG: $ROLLBACK_SHA
+    ALLOW_OLDER: "true"
+    GIT_DEPTH: 0
   script:
-    - docker build -t "$CI_REGISTRY_IMAGE/security-service:$IMAGE_TAG" -f security-service/Dockerfile .
-    - docker push "$CI_REGISTRY_IMAGE/security-service:$IMAGE_TAG"
+    - apk add --no-cache git jq openssh-client skopeo
+    - git config --global --add safe.directory "$CI_PROJECT_DIR"
+    - sh ci/deploy.sh
 
-build-notification-service-image:
-  extends: .docker-build-template
-  needs:
-    - package
-  script:
-    - docker build -t "$CI_REGISTRY_IMAGE/notification-service:$IMAGE_TAG" -f notification-service/Dockerfile .
-    - docker push "$CI_REGISTRY_IMAGE/notification-service:$IMAGE_TAG"
+rollback:production:
+  extends: .rollback
+  environment:
+    name: production
+  resource_group: production
+  variables:
+    FLOAT_TAG: latest
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "web" && $CI_COMMIT_BRANCH == "main" && $ROLLBACK_SERVICE != "none" && $ROLLBACK_SHA =~ /^[0-9a-f]{40}$/
 
-build-chats-service-image:
-  extends: .docker-build-template
-  needs:
-    - package
-  script:
-    - docker build -t "$CI_REGISTRY_IMAGE/chats-service:$IMAGE_TAG" -f chats-service/Dockerfile .
-    - docker push "$CI_REGISTRY_IMAGE/chats-service:$IMAGE_TAG"
+rollback:development:
+  extends: .rollback
+  environment:
+    name: development
+  resource_group: development
+  variables:
+    FLOAT_TAG: dev
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "web" && $CI_COMMIT_BRANCH == "dev" && $ROLLBACK_SERVICE != "none" && $ROLLBACK_SHA =~ /^[0-9a-f]{40}$/
 
-deploy:
-  stage: deploy
-  image: alpine:latest
-  only:
-    - main
-  needs:
-    - build-frontend-image
-    - build-root-service-image
-    - build-security-service-image
-    - build-notification-service-image
-    - build-chats-service-image
-  before_script:
-    - apk add --no-cache openssh-client
-    - mkdir -p ~/.ssh
-    - echo "$SSH_PRIVATE_KEY" | tr -d '\r' > ~/.ssh/id_ed25519
-    - chmod 600 ~/.ssh/id_ed25519
-    - ssh-keyscan -H "$SSH_HOST" >> ~/.ssh/known_hosts
+rollback:invalid:
+  stage: rollback
+  image: alpine:3.24
+  variables:
+    GIT_STRATEGY: none
   script:
-    - >
-      ssh $SSH_USER@$SSH_HOST "
-      cd /opt/service-tool &&
-      docker login \"$CI_REGISTRY\" -u \"$CI_REGISTRY_USER\" -p \"$CI_REGISTRY_PASSWORD\" &&
-      docker compose --env-file .deploy.env pull &&
-      docker compose --env-file .deploy.env up -d
-      "
+    - echo "Rollback runs only on main / dev with ROLLBACK_SHA = a full 40-character commit sha" >&2
+    - exit 1
+  rules:
+    - if: $ROLLBACK_SERVICE != "none" && $CI_PIPELINE_SOURCE == "web" && ($CI_COMMIT_BRANCH == "main" || $CI_COMMIT_BRANCH == "dev") && $ROLLBACK_SHA =~ /^[0-9a-f]{40}$/
+      when: never
+    - if: $ROLLBACK_SERVICE != "none"

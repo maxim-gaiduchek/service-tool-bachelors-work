@@ -1,10 +1,14 @@
 package ust.servicetool.common.services.document.domain.document;
 
 import ust.servicetool.common.services.domain.BaseEntity;
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -41,4 +45,13 @@ public class Document extends BaseEntity {
     private Integer width;
     @Column(name = "height")
     private Integer height;
+    @Column(name = "content_type")
+    private String contentType;
+    @Column(name = "duration")
+    private Double duration;
+    @Column(name = "s3_upload_id")
+    private String s3UploadId;
+    @OneToOne(fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
+    @JoinColumn(name = "poster_document_id")
+    private Document poster;
 }

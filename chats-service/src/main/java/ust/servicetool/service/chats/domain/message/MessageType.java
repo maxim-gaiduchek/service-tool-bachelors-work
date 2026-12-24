@@ -6,10 +6,10 @@ import java.util.Set;
 public enum MessageType {
 
     TEXT,
-    IMAGE,
+    MEDIA,
     FILE,
     SYSTEM,
     ;
 
-    public static final Set<MessageType> TYPES_WITH_FILES = EnumSet.of(MessageType.FILE, MessageType.IMAGE);
+    public static final Set<MessageType> TYPES_WITH_FILES = EnumSet.of(MessageType.MEDIA, MessageType.FILE);
 }

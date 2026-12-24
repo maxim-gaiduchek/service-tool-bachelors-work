@@ -1,46 +1,25 @@
-import React, { forwardRef, PropsWithChildren } from 'react';
+import React, { PropsWithChildren } from 'react';
 
-import { Divider, theme, Typography } from 'antd';
+import { Divider } from 'antd';
+
+import styles from './SystemMessage.module.scss';
 
 export interface SystemMessageProps extends PropsWithChildren {
     withDivider?: boolean;
 }
 
-export const SystemMessage = forwardRef<
-    HTMLDivElement,
-    SystemMessageProps
->(
-    ({ children, withDivider = false }, ref) => {
-        const { token } = theme.useToken();
-
-        const textComponent = (
-            <Typography.Text
-                strong
-                style={{
-                    background: token.colorBgBase,
-                    border: `1px solid ${token.colorBorder}`,
-                    boxShadow: token.boxShadowSecondary,
-                    borderRadius: 16,
-                    padding: '6px 10px',
-                    maxWidth: '50%',
-                }}
-            >
-                {children}
-            </Typography.Text>
-        );
-
-        return (
-            <div
-                ref={ref}
-                style={{
-                    display: 'flex',
-                    justifyContent: 'center',
-                    padding: '12px 0',
-                    width: '100%',
-                }}
-            >
-                {withDivider ? <Divider>{textComponent}</Divider> : textComponent}
-            </div>
-        );
-    },
-);
+export const SystemMessage: React.FC<SystemMessageProps> = ({
+    children,
+    withDivider = false,
+}) => {
+    const text = <span className={styles.text}>{children}</span>;
+    return (
+        <div className={styles.container}>
+            {withDivider ? (
+                <Divider className={styles.divider}>{text}</Divider>
+            ) : (
+                text
+            )}
+        </div>
+    );
+};

@@ -1,13 +1,15 @@
 import { App } from 'antd';
+import { useTranslation } from 'react-i18next';
+
+import { FormProps } from 'components/forms';
+
+import { useCustomFieldsFormModal } from 'features/domain/custom-field';
 import {
     CreateEmergencyServiceRequestDto,
     useEmergencyServiceRequestCreateMutation,
     useEmergencyServiceRequestFormItems,
 } from 'features/domain/service-request';
 import { UnitDto } from 'features/domain/unit';
-import { useTranslation } from 'react-i18next';
-
-import { FormProps, useFormModal } from 'components/forms';
 
 interface UseServiceRequestFormModalProps {
     defaultUnits: UnitDto[];
@@ -18,39 +20,36 @@ export const useEmergencyServiceRequestCreationModal = ({
 }: UseServiceRequestFormModalProps) => {
     const { notification } = App.useApp();
 
+    const { t } = useTranslation('serviceRequest', {
+        keyPrefix: 'modal.emergency',
+    });
     const { mutateAsync: createServiceRequest, isPending: loading } =
-        useEmergencyServiceRequestCreateMutation();
-
-    const { t } = useTranslation();
-    const ns = 'serviceRequest.modal.emergency';
+        useEmergencyServiceRequestCreateMutation({
+            errorTitle: () => t('error'),
+        });
 
     const onFinish = async (dto: CreateEmergencyServiceRequestDto) => {
-        try {
-            const resultDto = await createServiceRequest({
-                ...dto,
-                units: defaultUnits.map(({ id }) => ({ id })),
-            });
-            notification.success({
-                description: t(`${ns}.success`, { id: resultDto.id }),
-            });
-        } catch (e) {
-            notification.error({
-                description: t(`${ns}.error`),
-            });
-            throw e;
-        }
+        const resultDto = await createServiceRequest({
+            ...dto,
+            units: defaultUnits.map(({ id }) => ({ id })),
+        });
+        notification.success({
+            description: t('success', { id: resultDto.id }),
+        });
     };
 
     const formItems: FormProps<CreateEmergencyServiceRequestDto>['formItemsProps'] =
         useEmergencyServiceRequestFormItems();
 
-    return useFormModal<CreateEmergencyServiceRequestDto>({
+    return useCustomFieldsFormModal<CreateEmergencyServiceRequestDto>({
+        entityType: 'SERVICE_REQUEST',
         modalProps: {
-            title: t(`${ns}.title`),
+            title: t('title'),
             confirmLoading: loading,
         },
         formProps: {
             onFinish,
+            layout: 'vertical',
             formItemsProps: formItems,
             disabled: loading,
         },

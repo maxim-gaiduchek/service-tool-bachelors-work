@@ -1,0 +1,215 @@
+{
+    "page": {
+        "root": {
+            "title": "Contact people",
+            "header": {
+                "title": "Contact people",
+                "addButton": "Add contact person"
+            }
+        },
+        "detail": {
+            "history": {
+                "table": {
+                    "header": {
+                        "title": "History"
+                    },
+                    "field": {
+                        "firstName": {
+                            "title": "First name"
+                        },
+                        "lastName": {
+                            "title": "Last name"
+                        },
+                        "middleName": {
+                            "title": "Middle name"
+                        },
+                        "sex": {
+                            "title": "Sex"
+                        },
+                        "email": {
+                            "title": "E-mail"
+                        },
+                        "phone": {
+                            "title": "Phone"
+                        },
+                        "authEnabled": {
+                            "title": "Access to the system"
+                        },
+                        "deleted": {
+                            "title": "Status"
+                        },
+                        "company": {
+                            "title": "Company"
+                        },
+                        "locations": {
+                            "title": "Locations"
+                        }
+                    }
+                }
+            },
+            "serviceRequests": {
+                "title": "Service requests created by the contact person"
+            },
+            "title": "Contact people",
+            "notFound": "Contact person not found",
+            "error": "Failed to load contact person",
+            "header": {
+                "title": "Contact people",
+                "editButton": "Edit contact person",
+                "deleteButton": "Delete contact person"
+            },
+            "general": {
+                "title": "General information",
+                "fullName": "Name",
+                "sex": "Sex",
+                "email": "E-mail",
+                "phone": "Phone"
+            },
+            "company": {
+                "title": "Company information",
+                "company": "Company",
+                "locations": "Locations"
+            }
+        }
+    },
+
+    "table": {
+        "columns": {
+            "fullName": "Name",
+            "email": "E-mail",
+            "phone": "Phone",
+            "sex": "Sex",
+            "company": "Company",
+            "locations": "Locations"
+        }
+    },
+
+    "filter": {
+        "title": "Filter",
+        "sections": {
+            "general": "General information",
+            "contact": "Contact information",
+            "work": "Company information"
+        },
+        "fields": {
+            "fullName": {
+                "label": "Name",
+                "placeholder": "Contact person name contains"
+            },
+            "sex": {
+                "label": "Sex",
+                "placeholder": "Select sex"
+            },
+            "email": {
+                "label": "E-mail",
+                "placeholder": "Contact person e-mail contains"
+            },
+            "phone": {
+                "label": "Phone",
+                "placeholder": "Contact person phone contains"
+            },
+            "company": {
+                "label": "Companies",
+                "placeholder": "Select companies"
+            },
+            "locations": {
+                "label": "Locations",
+                "placeholder": "Select locations"
+            }
+        },
+        "actions": {
+            "search": "Search",
+            "reset": "Reset"
+        }
+    },
+
+    "modal": {
+        "create": {
+            "title": "Create contact person",
+            "success": "Contact person {{fullName}} has been created successfully",
+            "error": "Failed to create contact person"
+        },
+        "update": {
+            "title": "Edit contact person",
+            "success": "Contact person {{fullName}} has been updated successfully",
+            "error": "Failed to update contact person"
+        },
+        "form": {
+            "sections": {
+                "general": "General information",
+                "contact": "Contact information",
+                "work": "Company information"
+            },
+            "fields": {
+                "firstName": {
+                    "label": "First name",
+                    "placeholder": "Enter first name",
+                    "validation": {
+                        "required": "First name is required",
+                        "max": "First name must be at most {{max}} characters long"
+                    }
+                },
+                "lastName": {
+                    "label": "Last name",
+                    "placeholder": "Enter last name",
+                    "validation": {
+                        "required": "Last name is required",
+                        "max": "Last name must be at most {{max}} characters long"
+                    }
+                },
+                "middleName": {
+                    "label": "Middle name",
+                    "placeholder": "Enter middle name",
+                    "validation": {
+                        "max": "Middle name must be at most {{max}} characters long"
+                    }
+                },
+                "sex": {
+                    "label": "Sex",
+                    "placeholder": "Select sex",
+                    "validation": {
+                        "required": "Sex is required"
+                    }
+                },
+                "email": {
+                    "label": "E-mail",
+                    "placeholder": "Enter e-mail address",
+                    "validation": {
+                        "required": "E-mail is required",
+                        "max": "E-mail must be at most {{max}} characters long",
+                        "pattern": "Invalid e-mail format"
+                    }
+                },
+                "phone": {
+                    "label": "Phone",
+                    "placeholder": "Enter phone number",
+                    "validation": {
+                        "required": "Phone number is required",
+                        "max": "Phone number must be at most {{max}} characters long",
+                        "pattern": "Invalid phone number format"
+                    }
+                },
+                "company": {
+                    "label": "Company",
+                    "placeholder": "Select company",
+                    "validation": {
+                        "required": "Company is required"
+                    }
+                },
+                "locations": {
+                    "label": "Locations",
+                    "placeholder": "Select locations"
+                }
+            }
+        }
+    },
+
+    "action": {
+        "delete": {
+            "confirmTitle": "Do you really want to delete contact person {{fullName}}?",
+            "confirmDescription": "The contact person will be marked as deleted. All objects linked to this contact person will remain, but the contact person will be shown as deleted.",
+            "success": "Contact person {{fullName}} has been deleted successfully",
+            "error": "Failed to delete contact person {{fullName}}"
+        }
+    }
+}

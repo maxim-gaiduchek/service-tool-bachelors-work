@@ -1,0 +1,59 @@
+{
+    "table": {
+        "columns": {
+            "name": "Name",
+            "unitType": "Unit type",
+            "description": "Description"
+        }
+    },
+
+    "modal": {
+        "create": {
+            "title": "Create equipment type",
+            "success": "Equipment type {{name}} has been created successfully",
+            "error": "Failed to create equipment type"
+        },
+        "update": {
+            "title": "Edit equipment type",
+            "success": "Equipment type {{name}} has been updated successfully",
+            "error": "Failed to update equipment type"
+        },
+        "form": {
+            "fields": {
+                "names": {
+                    "title": "Names",
+                    "label": "Name",
+                    "placeholder": "Enter equipment type name",
+                    "validation": {
+                        "required": "Name is required",
+                        "max": "Name must be at most {{max}} characters long"
+                    }
+                },
+                "unitType": {
+                    "label": "Unit type",
+                    "placeholder": "Select unit type",
+                    "validation": {
+                        "required": "Unit type is required"
+                    }
+                },
+                "descriptions": {
+                    "title": "Descriptions",
+                    "label": "Description",
+                    "placeholder": "Enter equipment type description",
+                    "validation": {
+                        "max": "Description must be at most {{max}} characters long"
+                    }
+                }
+            }
+        }
+    },
+
+    "action": {
+        "delete": {
+            "confirmTitle": "Do you really want to delete equipment type {{name}}?",
+            "confirmDescription": "The equipment type will be marked as deleted. All objects linked to this equipment type will remain, but the equipment type will be shown as deleted.",
+            "success": "Equipment type {{name}} has been deleted successfully",
+            "error": "Failed to delete equipment type {{name}}"
+        }
+    }
+}

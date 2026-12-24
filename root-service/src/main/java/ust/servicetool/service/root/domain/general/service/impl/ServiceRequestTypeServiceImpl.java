@@ -58,7 +58,7 @@ public class ServiceRequestTypeServiceImpl implements ServiceRequestTypeService 
         if (filter == null) {
             return findAll();
         }
-        var specification = filter.buildSpecification();
+        var specification = filter.buildSpecificationWithSort();
         return serviceRequestTypeRepository.findAll(specification);
     }
 

@@ -1,4 +1,11 @@
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import {
+    type MutationMeta,
+    useMutation,
+    useQueryClient,
+} from '@tanstack/react-query';
+
+import { CustomAxiosError } from 'features/errors';
+
 import { avatarApi } from 'features/domain/avatar';
 import {
     AvatarDto,
@@ -6,11 +13,11 @@ import {
     DeleteAvatarDto,
 } from 'features/domain/avatar/dto';
 import { userKeysFactory } from 'features/domain/user';
-import { CustomAxiosError } from 'features/errors';
 
-export const useAvatarCreateMutation = () => {
+export const useAvatarCreateMutation = (meta?: MutationMeta) => {
     const queryClient = useQueryClient();
     return useMutation<AvatarDto, CustomAxiosError, CreateAvatarDto>({
+        meta,
         mutationFn: avatarApi.create,
         onSuccess: (_, { userId }) => {
             queryClient.invalidateQueries({
@@ -20,9 +27,10 @@ export const useAvatarCreateMutation = () => {
     });
 };
 
-export const useAvatarDeleteMutation = () => {
+export const useAvatarDeleteMutation = (meta?: MutationMeta) => {
     const queryClient = useQueryClient();
     return useMutation<AvatarDto, CustomAxiosError, DeleteAvatarDto>({
+        meta,
         mutationFn: avatarApi.delete,
         onSuccess: (_, { userId }) => {
             queryClient.invalidateQueries({

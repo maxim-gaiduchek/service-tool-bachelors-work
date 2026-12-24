@@ -1,0 +1,94 @@
+{
+    "unitType": {
+        "TRUCK": "Техніка",
+        "ATTACHMENT": "Обладнання",
+        "FORKLIFT": "Техніка",
+        "FORKLIFT_COMPONENT": "Обладнання"
+    },
+
+    "page": {
+        "general": {
+            "root": {
+                "title": "Налаштування одиниць техніки",
+                "manufacturer": {
+                    "title": "Виробники",
+                    "addButton": "Додати виробника"
+                },
+                "model": {
+                    "title": "Моделі",
+                    "addButton": "Додати модель",
+                    "manufacturerFilter": "Фільтр за виробником"
+                },
+                "equipmentType": {
+                    "title": "Типи обладнання",
+                    "addButton": "Додати тип обладнання"
+                }
+            }
+        },
+        "detail": {
+            "title": "Одиниці техніки",
+            "notFound": "Одиницю техніки не знайдено",
+            "error": "Не вдалося завантажити одиницю техніки",
+            "document": {
+                "modal": {
+                    "create": {
+                        "title": "Додати документ",
+                        "success": "Документ успішно завантажено",
+                        "error": "Не вдалося завантажити документ"
+                    },
+                    "form": {
+                        "sections": {
+                            "general": "Загальна інформація",
+                            "document": "Документ"
+                        },
+                        "fields": {
+                            "name": {
+                                "label": "Назва",
+                                "placeholder": "Введіть назву документа",
+                                "validation": {
+                                    "required": "Назва обов’язкова",
+                                    "max": "Назва не може перевищувати {{max}} символів"
+                                }
+                            },
+                            "description": {
+                                "label": "Опис",
+                                "placeholder": "Введіть опис",
+                                "validation": {
+                                    "max": "Опис не може перевищувати {{max}} символів"
+                                }
+                            },
+                            "link": {
+                                "label": "Посилання",
+                                "placeholder": "Введіть посилання на документ"
+                            }
+                        },
+                        "validation": {
+                            "linkOrFileRequired": "Надайте посилання або завантажте файл"
+                        },
+                        "or": "Або"
+                    }
+                },
+                "table": {
+                    "header": {
+                        "title": "Документи",
+                        "addButton": "Додати документ"
+                    },
+                    "columns": {
+                        "name": "Назва",
+                        "description": "Опис",
+                        "type": "Тип",
+                        "size": "Розмір"
+                    }
+                },
+                "action": {
+                    "delete": {
+                        "confirmTitle": "Ви дійсно хочете видалити документ {{name}}?",
+                        "confirmDescription": "Документ буде видалено. Цю дію неможливо скасувати.",
+                        "success": "Документ {{name}} успішно видалено",
+                        "error": "Не вдалося видалити документ {{name}}"
+                    }
+                }
+            }
+        }
+    }
+}

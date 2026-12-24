@@ -1,5 +1,6 @@
 import { rootClient } from 'features/api';
 import { IdDto, UpdateEntity } from 'features/common';
+
 import {
     ContractDto,
     ContractsPageDto,
@@ -37,7 +38,10 @@ export const contractApi = {
         return data;
     },
 
-    updateUnits: async ({ id, entity }: UpdateEntity<UpdateContractUnitsDto>) => {
+    updateUnits: async ({
+        id,
+        entity,
+    }: UpdateEntity<UpdateContractUnitsDto>) => {
         const { data } = await rootClient.put<ContractDto>(
             `${URL}/${id}/units`,
             entity,

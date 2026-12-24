@@ -1,13 +1,15 @@
-import { UnitOwnershipType } from 'features/domain/contract';
 import {
     BasePageDto,
     BaseSearchParams,
     BaseSortVariant,
 } from 'features/search';
 
+import { UnitOwnershipType } from 'features/domain/contract';
+
 import { ContractDto } from './contract.dto';
 
 export type ContractsSortVariant =
+    | 'contractNumber'
     | 'ownershipType'
     | 'contractStartDate'
     | 'contractEndDate'
@@ -15,6 +17,7 @@ export type ContractsSortVariant =
     | BaseSortVariant;
 
 export interface ContractsSearchParams extends BaseSearchParams<ContractsSortVariant> {
+    contractNumber?: string;
     ownershipTypes?: UnitOwnershipType[];
     contractStartDateMin?: string;
     contractStartDateMax?: string;

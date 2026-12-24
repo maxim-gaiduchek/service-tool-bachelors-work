@@ -1,17 +1,19 @@
 import { TableProps } from 'antd';
+
+import { useTableColumns } from 'components/tables';
+
 import {
     CompaniesSearchParams,
     CompanyDto,
     CompanyLink,
     CompanyTableColumnsActionButtons,
 } from 'features/domain/company';
-
-import { useTableColumns } from 'components/tables';
+import { COMPANY_MANAGEMENT_ROLES } from 'features/domain/user';
 
 export const useCompaniesTableColumns = (
     params: Pick<CompaniesSearchParams, 'sortBy' | 'sortDirection'> = {},
 ): TableProps<CompanyDto>['columns'] => {
-    const ns = 'company.table';
+    const ns = 'company:table';
     return useTableColumns<CompanyDto>({
         ns,
         columns: [
@@ -24,18 +26,22 @@ export const useCompaniesTableColumns = (
                 sortKey: 'name',
             },
             {
+                key: 'registrationNumber',
+                dataIndex: 'registrationNumber',
+                sortKey: 'registrationNumber',
+            },
+            {
                 key: 'address',
                 dataIndex: 'address',
-                width: '30%',
                 sortKey: 'address',
             },
             {
                 key: 'description',
                 dataIndex: 'description',
-                width: '45%',
             },
             {
                 key: 'actions',
+                roles: COMPANY_MANAGEMENT_ROLES,
                 title: false,
                 align: 'center',
                 fixed: 'end',

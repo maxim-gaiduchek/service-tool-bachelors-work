@@ -9,7 +9,7 @@ import { useWorkerFilterFormItems } from './useWorkerFilterFormItems';
 export const WorkersFilter: React.FC<
     Omit<EntityFilterProps<WorkersSearchParams>, 'formItemsProps' | 'ns'>
 > = ({ filteringConfig }) => {
-    const ns = 'worker.filter';
+    const ns = 'worker:filter';
     const workerFilterFormItems = useWorkerFilterFormItems({ ns });
     return (
         <EntityFilter

@@ -2,6 +2,8 @@ import React, { PropsWithChildren, useCallback, useState } from 'react';
 
 import { Modal, ModalProps } from 'antd';
 
+import { ignoreRequestError } from 'features/errors';
+
 export interface UseModalProps extends PropsWithChildren<
     Omit<ModalProps, 'onOk'>
 > {
@@ -51,6 +53,8 @@ export const useModal = ({
             if (autoClose) {
                 hide();
             }
+        } catch (error) {
+            ignoreRequestError(error);
         } finally {
             setLoading(false);
         }

@@ -1,11 +1,13 @@
 import { App } from 'antd';
+import { useTranslation } from 'react-i18next';
+
+import { fetchTranslationOrFallback, useLanguageConfig } from 'features/lang';
+
 import {
     CreateEquipmentTypeDto,
     useEquipmentTypeCreateMutation,
 } from 'features/domain/equipment-type';
 import { UnitType } from 'features/domain/unit';
-import { fetchTranslationOrFallback, useLanguageConfig } from 'features/lang';
-import { useTranslation } from 'react-i18next';
 
 import { useEquipmentTypeFormModal } from './useEquipmentTypeFormModal';
 
@@ -17,27 +19,21 @@ export const useEquipmentTypeCreationModal = ({
     defaultUnitType,
 }: UseEquipmentTypeCreationModalHook = {}) => {
     const { notification } = App.useApp();
-    const { mutateAsync: createEquipmentType, isPending: loading } =
-        useEquipmentTypeCreateMutation();
 
     const { lang } = useLanguageConfig();
-    const { t } = useTranslation();
-    const ns = 'equipmentType.modal.create';
+    const { t } = useTranslation('equipmentType', {
+        keyPrefix: 'modal.create',
+    });
+    const { mutateAsync: createEquipmentType, isPending: loading } =
+        useEquipmentTypeCreateMutation({ errorTitle: () => t('error') });
 
     const onFinish = async (dto: CreateEquipmentTypeDto) => {
-        try {
-            const resultDto = await createEquipmentType(dto);
-            notification.success({
-                description: t(`${ns}.success`, {
-                    name: fetchTranslationOrFallback(resultDto.names, lang),
-                }),
-            });
-        } catch (e) {
-            notification.error({
-                description: t(`${ns}.error`),
-            });
-            throw e;
-        }
+        const resultDto = await createEquipmentType(dto);
+        notification.success({
+            description: t('success', {
+                name: fetchTranslationOrFallback(resultDto.names, lang),
+            }),
+        });
     };
 
     return useEquipmentTypeFormModal<CreateEquipmentTypeDto>({
@@ -45,7 +41,7 @@ export const useEquipmentTypeCreationModal = ({
             unitType: defaultUnitType,
         },
         modalProps: {
-            title: t(`${ns}.title`),
+            title: t('title'),
             confirmLoading: loading,
         },
         formProps: {

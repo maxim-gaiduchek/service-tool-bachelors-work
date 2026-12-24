@@ -13,6 +13,5 @@ import lombok.experimental.SuperBuilder;
 @SuperBuilder
 public class ObjectErrorParamDto extends ErrorParamDto {
 
-    private String entityClass;
     private String value;
 }

@@ -21,6 +21,7 @@ public class ContractBaseInfoDto {
 
     @NotNull(message = "Contract's id must not be null", groups = {IdRequiredGroup.class})
     private Long id;
+    private String contractNumber;
     private UnitOwnershipType ownershipType;
     private LocalDate contractStartDate;
     private LocalDate contractEndDate;

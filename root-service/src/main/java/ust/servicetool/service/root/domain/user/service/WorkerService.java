@@ -24,4 +24,6 @@ public interface WorkerService {
     Worker create(CreateWorkerDto workerDto);
 
     Worker update(Long id, UpdateWorkerDto workerDto);
+
+    void delete(Long id);
 }

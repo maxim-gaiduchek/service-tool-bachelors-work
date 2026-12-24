@@ -1,0 +1,67 @@
+.badge {
+  display: inline;
+  font-size: inherit;
+  line-height: inherit;
+  color: inherit;
+  word-break: break-word;
+}
+
+.icon {
+  margin-inline-end: 0.3em;
+
+  & > * + * {
+    margin-inline-start: 0.3em;
+  }
+
+  & > :global(.ant-avatar) {
+    vertical-align: middle;
+  }
+}
+
+.link {
+  color: var(--ant-color-link);
+  text-decoration: none;
+  transition: color var(--ant-motion-duration-slow);
+
+  &:hover {
+    color: var(--ant-color-link-hover);
+  }
+
+  &:active {
+    color: var(--ant-color-link-active);
+  }
+}
+
+.secondary {
+  color: var(--ant-color-text-description);
+}
+
+.success {
+  color: var(--ant-color-success-text);
+}
+
+.warning {
+  color: var(--ant-color-warning-text);
+}
+
+.danger,
+.deleted {
+  color: var(--ant-color-error-text);
+}
+
+.deleted .text {
+  text-decoration: line-through;
+}
+
+.strong {
+  font-weight: var(--ant-font-weight-strong, 600);
+}
+
+.ellipsis {
+  display: inline-block;
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  vertical-align: bottom;
+}

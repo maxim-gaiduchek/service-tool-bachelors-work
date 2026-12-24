@@ -1,17 +1,19 @@
 import React from 'react';
 
+import { useTranslation } from 'react-i18next';
+
+import { ScrollableFlex, StretchedFlex } from 'components/containers';
+import { DocumentTitle } from 'components/meta';
+import { ServiceRequestsPageHeader } from 'pages/service-request/headers';
+
+import { useSearch } from 'features/search';
+
 import {
     ServiceRequestsFilter,
     ServiceRequestsSortVariant,
     ServiceRequestsTable,
     useServiceRequestsFiltering,
 } from 'features/domain/service-request';
-import { useSearch } from 'features/search';
-import { useTranslation } from 'react-i18next';
-
-import { ScrollableFlex, StretchedFlex } from 'components/containers';
-import { DocumentTitle } from 'components/meta';
-import { ServiceRequestsPageHeader } from 'pages/service-request/headers';
 
 export const ServiceRequestsPage: React.FC = () => {
     const filteringConfig = useServiceRequestsFiltering();
@@ -20,12 +22,11 @@ export const ServiceRequestsPage: React.FC = () => {
             filteringConfig,
         });
 
-    const { t } = useTranslation();
-    const ns = 'serviceRequest.page.root';
+    const { t } = useTranslation('serviceRequest', { keyPrefix: 'page.root' });
 
     return (
-        <StretchedFlex vertical byWidth gap="large" style={{ padding: 24 }}>
-            <DocumentTitle path={[t(`${ns}.header.title`)]} />
+        <StretchedFlex byWidth byHeight vertical>
+            <DocumentTitle path={[t('header.title')]} />
             <ServiceRequestsPageHeader />
             <ScrollableFlex
                 vertical

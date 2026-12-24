@@ -1,12 +1,6 @@
 import React from 'react';
 
 import { EnvironmentOutlined } from '@ant-design/icons';
-import { UseEntitiesQueryByIds } from 'features/api';
-import {
-    LocationDto,
-    useLocationsQuery,
-    useLocationTableSelectModal,
-} from 'features/domain/location';
 
 import {
     EntityTableSelect,
@@ -16,11 +10,15 @@ import {
 } from 'components/inputs';
 import { DeletedStatus } from 'components/text';
 
-const isLocationDto = (value: unknown): value is LocationDto =>
-    typeof value === 'object' &&
-    value !== null &&
-    'id' in value &&
-    'name' in value;
+import { UseEntitiesQueryByIds } from 'features/api';
+
+import {
+    isLocationDto,
+    LocationDto,
+    LocationsFixedSearchParams,
+    useLocationsQuery,
+    useLocationTableSelectModal,
+} from 'features/domain/location';
 
 export type LocationTableSelectProps = Omit<
     EntityTableSelectProps<LocationDto>,
@@ -28,8 +26,11 @@ export type LocationTableSelectProps = Omit<
     | 'getEntityLabel'
     | 'useEntityTableSelectModal'
     | 'useEntitiesQueryByIds'
+    | 'searchParams'
     | 'prefix'
->;
+> & {
+    searchParams?: LocationsFixedSearchParams;
+};
 
 const useLocationEntitiesQueryByIds: UseEntitiesQueryByIds<LocationDto> = (
     ids,

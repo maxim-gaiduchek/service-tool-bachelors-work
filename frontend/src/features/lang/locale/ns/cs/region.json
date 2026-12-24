@@ -1,0 +1,109 @@
+{
+    "page": {
+        "root": {
+            "title": "Regiony",
+            "header": {
+                "title": "Regiony",
+                "addButton": "Přidat region"
+            }
+        },
+        "detail": {
+            "history": {
+                "table": {
+                    "header": {
+                        "title": "Historie"
+                    },
+                    "field": {
+                        "name": {
+                            "title": "Název"
+                        },
+                        "description": {
+                            "title": "Popis"
+                        },
+                        "deleted": {
+                            "title": "Stav"
+                        }
+                    }
+                }
+            },
+            "title": "Regiony",
+            "notFound": "Region nebyl nalezen",
+            "error": "Nepodařilo se načíst region",
+            "header": {
+                "title": "Regiony",
+                "editButton": "Upravit region",
+                "deleteButton": "Smazat region"
+            },
+            "general": {
+                "title": "Obecné informace",
+                "name": "Název",
+                "description": "Popis",
+                "status": "Stav"
+            },
+            "worker": {
+                "serviceCoordinator": {
+                    "title": "Servisní koordinátoři regionu"
+                },
+                "serviceManager": {
+                    "title": "Servisní manažeři regionu"
+                }
+            },
+            "location": {
+                "table": {
+                    "header": {
+                        "title": "Lokality regionu",
+                        "addButton": "Přidat lokalitu"
+                    }
+                }
+            }
+        }
+    },
+
+    "table": {
+        "columns": {
+            "name": "Název",
+            "description": "Popis"
+        }
+    },
+
+    "modal": {
+        "create": {
+            "title": "Vytvořit region",
+            "success": "Region {{name}} byl úspěšně vytvořen",
+            "error": "Nepodařilo se vytvořit region"
+        },
+        "update": {
+            "title": "Upravit region",
+            "success": "Region {{name}} byl úspěšně aktualizován",
+            "error": "Nepodařilo se aktualizovat region"
+        },
+        "form": {
+            "fields": {
+                "name": {
+                    "label": "Název",
+                    "placeholder": "Zadejte název regionu",
+                    "validation": {
+                        "required": "Název je povinný",
+                        "max": "Název nesmí překročit {{max}} znaků"
+                    }
+                },
+                "description": {
+                    "label": "Popis",
+                    "placeholder": "Zadejte popis regionu",
+                    "validation": {
+                        "max": "Popis nesmí překročit {{max}} znaků"
+                    }
+                }
+            }
+        }
+    },
+
+    "action": {
+        "delete": {
+            "confirmTitle": "Opravdu chcete smazat region {{name}}?",
+            "confirmDescription": "Region bude označen jako smazaný. Všechny objekty propojené s tímto regionem zůstanou, ale region se bude zobrazovat jako smazaný.",
+            "success": "Region {{name}} byl úspěšně smazán",
+            "error": "Nepodařilo se smazat region {{name}}"
+        }
+    }
+}

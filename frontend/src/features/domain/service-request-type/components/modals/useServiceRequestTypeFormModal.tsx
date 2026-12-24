@@ -5,7 +5,7 @@ import { FormProps, useFormModal, UseFormModalProps } from 'components/forms';
 export const useServiceRequestTypeFormModal = <T,>(
     formModalProps: UseFormModalProps<T>,
 ) => {
-    const ns = 'serviceRequestType.modal.form';
+    const ns = 'serviceRequestType:modal.form';
 
     const serviceRequestTypeFormItems: FormProps<T>['formItemsProps'] =
         useServiceRequestTypeFormItems<T>({

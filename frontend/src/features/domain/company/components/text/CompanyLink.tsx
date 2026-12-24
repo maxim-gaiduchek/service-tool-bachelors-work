@@ -1,24 +1,31 @@
 import React from 'react';
 
 import { PATHS } from 'app/router';
+
+import { EntityBadge, EntityBadgeProps } from 'components/text';
+
 import { CompanyDto } from 'features/domain/company';
 
-import { LinkText, LinkTextProps } from 'components/text';
-
 export interface CompanyLinkProps extends Omit<
-    LinkTextProps,
-    'deleted' | 'to'
+    EntityBadgeProps,
+    'deleted' | 'to' | 'children'
 > {
-    company: CompanyDto;
+    company: Pick<CompanyDto, 'id' | 'name'> &
+        Partial<Pick<CompanyDto, 'deleted'>>;
 }
 
 export const CompanyLink: React.FC<CompanyLinkProps> = ({
     company,
+    ...badgeProps
 }: CompanyLinkProps) => {
     const { id, name, deleted } = company;
     return (
-        <LinkText to={PATHS.COMPANIES.DETAIL(id)} deleted={deleted}>
+        <EntityBadge
+            to={PATHS.COMPANIES.DETAIL(id)}
+            deleted={deleted}
+            {...badgeProps}
+        >
             {name}
-        </LinkText>
+        </EntityBadge>
     );
 };

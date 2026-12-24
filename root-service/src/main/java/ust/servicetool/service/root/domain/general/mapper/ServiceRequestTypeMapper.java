@@ -19,6 +19,10 @@ public interface ServiceRequestTypeMapper {
 
     List<ServiceRequestTypeDto> toDtos(List<ServiceRequestType> serviceRequestTypes);
 
+    @Mapping(target = "id", ignore = true)
+    @Mapping(target = "createdAt", ignore = true)
+    @Mapping(target = "updatedAt", ignore = true)
+    @Mapping(target = "deleted", ignore = true)
     ServiceRequestType toEntity(ServiceRequestTypeDto serviceRequestTypeDto);
 
     @BeanMapping(ignoreByDefault = true)

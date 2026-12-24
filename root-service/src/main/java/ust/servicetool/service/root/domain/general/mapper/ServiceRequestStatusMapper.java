@@ -19,6 +19,10 @@ public interface ServiceRequestStatusMapper {
 
     List<ServiceRequestStatusDto> toDtos(List<ServiceRequestStatus> serviceRequestStatuses);
 
+    @Mapping(target = "id", ignore = true)
+    @Mapping(target = "createdAt", ignore = true)
+    @Mapping(target = "updatedAt", ignore = true)
+    @Mapping(target = "deleted", ignore = true)
     ServiceRequestStatus toEntity(ServiceRequestStatusDto serviceRequestStatusDto);
 
     @BeanMapping(ignoreByDefault = true)

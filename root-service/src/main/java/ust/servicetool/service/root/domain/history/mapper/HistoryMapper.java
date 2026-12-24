@@ -1,6 +1,5 @@
 package ust.servicetool.service.root.domain.history.mapper;
 
-import com.fasterxml.jackson.databind.JsonNode;
 import ust.servicetool.common.services.configuration.DefaultMapperConfiguration;
 import ust.servicetool.service.root.domain.history.History;
 import ust.servicetool.service.root.domain.history.HistoryAction;
@@ -14,6 +13,7 @@ import ust.servicetool.service.root.domain.user.User;
 import ust.servicetool.service.root.domain.user.mapper.UserMapper;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
+import tools.jackson.databind.JsonNode;
 
 import java.util.List;
 
@@ -24,6 +24,8 @@ public interface HistoryMapper {
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "createdAt", ignore = true)
     @Mapping(target = "updatedAt", ignore = true)
+    @Mapping(target = "restricted", ignore = true)
+    @Mapping(target = "visibleRoles", ignore = true)
     @Mapping(target = "createdByUser", source = "createdByUser")
     History buildHistory(Long entityId, HistoryEntityType entityType, Long linkedEntityId,
                          HistoryEntityType linkedEntityType, HistoryOperationType operationType, HistoryAction action,

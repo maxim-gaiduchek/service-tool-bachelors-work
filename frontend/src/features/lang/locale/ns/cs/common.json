@@ -1,0 +1,59 @@
+{
+    "deletedStatus": {
+        "active": "Aktivní",
+        "deleted": "Smazáno"
+    },
+
+    "buttonHint": {
+        "edit": "Upravit",
+        "copy": "Kopírovat",
+        "delete": "Smazat"
+    },
+    "table": {
+        "pagination": {
+            "total_one": "{{from}}-{{to}} z {{count}} položky",
+            "total_few": "{{from}}-{{to}} z {{count}} položek",
+            "total_other": "{{from}}-{{to}} z {{count}} položek"
+        }
+    },
+
+    "input": {
+        "translation": {
+            "text": {
+                "warning": {
+                    "title": "Překlady",
+                    "description": "Hodnota v angličtině je povinná a bude použita jako výchozí, pokud překlad chybí."
+                }
+            },
+            "textArea": {
+                "warning": {
+                    "title": "Překlady",
+                    "description": "Hodnota v angličtině není povinná, ale bude použita, pokud překlad pro jiný jazyk chybí."
+                }
+            }
+        }
+    },
+
+    "fileUpload": {
+        "uploadHint": "Klikněte nebo přetáhněte {{type}} do této oblasti pro nahrání",
+        "invalidFileType": "Jsou povoleny pouze {{type}} typu: {{fileTypes}}",
+        "types": {
+            "image": "obrázek",
+            "images": "obrázky",
+            "file": "soubor",
+            "files": "soubory"
+        }
+    },
+
+    "infoList": {
+        "more_one": "+{{count}} další",
+        "more_few": "+{{count}} další",
+        "more_other": "+{{count}} dalších"
+    },
+
+    "lang": {
+        "EN": "Angličtina",
+        "UA": "Ukrajinština",
+        "CZ": "Čeština"
+    }
+}

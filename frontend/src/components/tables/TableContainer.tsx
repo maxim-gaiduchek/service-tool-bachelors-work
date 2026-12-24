@@ -1,5 +1,9 @@
+import { useMemo } from 'react';
+
 import { Table, TableProps } from 'antd';
 import { useTranslation } from 'react-i18next';
+
+import { useScreenBreakpoints } from 'components/layout';
 
 type HorizontalTableScroll = Omit<
     NonNullable<TableProps<unknown>['scroll']>,
@@ -16,27 +20,39 @@ export interface TableContainerProps<T> extends Omit<
 
 export const TableContainer = <T,>({
     data,
+    columns,
     pagination = false,
     scroll,
     style,
+    rowKey = 'id',
     ...tableProps
 }: TableContainerProps<T>) => {
-    const { t } = useTranslation();
-    const ns = 'table';
+    const { t } = useTranslation('common', { keyPrefix: 'table' });
+    const { isPhone } = useScreenBreakpoints();
+
+    const tableColumns = useMemo(
+        () =>
+            isPhone
+                ? columns?.map((column) => ({ ...column, fixed: undefined }))
+                : columns,
+        [columns, isPhone],
+    );
 
     return (
         <Table<T>
             dataSource={data}
+            columns={tableColumns}
             size="small"
             pagination={
                 pagination && {
                     placement: ['bottomEnd'],
-                    showSizeChanger: true,
+                    showSizeChanger: !isPhone,
+                    simple: isPhone,
                     pageSizeOptions: [5, 10, 20, 50, 100],
                     defaultCurrent: 1,
                     defaultPageSize: 20,
                     showTotal: (total, [rangeFrom, rangeTo]) =>
-                        t(`${ns}.pagination.total`, {
+                        t('pagination.total', {
                             count: total,
                             from: rangeFrom,
                             to: rangeTo,
@@ -44,6 +60,7 @@ export const TableContainer = <T,>({
                     ...pagination,
                 }
             }
+            rowKey={rowKey}
             bordered
             sticky
             scroll={{

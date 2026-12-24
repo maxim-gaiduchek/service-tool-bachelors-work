@@ -1,18 +1,19 @@
 import React from 'react';
 
-import { Space } from 'antd';
+import { CollapsedList } from 'components/containers';
+
 import { LocationDto, LocationLink } from 'features/domain/location';
 
 interface LocationsLinksColProps {
-    locations: LocationDto[];
+    locations?: LocationDto[];
 }
 
 export const LocationsLinksCol: React.FC<LocationsLinksColProps> = ({
-    locations,
+    locations = [],
 }) => (
-    <Space vertical size={0}>
-        {locations.map((location) => (
-            <LocationLink location={location} />
+    <CollapsedList
+        values={locations.map((location) => (
+            <LocationLink key={location.id} location={location} />
         ))}
-    </Space>
+    />
 );

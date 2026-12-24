@@ -1,9 +1,10 @@
 import React from 'react';
 
-import { theme, Typography } from 'antd';
 import { useTranslation } from 'react-i18next';
 
 import dayjs from 'features/dates';
+
+import styles from './StickyMessageDate.module.scss';
 
 interface StickyMessageDateProps {
     date: string;
@@ -16,52 +17,23 @@ export const StickyMessageDate: React.FC<StickyMessageDateProps> = ({
         keyPrefix: 'date',
     });
 
-    const { token } = theme.useToken();
+    const value = dayjs(date);
+    const today = dayjs();
 
-    const formatChatDate = (value: string): string => {
-        const dateValue = dayjs(value);
-        const today = dayjs();
-        const yesterday = today.subtract(1, 'day');
-
-        if (dateValue.isSame(today, 'day')) {
-            return t('today');
-        }
-
-        if (dateValue.isSame(yesterday, 'day')) {
-            return t('yesterday');
-        }
-
-        return dateValue.isSame(today, 'year')
-            ? dateValue.format('D MMMM')
-            : dateValue.format('D MMMM YYYY');
-    };
+    let label: string;
+    if (value.isSame(today, 'day')) {
+        label = t('today');
+    } else if (value.isSame(today.subtract(1, 'day'), 'day')) {
+        label = t('yesterday');
+    } else {
+        label = value.format(
+            value.isSame(today, 'year') ? 'D MMMM' : 'D MMMM YYYY',
+        );
+    }
 
     return (
-        <div
-            style={{
-                position: 'sticky',
-                top: 0,
-                zIndex: 5,
-                display: 'flex',
-                justifyContent: 'center',
-                padding: '8px 0',
-                width: '100%',
-                pointerEvents: 'none',
-            }}
-        >
-            <Typography.Text
-                strong
-                style={{
-                    background: token.colorBgBase,
-                    border: `1px solid ${token.colorBorder}`,
-                    boxShadow: token.boxShadowSecondary,
-                    borderRadius: 999,
-                    padding: '6px 12px',
-                    pointerEvents: 'auto',
-                }}
-            >
-                {formatChatDate(date)}
-            </Typography.Text>
+        <div className={styles.container}>
+            <span className={styles.date}>{label}</span>
         </div>
     );
 };

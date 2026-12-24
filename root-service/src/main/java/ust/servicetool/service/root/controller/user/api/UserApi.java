@@ -1,5 +1,6 @@
 package ust.servicetool.service.root.controller.user.api;
 
+import jakarta.validation.Valid;
 import ust.servicetool.common.security.domain.Role;
 import ust.servicetool.common.services.domain.error.dto.ErrorDto;
 import ust.servicetool.service.root.domain.user.dto.UserDto;
@@ -148,5 +149,5 @@ public interface UserApi {
     // TODO documentation
     @PutMapping("/{id}/settings")
     @PreAuthorize("@accessService.isAuthenticatedUserId(#id) or hasRole('ADMIN')")
-    UserDto updateSettings(@PathVariable Long id, @RequestBody UserSettingsDto userSettingsDto);
+    UserDto updateSettings(@PathVariable Long id, @RequestBody @Valid UserSettingsDto userSettingsDto);
 }

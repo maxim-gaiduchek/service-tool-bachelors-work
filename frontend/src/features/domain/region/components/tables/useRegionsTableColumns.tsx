@@ -1,15 +1,17 @@
 import { TableProps } from 'antd';
+
+import { useTableColumns } from 'components/tables';
+
 import {
     RegionDto,
     RegionLink,
     RegionTableColumnsActionButtons,
 } from 'features/domain/region';
+import { REFERENCE_DATA_MANAGEMENT_ROLES } from 'features/domain/user';
 
-import { useTableColumns } from 'components/tables';
-
-export const useRegionsTableColumns = (): TableProps<RegionDto>['columns'] => {
-    return useTableColumns<RegionDto>({
-        ns: 'region.table',
+export const useRegionsTableColumns = (): TableProps<RegionDto>['columns'] =>
+    useTableColumns<RegionDto>({
+        ns: 'region:table',
         columns: [
             {
                 key: 'name',
@@ -27,6 +29,7 @@ export const useRegionsTableColumns = (): TableProps<RegionDto>['columns'] => {
             },
             {
                 key: 'actions',
+                roles: REFERENCE_DATA_MANAGEMENT_ROLES,
                 title: false,
                 align: 'center',
                 fixed: 'end',
@@ -36,4 +39,3 @@ export const useRegionsTableColumns = (): TableProps<RegionDto>['columns'] => {
             },
         ],
     });
-};

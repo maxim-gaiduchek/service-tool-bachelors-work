@@ -1,35 +1,38 @@
-import { useWorkerFormItems } from 'features/domain/worker';
+import { Form, FormProps } from 'components/forms';
 
 import {
-    Form,
-    FormProps,
-    useFormModal,
-    UseFormModalProps,
-} from 'components/forms';
+    CustomFieldsFormModalProps,
+    useCustomFieldsFormModal,
+} from 'features/domain/custom-field';
+import { UserDtoWithCredentials } from 'features/domain/user';
+import {
+    useWorkerFormItems,
+    UseWorkerFormItemsProps,
+} from 'features/domain/worker';
 
-interface UseWorkerFormModalProps<T> extends UseFormModalProps<T> {
-    createCredentials?: boolean;
-    updateCredentials?: boolean;
+export interface UseWorkerFormModalProps<
+    T,
+> extends CustomFieldsFormModalProps<T> {
+    credentialsActionType: UseWorkerFormItemsProps<T>['credentialsActionType'];
 }
 
-export const useWorkerFormModal = <T,>({
-    createCredentials,
-    updateCredentials,
+export const useWorkerFormModal = <T extends UserDtoWithCredentials>({
+    credentialsActionType,
     ...formModalProps
 }: UseWorkerFormModalProps<T>) => {
-    const ns = 'worker.modal.form';
+    const ns = 'worker:modal.form';
 
     const [form] = Form.useForm<T>();
 
     const workerFormItems: FormProps<T>['formItemsProps'] = useWorkerFormItems({
         form,
         ns,
-        createCredentials,
-        updateCredentials,
+        credentialsActionType,
     });
 
-    return useFormModal<T>({
+    return useCustomFieldsFormModal<T>({
         ...formModalProps,
+        entityType: 'USER',
         modalProps: {
             ...formModalProps.modalProps,
             style: {

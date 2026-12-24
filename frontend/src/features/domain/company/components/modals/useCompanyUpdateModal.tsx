@@ -1,10 +1,11 @@
 import { App } from 'antd';
+import { useTranslation } from 'react-i18next';
+
 import {
     CompanyDto,
     UpdateCompanyDto,
     useCompanyUpdateMutation,
 } from 'features/domain/company';
-import { useTranslation } from 'react-i18next';
 
 import { useCompanyFormModal } from './useCompanyFormModal';
 
@@ -16,33 +17,26 @@ export const useCompanyUpdateModal = ({
     company,
 }: UseCompanyUpdateModalProps) => {
     const { notification } = App.useApp();
-    const { mutateAsync: updateCompany, isPending: loading } =
-        useCompanyUpdateMutation();
 
-    const { t } = useTranslation();
-    const ns = 'company.modal.update';
+    const { t } = useTranslation('company', { keyPrefix: 'modal.update' });
+    const { mutateAsync: updateCompany, isPending: loading } =
+        useCompanyUpdateMutation({ errorTitle: () => t('error') });
 
     const onFinish = async (dto: UpdateCompanyDto) => {
-        try {
-            const resultDto = await updateCompany({
-                id: company.id,
-                entity: dto,
-            });
-            notification.success({
-                description: t(`${ns}.success`, { name: resultDto.name }),
-            });
-        } catch (e) {
-            notification.error({
-                description: t(`${ns}.error`),
-            });
-            throw e;
-        }
+        const resultDto = await updateCompany({
+            id: company.id,
+            entity: dto,
+        });
+        notification.success({
+            description: t('success', { name: resultDto.name }),
+        });
     };
 
     return useCompanyFormModal({
+        entityId: company.id,
         defaultValue: company,
         modalProps: {
-            title: t(`${ns}.title`),
+            title: t('title'),
             confirmLoading: loading,
         },
         formProps: {

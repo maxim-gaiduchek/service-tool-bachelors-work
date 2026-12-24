@@ -1,6 +1,9 @@
 import { Typography } from 'antd';
+
 import { isArrayOf, isIdDto } from 'features/common';
 import dayjs from 'features/dates';
+import { isJsonPrimitive } from 'features/json';
+
 import { CompanyLink, useCompaniesQuery } from 'features/domain/company';
 import {
     ContractDto,
@@ -8,8 +11,7 @@ import {
     UnitOwnershipTypeBadge,
 } from 'features/domain/contract';
 import { HistoryTableProps } from 'features/domain/history';
-import { isUnitBaseInfoDto, UnitsLinksCol } from 'features/domain/unit';
-import { isJsonPrimitive } from 'features/json';
+import { isHistoryUnitBaseInfoDto, UnitsLinksCol } from 'features/domain/unit';
 
 export const useContractChangeItemConfig =
     (): HistoryTableProps<ContractDto>['changeItemConfigs'] => {
@@ -75,7 +77,7 @@ export const useContractChangeItemConfig =
                     if (
                         !value ||
                         typeof value !== 'string' ||
-                        !dayjs(value, 'YYYY-MM-dd').isValid()
+                        !dayjs(value, 'YYYY-MM-DD').isValid()
                     ) {
                         return (
                             <Typography.Text
@@ -87,7 +89,7 @@ export const useContractChangeItemConfig =
                     }
                     return (
                         <Typography.Text type={old ? 'secondary' : undefined}>
-                            {dayjs(value, 'YYYY-MM-dd').format('L')}
+                            {dayjs(value, 'YYYY-MM-DD').format('L')}
                         </Typography.Text>
                     );
                 },
@@ -98,7 +100,7 @@ export const useContractChangeItemConfig =
                     if (
                         !value ||
                         typeof value !== 'string' ||
-                        !dayjs(value, 'YYYY-MM-dd').isValid()
+                        !dayjs(value, 'YYYY-MM-DD').isValid()
                     ) {
                         return (
                             <Typography.Text
@@ -110,7 +112,7 @@ export const useContractChangeItemConfig =
                     }
                     return (
                         <Typography.Text type={old ? 'secondary' : undefined}>
-                            {dayjs(value, 'YYYY-MM-dd').format('L')}
+                            {dayjs(value, 'YYYY-MM-DD').format('L')}
                         </Typography.Text>
                     );
                 },
@@ -119,7 +121,7 @@ export const useContractChangeItemConfig =
                 fieldName: 'units',
                 renderValue: (value, old) => {
                     if (
-                        !isArrayOf(value, isUnitBaseInfoDto) ||
+                        !isArrayOf(value, isHistoryUnitBaseInfoDto) ||
                         value.length === 0
                     ) {
                         return (

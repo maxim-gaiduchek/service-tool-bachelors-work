@@ -1,10 +1,15 @@
 import React from 'react';
 
-import { Typography } from 'antd';
 import { useTranslation } from 'react-i18next';
+
+import { joinClassNames } from 'utils/class-names';
+
+import { useUser } from 'features/auth';
 
 import { ChatDto } from 'features/domain/chat';
 import { useUserName } from 'features/domain/user';
+
+import styles from './ChatsList.module.scss';
 
 interface ChatsListItemLastMessageProps {
     chat: ChatDto;
@@ -16,42 +21,43 @@ export const ChatsListItemLastMessage: React.FC<
     const { t } = useTranslation('chats', {
         keyPrefix: 'page.root.list.item.lastMessage',
     });
+    const { user } = useUser();
 
-    const { firstName, lastName } = lastMessage?.sender.user ?? {};
-    const userName = useUserName({ firstName, lastName });
+    const sender = lastMessage?.sender.user;
+    const senderName = useUserName(sender);
 
-    const attachmentsCount = lastMessage?.documentsCount ?? 0;
-
-    const attachments = attachmentsCount
-        ? t('attachments', { count: attachmentsCount })
-        : '';
-
-    const messageText = lastMessage?.content ?? '';
-
-    let messageContent;
-
-    if (attachments && messageText) {
-        messageContent = `${attachments} - ${messageText}`;
-    } else if (attachments) {
-        messageContent = attachments;
-    } else if (messageText) {
-        messageContent = messageText;
-    } else {
-        messageContent = t('noMessages');
+    if (!lastMessage) {
+        return (
+            <span className={styles.lastMessage}>{t('noMessages')}</span>
+        );
     }
 
-    const senderPrefix =
-        lastMessage && userName && type !== 'PRIVATE' ? `${userName}: ` : '';
+    const attachmentsCount = lastMessage.documentsCount ?? 0;
+    const parts = [
+        attachmentsCount > 0 && t('attachments', { count: attachmentsCount }),
+        lastMessage.content,
+    ].filter(Boolean);
 
-    const content = `${senderPrefix}${messageContent}`;
+    let senderPrefix: string | undefined;
+    if (sender?.id === user?.id) {
+        senderPrefix = t('you');
+    } else if (type !== 'PERSONAL') {
+        senderPrefix = senderName;
+    }
 
     return (
-        <Typography.Text
-            type={unread ? undefined : 'secondary'}
-            ellipsis
-            style={{ fontSize: 13 }}
+        <span
+            className={joinClassNames(
+                styles.lastMessage,
+                !!unread && styles.lastMessageUnread,
+            )}
         >
-            {content}
-        </Typography.Text>
+            {senderPrefix && (
+                <span className={styles.lastMessageSender}>
+                    {t('sender', { name: senderPrefix })}
+                </span>
+            )}
+            {parts.join(' · ')}
+        </span>
     );
 };

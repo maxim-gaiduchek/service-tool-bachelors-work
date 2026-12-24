@@ -7,9 +7,12 @@ import ust.servicetool.service.chats.domain.chat.repository.ChatMemberRepository
 import ust.servicetool.service.chats.domain.chat.service.ChatMemberService;
 import ust.servicetool.service.chats.domain.exception.mapper.ErrorParamMapper;
 import lombok.RequiredArgsConstructor;
+import org.apache.commons.collections4.CollectionUtils;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.Collection;
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -33,13 +36,29 @@ public class ChatMemberServiceImpl implements ChatMemberService {
     }
 
     @Override
+    public List<ChatMember> findAllByIds(Collection<Long> ids) {
+        if (CollectionUtils.isEmpty(ids)) {
+            return List.of();
+        }
+        return chatMemberRepository.findAllById(ids);
+    }
+
+    @Override
+    public List<ChatMember> findAllByChatIds(Collection<UUID> chatIds) {
+        if (CollectionUtils.isEmpty(chatIds)) {
+            return List.of();
+        }
+        return chatMemberRepository.findAllByChatIds(chatIds);
+    }
+
+    @Override
     public ChatMember save(ChatMember chatMember) {
         return chatMemberRepository.save(chatMember);
     }
 
     @Override
     @Transactional
-    public void setLastReadMessageToPreLastRead(UUID chatId, UUID messageId) {
-        chatMemberRepository.setLastReadMessageToPreLastRead(chatId, messageId);
+    public void setLastSeenMessageToPreviousMessage(UUID chatId, UUID messageId) {
+        chatMemberRepository.setLastSeenMessageToPreviousMessage(chatId, messageId);
     }
 }

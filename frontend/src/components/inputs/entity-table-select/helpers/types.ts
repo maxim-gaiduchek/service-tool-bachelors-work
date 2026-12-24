@@ -1,6 +1,6 @@
-import { IdDto } from 'features/common';
-
 import { UseModalHook } from 'components/modal';
+
+import { IdDto } from 'features/common';
 
 export type EntityTableSelectSingleValue<TEntity extends IdDto> =
     | number
@@ -20,16 +20,23 @@ export type EntityTableSelectValue<TEntity extends IdDto> =
 
 export type EntityTableSelectValueType = 'number' | 'idDto' | 'entity';
 
-export interface UseEntityTableSelectModalProps<TEntity extends IdDto> {
+export interface UseEntityTableSelectModalProps<
+    TEntity extends IdDto,
+    TSearchParams extends object = object,
+> {
     values?: TEntity[];
     onSelect: (values: TEntity[]) => Promise<void>;
     multiple?: boolean;
+    searchParams?: TSearchParams;
 }
 
 export type UseEntityTableSelectModalResult = UseModalHook;
 
-export type UseEntityTableSelectModal<TEntity extends IdDto> = (
-    props: UseEntityTableSelectModalProps<TEntity>,
+export type UseEntityTableSelectModal<
+    TEntity extends IdDto,
+    TSearchParams extends object = object,
+> = (
+    props: UseEntityTableSelectModalProps<TEntity, TSearchParams>,
 ) => UseEntityTableSelectModalResult;
 
 export const EMPTY_ENTITIES: never[] = [];

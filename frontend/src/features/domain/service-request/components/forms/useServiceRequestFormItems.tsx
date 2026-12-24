@@ -5,15 +5,17 @@ import {
     FlagOutlined,
 } from '@ant-design/icons';
 import { DatePicker, FormInstance, Input, TimePicker } from 'antd';
-import dayjs from 'dayjs';
-import { IdDto } from 'features/common';
-import { ForkliftTableSelect } from 'features/domain/forklift';
-import { ForkliftComponentTableSelect } from 'features/domain/forklift-component';
-import { ServiceRequestTypeSelect } from 'features/domain/service-request-type';
-import { useLanguageConfig } from 'features/lang';
 import { useTranslation } from 'react-i18next';
 
 import { Form, FormProps, NamePath } from 'components/forms';
+
+import { IdDto } from 'features/common';
+import dayjs from 'features/dates';
+import { useLanguageConfig } from 'features/lang';
+
+import { AttachmentTableSelect } from 'features/domain/attachment';
+import { ServiceRequestTypeSelect } from 'features/domain/service-request-type';
+import { TruckTableSelect } from 'features/domain/truck';
 
 interface UseServiceRequestFormItemsProps<T> {
     form: FormInstance<T>;
@@ -27,21 +29,21 @@ export const useServiceRequestFormItems = <T,>({
     const { t } = useTranslation();
     const { antdPickerLocale } = useLanguageConfig();
 
-    const ns = 'serviceRequest.modal.form';
+    const ns = 'serviceRequest:modal.form';
 
-    const preferredExecutionDateWatch = Form.useWatch(
+    const preferredExecutionDateWatch = Form.useWatch<unknown>(
         'preferredExecutionDate',
         form,
     );
-    const forkliftWatch = Form.useWatch('forklift', form);
-    const forkliftComponentWatch = Form.useWatch('forkliftComponent', form);
+    const truckWatch = Form.useWatch<unknown>('truck', form);
+    const attachmentWatch = Form.useWatch<unknown>('attachment', form);
 
     const requireUnits = async () => {
-        const { forklift, forkliftComponent } = form.getFieldsValue([
-            'forklift',
-            'forkliftComponent',
+        const { truck, attachment } = form.getFieldsValue([
+            'truck',
+            'attachment',
         ] as NamePath<T>[]);
-        if (!forklift && !forkliftComponent) {
+        if (!truck && !attachment) {
             throw new Error(t(`${ns}.fields.units.validation.required`));
         }
     };
@@ -108,45 +110,45 @@ export const useServiceRequestFormItems = <T,>({
                         span: 8,
                         items: [
                             {
-                                name: 'forklift',
-                                field: 'forklifts',
-                                dependencies: ['forkliftComponent'],
+                                name: 'truck',
+                                field: 'trucks',
+                                dependencies: ['attachment'],
                                 rules: [
                                     {
                                         validator: requireUnits,
                                     },
                                 ],
                                 children: (
-                                    <ForkliftTableSelect
+                                    <TruckTableSelect
                                         valueType="idDto"
                                         placeholder={t(
-                                            `${ns}.fields.forklifts.placeholder`,
+                                            `${ns}.fields.trucks.placeholder`,
                                         )}
                                         disabled={
                                             !!defaultUnits?.length ||
-                                            !!forkliftComponentWatch
+                                            !!attachmentWatch
                                         }
                                     />
                                 ),
                             },
                             {
-                                name: 'forkliftComponent',
-                                field: 'forkliftComponents',
-                                dependencies: ['forklift'],
+                                name: 'attachment',
+                                field: 'attachments',
+                                dependencies: ['truck'],
                                 rules: [
                                     {
                                         validator: requireUnits,
                                     },
                                 ],
                                 children: (
-                                    <ForkliftComponentTableSelect
+                                    <AttachmentTableSelect
                                         valueType="idDto"
                                         placeholder={t(
-                                            `${ns}.fields.forkliftComponents.placeholder`,
+                                            `${ns}.fields.attachments.placeholder`,
                                         )}
                                         disabled={
                                             !!defaultUnits?.length ||
-                                            !!forkliftWatch
+                                            !!truckWatch
                                         }
                                     />
                                 ),

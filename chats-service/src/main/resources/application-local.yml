@@ -5,6 +5,4 @@ spring:
       - classpath:common-security-local.yml
       - classpath:common-amqp-services-local.yml
       - classpath:common-document-services-local.yml
-
-server:
-  port: 8081
+      - classpath:common-sqs-services-local.yml

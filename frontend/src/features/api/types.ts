@@ -1,10 +1,26 @@
 import { IdDto } from 'features/common';
+import { type ErrorText } from 'features/errors';
 
 import 'axios';
+import '@tanstack/react-query';
 
 declare module 'axios' {
     interface AxiosRequestConfig {
-        isTokenRefresh?: boolean;
+        skipTokenRefresh?: boolean;
+        csrfRetried?: boolean;
+        tokenRefreshed?: boolean;
+    }
+}
+
+export interface AppRequestMeta extends Record<string, unknown> {
+    silent?: boolean;
+    errorTitle?: ErrorText;
+}
+
+declare module '@tanstack/react-query' {
+    interface Register {
+        queryMeta: AppRequestMeta;
+        mutationMeta: AppRequestMeta;
     }
 }
 

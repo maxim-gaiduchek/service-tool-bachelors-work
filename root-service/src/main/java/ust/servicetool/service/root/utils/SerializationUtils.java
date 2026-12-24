@@ -1,11 +1,11 @@
 package ust.servicetool.service.root.utils;
 
-import com.fasterxml.jackson.core.type.TypeReference;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
+import tools.jackson.core.type.TypeReference;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
 
 import java.util.List;
 
@@ -48,7 +48,7 @@ public class SerializationUtils {
 
     public <T> List<T> fromJsonNodeToMap(JsonNode jsonNode, TypeReference<List<T>> typeReference) {
         try {
-            return objectMapper.readValue(jsonNode.traverse(), typeReference);
+            return objectMapper.readerFor(typeReference).readValue(jsonNode);
         } catch (Exception e) {
             log.info("Error converting JsonNode to object: {}", e.getClass().getSimpleName());
             return null;

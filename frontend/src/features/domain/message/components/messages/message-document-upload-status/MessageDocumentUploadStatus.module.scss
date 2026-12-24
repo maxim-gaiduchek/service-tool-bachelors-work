@@ -1,0 +1,16 @@
+.progress {
+  flex: 0 0 auto;
+  color: inherit;
+}
+
+.retry.retry {
+  flex: 0 0 auto;
+  color: inherit;
+  background: rgb(0 0 0 / 24%);
+
+  &:hover,
+  &:focus-visible {
+    color: inherit;
+    background: rgb(0 0 0 / 40%);
+  }
+}

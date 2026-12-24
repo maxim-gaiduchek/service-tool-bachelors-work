@@ -19,6 +19,10 @@ public interface EquipmentTypeMapper {
 
     List<EquipmentTypeDto> toDtos(List<EquipmentType> equipmentTypes);
 
+    @Mapping(target = "id", ignore = true)
+    @Mapping(target = "createdAt", ignore = true)
+    @Mapping(target = "updatedAt", ignore = true)
+    @Mapping(target = "deleted", ignore = true)
     EquipmentType toEntity(EquipmentTypeDto equipmentTypeDto);
 
     @BeanMapping(ignoreByDefault = true)

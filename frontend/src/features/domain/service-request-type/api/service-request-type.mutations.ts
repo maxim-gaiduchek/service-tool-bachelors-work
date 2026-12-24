@@ -1,15 +1,18 @@
 import {
+    type MutationMeta,
     useMutation,
     UseMutationResult,
     useQueryClient,
 } from '@tanstack/react-query';
+
 import { IdDto, UpdateEntity } from 'features/common';
+import { CustomAxiosError } from 'features/errors';
+
 import {
     CreateServiceRequestTypeDto,
     ServiceRequestTypeDto,
     UpdateServiceRequestTypeDto,
 } from 'features/domain/service-request-type';
-import { CustomAxiosError } from 'features/errors';
 
 import { serviceRequestTypeApi } from './service-request-type.api';
 import { serviceRequestTypeKeysFactory } from './service-request-type.keys';
@@ -32,13 +35,16 @@ const updateCache = (
     });
 };
 
-export const useServiceRequestTypeCreateMutation = (): UseMutationResult<
+export const useServiceRequestTypeCreateMutation = (
+    meta?: MutationMeta,
+): UseMutationResult<
     ServiceRequestTypeDto,
     CustomAxiosError,
     CreateServiceRequestTypeDto
 > => {
     const queryClient = useQueryClient();
     return useMutation({
+        meta,
         mutationFn: serviceRequestTypeApi.create,
         onSuccess: (serviceRequestType) => {
             updateCache(queryClient, serviceRequestType);
@@ -46,13 +52,16 @@ export const useServiceRequestTypeCreateMutation = (): UseMutationResult<
     });
 };
 
-export const useServiceRequestTypeUpdateMutation = (): UseMutationResult<
+export const useServiceRequestTypeUpdateMutation = (
+    meta?: MutationMeta,
+): UseMutationResult<
     ServiceRequestTypeDto,
     CustomAxiosError,
     UpdateEntity<UpdateServiceRequestTypeDto>
 > => {
     const queryClient = useQueryClient();
     return useMutation({
+        meta,
         mutationFn: serviceRequestTypeApi.update,
         onSuccess: (serviceRequestType) => {
             updateCache(queryClient, serviceRequestType);
@@ -60,28 +69,29 @@ export const useServiceRequestTypeUpdateMutation = (): UseMutationResult<
     });
 };
 
-export const useServiceRequestTypeEmergencyFlagUpdateMutation =
-    (): UseMutationResult<
-        ServiceRequestTypeDto,
-        CustomAxiosError,
-        UpdateEntity<UpdateServiceRequestTypeEmergencyFlagDto>
-    > => {
-        const queryClient = useQueryClient();
-        return useMutation({
-            mutationFn: serviceRequestTypeApi.updateEmergencyFlag,
-            onSuccess: (serviceRequestType) => {
-                updateCache(queryClient, serviceRequestType);
-            },
-        });
-    };
-
-export const useServiceRequestTypeDeleteMutation = (): UseMutationResult<
-    void,
+export const useServiceRequestTypeEmergencyFlagUpdateMutation = (
+    meta?: MutationMeta,
+): UseMutationResult<
+    ServiceRequestTypeDto,
     CustomAxiosError,
-    IdDto
+    UpdateEntity<UpdateServiceRequestTypeEmergencyFlagDto>
 > => {
     const queryClient = useQueryClient();
     return useMutation({
+        meta,
+        mutationFn: serviceRequestTypeApi.updateEmergencyFlag,
+        onSuccess: (serviceRequestType) => {
+            updateCache(queryClient, serviceRequestType);
+        },
+    });
+};
+
+export const useServiceRequestTypeDeleteMutation = (
+    meta?: MutationMeta,
+): UseMutationResult<void, CustomAxiosError, IdDto> => {
+    const queryClient = useQueryClient();
+    return useMutation({
+        meta,
         mutationFn: serviceRequestTypeApi.delete,
         onSuccess: (_, { id }) => {
             queryClient.removeQueries({

@@ -6,6 +6,14 @@ import {
     FlagOutlined,
 } from '@ant-design/icons';
 import { App } from 'antd';
+import { useTranslation } from 'react-i18next';
+
+import { hasAccess } from 'components/buttons';
+import { InfoCard, InfoCardProps } from 'components/containers';
+
+import { useUser } from 'features/auth';
+import { ignoreRequestError } from 'features/errors';
+
 import {
     ServiceRequestDto,
     useServiceRequestUpdateStatusMutation,
@@ -14,9 +22,7 @@ import {
     CLOSED_SERVICE_REQUEST_STATUS_GROUPS,
     ServiceRequestStatusSelect,
 } from 'features/domain/service-request-status';
-import { useTranslation } from 'react-i18next';
-
-import { InfoCard, InfoCardProps } from 'components/containers';
+import { SERVICE_REQUEST_PROCESSING_ROLES } from 'features/domain/user';
 
 interface ServiceRequestStatusInfoCardProps {
     serviceRequest: ServiceRequestDto;
@@ -25,14 +31,19 @@ interface ServiceRequestStatusInfoCardProps {
 export const ServiceRequestStatusInfoCard: React.FC<
     ServiceRequestStatusInfoCardProps
 > = ({ serviceRequest }) => {
-    const { t } = useTranslation();
-    const ns = 'serviceRequest.page.detail.status';
+    const { t } = useTranslation('serviceRequest', {
+        keyPrefix: 'page.detail.status',
+    });
     const { notification } = App.useApp();
+    const { user } = useUser();
+    const canUpdateStatus = hasAccess(user, SERVICE_REQUEST_PROCESSING_ROLES);
 
     const {
         mutateAsync: updateServiceRequestStatus,
         isPending: isUpdatingServiceRequestStatus,
-    } = useServiceRequestUpdateStatusMutation();
+    } = useServiceRequestUpdateStatusMutation({
+        errorTitle: () => t('updateStatus.error'),
+    });
 
     const onStatusUpdate = (value: number) => {
         updateServiceRequestStatus({
@@ -41,14 +52,10 @@ export const ServiceRequestStatusInfoCard: React.FC<
         })
             .then(() => {
                 notification.success({
-                    description: t(`${ns}.updateStatus.success`),
+                    description: t('updateStatus.success'),
                 });
             })
-            .catch(() => {
-                notification.error({
-                    description: t(`${ns}.updateStatus.error`),
-                });
-            });
+            .catch(ignoreRequestError);
     };
 
     const requestClosed = CLOSED_SERVICE_REQUEST_STATUS_GROUPS.includes(
@@ -58,7 +65,7 @@ export const ServiceRequestStatusInfoCard: React.FC<
     const items: InfoCardProps['listItems'] = [
         {
             icon: <CheckCircleOutlined />,
-            title: `${t(`${ns}.requestStatus`)}:`,
+            title: `${t('requestStatus')}:`,
             value: (
                 <ServiceRequestStatusSelect
                     value={serviceRequest.requestStatus.id}
@@ -69,7 +76,7 @@ export const ServiceRequestStatusInfoCard: React.FC<
                             ? [serviceRequest.requestStatus.statusGroup]
                             : ['PENDING', 'IN_PROGRESS', 'POSTPONED']
                     }
-                    disabled={requestClosed}
+                    disabled={requestClosed || !canUpdateStatus}
                     loading={isUpdatingServiceRequestStatus}
                     onSelect={onStatusUpdate}
                 />
@@ -79,7 +86,7 @@ export const ServiceRequestStatusInfoCard: React.FC<
             ? [
                   {
                       icon: <FileTextOutlined />,
-                      title: `${t(`${ns}.resultComment`)}:`,
+                      title: `${t('resultComment')}:`,
                       value: serviceRequest.resultComment || '-',
                   },
               ]
@@ -88,7 +95,7 @@ export const ServiceRequestStatusInfoCard: React.FC<
 
     return (
         <InfoCard
-            title={t(`${ns}.title`)}
+            title={t('title')}
             icon={<FlagOutlined />}
             listItems={items}
         />

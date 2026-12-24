@@ -1,4 +1,6 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
+
+import { useSearchParams } from 'react-router-dom';
 
 import {
     SortDirection,
@@ -7,7 +9,6 @@ import {
     useSorting,
 } from 'features/search';
 import { FilteringConfig } from 'features/search/hooks/useFiltering';
-import { useSearchParams } from 'react-router-dom';
 
 export interface UseSearchProps<
     TSortVariants extends SortVariant,
@@ -34,7 +35,7 @@ export const useSearch = <
     filteringConfig,
     updateSearchParams = true,
 }: UseSearchProps<TSortVariants, TSearchParams>) => {
-    const [_, setSearchParams] = useSearchParams();
+    const [, setSearchParams] = useSearchParams();
 
     const paginationConfig = usePagination({
         initPage,
@@ -47,34 +48,44 @@ export const useSearch = <
         initFromSearchParams,
     });
 
+    const filterKey = JSON.stringify(filteringConfig.filterParams);
+    const [appliedFilterKey, setAppliedFilterKey] = useState(filterKey);
+    if (filterKey !== appliedFilterKey) {
+        setAppliedFilterKey(filterKey);
+        paginationConfig.setPage(1);
+    }
+
     useEffect(() => {
         if (!updateSearchParams) {
             return;
         }
-        setSearchParams({
-            ...Object.fromEntries(
-                Object.entries(filteringConfig.filterParams)
-                    .filter(([__, value]) => !!value)
-                    .map(([key, value]) => {
-                        if (Array.isArray(value)) {
-                            return [key, value.map(String)];
-                        }
-                        return [key, String(value)];
-                    }),
-            ),
-            page: String(paginationConfig.page),
-            pageSize: String(paginationConfig.pageSize),
-            ...(sortingConfig.sortBy
-                ? {
-                      sortBy: sortingConfig.sortBy,
-                  }
-                : {}),
-            ...(sortingConfig.sortDirection
-                ? {
-                      sortDirection: sortingConfig.sortDirection,
-                  }
-                : {}),
-        });
+        setSearchParams(
+            {
+                ...Object.fromEntries(
+                    Object.entries(filteringConfig.filterParams)
+                        .filter(([__, value]) => !!value)
+                        .map(([key, value]) => {
+                            if (Array.isArray(value)) {
+                                return [key, value.map(String)];
+                            }
+                            return [key, String(value)];
+                        }),
+                ),
+                page: String(paginationConfig.page),
+                pageSize: String(paginationConfig.pageSize),
+                ...(sortingConfig.sortBy
+                    ? {
+                          sortBy: sortingConfig.sortBy,
+                      }
+                    : {}),
+                ...(sortingConfig.sortDirection
+                    ? {
+                          sortDirection: sortingConfig.sortDirection,
+                      }
+                    : {}),
+            },
+            { replace: true },
+        );
     }, [
         filteringConfig.filterParams,
         paginationConfig.page,

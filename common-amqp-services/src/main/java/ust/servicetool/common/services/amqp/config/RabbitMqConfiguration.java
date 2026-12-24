@@ -1,66 +1,122 @@
 package ust.servicetool.common.services.amqp.config;
 
-import org.springframework.amqp.core.DirectExchange;
+import lombok.RequiredArgsConstructor;
+import org.springframework.amqp.core.Binding;
+import org.springframework.amqp.core.BindingBuilder;
 import org.springframework.amqp.core.Queue;
+import org.springframework.amqp.core.QueueBuilder;
+import org.springframework.amqp.core.TopicExchange;
 import org.springframework.amqp.rabbit.annotation.EnableRabbit;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
+import java.time.Duration;
+import ust.servicetool.common.services.amqp.config.properties.RabbitMqRoutingKeys;
+import ust.servicetool.common.services.amqp.config.properties.RabbitMqExchanges;
+import ust.servicetool.common.services.amqp.config.properties.RabbitMqQueues;
+
 @Configuration
 @EnableRabbit
+@RequiredArgsConstructor
 public class RabbitMqConfiguration {
 
-    @Value("${rabbitmq.queues.security.create-credentials}")
-    private String securityCreateCredentialsQueueName;
-    @Value("${rabbitmq.queues.security.update-credentials}")
-    private String securityUpdateCredentialsQueueName;
+    private static final Duration DEAD_LETTER_TTL = Duration.ofDays(7);
 
-    @Value("${rabbitmq.queues.chats.update-service-request-closed}")
-    private String chatsServiceRequestClosedQueueName;
+    private final RabbitMqQueues rabbitMqQueues;
+    private final RabbitMqExchanges rabbitMqExchanges;
+    private final RabbitMqRoutingKeys rabbitMqRoutingKeys;
 
-    @Value("${rabbitmq.queues.notification.send-credentials}")
-    private String notificationCredentialsQueueName;
-    @Value("${rabbitmq.queues.notification.send-auth-link}")
-    private String notificationAuthLinkQueueName;
-    @Value("${rabbitmq.queues.notification.send-new-service-request}")
-    private String notificationNewServiceRequestQueueName;
-
-    @Value("${rabbitmq.exchanges.minio.minio-events}")
-    private String minioEventsExchangeName;
+    @Bean
+    public Queue deadLettersQueue() {
+        return QueueBuilder.durable(rabbitMqQueues.deadLetters())
+                .ttl((int) DEAD_LETTER_TTL.toMillis())
+                .build();
+    }
 
     @Bean
     public Queue securityCreateCredentialsQueue() {
-        return new Queue(securityCreateCredentialsQueueName, true);
+        return new Queue(rabbitMqQueues.security().createCredentials(), true);
     }
 
     @Bean
     public Queue securityUpdateCredentialsQueue() {
-        return new Queue(securityUpdateCredentialsQueueName, true);
+        return new Queue(rabbitMqQueues.security().updateCredentials(), true);
     }
 
     @Bean
-    public Queue chatsServiceRequestClosedQueue() {
-        return new Queue(chatsServiceRequestClosedQueueName, true);
+    public Queue chatsUpdateServiceRequestClosedQueue() {
+        return new Queue(rabbitMqQueues.chats().updateServiceRequestClosed(), true);
     }
 
     @Bean
-    public Queue notificationCredentialsQueue() {
-        return new Queue(notificationCredentialsQueueName, true);
+    public Queue notificationSendCredentialsQueue() {
+        return new Queue(rabbitMqQueues.notification().sendCredentials(), true);
     }
 
     @Bean
-    public Queue notificationAuthLinkQueue() {
-        return new Queue(notificationAuthLinkQueueName, true);
+    public Queue notificationSendAuthLinkQueue() {
+        return new Queue(rabbitMqQueues.notification().sendRegistrationLink(), true);
+    }
+
+    @Bean
+    public Queue notificationSendPasswordRecoveryQueue() {
+        return new Queue(rabbitMqQueues.notification().sendPasswordRecovery(), true);
     }
 
     @Bean
     public Queue notificationNewServiceRequestQueue() {
-        return new Queue(notificationNewServiceRequestQueueName, true);
+        return new Queue(rabbitMqQueues.notification().sendNewServiceRequest(), true);
     }
 
     @Bean
-    public DirectExchange minioEventsExchange() {
-        return new DirectExchange(minioEventsExchangeName, true, false);
+    public TopicExchange userEventsExchange() {
+        return new TopicExchange(rabbitMqExchanges.user().events(), true, false);
+    }
+
+    @Bean
+    public Queue securityUserUpdateEventQueue() {
+        return new Queue(rabbitMqQueues.security().userUpdateEvent(), true);
+    }
+
+    @Bean
+    public Binding securityUserUpdateEventBinding(TopicExchange userEventsExchange,
+                                                  Queue securityUserUpdateEventQueue) {
+        return BindingBuilder
+                .bind(securityUserUpdateEventQueue)
+                .to(userEventsExchange)
+                .with(rabbitMqRoutingKeys.user().updateEvents());
+    }
+
+    @Bean
+    public Queue chatsUserUpdateEventQueue() {
+        return new Queue(rabbitMqQueues.chats().userUpdateEvent(), true);
+    }
+
+    @Bean
+    public Binding chatsUserUpdateEventBinding(TopicExchange userEventsExchange,
+                                               Queue chatsUserUpdateEventQueue) {
+        return BindingBuilder
+                .bind(chatsUserUpdateEventQueue)
+                .to(userEventsExchange)
+                .with(rabbitMqRoutingKeys.user().updateEvents());
+    }
+
+    @Bean
+    public TopicExchange userAuthEventsExchange() {
+        return new TopicExchange(rabbitMqExchanges.userAuth().events(), true, false);
+    }
+
+    @Bean
+    public Queue rootUserAuthUpdateEventQueue() {
+        return new Queue(rabbitMqQueues.root().userAuthUpdateEvent(), true);
+    }
+
+    @Bean
+    public Binding rootUserAuthUpdateEventBinding(TopicExchange userAuthEventsExchange,
+                                                  Queue rootUserAuthUpdateEventQueue) {
+        return BindingBuilder
+                .bind(rootUserAuthUpdateEventQueue)
+                .to(userAuthEventsExchange)
+                .with(rabbitMqRoutingKeys.userAuth().updateEvents());
     }
 }

@@ -1,7 +1,9 @@
 import { IdDto } from 'features/common';
-import { Sex } from 'features/domain/user';
 
-export interface UpdateContactPersonDto {
+import { CustomFieldDto } from 'features/domain/custom-field';
+import { Sex, UserBaseInfoDto } from 'features/domain/user';
+
+export interface UpdateContactPersonDto extends UserBaseInfoDto {
     firstName: string;
     lastName: string;
     middleName?: string;
@@ -14,4 +16,5 @@ export interface UpdateContactPersonDto {
     login?: string;
     password?: string;
     generatePassword?: boolean;
+    customFields?: CustomFieldDto[];
 }

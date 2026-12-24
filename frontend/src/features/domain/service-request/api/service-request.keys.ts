@@ -4,5 +4,7 @@ export const serviceRequestKeysFactory = {
     all: () => ['serviceRequests'] as const,
     serviceRequests: (params: ServiceRequestsSearchParams | undefined) =>
         [...serviceRequestKeysFactory.all(), params] as const,
-    serviceRequest: (id: number | undefined) => ['serviceRequest', id] as const,
+    details: () => ['serviceRequest'] as const,
+    serviceRequest: (id: number | undefined) =>
+        [...serviceRequestKeysFactory.details(), id] as const,
 };

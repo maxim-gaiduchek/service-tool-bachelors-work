@@ -1,0 +1,218 @@
+{
+    "page": {
+        "root": {
+            "title": "Workers",
+            "header": {
+                "title": "Workers",
+                "addButton": "Add worker"
+            }
+        },
+        "detail": {
+            "history": {
+                "table": {
+                    "header": {
+                        "title": "History"
+                    },
+                    "field": {
+                        "firstName": {
+                            "title": "First name"
+                        },
+                        "lastName": {
+                            "title": "Last name"
+                        },
+                        "middleName": {
+                            "title": "Middle name"
+                        },
+                        "sex": {
+                            "title": "Sex"
+                        },
+                        "email": {
+                            "title": "E-mail"
+                        },
+                        "phone": {
+                            "title": "Phone"
+                        },
+                        "authEnabled": {
+                            "title": "Access to the system"
+                        },
+                        "deleted": {
+                            "title": "Status"
+                        },
+                        "roles": {
+                            "title": "Roles"
+                        },
+                        "regions": {
+                            "title": "Regions"
+                        }
+                    }
+                }
+            },
+            "serviceRequests": {
+                "title": "Service requests in the worker’s regions"
+            },
+            "title": "Workers",
+            "notFound": "Worker not found",
+            "error": "Failed to load worker",
+            "header": {
+                "title": "Workers",
+                "editButton": "Edit worker",
+                "deleteButton": "Delete worker"
+            },
+            "general": {
+                "title": "General information",
+                "fullName": "Name",
+                "sex": "Sex",
+                "email": "E-mail",
+                "phone": "Phone"
+            },
+            "work": {
+                "title": "Work information",
+                "regions": "Regions",
+                "roles": "Roles"
+            }
+        }
+    },
+
+    "table": {
+        "columns": {
+            "fullName": "Name",
+            "email": "E-mail",
+            "phone": "Phone",
+            "sex": "Sex",
+            "regions": "Regions",
+            "roles": "Roles"
+        }
+    },
+
+    "filter": {
+        "title": "Filter",
+        "sections": {
+            "general": "General information",
+            "contact": "Contact information",
+            "work": "Work information"
+        },
+        "fields": {
+            "fullName": {
+                "label": "Name",
+                "placeholder": "Worker name contains"
+            },
+            "sex": {
+                "label": "Sex",
+                "placeholder": "Select sex"
+            },
+            "email": {
+                "label": "E-mail",
+                "placeholder": "Worker e-mail contains"
+            },
+            "phone": {
+                "label": "Phone",
+                "placeholder": "Worker phone contains"
+            },
+            "regions": {
+                "label": "Regions",
+                "placeholder": "Select regions"
+            },
+            "roles": {
+                "label": "Roles",
+                "placeholder": "Select roles"
+            }
+        },
+        "actions": {
+            "search": "Search",
+            "reset": "Reset"
+        }
+    },
+
+    "modal": {
+        "create": {
+            "title": "Create worker",
+            "success": "Worker {{fullName}} has been created successfully",
+            "error": "Failed to create worker"
+        },
+        "update": {
+            "title": "Edit worker",
+            "success": "Worker {{fullName}} has been updated successfully",
+            "error": "Failed to update worker"
+        },
+        "form": {
+            "sections": {
+                "general": "General information",
+                "contact": "Contact information",
+                "work": "Work information"
+            },
+            "fields": {
+                "firstName": {
+                    "label": "First name",
+                    "placeholder": "Enter first name",
+                    "validation": {
+                        "required": "First name is required",
+                        "max": "First name must be at most {{max}} characters long"
+                    }
+                },
+                "lastName": {
+                    "label": "Last name",
+                    "placeholder": "Enter last name",
+                    "validation": {
+                        "required": "Last name is required",
+                        "max": "Last name must be at most {{max}} characters long"
+                    }
+                },
+                "middleName": {
+                    "label": "Middle name",
+                    "placeholder": "Enter middle name",
+                    "validation": {
+                        "max": "Middle name must be at most {{max}} characters long"
+                    }
+                },
+                "sex": {
+                    "label": "Sex",
+                    "placeholder": "Select sex",
+                    "validation": {
+                        "required": "Sex is required"
+                    }
+                },
+                "email": {
+                    "label": "E-mail",
+                    "placeholder": "Enter e-mail address",
+                    "validation": {
+                        "required": "E-mail is required",
+                        "max": "E-mail must be at most {{max}} characters long",
+                        "pattern": "Invalid e-mail format"
+                    }
+                },
+                "phone": {
+                    "label": "Phone",
+                    "placeholder": "Enter phone number",
+                    "validation": {
+                        "required": "Phone number is required",
+                        "max": "Phone number must be at most {{max}} characters long",
+                        "pattern": "Invalid phone number format"
+                    }
+                },
+                "regions": {
+                    "label": "Regions",
+                    "placeholder": "Select regions",
+                    "validation": {
+                        "required": "Region is required"
+                    }
+                },
+                "roles": {
+                    "label": "Roles",
+                    "placeholder": "Select roles",
+                    "validation": {
+                        "required": "Role is required"
+                    }
+                }
+            }
+        }
+    },
+
+    "action": {
+        "delete": {
+            "confirmTitle": "Do you really want to delete worker {{fullName}}?",
+            "confirmDescription": "The worker will be marked as deleted. All objects linked to this worker will remain, but the worker will be shown as deleted.",
+            "success": "Worker {{fullName}} has been deleted successfully",
+            "error": "Failed to delete worker {{fullName}}"
+        }
+    }
+}

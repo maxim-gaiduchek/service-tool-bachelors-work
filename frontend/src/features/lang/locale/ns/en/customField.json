@@ -1,0 +1,48 @@
+{
+    "card": {
+        "title": "Additional information",
+        "error": "Failed to load additional information",
+        "editButton": "Edit additional information",
+        "visibleToClients": "Visible to clients",
+        "hiddenFromClients": "Hidden from clients"
+    },
+
+    "modal": {
+        "update": {
+            "title": "Edit additional information",
+            "success": "Additional information has been updated successfully",
+            "error": "Failed to update additional information"
+        }
+    },
+
+    "history": {
+        "added": "Field added",
+        "changed": "Field changed",
+        "removed": "Field deleted",
+        "shownToClients": "Field “{{name}}” is now shown to clients",
+        "hiddenFromClients": "Field “{{name}}” is now hidden from clients",
+        "reordered": "Order of the fields changed"
+    },
+
+    "input": {
+        "addButton": "Add field",
+        "deleteButton": "Delete field",
+        "visibleToClients": "Show to clients",
+        "key": {
+            "label": "Name",
+            "placeholder": "Enter name",
+            "validation": {
+                "required": "Name is required",
+                "max": "Name must not exceed {{max}} characters"
+            }
+        },
+        "value": {
+            "label": "Value",
+            "placeholder": "Enter value",
+            "validation": {
+                "required": "Value is required",
+                "max": "Value must not exceed {{max}} characters"
+            }
+        }
+    }
+}

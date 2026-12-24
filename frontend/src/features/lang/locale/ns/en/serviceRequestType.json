@@ -1,0 +1,67 @@
+{
+    "table": {
+        "columns": {
+            "name": "Name",
+            "statusGroup": "Status group",
+            "description": "Description",
+            "emergencyFlag": "Emergency type"
+        },
+        "emergencyFlag": {
+            "checkbox": {
+                "hint": "Set this type as default for emergency service requests. The previously selected emergency type will be replaced.",
+                "success": "Emergency type has been updated to {{name}}",
+                "error": "Failed to update emergency type"
+            }
+        }
+    },
+
+    "modal": {
+        "create": {
+            "title": "Create service request type",
+            "success": "Service request type {{name}} has been created successfully",
+            "error": "Failed to create service request type"
+        },
+        "update": {
+            "title": "Edit service request type",
+            "success": "Service request type {{name}} has been updated successfully",
+            "error": "Failed to update service request type"
+        },
+        "form": {
+            "fields": {
+                "names": {
+                    "title": "Name",
+                    "label": "Name",
+                    "placeholder": "Enter type name"
+                },
+                "descriptions": {
+                    "title": "Description",
+                    "label": "Description",
+                    "placeholder": "Enter description"
+                },
+                "statusGroup": {
+                    "label": "Status group",
+                    "placeholder": "Select status group",
+                    "validation": {
+                        "required": "Status group is required"
+                    }
+                },
+                "emergencyFlag": {
+                    "label": "Emergency type"
+                }
+            },
+            "emergencyFlag": {
+                "placeholder": "Use as emergency type",
+                "hint": "Set this type as default for emergency service requests. The previously selected emergency type will be replaced."
+            }
+        }
+    },
+
+    "action": {
+        "delete": {
+            "confirmTitle": "Do you really want to delete service request type {{name}}?",
+            "confirmDescription": "The service request type will be marked as deleted. All objects linked to this type will remain, but the type will be shown as deleted.",
+            "success": "Service request type {{name}} has been deleted successfully",
+            "error": "Failed to delete service request type {{name}}"
+        }
+    }
+}

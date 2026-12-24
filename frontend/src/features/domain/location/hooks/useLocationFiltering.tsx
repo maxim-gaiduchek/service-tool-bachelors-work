@@ -1,9 +1,10 @@
-import { LocationsSearchParams } from 'features/domain/location';
 import {
     FilteringConfig,
     useFiltering,
     UseFilteringProps,
 } from 'features/search';
+
+import { LocationsSearchParams } from 'features/domain/location';
 
 export type LocationFilteringConfig = FilteringConfig<LocationsSearchParams>;
 
@@ -25,7 +26,7 @@ export const useLocationFiltering = ({
                 updatedAtMax: searchParams.get('updatedAtMax') ?? undefined,
                 name: searchParams.get('name') ?? undefined,
                 address: searchParams.get('address') ?? undefined,
-                deleted: Boolean(searchParams.get('deleted') ?? undefined),
+                deleted: searchParams.get('deleted') === 'true',
                 regionIds: searchParams.getAll('regionIds').map(Number),
                 companyIds: searchParams.getAll('companyIds').map(Number),
             };

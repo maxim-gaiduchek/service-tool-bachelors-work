@@ -1,0 +1,260 @@
+{
+    "page": {
+        "root": {
+            "title": "Обладнання",
+            "header": {
+                "title": "Обладнання",
+                "addButton": "Додати обладнання"
+            }
+        },
+
+        "detail": {
+            "title": "Обладнання",
+            "notFound": "Обладнання не знайдено",
+            "error": "Не вдалося завантажити обладнання",
+            "header": {
+                "title": "Обладнання",
+                "editButton": "Редагувати обладнання",
+                "copyButton": "Копіювати обладнання",
+                "createServiceRequestButton": "Створити сервісну заявку",
+                "createEmergenceServiceRequestButton": "Створити аварійну сервісну заявку",
+                "deleteButton": "Видалити обладнання"
+            },
+            "general": {
+                "title": "Загальна інформація",
+                "serialNumber": "Серійний номер",
+                "model": "Модель",
+                "yearOfProduction": "Рік виробництва",
+                "description": "Опис"
+            },
+            "location": {
+                "title": "Інформація про розташування",
+                "location": "Локація",
+                "region": "Регіон",
+                "company": "Компанія",
+                "contract": "Контракт"
+            },
+            "attachment": {
+                "title": "Деталі обладнання",
+                "manufacturer": "Виробник",
+                "equipmentType": "Тип обладнання"
+            },
+            "truck": {
+                "title": "Інформація про техніку",
+                "truck": "Техніка"
+            },
+            "contract": {
+                "title": "Інформація про контракт",
+                "contract": "Контракт",
+                "company": "Компанія"
+            },
+            "history": {
+                "table": {
+                    "header": {
+                        "title": "Історія"
+                    },
+                    "field": {
+                        "serialNumber": {
+                            "title": "Серійний номер"
+                        },
+                        "model": {
+                            "title": "Модель"
+                        },
+                        "yearOfProduction": {
+                            "title": "Рік виробництва"
+                        },
+                        "manufacturer": {
+                            "title": "Виробник"
+                        },
+                        "equipmentType": {
+                            "title": "Тип обладнання"
+                        },
+                        "description": {
+                            "title": "Опис"
+                        },
+                        "truck": {
+                            "title": "Техніка",
+                            "description": "Техніка"
+                        },
+                        "location": {
+                            "title": "Локація",
+                            "description": "Локація"
+                        },
+                        "contract": {
+                            "title": "Контракт",
+                            "description": "Контракт"
+                        },
+                        "serviceRequest": {
+                            "title": "Сервісна заявка",
+                            "description": "Сервісна заявка"
+                        }
+                    }
+                }
+            }
+        }
+    },
+
+    "filter": {
+        "title": "Фільтр",
+        "sections": {
+            "general": "Загальна інформація",
+            "location": "Розташування обладнання",
+            "attachment": "Деталі обладнання"
+        },
+        "fields": {
+            "serialNumber": {
+                "label": "Серійний номер",
+                "placeholder": "Серійний номер містить"
+            },
+            "model": {
+                "label": "Модель",
+                "placeholder": "Модель містить"
+            },
+            "yearOfProduction": {
+                "label": "Рік виробництва",
+                "min": {
+                    "placeholder": "Від року"
+                },
+                "max": {
+                    "placeholder": "До року"
+                }
+            },
+            "manufacturer": {
+                "label": "Виробник",
+                "placeholder": "Оберіть виробників"
+            },
+            "models": {
+                "label": "Моделі",
+                "placeholder": "Оберіть моделі"
+            },
+            "equipmentType": {
+                "label": "Тип обладнання",
+                "placeholder": "Оберіть типи обладнання"
+            },
+            "location": {
+                "label": "Локації",
+                "placeholder": "Оберіть локації"
+            },
+            "companies": {
+                "label": "Компанії",
+                "placeholder": "Оберіть компанії"
+            },
+            "regions": {
+                "label": "Регіони",
+                "placeholder": "Оберіть регіони"
+            }
+        },
+        "actions": {
+            "search": "Пошук",
+            "reset": "Скинути"
+        }
+    },
+
+    "table": {
+        "columns": {
+            "serialNumber": "Серійний номер",
+            "model": "Модель",
+            "truck": "Техніка",
+            "yearOfProduction": "Рік виробництва",
+            "manufacturer": "Виробник",
+            "equipmentType": "Тип обладнання",
+            "description": "Опис",
+            "customFields": "Додаткова інформація",
+            "location": "Локація",
+            "company": "Компанія",
+            "region": "Регіон",
+            "contract": "Контракт"
+        }
+    },
+
+    "modal": {
+        "create": {
+            "title": "Створити обладнання",
+            "copyTitle": "Копіювати обладнання",
+            "success": "Обладнання {{serialNumber}} успішно створено",
+            "error": "Не вдалося створити обладнання"
+        },
+        "update": {
+            "title": "Редагувати обладнання",
+            "success": "Обладнання {{serialNumber}} успішно оновлено",
+            "error": "Не вдалося оновити обладнання"
+        },
+        "select": {
+            "title": "Обрати обладнання",
+            "selectedTableTitle": "Обране обладнання",
+            "searchTableTitle": "Пошук обладнання"
+        },
+        "form": {
+            "sections": {
+                "general": "Загальна інформація",
+                "location": "Розташування & Контракт",
+                "attachment": "Деталі обладнання"
+            },
+            "fields": {
+                "serialNumber": {
+                    "label": "Серійний номер (номер шасі)",
+                    "placeholder": "Введіть серійний номер",
+                    "validation": {
+                        "required": "Серійний номер обов’язковий",
+                        "max": "Серійний номер не може перевищувати {{max}} символів"
+                    }
+                },
+                "model": {
+                    "label": "Модель",
+                    "placeholder": "Оберіть модель",
+                    "validation": {
+                        "required": "Модель обов’язкова"
+                    }
+                },
+                "yearOfProduction": {
+                    "label": "Рік виробництва",
+                    "placeholder": "Введіть рік виробництва",
+                    "validation": {
+                        "required": "Рік виробництва обов’язковий"
+                    }
+                },
+                "manufacturer": {
+                    "label": "Виробник",
+                    "placeholder": "Оберіть виробника",
+                    "validation": {
+                        "required": "Виробник обов’язковий"
+                    }
+                },
+                "equipmentType": {
+                    "label": "Тип обладнання",
+                    "placeholder": "Оберіть тип обладнання",
+                    "validation": {
+                        "required": "Тип обладнання обов’язковий"
+                    }
+                },
+                "description": {
+                    "label": "Опис",
+                    "placeholder": "Введіть опис",
+                    "validation": {
+                        "max": "Опис не може перевищувати {{max}} символів"
+                    }
+                },
+                "location": {
+                    "label": "Локація",
+                    "placeholder": "Оберіть локацію",
+                    "validation": {
+                        "required": "Локація обов’язкова"
+                    }
+                },
+                "contract": {
+                    "label": "Контракт",
+                    "placeholder": "Оберіть контракт"
+                }
+            }
+        }
+    },
+
+    "action": {
+        "delete": {
+            "confirmTitle": "Ви дійсно хочете видалити обладнання {{serialNumber}}?",
+            "confirmDescription": "Обладнання буде позначено як видалене. Усі пов’язані об’єкти залишаться, але обладнання буде відображатися як видалене.",
+            "success": "Обладнання {{serialNumber}} успішно видалено",
+            "error": "Не вдалося видалити обладнання {{serialNumber}}"
+        }
+    }
+}

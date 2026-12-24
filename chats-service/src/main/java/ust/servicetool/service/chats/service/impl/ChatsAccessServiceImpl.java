@@ -3,7 +3,10 @@ package ust.servicetool.service.chats.service.impl;
 import ust.servicetool.common.security.domain.Role;
 import ust.servicetool.common.security.service.AccessService;
 import ust.servicetool.common.security.service.SecurityProvider;
+import ust.servicetool.common.services.domain.request.dto.ServiceRequestCommonDto;
 import ust.servicetool.service.chats.domain.chat.Chat;
+import ust.servicetool.service.chats.domain.chat.ChatType;
+import ust.servicetool.service.chats.domain.chat.dto.ChatDto;
 import ust.servicetool.service.chats.domain.chat.service.ChatService;
 import ust.servicetool.service.chats.domain.chat.utils.ChatUtils;
 import ust.servicetool.service.chats.domain.message.service.MessageService;
@@ -15,6 +18,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.security.Principal;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 
@@ -132,10 +136,43 @@ public class ChatsAccessServiceImpl implements ChatsAccessService {
     }
 
     @Override
+    public boolean canCreateChat(ChatDto chatDto) {
+        if (chatDto.getType() == null) {
+            return true;
+        }
+        return switch (chatDto.getType()) {
+            case PERSONAL, GROUP -> isWorker();
+            case SERVICE_REQUEST -> Optional.ofNullable(chatDto.getServiceRequest())
+                    .map(ServiceRequestCommonDto::getId)
+                    .map(this::canCreateServiceRequestChat)
+                    .orElse(true);
+        };
+    }
+
+    @Override
+    public boolean canCreateServiceRequestChat(Long serviceRequestId) {
+        return isAdmin() || isServiceManager() || isAuthorizedUserPresentInServiceRequest(serviceRequestId);
+    }
+
+    @Override
+    @Transactional
+    public boolean canUpdateChat(UUID chatId) {
+        var chat = chatService.getByIdOrThrow(chatId);
+        if (ChatType.SERVICE_REQUEST.equals(chat.getType())) {
+            return isAdmin() || isServiceManager() || (isServiceCoordinator() && hasAccessToChat(chat));
+        }
+        return hasAccessToChat(chat);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
     public boolean hasAccessToServiceRequestChat(Long serviceRequestId) {
         var userId = securityProvider.fetchUserId();
         var chat = chatService.getByServiceRequestIdOrThrow(serviceRequestId);
-        return ChatUtils.fetchChatMemberOptional(chat, userId)
-                .isPresent();
+        if (ChatUtils.fetchChatMemberOptional(chat, userId).isPresent()) {
+            return true;
+        }
+        return isWorker() && serviceRequestService.hasAccessToServiceRequest(serviceRequestId, userId,
+                securityProvider.fetchUserAuth().getRoles());
     }
 }

@@ -2,6 +2,7 @@ package ust.servicetool.service.root.domain.location.mapper;
 
 import ust.servicetool.service.root.domain.location.Region;
 import ust.servicetool.service.root.domain.location.dto.RegionDto;
+import ust.servicetool.service.root.domain.location.dto.RegionHistoryDto;
 import ust.servicetool.common.services.configuration.DefaultMapperConfiguration;
 import org.mapstruct.BeanMapping;
 import org.mapstruct.Mapper;
@@ -15,8 +16,14 @@ public interface RegionMapper {
 
     RegionDto toDto(Region region);
 
+    RegionHistoryDto toHistoryDto(Region region);
+
     List<RegionDto> toDtos(List<Region> regions);
 
+    @Mapping(target = "id", ignore = true)
+    @Mapping(target = "createdAt", ignore = true)
+    @Mapping(target = "updatedAt", ignore = true)
+    @Mapping(target = "deleted", ignore = true)
     Region toEntity(RegionDto regionDto);
 
     @BeanMapping(ignoreByDefault = true)

@@ -2,6 +2,7 @@ import React, { useCallback, useMemo } from 'react';
 
 import { PlusSquareOutlined } from '@ant-design/icons';
 import { Select, SelectProps } from 'antd';
+
 import { UseEntitiesQueryByIds } from 'features/api';
 import { IdDto } from 'features/common';
 
@@ -24,8 +25,8 @@ interface BaseEntityTableSelectProps<TEntity extends IdDto> extends Omit<
     getEntityLabel: (entity: TEntity) => React.ReactNode;
     useEntityTableSelectModal: UseEntityTableSelectModal<TEntity>;
     useEntitiesQueryByIds?: UseEntitiesQueryByIds<TEntity>;
+    searchParams?: object;
     prefix?: React.ReactNode;
-    suffixIcon?: React.ReactNode;
 }
 
 export interface EntityTableSelectSingleProps<
@@ -57,6 +58,7 @@ export const EntityTableSelect = <TEntity extends IdDto>({
     getEntityLabel,
     useEntityTableSelectModal,
     useEntitiesQueryByIds,
+    searchParams,
     disabled,
     allowClear = true,
     prefix,
@@ -113,6 +115,7 @@ export const EntityTableSelect = <TEntity extends IdDto>({
         values: selectedEntities,
         multiple,
         onSelect: handleModalSelect,
+        searchParams,
     });
 
     const options = useMemo(
@@ -171,7 +174,7 @@ export const EntityTableSelect = <TEntity extends IdDto>({
         allowClear,
         onClear: handleClear,
         onMouseDown: handleMouseDown,
-        suffixIcon: <PlusSquareOutlined />,
+        suffix: <PlusSquareOutlined />,
     };
 
     if (multiple) {

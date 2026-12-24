@@ -1,12 +1,17 @@
 import { UploadFile } from 'antd';
-import { UUID } from 'node:crypto';
+
+import type { UUID } from 'features/common';
 
 import { ChatDto, SendMessageChatDto } from 'features/domain/chat';
 import {
     ChatMemberDto,
     SendMessageChatMemberDto,
 } from 'features/domain/chat-member';
-import { DocumentAccessType, DocumentType } from 'features/domain/document';
+import {
+    DocumentAccessType,
+    DocumentType,
+    DocumentUploadPartDto,
+} from 'features/domain/document';
 import { MessageActionType, MessageType } from 'features/domain/message';
 
 export interface MessageDto {
@@ -24,6 +29,7 @@ export interface MessageDto {
     seen?: boolean;
     seenBy?: number[];
     actionType?: MessageActionType;
+    receivedAt?: number;
 }
 
 export interface SendMessageDto {
@@ -51,20 +57,31 @@ export interface MessageDocumentDto {
     name: string;
     fileName: string;
     size: number;
+    contentType?: string;
     documentType: DocumentType;
     accessType: DocumentAccessType;
     width?: number;
     height?: number;
+    duration?: number;
     url: string;
     uploadUrl?: string;
+    uploadParts?: DocumentUploadPartDto[];
+    posterUrl?: string;
+    posterUploadUrl?: string;
     createdAt: string;
     file?: UploadFile;
+    posterFile?: Blob;
 }
 
 export interface SendMessageDocumentDto {
     temporaryId: UUID;
     fileName: string;
     size: number;
+    contentType?: string;
     width?: number;
     height?: number;
+    duration?: number;
+    posterSize?: number;
+    posterContentType?: string;
+    uploadInParts: boolean;
 }

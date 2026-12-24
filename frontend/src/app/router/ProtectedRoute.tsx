@@ -1,12 +1,14 @@
-import React from 'react';
+import React, { useState } from 'react';
 
-import { useAuthentication, useUser } from 'features/auth';
-import { Role } from 'features/domain/user';
 import { useTranslation } from 'react-i18next';
 import { Navigate, Outlet, useLocation } from 'react-router-dom';
 
 import { LoadingLayout } from 'components/layout';
-import { SecuredErrorPage } from 'pages';
+import { SecuredErrorPage } from 'pages/error';
+
+import { useAuthentication, useUser } from 'features/auth';
+
+import { buildUserProfilePath, Role } from 'features/domain/user';
 
 import { PATHS } from './paths';
 
@@ -17,8 +19,7 @@ interface ProtectedRouteProps {
 export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
     allowedRoles,
 }) => {
-    const { t } = useTranslation();
-    const ns = 'routing';
+    const { t } = useTranslation('routing', { keyPrefix: 'routing' });
 
     const { isInitLoading: isAuthInitLoading, authenticated } =
         useAuthentication();
@@ -28,6 +29,8 @@ export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
         initLoading: isUserInitLoading,
         isError: isUserError,
     } = useUser();
+
+    const [roleOnOpen] = useState(() => user?.currentRole);
 
     const location = useLocation();
     const redirect = `${location.pathname}${location.search}${location.hash}`;
@@ -43,29 +46,25 @@ export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
     }
     if (isUserError) {
         return (
-            <SecuredErrorPage
-                fullScreen
-                error="500"
-                title={t(`${ns}.errors.userLoadFailed`)}
-            />
+            <SecuredErrorPage error="500" title={t('errors.userLoadFailed')} />
         );
     }
     if (!user) {
         return (
-            <SecuredErrorPage
-                fullScreen
-                error="500"
-                title={t(`${ns}.errors.userLoadFailed`)}
-            />
+            <SecuredErrorPage error="500" title={t('errors.userLoadFailed')} />
         );
     }
     if (allowedRoles && !allowedRoles.includes(user.currentRole)) {
+        if (roleOnOpen && roleOnOpen !== user.currentRole) {
+            return (
+                <Navigate
+                    to={buildUserProfilePath(user.id, [user.currentRole])}
+                    replace
+                />
+            );
+        }
         return (
-            <SecuredErrorPage
-                fullScreen
-                error="404"
-                title={t(`${ns}.errors.pageNotFound`)}
-            />
+            <SecuredErrorPage error="404" title={t('errors.pageNotFound')} />
         );
     }
     return <Outlet />;

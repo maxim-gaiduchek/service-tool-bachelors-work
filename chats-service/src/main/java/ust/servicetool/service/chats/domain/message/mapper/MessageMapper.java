@@ -32,6 +32,7 @@ public interface MessageMapper {
     Message toEntity(MessageDto messageDto, Chat chat, ChatMember sender);
 
     @Mapping(target = "documents", ignore = true)
+    @Mapping(target = "sender", ignore = true)
     MessageDto toDto(Message message);
 
     @BeanMapping(ignoreByDefault = true)

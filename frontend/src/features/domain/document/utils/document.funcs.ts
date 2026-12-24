@@ -51,3 +51,21 @@ export const getDocumentSize = (
     }
     return formatDocumentSize(document.size);
 };
+
+const formatTimePart = (value: number) => value.toString().padStart(2, '0');
+
+export const formatDocumentDuration = (
+    duration: number | undefined,
+): string | null => {
+    if (!duration || !Number.isFinite(duration) || duration < 0) {
+        return null;
+    }
+    const totalSeconds = Math.round(duration);
+    const hours = Math.floor(totalSeconds / 3600);
+    const minutes = Math.floor((totalSeconds % 3600) / 60);
+    const seconds = totalSeconds % 60;
+    if (hours > 0) {
+        return `${hours}:${formatTimePart(minutes)}:${formatTimePart(seconds)}`;
+    }
+    return `${minutes}:${formatTimePart(seconds)}`;
+};

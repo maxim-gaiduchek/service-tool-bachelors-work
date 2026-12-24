@@ -1,9 +1,9 @@
-import { IdDto } from 'features/common';
+import { IdDto, type UUID } from 'features/common';
+
 import { ChatType } from 'features/domain/chat';
 import { ChatMemberDto } from 'features/domain/chat-member';
 import { MessageDto } from 'features/domain/message';
 import { ServiceRequestDto } from 'features/domain/service-request';
-import { UUID } from 'node:crypto';
 
 export interface ChatDto {
     id: UUID;
@@ -19,8 +19,20 @@ export interface ChatDto {
     createdAt: string;
 }
 
-export interface CreateServiceRequestChat {
-    serviceRequest: IdDto;
+export interface CreateChatMemberDto {
+    user: IdDto;
+}
+
+export interface CreateChatDto {
+    type: ChatType;
+    title?: string;
+    serviceRequest?: IdDto;
+    members?: CreateChatMemberDto[];
+}
+
+export interface UpdateChatDto {
+    title?: string;
+    members?: CreateChatMemberDto[];
 }
 
 export interface SendMessageChatDto {

@@ -21,9 +21,11 @@ import java.util.List;
 public class ContractHistoryDto implements BaseEntityHistoryDto {
 
     private Long id;
+    private String contractNumber;
     private UnitOwnershipType ownershipType;
     private LocalDate contractStartDate;
     private LocalDate contractEndDate;
+    private String description;
     private List<UnitBaseInfoDto> units;
     private BaseInfoDto company;
     private BaseInfoDto location;

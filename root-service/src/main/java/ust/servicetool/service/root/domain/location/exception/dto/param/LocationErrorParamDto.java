@@ -1,6 +1,5 @@
 package ust.servicetool.service.root.domain.location.exception.dto.param;
 
-import ust.servicetool.common.services.domain.dto.BaseInfoDto;
 import ust.servicetool.common.services.domain.error.dto.param.NamedBaseEntityErrorParamDto;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -15,5 +14,6 @@ import lombok.experimental.SuperBuilder;
 @SuperBuilder
 public class LocationErrorParamDto extends NamedBaseEntityErrorParamDto {
 
-    private BaseInfoDto region;
+    private NamedBaseEntityErrorParamDto region;
+    private NamedBaseEntityErrorParamDto company;
 }

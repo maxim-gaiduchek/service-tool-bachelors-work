@@ -24,7 +24,7 @@ export const EquipmentTypeSelect: React.FC<
             unitTypes,
         },
     );
-    const { t } = useTranslation();
+    const { t } = useTranslation('unit');
     const { lang } = useLanguageConfig();
 
     const equipmentTypeUnitTypes = equipmentTypes

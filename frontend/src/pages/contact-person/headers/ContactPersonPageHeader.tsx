@@ -1,16 +1,20 @@
 import React from 'react';
 
-import { EditOutlined } from '@ant-design/icons';
-import { Space } from 'antd';
+import { DeleteOutlined, EditOutlined } from '@ant-design/icons';
 import { useTranslation } from 'react-i18next';
+
 import { GuardedButton } from 'components/buttons';
 import { PageHeader } from 'components/text';
+
+import { useUser } from 'features/auth';
 import { useLanguageConfig } from 'features/lang';
+
 import {
     ContactPersonDto,
+    useContactPersonDeleteModal,
     useContactPersonUpdateModal,
 } from 'features/domain/contact-person';
-import { buildUserName } from 'features/domain/user';
+import { buildUserName, USER_MANAGEMENT_ROLES } from 'features/domain/user';
 
 interface ContactPersonPageHeaderProps {
     contactPerson: ContactPersonDto;
@@ -19,14 +23,22 @@ interface ContactPersonPageHeaderProps {
 export const ContactPersonPageHeader: React.FC<
     ContactPersonPageHeaderProps
 > = ({ contactPerson }) => {
+    const { user } = useUser();
     const { lang } = useLanguageConfig();
-    const { t } = useTranslation();
-    const ns = 'contactPerson.page.detail.header';
+    const { t } = useTranslation('contactPerson', {
+        keyPrefix: 'page.detail.header',
+    });
 
     const {
         modal: contactPersonUpdateModal,
         show: showContactPersonUpdateModal,
     } = useContactPersonUpdateModal({ contactPerson });
+    const {
+        modal: contactPersonDeleteModal,
+        show: showContactPersonDeleteModal,
+    } = useContactPersonDeleteModal({ contactPerson });
+
+    const self = user?.id === contactPerson.id;
 
     return (
         <>
@@ -35,18 +47,31 @@ export const ContactPersonPageHeader: React.FC<
                 path
                 pathTitle={buildUserName(contactPerson, lang)}
                 extra={
-                    <Space size="middle">
+                    <>
                         <GuardedButton
-                            roles={['ROLE_ADMIN', 'ROLE_SERVICE_MANAGER']}
+                            roles={USER_MANAGEMENT_ROLES}
                             icon={<EditOutlined />}
                             onClick={showContactPersonUpdateModal}
+                            disabled={contactPerson.deleted}
                         >
-                            {t(`${ns}.editButton`)}
+                            {t('editButton')}
                         </GuardedButton>
-                    </Space>
+                        {!self && (
+                            <GuardedButton
+                                roles={USER_MANAGEMENT_ROLES}
+                                icon={<DeleteOutlined />}
+                                danger
+                                onClick={showContactPersonDeleteModal}
+                                disabled={contactPerson.deleted}
+                            >
+                                {t('deleteButton')}
+                            </GuardedButton>
+                        )}
+                    </>
                 }
             />
             {contactPersonUpdateModal}
+            {contactPersonDeleteModal}
         </>
     );
 };

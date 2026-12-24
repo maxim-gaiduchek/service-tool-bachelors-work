@@ -1,13 +1,13 @@
 import React from 'react';
 
-import { ChatDto } from 'features/domain/chat';
-import { useTranslation } from 'react-i18next';
+import { EntityBadge, StrongText } from 'components/text';
 
-import { StrongText } from 'components/text';
+import { useUser } from 'features/auth';
 
-import { GroupChatTitle } from './GroupChatTitle';
-import { PrivateChatTitle } from './PrivateChatTitle';
+import { ChatDto, fetchOtherChatMemberUsers } from 'features/domain/chat';
+
 import { ServiceRequestChatTitle } from './ServiceRequestChatTitle';
+import { useChatTitle } from './useChatTitle';
 
 interface ChatTitleProps {
     chat: ChatDto;
@@ -18,16 +18,24 @@ export const ChatTitle: React.FC<ChatTitleProps> = ({
     chat,
     fullInfo = false,
 }) => {
-    const { t } = useTranslation('chats');
+    const { user } = useUser();
+    const title = useChatTitle(chat);
 
-    if (chat.type === 'PRIVATE') {
-        return <PrivateChatTitle chat={chat} />;
-    }
-    if (chat.type === 'GROUP') {
-        return <GroupChatTitle chat={chat} />;
-    }
     if (chat.type === 'SERVICE_REQUEST') {
         return <ServiceRequestChatTitle chat={chat} fullInfo={fullInfo} />;
     }
-    return <StrongText>{t('nameWithId', { id: chat.id })}</StrongText>;
+    if (chat.type === 'PERSONAL') {
+        const otherMemberUsers = fetchOtherChatMemberUsers(chat, user?.id);
+        const deleted =
+            otherMemberUsers.length > 0 &&
+            otherMemberUsers.every((memberUser) => memberUser.deleted);
+        if (deleted) {
+            return (
+                <EntityBadge deleted strong ellipsis>
+                    {title}
+                </EntityBadge>
+            );
+        }
+    }
+    return <StrongText>{title}</StrongText>;
 };

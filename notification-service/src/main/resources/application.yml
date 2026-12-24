@@ -4,6 +4,7 @@ spring:
       - classpath:common-services.yml
       - classpath:common-security.yml
       - classpath:common-amqp-services.yml
+      - classpath:notification-listener.yml
 
   thymeleaf:
     prefix: classpath:/templates/
@@ -12,6 +13,46 @@ spring:
     encoding: UTF-8
     cache: false
 
+  ssl:
+    bundle:
+      pem:
+        mail-server:
+          truststore:
+            certificate: ${MAIL_SMTP_SSL_CA_CERTIFICATE:}
+
+  mail:
+    ssl:
+      enabled: ${MAIL_SMTP_SSL_ENABLE:true}
+      bundle: mail-server
+    host: ${MAIL_HOST}
+    port: ${MAIL_PORT}
+    username: ${MAIL_USERNAME}
+    password: ${MAIL_PASSWORD}
+    properties:
+      mail:
+        smtp:
+          auth: ${MAIL_SMTP_AUTH:true}
+          ssl:
+            enable: ${MAIL_SMTP_SSL_ENABLE:true}
+            checkserveridentity: true
+            protocols: ${MAIL_SMTP_SSL_PROTOCOLS:TLSv1.3 TLSv1.2}
+          starttls:
+            enable: ${MAIL_SMTP_STARTTLS_ENABLE:false}
+            required: ${MAIL_SMTP_STARTTLS_REQUIRED:false}
+          connectiontimeout: ${MAIL_SMTP_CONNECTION_TIMEOUT:10000}
+          timeout: ${MAIL_SMTP_TIMEOUT:10000}
+          writetimeout: ${MAIL_SMTP_WRITE_TIMEOUT:10000}
+
+notification:
+  mail:
+    from-name: ${MAIL_FROM_NAME:Service Tool}
+
+management:
+  health:
+    mail:
+      enabled: false
+
 server:
+  port: 8082
   servlet:
     context-path: /notification

@@ -1,21 +1,12 @@
-import React, { forwardRef } from 'react';
+import React from 'react';
 
 import { useTranslation } from 'react-i18next';
 
-import { SystemMessage, SystemMessageProps } from './SystemMessage';
+import { SystemMessage } from './SystemMessage';
 
-export type NewChatCreatedMessageProps = Omit<SystemMessageProps, 'children'>;
-
-export const NewChatCreatedMessage = forwardRef<
-    HTMLDivElement,
-    NewChatCreatedMessageProps
->((props, ref) => {
+export const NewChatCreatedMessage: React.FC = () => {
     const { t } = useTranslation('chats', {
         keyPrefix: 'page.root.message.container',
     });
-    return (
-        <SystemMessage ref={ref} {...props}>
-            {t('chatCreated')}
-        </SystemMessage>
-    );
-});
+    return <SystemMessage>{t('chatCreated')}</SystemMessage>;
+};

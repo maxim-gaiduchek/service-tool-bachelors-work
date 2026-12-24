@@ -35,7 +35,7 @@ import java.util.List;
 @FieldNameConstants
 public class Message extends UuidBaseEntity {
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "sender_member_id")
     private ChatMember sender;
     @ManyToOne(fetch = FetchType.LAZY)

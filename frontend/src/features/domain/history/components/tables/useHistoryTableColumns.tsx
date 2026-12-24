@@ -7,7 +7,10 @@ import {
     PlusOutlined,
 } from '@ant-design/icons';
 import { TableProps, Typography } from 'antd';
-import dayjs from 'dayjs';
+import { useTranslation } from 'react-i18next';
+
+import dayjs from 'features/dates';
+
 import {
     HistoryAction,
     HistoryChangeItemConfig,
@@ -16,7 +19,6 @@ import {
     HistoryOperationType,
 } from 'features/domain/history';
 import { UserBadge } from 'features/domain/user';
-import { useTranslation } from 'react-i18next';
 
 export interface HistoryTableActionConfig {
     action: HistoryAction;
@@ -57,8 +59,7 @@ export const useHistoryTableColumns = <T,>({
     changeItemConfigs = [],
     ns,
 }: UseHistoryTableColumnsHookProps<T>): TableProps<HistoryDto>['columns'] => {
-    const { t } = useTranslation();
-    const historyTableNs = 'history.table';
+    const { t } = useTranslation('history');
 
     const actionConfigMap = useMemo(
         () =>
@@ -68,24 +69,24 @@ export const useHistoryTableColumns = <T,>({
         [actionConfigs],
     );
 
-    const defaultRenderDescription = (history: HistoryDto) => {
-        if (
-            history.operationType !== 'UPDATE' &&
-            history.operationType !== 'UPDATE_LINKED_ENTITY'
-        ) {
-            return null;
-        }
-        return (
-            <HistoryChangeItemContainer
-                changeItems={history.changes}
-                changeItemConfigs={changeItemConfigs}
-                ns={ns}
-            />
-        );
-    };
+    return useMemo(() => {
+        const defaultRenderDescription = (history: HistoryDto) => {
+            if (
+                history.operationType !== 'UPDATE' &&
+                history.operationType !== 'UPDATE_LINKED_ENTITY'
+            ) {
+                return null;
+            }
+            return (
+                <HistoryChangeItemContainer
+                    changeItems={history.changes}
+                    changeItemConfigs={changeItemConfigs}
+                    ns={ns}
+                />
+            );
+        };
 
-    return useMemo(
-        () => [
+        return [
             {
                 key: 'icon',
                 width: 80,
@@ -96,7 +97,7 @@ export const useHistoryTableColumns = <T,>({
             },
             {
                 key: 'title',
-                title: t(`${historyTableNs}.columns.title`),
+                title: t('table.columns.title'),
                 dataIndex: 'action',
                 render: (action: HistoryAction, history: HistoryDto) => (
                     <Typography.Text strong>
@@ -107,7 +108,7 @@ export const useHistoryTableColumns = <T,>({
             },
             {
                 key: 'description',
-                title: t(`${historyTableNs}.columns.description`),
+                title: t('table.columns.description'),
                 width: '30%',
                 render: (_, history) =>
                     actionConfigMap
@@ -117,18 +118,24 @@ export const useHistoryTableColumns = <T,>({
             },
             {
                 key: 'createdAt',
-                title: t(`${historyTableNs}.columns.createdAt`),
+                title: t('table.columns.createdAt'),
                 dataIndex: 'createdAt',
                 render: (createdAt) => dayjs(createdAt).format('L LT'),
             },
             {
                 key: 'createdByUser',
-                title: t(`${historyTableNs}.columns.createdByUser`),
+                title: t('table.columns.createdByUser'),
                 dataIndex: 'createdByUser',
                 width: '20%',
-                render: (user) => <UserBadge user={user} />,
+                render: (user: HistoryDto['createdByUser']) =>
+                    user ? (
+                        <UserBadge user={user} />
+                    ) : (
+                        <Typography.Text type="secondary">
+                            {t('system')}
+                        </Typography.Text>
+                    ),
             },
-        ],
-        [actionConfigMap, t],
-    );
+        ] satisfies TableProps<HistoryDto>['columns'];
+    }, [actionConfigMap, changeItemConfigs, ns, t]);
 };

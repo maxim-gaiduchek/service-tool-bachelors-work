@@ -1,4 +1,4 @@
-export type DocumentType = 'IMAGE' | 'DOCUMENT';
+export type DocumentType = 'IMAGE' | 'FILE' | 'VIDEO';
 
 export type DocumentAccessType =
     | 'PUBLIC_READ'

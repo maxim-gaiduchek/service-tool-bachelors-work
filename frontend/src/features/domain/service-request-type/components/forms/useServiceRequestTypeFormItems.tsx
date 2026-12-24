@@ -40,6 +40,7 @@ export const useServiceRequestTypeFormItems = <T,>({
                             },
                             {
                                 type: 'regularItem',
+                                key: 'divider',
                                 children: <Divider />,
                             },
                             {

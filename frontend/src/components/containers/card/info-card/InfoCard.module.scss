@@ -1,0 +1,14 @@
+.card {
+  width: 100%;
+  box-shadow: var(--ant-box-shadow-secondary);
+}
+
+.empty {
+  margin-block: 8px;
+}
+
+.title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}

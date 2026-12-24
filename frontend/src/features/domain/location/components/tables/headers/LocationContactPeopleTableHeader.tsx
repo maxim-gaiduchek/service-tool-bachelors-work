@@ -1,12 +1,14 @@
 import React from 'react';
 
-import { PlusOutlined } from '@ant-design/icons';
-import { Button, Space, Typography } from 'antd';
-import { useContactPersonCreationModal } from 'features/domain/contact-person';
-import { LocationDto } from 'features/domain/location';
+import { ContactsOutlined, PlusOutlined } from '@ant-design/icons';
 import { useTranslation } from 'react-i18next';
 
-import { StretchedFlex } from 'components/containers';
+import { GuardedButton } from 'components/buttons';
+import { SectionHeader } from 'components/text';
+
+import { useContactPersonCreationModal } from 'features/domain/contact-person';
+import { LocationDto } from 'features/domain/location';
+import { USER_MANAGEMENT_ROLES } from 'features/domain/user';
 
 interface LocationContactPeopleTableHeaderProps {
     location: LocationDto;
@@ -15,8 +17,9 @@ interface LocationContactPeopleTableHeaderProps {
 export const LocationContactPeopleTableHeader: React.FC<
     LocationContactPeopleTableHeaderProps
 > = ({ location }) => {
-    const { t } = useTranslation();
-    const ns = 'location.page.detail.contactPerson.table.header';
+    const { t } = useTranslation('location', {
+        keyPrefix: 'page.detail.contactPerson.table.header',
+    });
 
     const {
         modal: contactPersonCreationModal,
@@ -24,18 +27,22 @@ export const LocationContactPeopleTableHeader: React.FC<
     } = useContactPersonCreationModal({ defaultLocations: [location] });
 
     return (
-        <StretchedFlex byWidth justify="space-between">
-            <Typography.Title level={3}>{t(`${ns}.title`)}</Typography.Title>
-            <Space size="middle">
-                <Button
-                    type="primary"
-                    icon={<PlusOutlined />}
-                    onClick={showContactPersonCreationModal}
-                >
-                    {t(`${ns}.addButton`)}
-                </Button>
-            </Space>
+        <>
+            <SectionHeader
+                title={t('title')}
+                icon={<ContactsOutlined />}
+                extra={
+                    <GuardedButton
+                        roles={USER_MANAGEMENT_ROLES}
+                        type="primary"
+                        icon={<PlusOutlined />}
+                        onClick={showContactPersonCreationModal}
+                    >
+                        {t('addButton')}
+                    </GuardedButton>
+                }
+            />
             {contactPersonCreationModal}
-        </StretchedFlex>
+        </>
     );
 };

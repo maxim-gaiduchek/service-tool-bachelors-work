@@ -1,6 +1,8 @@
 package ust.servicetool.service.root.controller.contract;
 
+import jakarta.annotation.security.RolesAllowed;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
@@ -28,6 +30,7 @@ public class ContractController {
     private final ContractMapper contractMapper;
 
     @GetMapping("/{id}")
+    @PreAuthorize("@accessService.hasAccessToContract(#id)")
     public ContractDto get(@PathVariable Long id) {
         var contract = contractService.getByIdOrThrow(id);
         return contractMapper.toDto(contract);
@@ -40,12 +43,14 @@ public class ContractController {
     }
 
     @PostMapping
+    @RolesAllowed({"ADMIN", "SERVICE_MANAGER"})
     public ContractDto create(@RequestBody @Validated(CreateGroup.class) ContractDto contractDto) {
         var contract = contractService.create(contractDto);
         return contractMapper.toDto(contract);
     }
 
     @PutMapping("/{id}")
+    @RolesAllowed({"ADMIN", "SERVICE_MANAGER"})
     public ContractDto update(@PathVariable Long id,
                               @RequestBody @Validated(UpdateGroup.class) ContractDto contractDto) {
         var contract = contractService.update(id, contractDto);
@@ -53,6 +58,7 @@ public class ContractController {
     }
 
     @PutMapping("/{id}/units")
+    @RolesAllowed({"ADMIN", "SERVICE_MANAGER"})
     public ContractDto updateUnits(@PathVariable Long id,
                                    @RequestBody @Validated(ContractUpdateUnitsGroup.class) ContractDto contractDto) {
         var contract = contractService.updateUnits(id, contractDto);
@@ -60,6 +66,7 @@ public class ContractController {
     }
 
     @PutMapping("/{id}/end")
+    @RolesAllowed({"ADMIN", "SERVICE_MANAGER"})
     public ContractDto endContract(@PathVariable Long id) {
         var contract = contractService.endContract(id);
         return contractMapper.toDto(contract);

@@ -1,391 +1,182 @@
-import {
-    forwardRef,
-    RefObject,
-    useCallback,
-    useEffect,
-    useMemo,
-    useRef,
-    useState,
-} from 'react';
+import React, { useRef, useState } from 'react';
 
 import { CheckOutlined, LoadingOutlined } from '@ant-design/icons';
-import { Flex, Space, Tooltip, Typography } from 'antd';
+import { Tooltip } from 'antd';
 import { useTranslation } from 'react-i18next';
 
 import { useElementVisibleInContainer } from 'hooks';
+import { joinClassNames } from 'utils/class-names';
 
 import { useUser } from 'features/auth';
 import dayjs from 'features/dates';
-import { useLanguageConfig } from 'features/lang';
-import { useMessagesSubscription, useWebsocket } from 'features/websocket';
 
 import {
     ChatMessage,
-    EditMessageDto,
+    ChatMessageActions,
     isPersistedMessage,
-    MessageDto,
     useEditedAtText,
 } from 'features/domain/message';
-import { buildUserName, UserAvatar } from 'features/domain/user';
+import { UserBadge } from 'features/domain/user';
 
 import { UserMessageContent } from './user-message-content';
 import { UserMessageMenu } from './user-message-menu';
 
 import styles from './UserMessage.module.scss';
 
+const IMAGES_PRELOAD_MARGIN = '300px 0px';
+
 interface UserMessageProps {
     message: ChatMessage;
-    rootRef?: RefObject<Element | null>;
+    readOnly?: boolean;
+    actions: ChatMessageActions;
 }
 
-export const UserMessage = forwardRef<HTMLDivElement, UserMessageProps>(
-    ({ message: initialMessage, rootRef }, ref) => {
-        const { t } = useTranslation('chats', {
-            keyPrefix: 'page.root.message.item',
-        });
+export const UserMessage: React.FC<UserMessageProps> = ({
+    message,
+    readOnly = false,
+    actions,
+}) => {
+    const { t } = useTranslation('chats', {
+        keyPrefix: 'page.root.message.item',
+    });
+    const { user } = useUser();
 
-        const { lang } = useLanguageConfig();
-        const { publish } = useWebsocket();
+    const [isNearViewport, setIsNearViewport] = useState(false);
+    const [isEditing, setIsEditing] = useState(false);
+    const [isDeleting, setIsDeleting] = useState(false);
 
-        const { user } = useUser();
-        const { id: userId } = user!;
+    const wrapperRef = useRef<HTMLDivElement | null>(null);
 
-        const [message, setMessage] = useState<ChatMessage | undefined>(
-            initialMessage,
-        );
+    const isOwn = message.sender.user.id === user?.id;
+    const isPersisted = isPersistedMessage(message);
+    const isActionable = isPersisted && message.processed && !isDeleting;
+    const isSeenByCurrent =
+        isOwn ||
+        (isPersisted &&
+            (!!message.seen || !!message.seenBy?.includes(user?.id ?? -1)));
 
-        const [shouldLoadImages, setShouldLoadImages] = useState(false);
-        const [isMessageEditing, setIsMessageEditing] = useState(false);
-        const [isMessageLoading, setIsMessageLoading] = useState(
-            !initialMessage.processed,
-        );
+    if (readOnly && isEditing) {
+        setIsEditing(false);
+    }
 
-        const sentinelRef = useRef<HTMLDivElement | null>(null);
+    useElementVisibleInContainer({
+        targetRef: wrapperRef,
+        rootMargin: IMAGES_PRELOAD_MARGIN,
+        enabled: !isNearViewport,
+        onVisible: () => setIsNearViewport(true),
+    });
 
-        const setRefs = useCallback(
-            (node: HTMLDivElement | null) => {
-                sentinelRef.current = node;
+    useElementVisibleInContainer({
+        targetRef: wrapperRef,
+        enabled: !isSeenByCurrent && isPersisted && message.processed,
+        onVisible: () => actions.markSeen(message),
+    });
 
-                if (typeof ref === 'function') {
-                    ref(node);
-                } else if (ref) {
-                    ref.current = node;
-                }
-            },
-            [ref],
-        );
+    const editedAt = useEditedAtText(message);
 
-        const isMessageOfCurrentUser = message?.sender.user.id === userId;
-
-        const hasBeenSeenByCurrent = useMemo(
-            () => message?.seenBy?.includes(userId) ?? false,
-            [message?.seenBy, userId],
-        );
-
-        const hasBeenSeenByOthers = useMemo(
-            () =>
-                message?.seenBy?.some(
-                    (seenByUserId) => seenByUserId !== userId,
-                ) ?? false,
-            [message?.seenBy, userId],
-        );
-
-        const [seenByCurrentUser, setSeenByCurrentUser] =
-            useState(hasBeenSeenByCurrent);
-
-        useEffect(() => {
-            setSeenByCurrentUser(hasBeenSeenByCurrent);
-        }, [hasBeenSeenByCurrent]);
-
-        const handleOnVisible = useCallback(() => {
-            setShouldLoadImages(true);
-
-            if (
-                !message ||
-                isMessageOfCurrentUser ||
-                seenByCurrentUser ||
-                !isPersistedMessage(message) ||
-                !message.processed
-            ) {
-                return;
-            }
-
-            publish('/app/chats/message.seen', {
-                id: message.id,
-            });
-
-            setSeenByCurrentUser(true);
-
-            setMessage((prev) => {
-                if (!prev) {
-                    return prev;
-                }
-                return {
-                    ...prev,
-                    seenBy: prev.seenBy?.includes(userId)
-                        ? prev.seenBy
-                        : [...(prev.seenBy ?? []), userId],
-                };
-            });
-        }, [
-            isMessageOfCurrentUser,
-            message,
-            publish,
-            seenByCurrentUser,
-            userId,
-        ]);
-
-        useElementVisibleInContainer({
-            targetRef: sentinelRef,
-            rootRef,
-            rootMargin: '300px 0px',
-            threshold: 0,
-            enabled: true,
-            onVisible: handleOnVisible,
-        });
-
-        const messageStatusIcon = useMemo(() => {
-            if (!isMessageOfCurrentUser || !message) {
-                return null;
-            }
-
-            if (!message.processed || isMessageLoading) {
-                return (
-                    <LoadingOutlined style={{ fontSize: 12, color: 'white' }} />
-                );
-            }
-
-            if (hasBeenSeenByOthers) {
-                return (
-                    <Space.Compact>
-                        <CheckOutlined
-                            style={{ fontSize: 12, color: 'white' }}
-                        />
-                        <CheckOutlined
-                            style={{
-                                fontSize: 12,
-                                marginLeft: -8,
-                                color: 'white',
-                            }}
-                        />
-                    </Space.Compact>
-                );
-            }
-
-            return <CheckOutlined style={{ fontSize: 12, color: 'white' }} />;
-        }, [
-            hasBeenSeenByOthers,
-            isMessageOfCurrentUser,
-            message,
-            isMessageLoading,
-        ]);
-
-        const messageId =
-            message && isPersistedMessage(message) ? message.id : undefined;
-
-        const chatId = message?.chat.id;
-        const temporaryId = message?.temporaryId;
-
-        useMessagesSubscription({
-            key: `chats-${chatId}-users-${userId}-messages-${messageId ?? temporaryId}`,
-            userId,
-            onUpdate: (newMessage) => {
-                if (newMessage.chat.id !== message?.chat.id) {
-                    return;
-                }
-
-                if (
-                    newMessage.temporaryId &&
-                    newMessage.actionType === 'SEND' &&
-                    newMessage.temporaryId === temporaryId
-                ) {
-                    setMessage(
-                        (prev) =>
-                            ({
-                                ...newMessage,
-                                temporaryId: undefined,
-                                documents:
-                                    prev?.type === 'IMAGE'
-                                        ? prev.documents
-                                        : newMessage.documents,
-                            }) as MessageDto,
-                    );
-                    setIsMessageLoading(!newMessage.processed);
-                    return;
-                }
-
-                if (!messageId || newMessage.id !== messageId) {
-                    return;
-                }
-
-                if (newMessage.actionType === 'EDIT') {
-                    setMessage((prev) =>
-                        prev
-                            ? ({
-                                  ...prev,
-                                  content: newMessage.content,
-                                  editedAt: newMessage.editedAt,
-                              } as MessageDto)
-                            : prev,
-                    );
-
-                    setIsMessageLoading(false);
-                    return;
-                }
-
-                if (newMessage.actionType === 'SEEN') {
-                    setMessage((prev) =>
-                        prev
-                            ? ({
-                                  ...prev,
-                                  seenBy: newMessage.seenBy ?? prev.seenBy,
-                              } as MessageDto)
-                            : prev,
-                    );
-                    return;
-                }
-
-                if (newMessage.actionType === 'DELETE') {
-                    setMessage(undefined);
-                    setIsMessageLoading(false);
-                }
-            },
-        });
-
-        const handleEditSave = useCallback(
-            (content: string) => {
-                if (
-                    !message ||
-                    !isMessageOfCurrentUser ||
-                    !isPersistedMessage(message) ||
-                    !message.processed
-                ) {
-                    return;
-                }
-
-                const trimmedContent = content.trim();
-                const hasDocuments = Boolean(message.documents?.length);
-
-                setIsMessageEditing(false);
-
-                if (!trimmedContent && !hasDocuments) {
-                    return;
-                }
-
-                if (trimmedContent === (message.content ?? '').trim()) {
-                    return;
-                }
-
-                setIsMessageLoading(true);
-
-                setMessage((prev) =>
-                    prev
-                        ? ({
-                              ...prev,
-                              content: trimmedContent || undefined,
-                              editedAt: dayjs().toISOString(),
-                          } as MessageDto)
-                        : prev,
-                );
-
-                const editMessage: EditMessageDto = {
-                    id: message.id,
-                    content: trimmedContent || undefined,
-                };
-
-                publish('/app/chats/message.edit', editMessage);
-            },
-            [isMessageOfCurrentUser, message, publish],
-        );
-
-        const editedAt = useEditedAtText(message);
-
-        if (!message) {
-            return null;
+    const handleEditSave = (content: string) => {
+        setIsEditing(false);
+        if (!isPersisted) {
+            return;
         }
+        const trimmedContent = content.trim();
+        if (
+            (!trimmedContent && !message.documents?.length) ||
+            trimmedContent === (message.content ?? '').trim()
+        ) {
+            return;
+        }
+        actions.editMessage(message, trimmedContent || undefined);
+    };
 
-        const { sender } = message;
+    const handleDelete = () => {
+        if (isPersisted && actions.deleteMessage(message)) {
+            setIsDeleting(true);
+        }
+    };
 
-        return (
-            <div
-                ref={setRefs}
-                data-message-id={messageId}
-                className={`${styles.wrapper} ${
-                    isMessageOfCurrentUser
-                        ? styles.wrapperCurrent
-                        : styles.wrapperOther
-                }`}
+    const isSeenByOthers =
+        isPersisted &&
+        !!message.seenBy?.some((seenByUserId) => seenByUserId !== user?.id);
+
+    let statusIcon: React.ReactNode;
+    if (!isOwn) {
+        statusIcon = null;
+    } else if (!message.processed || isDeleting) {
+        statusIcon = <LoadingOutlined className={styles.statusIcon} />;
+    } else {
+        statusIcon = (
+            <span
+                className={joinClassNames(
+                    styles.statusIcon,
+                    isSeenByOthers && styles.statusIconSeen,
+                )}
             >
-                <UserMessageMenu
-                    message={message}
-                    onEdit={() => setIsMessageEditing(true)}
-                    onDelete={() => setIsMessageLoading(true)}
-                    isMessageEditing={isMessageEditing}
-                    isMessageLoading={isMessageLoading}
-                >
-                    <div
-                        className={`${styles.bubble} ${
-                            isMessageOfCurrentUser ? styles.bubbleCurrent : ''
-                        }`}
-                    >
-                        {!isMessageOfCurrentUser && (
-                            <Flex
-                                align="center"
-                                gap="small"
-                                className={styles.sender}
-                            >
-                                <UserAvatar avatars={sender.user.avatars} />
+                <CheckOutlined />
+                {isSeenByOthers && <CheckOutlined />}
+            </span>
+        );
+    }
 
-                                <Typography.Text strong>
-                                    {buildUserName(sender.user, lang)}
-                                </Typography.Text>
-                            </Flex>
+    const metaClassName = joinClassNames(styles.meta, isOwn && styles.metaOwn);
+
+    return (
+        <div
+            ref={wrapperRef}
+            data-message-id={isPersisted ? message.id : undefined}
+            className={joinClassNames(
+                styles.wrapper,
+                isOwn && styles.wrapperOwn,
+            )}
+        >
+            <UserMessageMenu
+                message={message}
+                editable={isOwn && isActionable && !readOnly}
+                disabled={isEditing}
+                onEdit={() => setIsEditing(true)}
+                onDelete={handleDelete}
+            >
+                {(menuButton) => (
+                    <div
+                        className={joinClassNames(
+                            styles.bubble,
+                            isOwn && styles.bubbleOwn,
+                            isEditing && styles.bubbleEditing,
+                        )}
+                    >
+                        {!isOwn && (
+                            <div className={styles.sender}>
+                                <UserBadge user={message.sender.user} strong />
+                            </div>
                         )}
 
                         <UserMessageContent
                             message={message}
-                            isCurrentUser={isMessageOfCurrentUser}
-                            isVisible={shouldLoadImages}
-                            isEditing={isMessageEditing}
+                            isOwn={isOwn}
+                            isVisible={isNearViewport}
+                            onRefreshDocuments={actions.refreshDocuments}
+                            isEditing={isEditing}
                             onEditSave={handleEditSave}
-                            onEditCancel={() => setIsMessageEditing(false)}
+                            onEditCancel={() => setIsEditing(false)}
                         />
 
-                        <Flex
-                            justify="flex-end"
-                            gap={6}
-                            align="center"
-                            className={styles.metaContainer}
-                        >
+                        <div className={styles.metaContainer}>
+                            {menuButton}
                             {editedAt && (
                                 <Tooltip title={editedAt} mouseEnterDelay={0.7}>
-                                    <Typography.Text
-                                        className={`${styles.meta} ${
-                                            isMessageOfCurrentUser
-                                                ? styles.metaCurrent
-                                                : ''
-                                        }`}
-                                    >
+                                    <span className={metaClassName}>
                                         {t('edited')}
-                                    </Typography.Text>
+                                    </span>
                                 </Tooltip>
                             )}
-
-                            <Typography.Text
-                                className={`${styles.meta} ${
-                                    isMessageOfCurrentUser
-                                        ? styles.metaCurrent
-                                        : ''
-                                }`}
-                            >
+                            <span className={metaClassName}>
                                 {dayjs(message.processedAt).format('LT')}
-                            </Typography.Text>
-
-                            {messageStatusIcon}
-                        </Flex>
+                            </span>
+                            {statusIcon}
+                        </div>
                     </div>
-                </UserMessageMenu>
-            </div>
-        );
-    },
-);
+                )}
+            </UserMessageMenu>
+        </div>
+    );
+};

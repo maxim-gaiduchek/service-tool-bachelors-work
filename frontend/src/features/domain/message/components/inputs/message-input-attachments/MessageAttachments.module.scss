@@ -1,19 +1,16 @@
 .container {
   width: 100%;
   min-width: 0;
-  padding: 16px;
-  overflow-x: auto;
-  overflow-y: hidden;
-
-  background: var(--ant-color-bg-container);
-  border-top: 1px solid var(--ant-color-border);
+  max-height: 168px;
+  padding: 12px 16px 0;
+  overflow: auto;
 
   scrollbar-width: thin;
 }
 
 .upload {
-  display: inline-block;
-  width: max-content;
+  display: block;
+  min-width: 0;
 }
 
 .upload :global(.ant-upload-list-picture-card) {

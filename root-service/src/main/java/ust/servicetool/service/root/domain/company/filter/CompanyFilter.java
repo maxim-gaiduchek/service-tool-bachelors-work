@@ -1,16 +1,5 @@
 package ust.servicetool.service.root.domain.company.filter;
 
-import ust.servicetool.common.security.domain.Role;
-import ust.servicetool.common.services.domain.BaseEntity;
-import ust.servicetool.common.services.domain.search.filter.GeneralFilter;
-import ust.servicetool.common.services.utils.specification.SpecificationBuilder;
-import ust.servicetool.service.root.domain.company.Company;
-import ust.servicetool.service.root.domain.location.Location;
-import ust.servicetool.service.root.domain.location.Region;
-import ust.servicetool.service.root.domain.user.ContactPerson;
-import ust.servicetool.service.root.domain.user.Worker;
-import ust.servicetool.service.root.utils.specification.RootSpecificationBuilder;
-import ust.servicetool.service.root.utils.specification.RootSpecificationUserCondition;
 import jakarta.persistence.criteria.Expression;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -18,6 +7,17 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.experimental.SuperBuilder;
 import org.springframework.data.jpa.domain.Specification;
+import ust.servicetool.common.security.domain.Role;
+import ust.servicetool.common.services.domain.BaseEntity;
+import ust.servicetool.common.services.utils.specification.SpecificationBuilder;
+import ust.servicetool.service.root.domain.company.Company;
+import ust.servicetool.service.root.domain.location.Location;
+import ust.servicetool.service.root.domain.location.Region;
+import ust.servicetool.service.root.domain.user.ContactPerson;
+import ust.servicetool.service.root.domain.user.Worker;
+import ust.servicetool.service.root.filter.GeneralSecurityFilter;
+import ust.servicetool.service.root.utils.specification.RootSpecificationBuilder;
+import ust.servicetool.service.root.utils.specification.RootSpecificationUserCondition;
 
 import java.util.Collection;
 import java.util.List;
@@ -27,16 +27,19 @@ import java.util.List;
 @Getter
 @Setter
 @SuperBuilder
-public class CompanyFilter extends GeneralFilter<Company> {
+public class CompanyFilter extends GeneralSecurityFilter<Company> {
 
     private String name;
     private String address;
+    private String registrationNumber;
     private Boolean deleted;
 
     {
-        sortVariants.put("name", List.of(Company.Fields.name));
-        sortVariants.put("address", List.of(Company.Fields.address));
-        sortVariants.put("deleted", List.of(Company.Fields.deleted));
+        sortSpecification
+                .on("name", Company.Fields.name)
+                .on("address", Company.Fields.address)
+                .on("registrationNumber", Company.Fields.registrationNumber)
+                .on("deleted", Company.Fields.deleted);
     }
 
     @Override
@@ -45,11 +48,13 @@ public class CompanyFilter extends GeneralFilter<Company> {
         return SpecificationBuilder.<Company>where()
                 .likeIgnoreCase(Company.Fields.name, name)
                 .likeIgnoreCase(Company.Fields.address, address)
+                .likeIgnoreCase(Company.Fields.registrationNumber, registrationNumber)
                 .eq(Company.Fields.deleted, deleted)
                 .build()
                 .and(generalSpecification);
     }
 
+    @Override
     public Specification<Company> buildSpecification(Long userId, Role userRole) {
         var generalSpecification = buildSpecification();
         return RootSpecificationBuilder.<Company>where()

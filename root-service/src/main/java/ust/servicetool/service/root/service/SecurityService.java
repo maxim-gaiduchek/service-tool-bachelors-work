@@ -1,10 +1,16 @@
 package ust.servicetool.service.root.service;
 
-import ust.servicetool.common.services.amqp.domain.security.dto.UserCredentialsDto;
+import ust.servicetool.common.security.domain.user.dto.UserCredentialsDto;
 
 public interface SecurityService {
 
-    void sendCreateCredentials(UserCredentialsDto credentialsDto);
+    void sendCreateCredentialsToQueue(UserCredentialsDto credentialsDto);
 
-    void sendUpdateCredentials(UserCredentialsDto credentialsDto);
+    void sendUpdateCredentialsToQueue(UserCredentialsDto credentialsDto);
+
+    void createCredentials(UserCredentialsDto credentialsDto);
+
+    void updateCredentials(UserCredentialsDto credentialsDto);
+
+    void checkEmailAvailability(Long userId, String email);
 }

@@ -1,11 +1,12 @@
-import React, { useEffect } from 'react';
+import { useEffect } from 'react';
 
 import { Button, Col, Row, Space } from 'antd';
-import { FilteringConfig } from 'features/search';
 import { useTranslation } from 'react-i18next';
 
 import { CollapsableContainer } from 'components/containers';
 import { Form, FormItemsProps } from 'components/forms';
+
+import { FilteringConfig } from 'features/search';
 
 export interface EntityFilterParamsMapper<TSearchParams, TFormParams> {
     toFormParams: (params: TSearchParams) => TFormParams;
@@ -60,7 +61,11 @@ export const EntityFilter = <TSearchParams, TFormParams = TSearchParams>({
     }, [filteringConfig?.filterParams, form]);
 
     return (
-        <CollapsableContainer title={t(`${ns}.title`)} defaultOpen={false}>
+        <CollapsableContainer
+            title={t(`${ns}.title`)}
+            defaultOpen={false}
+            forceRender
+        >
             <Form
                 form={form}
                 layout="vertical"

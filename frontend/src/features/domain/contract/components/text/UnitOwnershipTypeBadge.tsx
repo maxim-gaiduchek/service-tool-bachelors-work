@@ -1,26 +1,29 @@
 import React from 'react';
 
 import { TeamOutlined } from '@ant-design/icons';
-import { TextProps } from 'antd/es/typography/Text';
-import { UnitOwnershipType } from 'features/domain/contract';
 import { useTranslation } from 'react-i18next';
 
-import { TextWithIcon } from 'components/text';
+import { EntityBadge, EntityBadgeProps } from 'components/text';
 
-interface UnitOwnershipTypeBadgeProps extends TextProps {
+import { UnitOwnershipType } from 'features/domain/contract';
+
+interface UnitOwnershipTypeBadgeProps extends Omit<
+    EntityBadgeProps,
+    'icon' | 'children'
+> {
     ownershipType: UnitOwnershipType;
 }
 
 export const UnitOwnershipTypeBadge: React.FC<UnitOwnershipTypeBadgeProps> = ({
     ownershipType,
-    ...textProps
+    ...badgeProps
 }) => {
     const { t } = useTranslation('contract', {
         keyPrefix: 'unitOwnershipType',
     });
     return (
-        <TextWithIcon icon={<TeamOutlined />} {...textProps}>
+        <EntityBadge icon={<TeamOutlined />} {...badgeProps}>
             {t(ownershipType)}
-        </TextWithIcon>
+        </EntityBadge>
     );
 };

@@ -17,6 +17,7 @@ public class CompanySearchRequestDto extends BaseSearchRequestDto {
 
     private String name;
     private String address;
+    private String registrationNumber;
     @Builder.Default
     private Boolean deleted = false;
 }
